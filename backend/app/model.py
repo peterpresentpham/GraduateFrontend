@@ -1,0 +1,122 @@
+import logging
+from bson.json_util import ObjectId
+from bson.errors import InvalidId
+from pymongo import MongoClient, TEXT
+
+from settings import (MONGO_HOST, MONGO_PORT, USERNAME, PASSWORD, CLIENT, USERS_COLLECTION)
+
+LOGGER = logging.getLogger(__name__)
+
+client = MongoClient(MONGO_HOST, MONGO_PORT, username=USERNAME, password=PASSWORD)
+database = client[CLIENT]
+users_collection = database[USERS_COLLECTION]
+
+def convert_mongo_id(mongo_doc):
+    """
+    Convert ObjectId to string, change key '_id' to 'id'
+    """
+    if mongo_doc is not None:
+        mongo_doc.update({'id': str(mongo_doc.pop('_id'))})
+    return mongo_doc
+
+
+# ------------ users ------------
+def create_user(data):
+    try:
+        _id = users_collection.insert_one(data).inserted_id
+        user = users_collection.find_one({'_id': ObjectId(_id)})
+        return convert_mongo_id(user)
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def update_user(data, user_id):
+    try:
+        # data = {'$set': data}
+        users_collection.find_one_and_update(
+            {'_id': ObjectId(user_id)},
+            {'$set': data}
+        )
+        new_user = users_collection.find_one({'_id': ObjectId(user_id)})
+        return convert_mongo_id(new_user)
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def update_user_last_login(user_id, login_time):
+    try:
+        users_collection.find_one_and_update(
+            {'_id': ObjectId(user_id)},
+            {'$set': {'last_login': login_time}}
+        )
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+
+
+def update_user_password(user_id, password):
+    try:
+        user = users_collection.find_one({'_id': ObjectId(user_id)})
+        user['password'] = password
+        users_collection.save(user)
+        return True
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return False
+
+
+def delete_user(user_id):
+    try:
+        user = users_collection.find_one({'_id': user_id})
+        user['active'] = False
+        users_collection.save(user)
+        return True
+    except Exception as e:
+        LOGGER.exception(e)
+    return False
+
+
+def get_user_by_username(username):
+    try:
+        user = users_collection.find_one({'username': username, 'active': True})
+        return convert_mongo_id(user)
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def get_user_by_email(email):
+    try:
+        user = users_collection.find_one({'email': email, 'active': True})
+        return convert_mongo_id(user)
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def get_user_by_id(user_id):
+    try:
+        user = users_collection.find_one({'_id': ObjectId(user_id), 'active': True})
+        return convert_mongo_id(user)
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def get_users():
+    try:
+        return users_collection.find()
+    except Exception as e:
+        LOGGER.exception(e)
+        return None

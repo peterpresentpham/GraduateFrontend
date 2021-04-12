@@ -1,0 +1,10 @@
+# app
+app:
+  host: 0.0.0.0
+  port: 8080
+  version: 1.2.41
+
+# mongodb
+mongo:
+  host: 127.0.0.1
+  port: 27017

@@ -1,6 +1,6 @@
 import React, { memo } from "react"
-import MainForm from "../../components/register/MainForm"
+import MainFormRegister from "../../components/user/register/MainFormRegister"
 
-const Register = () => (<MainForm />)
+const Register = () => (<MainFormRegister />)
 
 export default memo(Register);

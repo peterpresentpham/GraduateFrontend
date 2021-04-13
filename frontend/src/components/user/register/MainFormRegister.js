@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '@reach/router';
-import * as styles from './MainForm.module.css'
+import * as styles from './MainFormRegister.module.css'
 
 const MainForm = () => {
     const { t } = useTranslation();

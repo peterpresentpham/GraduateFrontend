@@ -1,10 +1,10 @@
 import { Link } from '@reach/router'
 import React, { memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import GoogleSvg from '../svg/GoogleSvg'
-import * as styles from './MainForm.module.css'
+import GoogleSvg from '../../svg/GoogleSvg'
+import * as styles from './MainFormLogin.module.css'
 
-const MainForm = () => {
+const MainFormLogin = () => {
     const { t } = useTranslation();
 
     return (
@@ -47,4 +47,4 @@ const MainForm = () => {
     )
 }
 
-export default memo(MainForm);
+export default memo(MainFormLogin);

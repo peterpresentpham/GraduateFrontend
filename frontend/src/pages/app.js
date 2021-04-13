@@ -3,6 +3,7 @@ import { Router } from '@reach/router';
 import Login from './app/Login';
 import Wrapper from '../components/shared/Wrapper';
 import Register from './app/Register';
+import Home from './app/Home';
 
 const App = () => {
     return (
@@ -10,6 +11,7 @@ const App = () => {
             <Router>
                 <Login path="/app/Login" />
                 <Register path="/app/Register" />
+                <Home path="/app/Home" />
             </Router>
         </Wrapper>
     )

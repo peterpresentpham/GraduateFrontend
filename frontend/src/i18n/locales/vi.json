@@ -1,5 +1,30 @@
 {
     "login": {
-        "text": "Đăng nhập"
+        "text": "Đăng nhập",
+        "title": "Đăng nhập bằng tài khoản của bạn",
+        "username": "Tên đăng nhập hoặc email",
+        "usernamePlaceholder": "Nhập tên đăng nhập hoặc email",
+        "password": "Mật khẩu",
+        "passowordPlaceholder": "Nhập mật khẩu",
+        "forgotPassword": "Quên mật khẩu?",
+        "needAccount": "Cần một tài khoản?",
+        "createAccount": "Tạo tài khoản",
+        "loginWith": {
+            "google": "Đăng nhập với Google"
+        }
+    },
+    "register": {
+        "text": "Đăng ký",
+        "title": "Tạo tài khoản",
+        "email": "Email",
+        "emailPlaceholder": "Nhập email",
+        "username": "Tên đăng nhập",
+        "usernamePlaceholder": "Nhập tên đăng nhập",
+        "password": "Mật khẩu",
+        "passowordPlaceholder": "Nhập mật khẩu",
+        "confirm": "Xác nhận mật khẩu",
+        "confirmPlaceholder": "Nhập lại mật khẩu",
+        "aldreadyAccount": "Bạn đã có tài khoản?",
+        "loginAccount": "Đăng nhập"
     }
 }

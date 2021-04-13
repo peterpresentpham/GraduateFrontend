@@ -1,5 +1,30 @@
 {
     "login": {
-        "text": "Login"
+        "text": "Log In",
+        "title": "Log in to your account",
+        "username": "Username or Email address",
+        "usernamePlaceholder": "Enter username or Email address",
+        "password": "Password",
+        "passowordPlaceholder": "Enter passowrd",
+        "forgotPassword": "Forgot Password?",
+        "needAccount": "Need an account?",
+        "createAccount": "Create an account",
+        "loginWith": {
+            "google": "Log in with Google"
+        }
+    },
+    "register": {
+        "text": "Register",
+        "title": "Create an Account",
+        "email": "Email",
+        "emailPlaceholder": "Enter email",
+        "username": "Username",
+        "usernamePlaceholder": "Enter username",
+        "password": "Password",
+        "passowordPlaceholder": "Enter password",
+        "confirm": "Confirm password",
+        "confirmPlaceholder": "Confirm password",
+        "aldreadyAccount": "You have an Account?",
+        "loginAccount": "Login your Account"
     }
 }

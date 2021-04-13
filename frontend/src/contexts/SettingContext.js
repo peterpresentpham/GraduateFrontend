@@ -20,6 +20,7 @@ const SettingsProvider = ({ children }) => {
 
     useEffect(() => {
         SetItem(LANGUAGE, language, 'local');
+        console.log(language);
         i18next.changeLanguage(language);
     }, [language]);
 

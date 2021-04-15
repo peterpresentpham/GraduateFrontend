@@ -26,5 +26,11 @@
         "confirmPlaceholder": "Nhập lại mật khẩu",
         "aldreadyAccount": "Bạn đã có tài khoản?",
         "loginAccount": "Đăng nhập"
+    },
+    "header": {
+        "home": "Trang chủ",
+        "about": "Thông tin",
+        "login": "Đăng nhập",
+        "register": "Đăng ký"
     }
 }

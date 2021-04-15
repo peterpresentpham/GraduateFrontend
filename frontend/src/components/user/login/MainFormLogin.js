@@ -1,4 +1,3 @@
-import { Link } from '@reach/router'
 import React, { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import GoogleSvg from '../../svg/GoogleSvg'
@@ -39,7 +38,7 @@ const MainFormLogin = () => {
                         </div>
                     </button>
                     <p class="mt-8">{t('login.needAccount')}
-                        <Link to="/app/Register" class="text-blue-500 hover:text-blue-700 font-semibold">{t('login.createAccount')}</Link>
+                        <a href="/app/register" class="text-blue-500 hover:text-blue-700 font-semibold">{t('login.createAccount')}</a>
                     </p>
                 </div>
             </div>

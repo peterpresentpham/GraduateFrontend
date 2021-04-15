@@ -26,5 +26,11 @@
         "confirmPlaceholder": "Confirm password",
         "aldreadyAccount": "You have an Account?",
         "loginAccount": "Login your Account"
+    },
+    "header": {
+        "home": "Home",
+        "about": "About",
+        "login": "Login",
+        "register": "Register"
     }
 }

@@ -1,6 +1,5 @@
 import React, { memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from '@reach/router';
 import * as styles from './MainFormRegister.module.css'
 
 const MainForm = () => {
@@ -37,7 +36,7 @@ const MainForm = () => {
                     </form>
                     <hr class="my-6 border-gray-300 w-full" />
                     <p class="mt-8">{t('register.aldreadyAccount')}
-                        <Link to="/app/Login" class="text-blue-500 hover:text-blue-700 font-semibold">{t('register.loginAccount')}</Link>
+                        <a href="/app/login" class="text-blue-500 hover:text-blue-700 font-semibold">{t('register.loginAccount')}</a>
                     </p>
                 </div>
             </div>

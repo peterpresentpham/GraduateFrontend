@@ -1,14 +1,11 @@
-mport time
+import time
 import logging
 
 from jsonschema import ValidationError
-from oauth2client import client
 
 from app import model
 from app.includes.decorate import get_request_json, authorized
-from app.constants.schema import (
-    user_login_schema, user_register_schema, update_user_schema, update_user_password_schema
-)
+from app.constants.schema import (user_login_schema, user_register_schema)
 from app.constants import message, status
 from app.includes.validate import validate_schema, filter_schema
 from app.includes.response import fail, success
@@ -18,9 +15,34 @@ LOGGER = logging.getLogger(__name__)
 
 
 @get_request_json
-async def login(request):
+async def login(request, body):
+    """Handle login request by username or email"""
     try:
-        return success('123')
+        validate_schema(body, user_login_schema)
+    except ValidationError:
+        return fail(message=message.INVALID_CREDENTIAL)
+
+    try:
+        user = model.get_user_by_username(body['username'])
+        if user is None:
+            user = model.get_user_by_email(body['username'])
+        if user is None or sha(body['password']) != user['password']:
+            return fail(message.INVALID_CREDENTIAL)
+
+        user['last_login'] = time.time()
+        model.update_user_last_login(user['id'], time.time())
+        data_encrypt = {'id': user['id'], 'email': user['email'], 'username': user['username']}
+        access_token = encode_jwt(data_encrypt)
+        response = {
+            "token": access_token,
+            "user": {
+                "id": str(user['id']),
+                "username": user['username'],
+                "email": user['email'],
+                "avatar_url": user['avatar_url']
+            }
+        }
+        return success(response)
     except Exception as e:
         LOGGER.exception(e)
     return fail(message=message.BAD_REQUEST, status=status.BAD_REQUEST)

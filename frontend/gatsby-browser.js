@@ -11,7 +11,7 @@ import './src/i18n';
 import './src/styles/global.css';
 
 export const wrapRootElement = ({ element }) => (
-    <SettingsProvider>
-                {element}
-    </SettingsProvider>
-  );
+	<SettingsProvider>
+			{element}
+	</SettingsProvider>
+);

@@ -11,15 +11,8 @@ INVALID_EMAIL_PATTERN = "invalid_email_pattern"
 INVALID_USERNAME_PATTERN = "invalid_username_pattern"
 INVALID_PASSWORD_PATTERN = "invalid_password_pattern"
 UNAUTHORIZED = "unauthorized"
-EXISTING_TEMPLATE = "existing_template"
-TEMPLATE_NOT_FOUND = "template_not_found"
-CV_NOT_FOUND = "cv_not_found"
 PAGE_NOT_FOUND = "page_not_found"
 PERMISSION_DENIES = "permission_denies"
-INVALID_DATA_ID = "invalid_data_id"
-DATA_ID_REQUIRE = "data_id_require"
-EXISTING_SOURCE = "existing_source"
-SOURCE_NOT_FOUND = "source_not_found"
 
 list_langs = ["en", "vi"]
 DEFAULT_LANG = "en"
@@ -34,13 +27,7 @@ lang_enUS = {
     INVALID_EMAIL_PATTERN: "Email address is in the wrong format",
     INVALID_USERNAME_PATTERN: "Username must contain at least 6 characters, include letters, numbers and underscores",
     INVALID_PASSWORD_PATTERN: "Password must contain at least 8 characters, include at least one letter and number",
-    EXISTING_TEMPLATE: "Template name was used",
-    TEMPLATE_NOT_FOUND: "Not found template",
-    PERMISSION_DENIES: "The client is not permitted access to the resource",
-    INVALID_DATA_ID: "Data ID is incorrect",
-    DATA_ID_REQUIRE: "Data ID is required",
-    EXISTING_SOURCE: "Data source already exist",
-    SOURCE_NOT_FOUND: "Data source not found"
+    PERMISSION_DENIES: "The client is not permitted access to the resource"
 }
 
 lang_vi = {
@@ -53,13 +40,7 @@ lang_vi = {
     INVALID_EMAIL_PATTERN: "Email không đúng định dạng",
     INVALID_USERNAME_PATTERN: "Tên tài khoản phải chứa ít nhất 6 ký tự, bao gồm các ký tự chữ cái, chữ số và dấu gạch dưới",
     INVALID_PASSWORD_PATTERN: "Mật khẩu phải chứa ít nhất 8 ký tự, bao gồm ít nhất một ký tự chữ cái và chữ số",
-    EXISTING_TEMPLATE: "Tên mẫu CV đã được sử dụng",
-    TEMPLATE_NOT_FOUND: "Không tìm được mẫu CV",
-    PERMISSION_DENIES: "Không được phép truy cập vào tài nguyên",
-    INVALID_DATA_ID: "Data ID không chính xác",
-    DATA_ID_REQUIRE: "Data ID được yêu cầu",
-    EXISTING_SOURCE: "Nguồn dữ liệu đã tồn tại",
-    SOURCE_NOT_FOUND: "Không tìm được nguồn dữ liệu"
+    PERMISSION_DENIES: "Không được phép truy cập vào tài nguyên"
 }
 
 messages_mapping = {

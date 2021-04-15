@@ -70,7 +70,7 @@ async def register(request, body):
             'active': True,
             'last_login': time.time(),
             'created_at': time.time(),
-            'avatar_url': 'https://i.pinimg.com/originals/51/f6/fb/51f6fb256629fc755b8870c801092942.png',
+            'avatar_url': 'https://firebasestorage.googleapis.com/v0/b/graduate-4dd37.appspot.com/o/avatar.png?alt=media&token=e41b44ca-6a3b-48c7-ade3-1e8405278f89',
         })
         response = {
             "id": user['id'],

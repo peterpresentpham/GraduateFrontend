@@ -1,10 +1,26 @@
-import React, { memo } from 'react'
+import { navigate } from 'gatsby-link'
+import React, { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Login } from '../../../api/user'
+import { SUCCESS } from '../../../constants/Common'
+import { ToastError } from '../../shared/CustomToast'
 import GoogleSvg from '../../svg/GoogleSvg'
 import * as styles from './MainFormLogin.module.css'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
+    const [password, setPassword] = useState('');
+    const [username, setUsername] = useState('');
+
+    const handleLogin = async (event) => {
+        Login(username, password).then(res => {
+            if (res.status == SUCCESS) {
+                navigate('/app/home')
+            }
+            else return ToastError(res.data);
+        })
+        event.preventDefault();
+    }
 
     return (
         <section class="flex flex-col md:flex-row h-screen items-center">
@@ -14,24 +30,29 @@ const MainFormLogin = () => {
             <div class="bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:mx-0 md:w-1/2 xl:w-1/3 h-screen px-6 lg:px-16 xl:px-12 flex items-center justify-center">
                 <div class="w-full h-100">
                     <h1 class="text-xl md:text-2xl font-bold leading-tight mt-12">{t('login.title')}</h1>
-                    <form class="mt-6" action="#" method="POST">
+                    <form class="mt-6" onSubmit={handleLogin} method="POST">
                         <div>
                             <label class={styles.labelText}>{t('login.username')}</label>
-                            <input type="text" name="" id="" placeholder={t('login.usernamePlaceholder')} class={styles.inputFocus} autofocus autocomplete required />
+                            <input type="text" placeholder={t('login.usernamePlaceholder')}
+                                onChange={(e) => setUsername(e.target.value)}
+                                class={styles.inputFocus} autofocus autocomplete required />
                         </div>
                         <div class="mt-4">
                             <label class={styles.labelText}>{t('login.password')}</label>
-                            <input type="password" name="" id="" placeholder={t('login.passowordPlaceholder')} minlength="6" class={styles.inputFocus} required />
+                            <input type="password" placeholder={t('login.passowordPlaceholder')}
+                                minlength="6" class={styles.inputFocus}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required />
                         </div>
                         <div class="text-right mt-2">
                             <a href="#" class="text-sm font-semibold text-gray-700 hover:text-blue-700 focus:text-blue-700">{t('login.forgotPassword')}</a>
                         </div>
-                        <button type="submit" class="w-full block bg-indigo-500 hover:bg-indigo-400 focus:bg-indigo-400 text-white font-semibold rounded-lg px-4 py-3 mt-6">
+                        <button type="submit" class={styles.loginBut}>
                             {t('login.text')}
                         </button>
                     </form>
                     <hr class="my-6 border-gray-300 w-full" />
-                    <button type="button" class="w-full block bg-white hover:bg-gray-100 focus:bg-gray-100 text-gray-900 font-semibold rounded-lg px-4 py-3 border border-gray-300">
+                    <button type="button" class={styles.googleBut}>
                         <div class="flex items-center justify-center">
                             <GoogleSvg />
                             <span class="ml-4">{t('login.loginWith.google')}</span>

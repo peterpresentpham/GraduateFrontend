@@ -31,6 +31,7 @@
         "home": "Trang chủ",
         "about": "Thông tin",
         "login": "Đăng nhập",
+        "logout": "Đăng xuất",
         "register": "Đăng ký"
     }
 }

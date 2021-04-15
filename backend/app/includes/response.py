@@ -1,6 +1,3 @@
-from aiohttp.web import json_response
-
-
 def success(response_data=None, status=200, **kwargs):
     response = {
         "status": "success",

@@ -3,19 +3,27 @@ import React, { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Login } from '../../../api/user'
 import { SUCCESS } from '../../../constants/Common'
+import { UserEvent } from '../../../constants/ContextEvent'
+import { useUserDispatch } from '../../../contexts/UserContext'
 import { ToastError } from '../../shared/CustomToast'
 import GoogleSvg from '../../svg/GoogleSvg'
 import * as styles from './MainFormLogin.module.css'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
+    const userDispatch = useUserDispatch();
     const [password, setPassword] = useState('');
     const [username, setUsername] = useState('');
 
-    const handleLogin = async (event) => {
+    const handleLogin = (event) => {
         Login(username, password).then(res => {
             if (res.status == SUCCESS) {
-                navigate('/app/home')
+                userDispatch({
+                    type: UserEvent.INIT_USER,
+                    payload: res.data
+                })
+                const user = res.data.user;
+                navigate('/app/home', {user: user})
             }
             else return ToastError(res.data);
         })

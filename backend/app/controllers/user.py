@@ -85,3 +85,22 @@ async def register(request, body):
         LOGGER.exception(e)
     return fail(message=message.BAD_REQUEST, status=status.BAD_REQUEST)
 
+
+@authorized
+async def re_authentication(request, user):
+    try:
+        data = {'id': user['id'], 'email': user['email'], 'username': user['username']}
+        access_token = encode_jwt(data)
+        response = {
+            "token": access_token,
+            "user": {
+                "id": user['id'],
+                "username": user['username'],
+                "email": user['email'],
+                "avatar_url": user['avatar_url']
+            }
+        }
+        return success(response)
+    except Exception as e:
+        LOGGER.exception(e)
+    return fail(message=message.BAD_REQUEST, status=status.BAD_REQUEST)

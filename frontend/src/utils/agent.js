@@ -13,7 +13,7 @@ export const GET = async (url, auth) => {
             return data;
         }
         const res = await axios.get(`${BACKEND_ROOT_URL}/${url}`, config)
-        const realData = JSON.parse(res.data).data;
+        const realData = JSON.parse(res.data);
         return {
             'data': realData.data,
             'status': realData.status
@@ -39,8 +39,7 @@ export const POST = async (url, data, auth) => {
             return data;
         }
         const res = await axios.post(`${BACKEND_ROOT_URL}/${url}`, data, config)
-        const realData = JSON.parse(res.data).data;
-        console.log(realData);
+        const realData = JSON.parse(res.data);
         return {
             'data': realData.data,
             'status': realData.status
@@ -66,7 +65,7 @@ export const PUT = async (url, data, auth) => {
             return data;
         }
         const res = await axios.put(`${BACKEND_ROOT_URL}/${url}`, data, config)
-        const realData = JSON.parse(res.data).data;
+        const realData = JSON.parse(res.data);
         return {
             'data': realData.data,
             'status': realData.status

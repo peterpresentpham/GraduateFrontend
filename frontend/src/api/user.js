@@ -1,4 +1,4 @@
-import { POST } from "../utils/agent"
+import { GET, POST } from "../utils/agent"
 
 export const Login = async (username, password) => {
     const res = await POST('login', {
@@ -8,11 +8,16 @@ export const Login = async (username, password) => {
     return res;
 }
 
-export const Register = async (username, password, email) =>{
+export const Register = async (username, password, email) => {
     const res = await POST('register', {
         'username': username,
         'password': password,
         'email': email
     })
+    return res;
+}
+
+export const ReAuth = async (auth) => {
+    const res = await GET('re-auth', auth);
     return res;
 }

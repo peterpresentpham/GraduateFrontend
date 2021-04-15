@@ -1,9 +1,25 @@
-import React, { memo } from 'react'
+import { navigate } from 'gatsby-link';
+import React, { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Register } from '../../../api/user';
+import { SUCCESS } from '../../../constants/Common';
 import * as styles from './MainFormRegister.module.css'
 
 const MainForm = () => {
     const { t } = useTranslation();
+    const [email, setEmail] = useState('');
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    const [confirm, setConfirm] = useState('');
+
+    const handleRegister = (event) => {
+        if (password == confirm) {
+            Register(username, password, email).then(res => {
+                if (res.status == SUCCESS) navigate('/app/login');
+            })
+        }
+        event.preventDefault();
+    }
 
     return (
         <section class="flex flex-col md:flex-row h-screen items-center">
@@ -13,22 +29,30 @@ const MainForm = () => {
             <div class="bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:mx-0 md:w-1/2 xl:w-1/3 h-screen px-6 lg:px-16 xl:px-12 flex items-center justify-center">
                 <div class="w-full h-100">
                     <h1 class="text-xl md:text-2xl font-bold leading-tight mt-12">{t('register.title')}</h1>
-                    <form class="mt-6" action="#" method="POST">
-                    <div>
+                    <form class="mt-6" onSubmit={handleRegister} method="POST">
+                        <div>
                             <label class={styles.labelText}>{t('register.email')}</label>
-                            <input type="email" name="" id="" placeholder={t('register.emailPlaceholder')} class={styles.inputFocus} autofocus autocomplete required />
+                            <input type="email" placeholder={t('register.emailPlaceholder')}
+                                onChange={(e) => setEmail(e.target.value)}
+                                class={styles.inputFocus} autofocus autocomplete required />
                         </div>
                         <div>
                             <label class={styles.labelText}>{t('register.username')}</label>
-                            <input type="text" name="" id="" placeholder={t('register.usernamePlaceholder')} class={styles.inputFocus} autofocus autocomplete required />
+                            <input type="text" placeholder={t('register.usernamePlaceholder')}
+                                onChange={(e) => setUsername(e.target.value)}
+                                class={styles.inputFocus} autofocus autocomplete required />
                         </div>
                         <div class="mt-4">
                             <label class={styles.labelText}>{t('register.password')}</label>
-                            <input type="password" name="" id="" placeholder={t('register.passowordPlaceholder')} minlength="6" class={styles.inputFocus} required />
+                            <input type="password" placeholder={t('register.passowordPlaceholder')} minlength="6"
+                                onChange={(e) => setPassword(e.target.value)}
+                                class={styles.inputFocus} required />
                         </div>
                         <div class="mt-4">
                             <label class={styles.labelText}>{t('register.confirm')}</label>
-                            <input type="password" name="" id="" placeholder={t('register.confirmPlaceholder')} minlength="6" class={styles.inputFocus} required />
+                            <input type="password" placeholder={t('register.confirmPlaceholder')} minlength="6"
+                                onChange={(e) => setConfirm(e.target.value)}
+                                class={styles.inputFocus} required />
                         </div>
                         <button type="submit" class="w-full block bg-indigo-500 hover:bg-indigo-400 focus:bg-indigo-400 text-white font-semibold rounded-lg px-4 py-3 mt-6">
                             {t('register.text')}

@@ -1,16 +1,16 @@
 import { navigate } from 'gatsby';
-import React, { memo, useContext } from 'react';
-// import UserContext from '../../contexts/UserContext';
+import React, { memo } from 'react';
+import { useUserSelector } from '../../contexts/UserContext';
 
 const PrivateRoute = ({ component: Component, ...props }) => {
-    // const { user, loading } = useContext(UserContext);
+    const user = useUserSelector('user');
+    const jwt = useUserSelector('jwt');
 
-    // if (!user) {
-    //     navigate('/');
-    //     return null;
-    // }
+    if (!user) {
+        navigate('/');
+        return null;
+    }
 
-    // return <Component user={user} {...props} />;
     return <Component user={user} {...props} />;
 };
 

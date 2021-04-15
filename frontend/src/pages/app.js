@@ -4,6 +4,7 @@ import Login from './app/login';
 import Wrapper from '../components/shared/Wrapper';
 import Register from './app/register';
 import Home from './app/home';
+import PrivateRouter from '../components/router/PrivateRouter';
 
 const App = () => {
     return (
@@ -12,7 +13,7 @@ const App = () => {
                 <Redirect noThrow from="/" to="/app/home" exact />
                 <Login path="/app/login" />
                 <Register path="/app/register" />
-                <Home path="/app/home" />
+                <PrivateRouter path="/app/home" component={Home} />
             </Router>
         </Wrapper>
     )

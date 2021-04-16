@@ -2,11 +2,10 @@ import { navigate } from 'gatsby-link'
 import React, { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Login } from '../../../api/user'
-import { SUCCESS } from '../../../constants/Common'
 import { UserEvent } from '../../../constants/ContextEvent'
 import { useUserDispatch } from '../../../contexts/UserContext'
 import { ToastError } from '../../shared/CustomToast'
-import GoogleSvg from '../../svg/GoogleSvg'
+import { GoogleSvg } from '../../Svg'
 import * as styles from './MainFormLogin.module.css'
 
 const MainFormLogin = () => {
@@ -17,15 +16,16 @@ const MainFormLogin = () => {
 
     const handleLogin = (event) => {
         Login(username, password).then(res => {
-            if (res.status == SUCCESS) {
+            console.log(res);
+            if (res.status) {
                 userDispatch({
                     type: UserEvent.INIT_USER,
                     payload: res.data
                 })
                 const user = res.data.user;
-                navigate('/app/home', {user: user})
+                navigate('/app/home', { user: user })
             }
-            else return ToastError(res.data);
+            else ToastError(res.data);
         })
         event.preventDefault();
     }

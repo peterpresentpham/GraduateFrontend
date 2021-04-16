@@ -1,4 +1,10 @@
 {
+    "shared": {
+        "networkError": "Network error",
+        "home": "Trang chủ",
+        "account": "Tài khoản",
+        "announcements": "Thông báo"
+    },
     "login": {
         "text": "Đăng nhập",
         "title": "Đăng nhập bằng tài khoản của bạn",
@@ -11,6 +17,11 @@
         "createAccount": "Tạo tài khoản",
         "loginWith": {
             "google": "Đăng nhập với Google"
+        },
+        "role": {
+            "student": "Dành cho sinh viên",
+            "teacher": "Dành cho giảng viên",
+            "admin": "Dành cho quản trị viên"
         }
     },
     "register": {
@@ -26,12 +37,5 @@
         "confirmPlaceholder": "Nhập lại mật khẩu",
         "aldreadyAccount": "Bạn đã có tài khoản?",
         "loginAccount": "Đăng nhập"
-    },
-    "header": {
-        "home": "Trang chủ",
-        "about": "Thông tin",
-        "login": "Đăng nhập",
-        "logout": "Đăng xuất",
-        "register": "Đăng ký"
     }
 }

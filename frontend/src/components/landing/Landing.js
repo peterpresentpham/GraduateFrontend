@@ -1,19 +1,56 @@
+import { navigate } from "gatsby-link";
 import React, { memo } from "react"
+import { useTranslation } from "react-i18next";
+import { ADMIN, STUDENT, TEACHER } from "../../constants/Common";
+import { UserEvent } from "../../constants/ContextEvent";
+import { useUserDispatch } from "../../contexts/UserContext";
 import Header from "../header/Header";
+import * as styles from './Landing.module.css';
 
-const Landing = ({ user }) => {
+const Landing = () => {
+    const { t } = useTranslation();
+    const userDispatch = useUserDispatch();
+
+    const handleLogin = (role) => {
+        userDispatch({
+            type: UserEvent.INIT_ROLE,
+            payload: role
+        })
+        navigate('/app/login');
+    }
+
     return (
-        <main class="bg-white font-open-sans">
-            <Header user={user} />
-            <div class="container mx-auto px-8 py-8 lg:py-40 relative flex flex-col lg:flex-row items-center">
-                <div class="lg:w-1/2 flex flex-col items-center lg:items-start">
-                    <h1 class="text-center lg:text-left text-3xl sm:text-5xl font-light text-blue-700 leading-tight mb-4">Our recruiting strategy <strong class="font-black text-3xl sm:text-4xl block">hit your hiring plan</strong></h1>
-                    <p class="text-center lg:text-left sm:text-lg text-gray-500 lg:pr-40 leading-relaxed">You must be able to convey information via phone, email, and in person. You want to make sure your tone is always professional but friendly.</p>
-                    <a href="#" class="bg-blue-400 hover:bg-blue-500 mt-8 py-3 px-8 text-lg rounded-full font-bold uppercase text-white tracking-widest">Apply Now</a>
-                    <div class="mt-16 lg:mt-24 flex">
-                        <span class="w-12 h-1 mx-1 bg-blue-400"></span>
-                        <span class="w-12 h-1 mx-1 bg-blue-200"></span>
-                        <span class="w-12 h-1 mx-1 bg-blue-200"></span>
+        <main className="bg-white font-open-sans">
+            <Header />
+            <div className="container mx-auto px-8 py-8 lg:py-40 relative flex flex-col lg:flex-row items-center">
+                <div className="lg:w-1/2 flex flex-col items-center lg:items-start">
+                    <h1 className="text-center lg:text-left text-3xl sm:text-5xl font-light text-blue-700 leading-tight mb-4">Our recruiting strategy
+                        <strong className="font-black text-3xl sm:text-4xl block">hit your hiring plan</strong>
+                    </h1>
+                    <p className="text-center lg:text-left sm:text-lg text-gray-500 lg:pr-40 leading-relaxed">You must be able to convey information via phone, email, and in person. You want to make sure your tone is always professional but friendly.</p>
+                    <a href="#" className="bg-blue-400 hover:bg-blue-500 mt-8 py-3 px-8 text-lg rounded-full font-bold uppercase text-white tracking-widest">Apply Now</a>
+                    <div className="mt-16 lg:mt-24 flex">
+                        <span className="w-12 h-1 mx-1 bg-blue-400"></span>
+                        <span className="w-12 h-1 mx-1 bg-blue-200"></span>
+                        <span className="w-12 h-1 mx-1 bg-blue-200"></span>
+                    </div>
+                </div>
+                <div className="w-full sm:w-2/3 lg:absolute top-0 right-0 bottom-0 mt-16 lg:mr-8">
+                    <div className="bg-grey-lighter min-h-screen flex flex-col">
+                        <div className="container max-w-sm mx-auto flex-1 flex flex-col items-center justify-center px-1">
+                            <div className="bg-blue-100 px-6 py-8 rounded shadow-md text-black w-full">
+                                <h1 className="mb-8 text-3xl text-center">{t('login.text')}</h1>
+                                <button className={styles.roleButton} onClick={() => handleLogin(STUDENT)}>
+                                    {t('login.role.student')}
+                                </button>
+                                <button className={styles.roleButton} onClick={() => handleLogin(TEACHER)}>
+                                    {t('login.role.teacher')}
+                                </button>
+                                <button className={styles.roleButton} onClick={() => handleLogin(ADMIN)}>
+                                    {t('login.role.admin')}
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

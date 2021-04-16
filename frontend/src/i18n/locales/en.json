@@ -1,4 +1,10 @@
 {
+    "shared": {
+        "networkError": "Network error",
+        "home": "Home",
+        "account": "Account",
+        "announcements": "Announcements"
+    },
     "login": {
         "text": "Log In",
         "title": "Log in to your account",
@@ -11,6 +17,11 @@
         "createAccount": "Create an account",
         "loginWith": {
             "google": "Log in with Google"
+        },
+        "role": {
+            "student": "Student",
+            "teacher": "Teacher",
+            "admin": "Admin"
         }
     },
     "register": {
@@ -26,12 +37,5 @@
         "confirmPlaceholder": "Confirm password",
         "aldreadyAccount": "You have an Account?",
         "loginAccount": "Login your Account"
-    },
-    "header": {
-        "home": "Home",
-        "about": "About",
-        "login": "Login",
-        "logout": "Logout",
-        "register": "Register"
     }
 }

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import { ReAuth } from "../../api/user"
 import Landing from "../../components/landing/Landing"
 import CustomHelmet from "../../components/shared/CustomHelmet"
+import Student from "../../components/students/Student"
 import { JWT } from "../../constants/Common"
 import { GetItem } from "../../Storages/ClientStorage"
 
@@ -14,7 +15,6 @@ const Home = () => {
     useEffect(() => {
         (async () => {
             const jwt = GetItem(JWT, 'local');
-            console.log(jwt);
             if (jwt != undefined) {
                 const result = await ReAuth(jwt);
                 if (result.status) setUser(result.data.user);
@@ -26,8 +26,8 @@ const Home = () => {
 
     return (
         <>
-            <CustomHelmet title={t('header.home')} />
-            <Landing user={user} />
+            <CustomHelmet title={t('shared.home')} />
+            {user ? <Student user={user} /> : <Landing />}
         </>
     )
 }

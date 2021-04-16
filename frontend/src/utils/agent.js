@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { BACKEND_ROOT_URL, LANGUAGE } from '../constants/Common'
 import { GetItem } from '../Storages/ClientStorage'
+import { ConvertStatus } from '../utils'
 
 export const GET = async (url, auth) => {
     try {
@@ -16,20 +17,27 @@ export const GET = async (url, auth) => {
         const realData = JSON.parse(res.data);
         return {
             'data': realData.data,
-            'status': realData.status
+            'status': ConvertStatus(realData.status)
         }
     }
     catch (error) {
-        const result = JSON.parse(error.response.data);
+        const response = error.response;
+        if (response) {
+            const result = JSON.parse(response);
+            return {
+                'data': result.data,
+                'status': ConvertStatus(result.status)
+            }
+        }
         return {
-            'data': result.data,
-            'status': result.status
+            'data': 'network failed',
+            'status': false
         }
     }
 }
 
 export const POST = async (url, data, auth) => {
-    try{
+    try {
         let config = {}
         if (auth !== undefined) config.headers = {
             'Authorization': `Bearer ${auth}`,
@@ -42,14 +50,21 @@ export const POST = async (url, data, auth) => {
         const realData = JSON.parse(res.data);
         return {
             'data': realData.data,
-            'status': realData.status
+            'status': ConvertStatus(realData.status)
         }
     }
     catch (error) {
-        const result = JSON.parse(error.response.data);
+        const response = error.response;
+        if (response) {
+            const result = JSON.parse(response);
+            return {
+                'data': result.data,
+                'status': ConvertStatus(result.status)
+            }
+        }
         return {
-            'data': result.data,
-            'status': result.status
+            'data': 'network failed',
+            'status': false
         }
     }
 }
@@ -68,14 +83,21 @@ export const PUT = async (url, data, auth) => {
         const realData = JSON.parse(res.data);
         return {
             'data': realData.data,
-            'status': realData.status
+            'status': ConvertStatus(realData.status)
         }
     }
     catch (error) {
-        const result = JSON.parse(error.response.data);
+        const response = error.response;
+        if (response) {
+            const result = JSON.parse(response);
+            return {
+                'data': result.data,
+                'status': ConvertStatus(result.status)
+            }
+        }
         return {
-            'data': result.data,
-            'status': result.status
+            'data': 'network failed',
+            'status': false
         }
     }
 }

@@ -2,6 +2,10 @@ export const APP_NAME = "my web";
 export const LANGUAGE = "lang";
 export const JWT = 'jwt';
 
+export const STUDENT = 'student';
+export const TEACHER = 'teacher';
+export const ADMIN = 'admin';
+
 export const SUCCESS = "success";
 export const FAILED = 'failed';
 

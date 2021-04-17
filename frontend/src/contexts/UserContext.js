@@ -1,13 +1,12 @@
 import React, { createContext, memo, useContext, useCallback, useReducer } from "react"
-import { JWT } from "../constants/Common";
+import { ADMIN, JWT, STUDENT, TEACHER, USER } from "../constants/Common";
 import { UserEvent } from "../constants/ContextEvent";
-import { GetItem, SetItem } from "../Storages/ClientStorage";
-import { get, isUndefined } from "lodash"
+import { SetItem } from "../Storages/ClientStorage";
+import { get, isUndefined, isArray } from "lodash"
 
 const defaultUser = {
-    'role': '',
     'user': '',
-    'token': GetItem(JWT, 'local')
+    'token': ''
 }
 
 const UserContext = createContext(defaultUser);
@@ -19,7 +18,17 @@ const UserProvider = ({ children }) => {
             let newState;
             switch (type) {
                 case UserEvent.INIT_USER:
-                    newState = payload;
+                    const role = payload.user.role;
+                    if (isArray(role)) {
+                        if (role.includes(USER) && role.includes(STUDENT)) payload.user.role = STUDENT;
+                        else if (role.includes(USER) && role.includes(TEACHER)) payload.user.role = TEACHER;
+                        else if (role.includes(USER) && role.includes(ADMIN)) payload.user.role = ADMIN;
+                        else payload.user.role = STUDENT;
+                    }
+                    newState = {
+                        'user': payload.user,
+                        'token': payload.token
+                    }
                     SetItem(JWT, payload.token, 'local');
                     return newState;
                 case UserEvent.RE_AUTH:
@@ -27,7 +36,9 @@ const UserProvider = ({ children }) => {
                     return state;
                 case UserEvent.INIT_ROLE:
                     newState = {
-                        'role': payload
+                        'user': {
+                            'role': payload
+                        }
                     }
                     return newState;
                 case UserEvent.LOGOUT:

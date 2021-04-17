@@ -11,6 +11,7 @@ client = MongoClient(MONGO_HOST, MONGO_PORT, username=USERNAME, password=PASSWOR
 database = client[CLIENT]
 users_collection = database[USERS_COLLECTION]
 
+
 def convert_mongo_id(mongo_doc):
     """
     Convert ObjectId to string, change key '_id' to 'id'
@@ -85,27 +86,51 @@ def delete_user(user_id):
     return False
 
 
-def get_user_by_username(username):
+def delete_user_fields(user_id, fields):
     try:
-        user = users_collection.find_one({'username': username, 'active': True})
+        users_collection.update(
+            {'_id': ObjectId(user_id)},
+            {'$unset': {key: "" for key in fields}}
+        )
+        user = users_collection.find_one({'_id': ObjectId(user_id)})
+        return convert_mongo_id(user)
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def get_user_by_username(username, active=True):
+    try:
+        if active == 'all':
+            user = users_collection.find_one({'username': username})
+        else:
+            user = users_collection.find_one({'username': username, 'active': active})
         return convert_mongo_id(user)
     except Exception as e:
         LOGGER.exception(e)
     return None
 
 
-def get_user_by_email(email):
+def get_user_by_email(email, active=True):
     try:
-        user = users_collection.find_one({'email': email, 'active': True})
+        if active == 'all':
+            user = users_collection.find_one({'email': email})
+        else:
+            user = users_collection.find_one({'email': email, 'active': active})
         return convert_mongo_id(user)
     except Exception as e:
         LOGGER.exception(e)
     return None
 
 
-def get_user_by_id(user_id):
+def get_user_by_id(user_id, active=True):
     try:
-        user = users_collection.find_one({'_id': ObjectId(user_id), 'active': True})
+        if active == 'all':
+            user = users_collection.find_one({'_id': ObjectId(user_id)})
+        else:
+            user = users_collection.find_one({'_id': ObjectId(user_id), 'active': active})
         return convert_mongo_id(user)
     except InvalidId:
         pass

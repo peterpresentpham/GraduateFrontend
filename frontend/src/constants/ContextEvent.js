@@ -6,5 +6,6 @@ export const UserEvent = {
 }
 
 export const SwitchEvent = {
-    INIT_PAGE: 'init_page'
+    INIT_PAGE: 'init_page',
+    CHANGE_PAGE: 'change_page'
 }

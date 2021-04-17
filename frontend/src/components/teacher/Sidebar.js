@@ -1,27 +1,27 @@
-import React, { memo, useEffect, useState } from "react"
+import React, { memo, useState } from "react"
 import { useTranslation } from "react-i18next";
 import { AnnouncementSvg, ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, PublicationSvg, SettingSvg, UserSvg } from "../Svg";
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
 import { useUserDispatch } from "../../contexts/UserContext";
-import { UserEvent } from "../../constants/ContextEvent";
+import { SwitchEvent, UserEvent } from "../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
-import { useSwitchSelector } from "../../contexts/SwitchContext";
+import { useSwitchDispatch } from "../../contexts/SwitchContext";
 import { ACCOUNT, ANNOUNCEMENT, COURSES, EVALUATE, HOME, PUBLICATION, SETTING } from "../../constants/Common";
 
 const Sidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
-    const switchState = useSwitchSelector();
+    const switchDispatch = useSwitchDispatch();
     const [style, setStyle] = useState([cx("bg-gray-200", styles.itemList), cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)]);
     const [page, setPage] = useState(HOME);
 
-    useEffect(() => {
-        if (switchState) setPage(switchState.current);
-    }, [])
-
     const handleSwitchPage = (page) => {
-
+        switchDispatch({
+            'type': SwitchEvent.CHANGE_PAGE,
+            'payload': { 'current': page }
+        })
+        setPage(page);
     }
 
     const handleLogout = () => {

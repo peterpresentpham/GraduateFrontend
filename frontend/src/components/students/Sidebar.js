@@ -4,24 +4,24 @@ import { AnnouncementSvg, ChartSvg, HomeSvg, LogoutSvg, SettingSvg, UserSvg } fr
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
 import { useUserDispatch } from "../../contexts/UserContext";
-import { UserEvent } from "../../constants/ContextEvent";
+import { SwitchEvent, UserEvent } from "../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
 import { ACCOUNT, ANNOUNCEMENT, EVALUATE, HOME, SETTING } from "../../constants/Common";
-import { useSwitchSelector } from "../../contexts/SwitchContext";
+import { useSwitchDispatch } from "../../contexts/SwitchContext";
 
 const Sidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
-    const switchState = useSwitchSelector();
+    const switchDispatch = useSwitchDispatch();
     const [style, setStyle] = useState([cx("bg-gray-200", styles.itemList), cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)]);
     const [page, setPage] = useState(HOME);
 
-    useEffect(() => {
-        if (switchState) setPage(switchState.current);
-    }, [])
-
     const handleSwitchPage = (page) => {
-
+        switchDispatch({
+            'type': SwitchEvent.CHANGE_PAGE,
+            'payload': { 'current': page }
+        })
+        setPage(page);
     }
 
     const handleLogout = () => {

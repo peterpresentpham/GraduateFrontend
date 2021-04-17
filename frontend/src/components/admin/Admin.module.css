@@ -1,6 +1,6 @@
 .active{
-    @apply no-underline flex items-center py-4 border-b border-blue-900
+    @apply no-underline flex items-center py-4 border-b border-blue-900 focus:outline-none
 }
 .item{
-    @apply no-underline opacity-50 flex items-center py-4 border-b border-transparent
+    @apply no-underline opacity-50 flex items-center py-4 border-b border-transparent focus:outline-none
 }

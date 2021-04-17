@@ -16,14 +16,12 @@ const MainFormLogin = () => {
 
     const handleLogin = (event) => {
         Login(username, password).then(res => {
-            console.log(res);
             if (res.status) {
                 userDispatch({
                     type: UserEvent.INIT_USER,
                     payload: res.data
                 })
-                const user = res.data.user;
-                navigate('/app/home', { user: user })
+                navigate('/app/home')
             }
             else ToastError(res.data);
         })

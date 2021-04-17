@@ -13,6 +13,9 @@ const SwitchProvider = ({ children }) => {
                 case SwitchEvent.INIT_PAGE:
                     newState = payload;
                     return newState;
+                case SwitchEvent.CHANGE_PAGE:
+                    newState = payload;
+                    return newState;
                 default:
                     throw new Error();
             }

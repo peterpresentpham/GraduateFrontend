@@ -2,6 +2,7 @@ export const APP_NAME = "my web";
 export const LANGUAGE = "lang";
 export const JWT = 'jwt';
 
+export const USER = 'user';
 export const STUDENT = 'student';
 export const TEACHER = 'teacher';
 export const ADMIN = 'admin';
@@ -15,6 +16,7 @@ export const ACCOUNT = 'account';
 export const EVALUATE = 'evaluate';
 export const PUBLICATION = 'publication';
 export const COURSES = 'courses';
+export const TOOL = 'tool';
 export const SETTING = 'setting';
 
 export const BACKEND_ROOT_URL = "http://localhost:8080/v1";

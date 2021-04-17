@@ -48,3 +48,34 @@ def authorized(f):
         kwargs.update({"user": user})
         return await f(*args, **kwargs)
     return wrapper
+
+
+def acl_required(views, ignore_views=None):
+    def acl_required_(f):
+        @functools.wraps(f)
+        async def wrapper(*args, **kwargs):
+            try:
+                user = kwargs.get('user', {})
+                roles = user.get('role', role.USER)
+
+                permit = True
+                for r in views:
+                    if r not in roles:
+                        permit = False
+                        break
+                if not permit:
+                    return fail(message=message.PERMISSION_DENIES, status=status.FORBIDDEN)
+
+                ignore = False
+                if ignore_views is not None:
+                    for r in ignore_views:
+                        if r in roles:
+                            ignore = True
+                            break
+                if ignore:
+                    return fail(message=message.PERMISSION_DENIES, status=status.FORBIDDEN)
+            except Exception as e:
+                LOGGER.exception(e)
+            return await f(*args, **kwargs)
+        return wrapper
+    return acl_required_

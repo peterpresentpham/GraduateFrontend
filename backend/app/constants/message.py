@@ -13,6 +13,7 @@ INVALID_PASSWORD_PATTERN = "invalid_password_pattern"
 UNAUTHORIZED = "unauthorized"
 PAGE_NOT_FOUND = "page_not_found"
 PERMISSION_DENIES = "permission_denies"
+DO_NOT_DELETE_USER = "do_not_delete_user"
 
 list_langs = ["en", "vi"]
 DEFAULT_LANG = "en"
@@ -27,7 +28,8 @@ lang_enUS = {
     INVALID_EMAIL_PATTERN: "Email address is in the wrong format",
     INVALID_USERNAME_PATTERN: "Username must contain at least 6 characters, include letters, numbers and underscores",
     INVALID_PASSWORD_PATTERN: "Password must contain at least 8 characters, include at least one letter and number",
-    PERMISSION_DENIES: "The client is not permitted access to the resource"
+    PERMISSION_DENIES: "The client is not permitted access to the resource",
+    DO_NOT_DELETE_USER: "Something wrong, do not delete user",
 }
 
 lang_vi = {
@@ -40,7 +42,8 @@ lang_vi = {
     INVALID_EMAIL_PATTERN: "Email không đúng định dạng",
     INVALID_USERNAME_PATTERN: "Tên tài khoản phải chứa ít nhất 6 ký tự, bao gồm các ký tự chữ cái, chữ số và dấu gạch dưới",
     INVALID_PASSWORD_PATTERN: "Mật khẩu phải chứa ít nhất 8 ký tự, bao gồm ít nhất một ký tự chữ cái và chữ số",
-    PERMISSION_DENIES: "Không được phép truy cập vào tài nguyên"
+    PERMISSION_DENIES: "Không được phép truy cập vào tài nguyên",
+    DO_NOT_DELETE_USER: "có lỗi xảy ra, không thể xóa được tài khoản"
 }
 
 messages_mapping = {

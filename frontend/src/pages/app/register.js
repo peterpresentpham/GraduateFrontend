@@ -8,7 +8,7 @@ const Register = () => {
 
     return (
         <>
-            <CustomHelmet title={t('header.register')} />
+            <CustomHelmet title={t('page.register')} />
             <MainFormRegister />
         </>
     )

@@ -1,0 +1,6 @@
+.active{
+    @apply no-underline text-white flex items-center py-4 border-b border-blue-900
+}
+.item{
+    @apply no-underline text-white opacity-50 flex items-center py-4 border-b border-transparent
+}

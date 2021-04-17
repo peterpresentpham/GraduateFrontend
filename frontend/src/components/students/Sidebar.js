@@ -1,35 +1,65 @@
 import React, { memo } from "react"
 import { useTranslation } from "react-i18next";
-import { AnnouncementSvg, HomeSvg, UserSvg } from "../Svg";
+import { AnnouncementSvg, ChartSvg, HomeSvg, LogoutSvg, SettingSvg, UserSvg } from "../Svg";
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
+import { useUserDispatch } from "../../contexts/UserContext";
+import { UserEvent } from "../../constants/ContextEvent";
+import { navigate } from "gatsby-link";
 
 const Sidebar = () => {
     const { t } = useTranslation();
+    const userDispatch = useUserDispatch();
+
+    const handleSwitchPage = () => {
+
+    }
+
+    const handleLogout = () => {
+        userDispatch({
+            'type': UserEvent.LOGOUT
+        })
+        navigate('/app/login')
+    }
 
     return (
         <nav class="h-screen flex flex-col col-span-1 bg-gray-50">
-            <div class="p-4">
-                <img src="https://tailwindcomponents.com/svg/logo-color.svg" />
-            </div>
             <ul class="p-2 space-y-2 flex-1 overflow-auto" style={{ "scrollbarWidth": "thin" }}>
                 <li>
-                    <a href="#" className={cx("bg-gray-200", styles.itemList)}>
+                    <button onClick={() => handleSwitchPage()} className={cx("bg-gray-200", styles.itemList)}>
                         <HomeSvg />
                         <span class="text-gray-900">{t('shared.home')}</span>
-                    </a>
+                    </button>
                 </li>
                 <li>
-                    <a href="#" class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                    <button onClick={() => handleSwitchPage()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
                         <AnnouncementSvg />
                         <span>{t('shared.announcements')}</span>
-                    </a>
+                    </button>
                 </li>
                 <li>
-                    <a href="#" class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                    <button onClick={() => handleSwitchPage()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                        <ChartSvg />
+                        <span>{t('shared.evaluate')}</span>
+                    </button>
+                </li>
+                <li>
+                    <button onClick={() => handleSwitchPage()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
                         <UserSvg />
                         <span>{t('shared.account')}</span>
-                    </a>
+                    </button>
+                </li>
+                <li>
+                    <button onClick={() => handleSwitchPage()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                        <SettingSvg />
+                        <span>{t('shared.setting')}</span>
+                    </button>
+                </li>
+                <li>
+                    <button onClick={() => handleLogout()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                        <LogoutSvg />
+                        <span>{t('shared.logout')}</span>
+                    </button>
                 </li>
             </ul>
 

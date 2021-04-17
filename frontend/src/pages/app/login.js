@@ -8,7 +8,7 @@ const Login = () => {
 
     return (
         <>
-            <CustomHelmet title={t('header.login')} />
+            <CustomHelmet title={t('page.login')} />
             <MainFormLogin />
         </>
     )

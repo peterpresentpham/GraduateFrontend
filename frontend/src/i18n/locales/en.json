@@ -3,7 +3,17 @@
         "networkError": "Network error",
         "home": "Home",
         "account": "Account",
-        "announcements": "Announcements"
+        "announcements": "Announcements",
+        "evaluate": "Evaluate",
+        "publication": "Publication",
+        "courses": "Courses",
+        "setting": "Setting",
+        "logout": "Logout"
+    },
+    "page": {
+        "home": "Home",
+        "login": "Login",
+        "register": "register"
     },
     "login": {
         "text": "Log In",

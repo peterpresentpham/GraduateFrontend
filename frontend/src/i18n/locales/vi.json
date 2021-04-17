@@ -3,7 +3,17 @@
         "networkError": "Network error",
         "home": "Trang chủ",
         "account": "Tài khoản",
-        "announcements": "Thông báo"
+        "announcements": "Thông báo",
+        "evaluate": "Đánh giá",
+        "publication": "Công bố khoa học",
+        "courses": "Giảng dạy",
+        "setting": "Cài đặt",
+        "logout": "Đăng xuất"
+    },
+    "page": {
+        "home": "Trang chủ",
+        "login": "Đăng nhập",
+        "register": "Đăng ký"
     },
     "login": {
         "text": "Đăng nhập",

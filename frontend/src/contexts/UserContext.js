@@ -30,6 +30,13 @@ const UserProvider = ({ children }) => {
                         'role': payload
                     }
                     return newState;
+                case UserEvent.LOGOUT:
+                    SetItem(JWT, '', 'local');
+                    return {
+                        'role': '',
+                        'user': '',
+                        'token': ''
+                    }
                 default:
                     throw new Error()
             }

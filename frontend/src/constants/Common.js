@@ -9,5 +9,13 @@ export const ADMIN = 'admin';
 export const SUCCESS = "success";
 export const FAILED = 'failed';
 
+export const HOME = 'home';
+export const ANNOUNCEMENT = 'announcement';
+export const ACCOUNT = 'account';
+export const EVALUATE = 'evaluate';
+export const PUBLICATION = 'publication';
+export const COURSES = 'courses';
+export const SETTING = 'setting';
+
 export const BACKEND_ROOT_URL = "http://localhost:8080/v1";
 export const FRONTEND_ROOT_URL = "http://localhost:8000";

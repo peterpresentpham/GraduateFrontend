@@ -1,4 +1,4 @@
-import React, { memo } from "react"
+import React, { memo, useState, useEffect } from "react"
 import { useTranslation } from "react-i18next";
 import { AnnouncementSvg, ChartSvg, HomeSvg, LogoutSvg, SettingSvg, UserSvg } from "../Svg";
 import cx from 'classnames';
@@ -6,12 +6,21 @@ import * as styles from './Sidebar.module.css';
 import { useUserDispatch } from "../../contexts/UserContext";
 import { UserEvent } from "../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
+import { ACCOUNT, ANNOUNCEMENT, EVALUATE, HOME, SETTING } from "../../constants/Common";
+import { useSwitchSelector } from "../../contexts/SwitchContext";
 
 const Sidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
+    const switchState = useSwitchSelector();
+    const [style, setStyle] = useState([cx("bg-gray-200", styles.itemList), cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)]);
+    const [page, setPage] = useState(HOME);
 
-    const handleSwitchPage = () => {
+    useEffect(() => {
+        if (switchState) setPage(switchState.current);
+    }, [])
+
+    const handleSwitchPage = (page) => {
 
     }
 
@@ -26,37 +35,37 @@ const Sidebar = () => {
         <nav class="h-screen flex flex-col col-span-1 bg-gray-50">
             <ul class="p-2 space-y-2 flex-1 overflow-auto" style={{ "scrollbarWidth": "thin" }}>
                 <li>
-                    <button onClick={() => handleSwitchPage()} className={cx("bg-gray-200", styles.itemList)}>
+                    <button onClick={() => handleSwitchPage(HOME)} className={page == HOME ? style[0] : style[1]}>
                         <HomeSvg />
                         <span class="text-gray-900">{t('shared.home')}</span>
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleSwitchPage()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                    <button onClick={() => handleSwitchPage(ANNOUNCEMENT)} className={page == ANNOUNCEMENT ? style[0] : style[1]}>
                         <AnnouncementSvg />
                         <span>{t('shared.announcements')}</span>
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleSwitchPage()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                    <button onClick={() => handleSwitchPage(EVALUATE)} className={page == EVALUATE ? style[0] : style[1]}>
                         <ChartSvg />
                         <span>{t('shared.evaluate')}</span>
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleSwitchPage()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                    <button onClick={() => handleSwitchPage(ACCOUNT)} className={page == ACCOUNT ? style[0] : style[1]}>
                         <UserSvg />
                         <span>{t('shared.account')}</span>
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleSwitchPage()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
-                        <SettingSvg />
+                    <button onClick={() => handleSwitchPage(SETTING)} className={page == SETTING ? style[0] : style[1]}>
+                        <SettingSvg color={'rgba(75, 85, 99, var(--tw-text-opacity))'} />
                         <span>{t('shared.setting')}</span>
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleLogout()} class={cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)}>
+                    <button onClick={() => handleLogout()} class={style[1]}>
                         <LogoutSvg />
                         <span>{t('shared.logout')}</span>
                     </button>

@@ -9,31 +9,31 @@ const Admin = () => {
         <>
             <Header />
             <div class="font-sans bg-grey-lighter flex flex-col min-h-screen w-full">
-                <div class="hidden bg-blue-100 md:block md:bg-gray-50 md:border-b">
+                <div class="hidden bg-blue-100 md:block md:bg-gray-200 md:border-b">
                     <div class="container mx-auto px-4">
                         <div class="md:flex">
                             <div class="flex -mb-px mr-8">
-                                <a href="#" class={cx("md:text-blue-dark", styles.active)}>
-                                    <DashboardSvg color={'green'} />
-                                Dashboard
-                            </a>
-                            </div>
-                            <div class="flex -mb-px mr-8">
-                                <a href="#" class={cx("md:text-grey-dark md:opacity-100 hover:opacity-100 md:hover:border-grey-dark", styles.item)}>
-                                    <AccountSvg color={'green'} />
-                                Account
+                                <a href="#" class={cx("md:text-blue-900", styles.active)}>
+                                    <DashboardSvg color={'rgba(30, 58, 138, var(--tw-text-opacity))'} />
+                                    Dashboard
                                 </a>
                             </div>
                             <div class="flex -mb-px mr-8">
-                                <a href="#" class={cx("md:text-grey-dark md:opacity-100 hover:opacity-100 md:hover:border-grey-dark", styles.item)}>
-                                    <ToolSvg color={'green'} />
-                                Tool
+                                <a href="#" class={cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-grey-dark", styles.item)}>
+                                    <AccountSvg color={'rgba(17, 24, 39, var(--tw-text-opacity))'} />
+                                    Account
+                                </a>
+                            </div>
+                            <div class="flex -mb-px mr-8">
+                                <a href="#" class={cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-grey-dark", styles.item)}>
+                                    <ToolSvg color={'rgba(17, 24, 39, var(--tw-text-opacity))'} />
+                                    Tool
                                 </a>
                             </div>
                             <div class="flex -mb-px">
-                                <a href="#" class={cx("md:text-grey-dark md:opacity-100 hover:opacity-100 md:hover:border-grey-dark", styles.item)}>
-                                    <SettingSvg color={'green'} />
-                                Setting
+                                <a href="#" class={cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-grey-dark", styles.item)}>
+                                    <SettingSvg color={'rgba(17, 24, 39, var(--tw-text-opacity))'} />
+                                    Setting
                                 </a>
                             </div>
                         </div>

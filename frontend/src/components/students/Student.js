@@ -1,6 +1,6 @@
 import React, { memo } from "react"
 import Header from "../header/Header"
-import Detail from "./Detail"
+import Detail from "./Detail/Detail"
 import Sidebar from "./Sidebar"
 
 const Student = ({ user }) => {

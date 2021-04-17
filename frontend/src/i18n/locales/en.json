@@ -10,6 +10,40 @@
         "setting": "Setting",
         "logout": "Logout"
     },
+    "user": {
+        "name": "Fullname",
+        "gender": "Gender",
+        "female": "Female",
+        "male": "Male",
+        "semester": "Semester",
+        "persional": "Persional information",
+        "address": "Address",
+        "student": {
+            "status": "Status",
+            "studing": "Studing",
+            "yearInUniversity": "Year in university",
+            "about": "student information",
+            "class": "Class",
+            "level": "Education level",
+            "course": "Course",
+            "program": "Program",
+            "school": "School",
+            "education": "Education",
+            "accumulation": "Accumulation",
+            "cpa": "CPA",
+            "educationLevel": "Student level",
+            "debt": "Debt",
+            "warningLevel": "Cause level"
+        },
+        "teacher": {
+            "summary": "Introduction",
+            "publication": "Representative publications",
+            "research": "Research",
+            "project": "Current projects",
+            "course": "Course"
+        },
+        "admin": {}
+    },
     "page": {
         "home": "Home",
         "login": "Login",

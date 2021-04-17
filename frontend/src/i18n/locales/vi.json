@@ -10,6 +10,42 @@
         "setting": "Cài đặt",
         "logout": "Đăng xuất"
     },
+    "user": {
+        "name": "Họ và tên",
+        "gender": "Giới tính",
+        "female": "Nữ",
+        "male": "Nam",
+        "semester": "Tổng kết học kỳ",
+        "persional": "Thông tin cá nhân",
+        "address": "Địa chỉ",
+        "student": {
+            "status": "Trạng thái",
+            "studing": "Đang học",
+            "yearInUniversity": "Năm vào trường",
+            "about": "Thông tin sinh viên",
+            "class": "Lớp",
+            "level": "Bậc đại học",
+            "course": "Khóa học",
+            "program": "Chương trình đào tạo",
+            "school": "Khoa/viện quản lý",
+            "education": "Thông tin học tập",
+            "accumulation": "Số tín chỉ tích lũy",
+            "cpa": "CPA",
+            "educationLevel": "Trình độ sinh viên",
+            "debt": "Nợ tín chỉ",
+            "warningLevel": "Mức cảnh báo học tập"
+        },
+        "teacher": {
+            "summary": "Giới thiệu",
+            "publication": "Các công trình khoa học tiêu biểu",
+            "research": "Nghiên cứu",
+            "project": "Các dự án hiện tại",
+            "course": "Giảng dạy"
+        },
+        "admin": {
+            
+        }
+    },
     "page": {
         "home": "Trang chủ",
         "login": "Đăng nhập",

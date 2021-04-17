@@ -9,6 +9,7 @@ import { createMuiTheme, MuiThemeProvider } from '@material-ui/core';
 import React from 'react';
 import { SettingsProvider } from './src/contexts/SettingContext';
 import { UserProvider } from './src/contexts/UserContext';
+import { SwitchProvider } from './src/contexts/SwitchContext';
 import './src/i18n';
 import './src/styles/global.css';
 import './src/styles/toastify.css';
@@ -24,9 +25,11 @@ const theme = createMuiTheme({
 export const wrapRootElement = ({ element }) => (
 	<SettingsProvider>
 		<MuiThemeProvider theme={theme}>
-			<UserProvider>
-				{element}
-			</UserProvider>
+			<SwitchProvider>
+				<UserProvider>
+					{element}
+				</UserProvider>
+			</SwitchProvider>
 		</MuiThemeProvider>
 	</SettingsProvider>
 );

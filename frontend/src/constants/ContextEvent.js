@@ -4,3 +4,7 @@ export const UserEvent = {
     INIT_ROLE: 'init_role',
     LOGOUT: 'logout'
 }
+
+export const SwitchEvent = {
+    INIT_PAGE: 'init_page'
+}

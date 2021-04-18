@@ -10,3 +10,9 @@
 .mainSectionContainer{
     @apply grid md:grid-cols-2 text-sm
 }
+.uList{
+    @apply divide-y divide-gray-300
+}
+.elementList{
+    @apply p-4 hover:bg-gray-50 cursor-pointer
+}

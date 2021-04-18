@@ -1,15 +1,10 @@
-import React, { createContext, memo, useContext, useCallback, useReducer } from "react"
+import React, { createContext, memo, useContext, useCallback, useReducer, useEffect } from "react"
 import { ADMIN, JWT, STUDENT, TEACHER, USER } from "../constants/Common";
 import { UserEvent } from "../constants/ContextEvent";
 import { SetItem } from "../Storages/ClientStorage";
 import { get, isUndefined, isArray } from "lodash"
 
-const defaultUser = {
-    'user': '',
-    'token': ''
-}
-
-const UserContext = createContext(defaultUser);
+const UserContext = createContext({});
 
 const UserProvider = ({ children }) => {
 
@@ -18,18 +13,14 @@ const UserProvider = ({ children }) => {
             let newState;
             switch (type) {
                 case UserEvent.INIT_USER:
-                    const role = payload.user.role;
+                    const role = payload.role;
                     if (isArray(role)) {
-                        if (role.includes(USER) && role.includes(STUDENT)) payload.user.role = STUDENT;
-                        else if (role.includes(USER) && role.includes(TEACHER)) payload.user.role = TEACHER;
-                        else if (role.includes(USER) && role.includes(ADMIN)) payload.user.role = ADMIN;
-                        else payload.user.role = STUDENT;
+                        if (role.includes(USER) && role.includes(STUDENT)) payload.role = STUDENT;
+                        else if (role.includes(USER) && role.includes(TEACHER)) payload.role = TEACHER;
+                        else if (role.includes(USER) && role.includes(ADMIN)) payload.role = ADMIN;
+                        else payload.role = STUDENT;
                     }
-                    newState = {
-                        'user': payload.user,
-                        'token': payload.token
-                    }
-                    SetItem(JWT, payload.token, 'local');
+                    newState = payload
                     return newState;
                 case UserEvent.RE_AUTH:
                     state.user = payload;

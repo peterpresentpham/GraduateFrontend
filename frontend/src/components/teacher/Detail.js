@@ -1,10 +1,12 @@
 import React, { memo } from "react"
 import { useTranslation } from "react-i18next";
+import { useUserSelector } from "../../contexts/UserContext";
 import { CoursesSvg, ProjectSvg, PublicationSvg, ResearchSvg, SummarySvg } from "../Svg";
 import * as styles from './Detail.module.css';
 
 const Detail = () => {
     const { t } = useTranslation();
+    const user = useUserSelector();
 
     return (
         <div class="bg-gray-100 col-span-5">
@@ -13,11 +15,9 @@ const Detail = () => {
                     <div class="w-full md:w-3/12 md:mx-2">
                         <div class="bg-white p-3 border-t-4 border-green-400">
                             <div class="image overflow-hidden">
-                                <img class="h-auto w-full mx-auto"
-                                    src="https://lavinephotography.com.au/wp-content/uploads/2017/01/PROFILE-Photography-112.jpg"
-                                    alt="" />
+                                <img class="h-auto w-full mx-auto" src={user.avatar_url} alt="" />
                             </div>
-                            <h1 class="text-gray-900 font-bold text-xl leading-8 my-1">Nguyễn Văn A</h1>
+                            <h1 class="text-gray-900 font-bold text-xl leading-8 my-1">{user.name}</h1>
                             <h3 class="text-gray-600 font-lg text-semibold leading-6">Công nghệ thông tin 09 -K62</h3>
                             <ul
                                 class="bg-gray-100 text-gray-600 hover:text-gray-700 hover:shadow py-2 px-3 mt-3 divide-y rounded shadow-sm">
@@ -43,9 +43,7 @@ const Detail = () => {
                                 </span>
                                 <span class="tracking-wide">{t('user.teacher.summary')}</span>
                             </div>
-                            <div class={"text-gray-700 text-justify"}>
-                                Tiến sĩ Nguyễn Bình Minh nhận bằng Kĩ sư chuyên ngành Máy tính hỗ trợ thiết kế của Viện Công nghệ Tự động hóa và Thông tin, Trường Đại học Tổng hợp kĩ thuật Tambov (Liên bang Nga) năm 2008 và bằng Tiến sĩ về Tin học ứng dụng tại Khoa Tin học và Công nghệ Thông tin, Trường Đại học Kĩ thuật Slovak tại Bratislava (Slovakia) năm 2013. Từ năm 2008 đến năm 2013, anh làm việc tại Viện Tin học thuộc Viện Hàn lâm Khoa học Slovak (Slovakia) với vai trò nghiên cứu viên. Hiện nay, anh là giảng viên, đồng thời là Trưởng bộ môn Hệ thống thông tin, Viện Công nghệ thông tin và truyền thông, trường Đại học Bách khoa Hà Nội. Anh đã và đang tham gia các dự án nghiên cứu và phát triển trong và ngoài nước như dự án tài trợ bởi Ủy ban châu âu FP, các dự án quốc gia của Slovakia, dự án hợp tác quốc tế giữa Việt Nam và các nước khác, Nafosted, KC01, dự án cấp Bộ Giáo dục đào tạo, và dự án trường Đại học Bách khoa Hà Nội. Anh cũng là tác giả và đồng tác giả của các bài báo khoa học chuyên ngành, và là phản biện của một số hội nghị và tạp chí trong nước và quốc tế. Anh quan tâm nghiên cứu về các hệ thống phân tán, và phân tích dữ liệu.
-                            </div>
+                            <div class={"text-gray-700 text-justify"}>{user.teacher_information.introduction}</div>
                         </div>
                     </div>
                 </div>
@@ -58,7 +56,11 @@ const Detail = () => {
                         <span class="tracking-wide">{t('user.teacher.publication')}</span>
                     </div>
                     <div class={styles.mainSection}>
-                        <div>aaaaaaaaa</div>
+                        <ul class={styles.uList}>
+                            {user.publication.map((element, index) => (
+                                <li class={styles.elementList}>{element.title}</li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
 
@@ -70,7 +72,11 @@ const Detail = () => {
                         <span class="tracking-wide">{t('user.teacher.research')}</span>
                     </div>
                     <div class={styles.mainSection}>
-                        <div>aaaaaaaaa</div>
+                        <ul class={styles.uList}>
+                            {user.research.map((element, index) => (
+                                <li class={styles.elementList}>{element.title}</li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
 
@@ -83,7 +89,11 @@ const Detail = () => {
                         <span class="tracking-wide">{t('user.teacher.project')}</span>
                     </div>
                     <div class={styles.mainSection}>
-                        <div>aaaaaaaaa</div>
+                        <ul class={styles.uList}>
+                            {user.project.map((element, index) => (
+                                <li class={styles.elementList}>{element.title}</li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
                 <div class="my-4"></div>
@@ -95,7 +105,11 @@ const Detail = () => {
                         <span class="tracking-wide">{t('user.teacher.course')}</span>
                     </div>
                     <div class={styles.mainSection}>
-                        <div>aaaaaaaaa</div>
+                        <ul class={styles.uList}>
+                            {user.courses.map((element, index) => (
+                                <li class={styles.elementList}>{element.title}</li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
             </div>

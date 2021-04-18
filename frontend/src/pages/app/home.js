@@ -8,14 +8,15 @@ import CustomHelmet from "../../components/shared/CustomHelmet"
 import Student from "../../components/students/Student"
 import Teacher from "../../components/teacher/Teacher"
 import { ADMIN, HOME, JWT, STUDENT, TEACHER } from "../../constants/Common"
-import { SwitchEvent } from "../../constants/ContextEvent"
+import { SwitchEvent, UserEvent } from "../../constants/ContextEvent"
 import { useSwitchDispatch } from "../../contexts/SwitchContext"
-import { useUserSelector } from "../../contexts/UserContext"
+import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
 import { GetItem } from "../../Storages/ClientStorage"
 
 const Home = () => {
     const { t } = useTranslation();
-    const user = useUserSelector('user');
+    const user = useUserSelector();
+    const userDispatch = useUserDispatch();
     const switchDispatch = useSwitchDispatch();
 
     useEffect(() => {
@@ -24,6 +25,10 @@ const Home = () => {
             if (jwt != undefined) {
                 const result = await GetUserProfile(jwt);
                 if (result.status) {
+                    userDispatch({
+                        'type': UserEvent.INIT_USER,
+                        'payload': result.data
+                    })
                     switchDispatch({
                         'type': SwitchEvent.INIT_PAGE,
                         'payload': { 'current': HOME }

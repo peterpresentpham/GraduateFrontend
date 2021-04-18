@@ -7,7 +7,7 @@ import { useUserSelector } from "../../../contexts/UserContext"
 
 const Detail = () => {
     const { t } = useTranslation();
-    const user = useUserSelector('user');
+    const user = useUserSelector();
 
     return (
         <>

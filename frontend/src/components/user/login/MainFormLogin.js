@@ -2,8 +2,10 @@ import { navigate } from 'gatsby-link'
 import React, { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Login } from '../../../api/user'
+import { JWT } from '../../../constants/Common'
 import { UserEvent } from '../../../constants/ContextEvent'
 import { useUserDispatch } from '../../../contexts/UserContext'
+import { SetItem } from '../../../Storages/ClientStorage'
 import { ToastError } from '../../shared/CustomToast'
 import { GoogleSvg } from '../../Svg'
 import * as styles from './MainFormLogin.module.css'
@@ -17,10 +19,11 @@ const MainFormLogin = () => {
     const handleLogin = (event) => {
         Login(username, password).then(res => {
             if (res.status) {
-                userDispatch({
-                    type: UserEvent.INIT_USER,
-                    payload: res.data
-                })
+                // userDispatch({
+                //     type: UserEvent.INIT_USER,
+                //     payload: res.data
+                // })
+                SetItem(JWT, res.data.token, 'local')
                 navigate('/app/home')
             }
             else ToastError(res.data);

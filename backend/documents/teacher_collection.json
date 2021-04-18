@@ -5,14 +5,16 @@
   "password": "phuc1999",
   "active": true,
   "gender": "male",
-  "introduction": "123456789",
-  "degree": "PGS.TS",
-  "position": "Trưởng Bộ môn, Bm Hệ thống thông tin",
   "email": "minh.nguyenbinh@hust.edu.vn",
   "role": ["user", "teacher"],
   "last_login": "123",
   "create_at": "123",
   "avatar_url": "http://123",
+  "teacher_information": {
+    "introduction": "123456789",
+    "degree": "PGS.TS",
+    "position": "Trưởng Bộ môn, Bm Hệ thống thông tin"
+  },
   "publication": [
     {
       "id": "123",

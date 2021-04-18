@@ -1,5 +1,6 @@
 from app.constants import message
 
+# user
 user_login_schema = {
     "type": "object",
     "properties": {
@@ -59,4 +60,42 @@ add_admin_schema = {
             }
         }
     }
+}
+
+# publication
+add_publication = {
+    "type": "object",
+    "properties": {
+        "title": {"type": "string"},
+        "mainAuthor": {"type": "string"},
+        "authors": {"type": "string"},
+        "conference": {"type": "string"},
+        "issuedDate": {
+          "type": "string"
+        },
+        "url": {
+            "type": "string",
+            "pattern": "^[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)",
+            "messages": {
+                "pattern": message.INVALID_URL_PATTERN
+            }
+        },
+        "numberOfPage": {"type": "number"},
+        "typePublish": {"type": "string"},
+        "certification": {"type": "object"},
+        "book": {"type": "object"},
+        "benefit": {"type": "number"}
+    },
+    "required": ["title", "mainAuthor", "authors", "conference", "issuedDate", "numberOfPage", "typePublish"]
+}
+
+# courses
+add_courses = {
+    "type": "object",
+    "properties": {
+        "name": {"type": "string"},
+        "courseId": {"type": "string"},
+        "program": {"type": "string"}
+    },
+    "required": ["name", "courseId", "program"]
 }

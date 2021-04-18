@@ -1,5 +1,5 @@
 import { navigate } from "gatsby-link"
-import React, { memo, useState, useEffect } from "react"
+import React, { memo, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { GetUserProfile } from "../../api/user"
 import Admin from "../../components/admin/Admin"
@@ -15,10 +15,8 @@ import { GetItem } from "../../Storages/ClientStorage"
 
 const Home = () => {
     const { t } = useTranslation();
-    const [user, setUser] = useState({});
-    const userTest = useUserSelector('user');
+    const user = useUserSelector('user');
     const switchDispatch = useSwitchDispatch();
-    console.log(userTest);
 
     useEffect(() => {
         (async () => {
@@ -26,7 +24,6 @@ const Home = () => {
             if (jwt != undefined) {
                 const result = await GetUserProfile(jwt);
                 if (result.status) {
-                    setUser(result.data.user);
                     switchDispatch({
                         'type': SwitchEvent.INIT_PAGE,
                         'payload': { 'current': HOME }
@@ -39,11 +36,11 @@ const Home = () => {
     }, []);
 
     const handleDisplay = () => {
-        if (userTest == undefined) return <Landing />
+        if (user == undefined) return <Landing />
         else {
-            if (userTest.role == STUDENT) return <Student />
-            else if (userTest.role == TEACHER) return <Teacher />
-            else if (userTest.role == ADMIN) return <Admin />
+            if (user.role == STUDENT) return <Student />
+            else if (user.role == TEACHER) return <Teacher />
+            else if (user.role == ADMIN) return <Admin />
         }
     }
 

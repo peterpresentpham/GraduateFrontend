@@ -10,6 +10,7 @@ EMAIL_EXISTS = "email_exists"
 INVALID_EMAIL_PATTERN = "invalid_email_pattern"
 INVALID_USERNAME_PATTERN = "invalid_username_pattern"
 INVALID_PASSWORD_PATTERN = "invalid_password_pattern"
+INVALID_URL_PATTERN = "invalid_url_pattern"
 UNAUTHORIZED = "unauthorized"
 PAGE_NOT_FOUND = "page_not_found"
 PERMISSION_DENIES = "permission_denies"
@@ -28,6 +29,7 @@ lang_enUS = {
     INVALID_EMAIL_PATTERN: "Email address is in the wrong format",
     INVALID_USERNAME_PATTERN: "Username must contain at least 6 characters, include letters, numbers and underscores",
     INVALID_PASSWORD_PATTERN: "Password must contain at least 8 characters, include at least one letter and number",
+    INVALID_URL_PATTERN: "Url wrong pattern",
     PERMISSION_DENIES: "The client is not permitted access to the resource",
     DO_NOT_DELETE_USER: "Something wrong, do not delete user",
 }
@@ -42,6 +44,7 @@ lang_vi = {
     INVALID_EMAIL_PATTERN: "Email không đúng định dạng",
     INVALID_USERNAME_PATTERN: "Tên tài khoản phải chứa ít nhất 6 ký tự, bao gồm các ký tự chữ cái, chữ số và dấu gạch dưới",
     INVALID_PASSWORD_PATTERN: "Mật khẩu phải chứa ít nhất 8 ký tự, bao gồm ít nhất một ký tự chữ cái và chữ số",
+    INVALID_URL_PATTERN: "Nhập lại một đường l",
     PERMISSION_DENIES: "Không được phép truy cập vào tài nguyên",
     DO_NOT_DELETE_USER: "có lỗi xảy ra, không thể xóa được tài khoản"
 }

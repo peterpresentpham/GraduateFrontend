@@ -1,4 +1,5 @@
 from app.controllers.user import *
+from app.controllers.develop import *
 
 
 def setup_routes(app):
@@ -9,3 +10,6 @@ def setup_routes(app):
     app.router.add_route('GET', '/v1/user/profile', user_profile)
     app.router.add_route('GET', '/v1/re-auth', re_authentication)
     app.router.add_route('DELETE', '/v1/user', delete_user)
+
+    # develop
+    app.router.add_route('POST', '/v1/develop/add-user', add_user)

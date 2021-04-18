@@ -1,0 +1,33 @@
+//nằm trong users collection cùng với teacher và student
+{
+  "username": "phuc1999",
+  "password": "phuc1999",
+  "active": true,
+  "gender": "male",
+  "name": "Phạm Hồng Phúc",
+  "role": ["user", "student"],
+  "last_login": "123",
+  "create_at": "123",
+  "avatar_url": "http://123",
+  "student_information": {
+    "yearInUniversity": 2017,
+    "class": "Công nghệ thông tin 09-k62",
+    "level": "Đào tạo đại trà",
+    "course": "K62",
+    "program": "Công nghệ thông tin 2017",
+    "email": "phuc.ph173303@sis.hust.edu.vn",
+    "school": "Viện công nghệ thông tin và truyền thông",
+    "status": "studing"
+  },
+  "education_information": {
+    "semester": "2020",
+    "accumulation": 120,
+    "cpa": 2.9,
+    "level": "Năm 4",
+    "debt": 0,
+    "warningLevel": 0
+  },
+  "personal_information": {
+    "address": "Hải Dương"
+  }
+}

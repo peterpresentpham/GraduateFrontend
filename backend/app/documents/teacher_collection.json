@@ -1,0 +1,49 @@
+//nằm trong users collection cùng với teacher và student
+{
+  "name": "Nguyen ...",
+  "username": "binhminh",
+  "password": "phuc1999",
+  "active": true,
+  "gender": "male",
+  "introduction": "123456789",
+  "degree": "PGS.TS",
+  "position": "Trưởng Bộ môn, Bm Hệ thống thông tin",
+  "email": "minh.nguyenbinh@hust.edu.vn",
+  "role": ["user", "teacher"],
+  "last_login": "123",
+  "create_at": "123",
+  "avatar_url": "http://123",
+  "publication": [
+    {
+      "id": "123",
+      "isMainAuthor": true
+    },
+    {
+      "id": "1111",
+      "isMainAuthor": false
+    }
+  ],
+  "research": [
+    {
+      "title": "Các hệ thống phân tán",
+      "summary": ""
+    }
+  ],
+  "project": [
+    {
+      "id": "123",
+      "isMainAuthor": true
+    },
+    {
+      "id": "321",
+      "isMainAuthor": false
+    }
+  ],
+  "courses": [
+    {
+      "id": "1234",
+      "classId": "IT5404-1-20 (BK01)",
+      "semester": "20202"
+    }
+  ]
+}

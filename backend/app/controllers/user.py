@@ -38,7 +38,7 @@ async def login(request, body):
         access_token = encode_jwt(data_encrypt)
         response = {
             "token": access_token,
-            "user": user_info_response(user)
+            "user": user_info_response(user, user['role'])
         }
         return success(response)
     except Exception as e:

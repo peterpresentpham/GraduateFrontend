@@ -22,6 +22,9 @@ CLIENT = os.environ.get('CLIENT', 'myproject')
 USERNAME = os.environ.get('MONGO_USERNAME', 'myproject')
 PASSWORD = os.environ.get('MONGO_PASSWORD', 'myproject')
 USERS_COLLECTION = os.environ.get('USERS_COLLECTION', 'users')
+PUBLICATION_COLLECTION = os.environ.get('PUBLICATION_COLLECTION', 'publications')
+RESEARCH_COLLECTION = os.environ.get('RESEARCH_COLLECTION', 'research')
+COURSES_COLLECTION = os.environ.get('COURSES_COLLECTION', 'courses')
 
 
 # GOOGLE_API_CLIENT_ID = os.environ.get('GOOGLE_API_CLIENT_ID')

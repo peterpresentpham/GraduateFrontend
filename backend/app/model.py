@@ -3,13 +3,16 @@ from bson.json_util import ObjectId
 from bson.errors import InvalidId
 from pymongo import MongoClient, TEXT
 
-from settings import (MONGO_HOST, MONGO_PORT, USERNAME, PASSWORD, CLIENT, USERS_COLLECTION)
+from settings import (MONGO_HOST, MONGO_PORT, USERNAME, PASSWORD, CLIENT, USERS_COLLECTION, PUBLICATION_COLLECTION, RESEARCH_COLLECTION, COURSES_COLLECTION)
 
 LOGGER = logging.getLogger(__name__)
 
 client = MongoClient(MONGO_HOST, MONGO_PORT, username=USERNAME, password=PASSWORD)
 database = client[CLIENT]
 users_collection = database[USERS_COLLECTION]
+publication_collection = database[PUBLICATION_COLLECTION]
+research_collection = database[RESEARCH_COLLECTION]
+courses_collection = database[COURSES_COLLECTION]
 
 
 def convert_mongo_id(mongo_doc):

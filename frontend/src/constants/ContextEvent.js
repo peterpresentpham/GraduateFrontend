@@ -1,5 +1,6 @@
 export const UserEvent = {
     INIT_USER: 'init_user',
+    SET_DETAIL: 'set_detail',
     RE_AUTH: 're_auth',
     INIT_ROLE: 'init_role',
     LOGOUT: 'logout'

@@ -4,7 +4,7 @@
 </h1>
 
 ---
-### xây dựng chương trình trợ giúp nhà trường đánh giá chất lượng của sinh viên, giảng viên
+### Hệ thống hỗ trợ nhà trường đánh giá chất lượng của sinh viên, giảng viên
 
 ---
 * `Frontend`: sử dụng gatsby, reactjs, tailwind

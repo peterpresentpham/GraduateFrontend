@@ -3,7 +3,8 @@ from bson.json_util import ObjectId
 from bson.errors import InvalidId
 from pymongo import MongoClient, TEXT
 
-from settings import (MONGO_HOST, MONGO_PORT, USERNAME, PASSWORD, CLIENT, USERS_COLLECTION, PUBLICATION_COLLECTION, RESEARCH_COLLECTION, COURSES_COLLECTION)
+from settings import (MONGO_HOST, MONGO_PORT, USERNAME, PASSWORD, CLIENT, USERS_COLLECTION, PUBLICATION_COLLECTION,
+                      RESEARCH_COLLECTION, COURSES_COLLECTION)
 
 LOGGER = logging.getLogger(__name__)
 
@@ -148,3 +149,44 @@ def get_users():
     except Exception as e:
         LOGGER.exception(e)
         return None
+
+
+# -------------publication----------------
+def create_publication(data):
+    try:
+        _id = publication_collection.insert_one(data).inserted_id
+        user = publication_collection.find_one({'_id': ObjectId(_id)})
+        return convert_mongo_id(user)
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def bulk_create_publication(publications):
+    try:
+        insert_ids = publication_collection.insert_many(publications).inserted_ids
+        return [str(id_) for id_ in insert_ids]
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def get_publications_by_list_names(publication_names):
+    try:
+        return list(publication_collection.find({'title': {'$in': publication_names}}))
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def get_publication_by_id(publication_id):
+    try:
+        publication = publication_collection.find_one({'_id': ObjectId(publication_id)})
+        return convert_mongo_id(publication)
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return None

@@ -5,7 +5,7 @@ from jsonschema import ValidationError
 
 from app import model
 from app.includes.decorate import get_request_json, authorized
-from app.constants.schema import (user_login_schema, user_register_schema, add_admin_schema)
+from app.constants.schema import (add_publication, add_list_publications)
 from app.constants import message, status, role
 from app.includes.utils import user_info_response
 from app.includes.validate import validate_schema, filter_schema
@@ -44,7 +44,25 @@ async def add_user(request, body):
     return fail(message=message.BAD_REQUEST, status=status.BAD_REQUEST)
 
 
-# @get_request_json
-# async def add_publications(requests, body):
-#     try:
+@get_request_json
+async def add_publications(requests, body):
+    try:
+        validate_schema(body, add_list_publications)
+    except ValidationError as e:
+        return fail(message=e.message)
+    try:
+        list_publications = body['publications']
+        list_publication_names = [t['title'] for t in list_publications]
+        publications_created = model.get_publications_by_list_names(list_publication_names)
 
+        # check publication exist
+        if publications_created and len(publications_created) > 0:
+            return fail(message=message.EXISTING_PUBLICATION,
+                        data={'publication_names': list(set([t['publicationName'] for t in publications_created]))})
+        # add publications to db
+        publications = model.bulk_create_publication(list_publications)
+        if publications is not None:
+            return success(publications, status=status.CREATED)
+    except Exception as e:
+        LOGGER.exception(e)
+    return fail(message=message.BAD_REQUEST, status=status.BAD_REQUEST)

@@ -38,7 +38,7 @@ async def login(request, body):
         access_token = encode_jwt(data_encrypt)
         response = {
             "token": access_token,
-            "user": user_info_response(user, user['role'], ['username'])
+            "user": user_info_response(user, ['username'])
         }
         return success(response)
     except Exception as e:
@@ -149,9 +149,8 @@ async def user_profile(request, user):
             for field in fields:
                 if field in user_info:
                     response[field] = user_info.get(field)
-            return success(response)
-
-        return success(user_info)
+            return success(user_info_response(response, fields))
+        return success(user_info_response(user_info))
     except Exception as e:
         LOGGER.exception(e)
     return fail(message=message.BAD_REQUEST, status=status.BAD_REQUEST)

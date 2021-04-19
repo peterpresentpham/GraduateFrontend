@@ -5,7 +5,10 @@
   "active": true,
   "gender": "male",
   "email": "minh.nguyenbinh@hust.edu.vn",
-  "role": ["user", "teacher"],
+  "role": [
+    "user",
+    "teacher"
+  ],
   "avatar_url": "https://storage.googleapis.com/hust-files/5180324405313536/avatars/images/5180324405313536",
   "teacher_information": {
     "introduction": "Tiến sĩ Nguyễn Bình Minh nhận bằng Kĩ sư chuyên ngành Máy tính hỗ trợ thiết kế của Viện Công nghệ Tự động hóa và Thông tin, Trường Đại học Tổng hợp kĩ thuật Tambov (Liên bang Nga) năm 2008 và bằng Tiến sĩ về Tin học ứng dụng tại Khoa Tin học và Công nghệ Thông tin, Trường Đại học Kĩ thuật Slovak tại Bratislava (Slovakia) năm 2013. Từ năm 2008 đến năm 2013, anh làm việc tại Viện Tin học thuộc Viện Hàn lâm Khoa học Slovak (Slovakia) với vai trò nghiên cứu viên. Hiện nay, anh là giảng viên, đồng thời là Trưởng bộ môn Hệ thống thông tin, Viện Công nghệ thông tin và truyền thông, trường Đại học Bách khoa Hà Nội. Anh đã và đang tham gia các dự án nghiên cứu và phát triển trong và ngoài nước như dự án tài trợ bởi Ủy ban châu âu FP, các dự án quốc gia của Slovakia, dự án hợp tác quốc tế giữa Việt Nam và các nước khác, Nafosted, KC01, dự án cấp Bộ Giáo dục đào tạo, và dự án trường Đại học Bách khoa Hà Nội. Anh cũng là tác giả và đồng tác giả của các bài báo khoa học chuyên ngành, và là phản biện của một số hội nghị và tạp chí trong nước và quốc tế. Anh quan tâm nghiên cứu về các hệ thống phân tán, và phân tích dữ liệu.",
@@ -13,6 +16,42 @@
     "position": "Trưởng Bộ môn, Bm Hệ thống thông tin"
   },
   "publication": [
+    {
+      "id": "607d92534fcfa460bf9d9305",
+      "isMainAuthor": true
+    },
+    {
+      "id": "607d92534fcfa460bf9d930e",
+      "isMainAuthor": true
+    },
+    {
+      "id": "607d92534fcfa460bf9d930d",
+      "isMainAuthor": true
+    },
+    {
+      "id": "607d92534fcfa460bf9d930c",
+      "isMainAuthor": true
+    },
+    {
+      "id": "607d92534fcfa460bf9d930a",
+      "isMainAuthor": true
+    },
+    {
+      "id": "607d92534fcfa460bf9d9309",
+      "isMainAuthor": true
+    },
+    {
+      "id": "607d92534fcfa460bf9d9308",
+      "isMainAuthor": true
+    },
+    {
+      "id": "607d92534fcfa460bf9d9307",
+      "isMainAuthor": true
+    },
+    {
+      "id": "607d92534fcfa460bf9d9306",
+      "isMainAuthor": true
+    }
   ],
   "research": [
     {

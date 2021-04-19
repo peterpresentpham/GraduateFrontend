@@ -1,8 +1,9 @@
-import React, { createContext, memo, useContext, useCallback, useReducer, useEffect } from "react"
+import React, { createContext, memo, useContext, useCallback, useReducer } from "react"
 import { ADMIN, JWT, STUDENT, TEACHER, USER } from "../constants/Common";
 import { UserEvent } from "../constants/ContextEvent";
 import { SetItem } from "../Storages/ClientStorage";
-import { get, isUndefined, isArray } from "lodash"
+import { get, isUndefined, isArray, clone, findIndex, setWith } from "lodash"
+import { initAdminState, initStudentState, initTeacherState } from "../utils"
 
 const UserContext = createContext({});
 
@@ -11,17 +12,24 @@ const UserProvider = ({ children }) => {
     const memoizedReducer = useCallback(
         (state, { type, payload }) => {
             let newState;
+            let items;
+            let index;
             switch (type) {
                 case UserEvent.INIT_USER:
                     const role = payload.role;
                     if (isArray(role)) {
-                        if (role.includes(USER) && role.includes(STUDENT)) payload.role = STUDENT;
-                        else if (role.includes(USER) && role.includes(TEACHER)) payload.role = TEACHER;
-                        else if (role.includes(USER) && role.includes(ADMIN)) payload.role = ADMIN;
+                        if (role.includes(USER) && role.includes(STUDENT)) payload = initStudentState(payload);
+                        else if (role.includes(USER) && role.includes(TEACHER)) payload = initTeacherState(payload);
+                        else if (role.includes(USER) && role.includes(ADMIN)) payload = initAdminState(payload);
                         else payload.role = STUDENT;
                     }
                     newState = payload
                     return newState;
+                case UserEvent.SET_DETAIL:
+                    items = clone(get(state, payload.path));
+                    payload.value.detail = !payload.value.detail;
+                    newState = setWith(clone(state), `${payload.path}[${payload.index}]`, payload.value, clone);
+					return newState;
                 case UserEvent.RE_AUTH:
                     state.user = payload;
                     return state;

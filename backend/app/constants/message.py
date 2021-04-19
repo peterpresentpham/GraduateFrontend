@@ -15,6 +15,7 @@ UNAUTHORIZED = "unauthorized"
 PAGE_NOT_FOUND = "page_not_found"
 PERMISSION_DENIES = "permission_denies"
 DO_NOT_DELETE_USER = "do_not_delete_user"
+EXISTING_PUBLICATION = "existing_publication"
 
 list_langs = ["en", "vi"]
 DEFAULT_LANG = "en"
@@ -32,6 +33,7 @@ lang_enUS = {
     INVALID_URL_PATTERN: "Url wrong pattern",
     PERMISSION_DENIES: "The client is not permitted access to the resource",
     DO_NOT_DELETE_USER: "Something wrong, do not delete user",
+    EXISTING_PUBLICATION: "publication existed"
 }
 
 lang_vi = {
@@ -46,7 +48,8 @@ lang_vi = {
     INVALID_PASSWORD_PATTERN: "Mật khẩu phải chứa ít nhất 8 ký tự, bao gồm ít nhất một ký tự chữ cái và chữ số",
     INVALID_URL_PATTERN: "Nhập lại một đường l",
     PERMISSION_DENIES: "Không được phép truy cập vào tài nguyên",
-    DO_NOT_DELETE_USER: "có lỗi xảy ra, không thể xóa được tài khoản"
+    DO_NOT_DELETE_USER: "có lỗi xảy ra, không thể xóa được tài khoản",
+    EXISTING_PUBLICATION: "công bố khoa học đã tồn tại"
 }
 
 messages_mapping = {

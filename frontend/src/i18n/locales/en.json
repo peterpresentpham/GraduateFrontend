@@ -16,6 +16,7 @@
         "url": "Url",
         "numberOfPage": "Number of page",
         "typePublish": "Type publish",
+        "benefit": "Benefit",
         "name": "Name"
     },
     "user": {
@@ -65,7 +66,9 @@
                 "program": "Program"
             }
         },
-        "admin": {}
+        "admin": {
+            
+        }
     },
     "page": {
         "home": "Home",

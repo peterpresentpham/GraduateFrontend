@@ -1,7 +1,7 @@
 import React, { memo } from "react"
 import { useTranslation } from "react-i18next"
 import { EducationSvg, UserSvg, CoursesSvg } from "../../Svg"
-import DetailElement from "./DetailElement"
+import DetailElement from "../../shared/DetailElement"
 import * as styles from './Detail.module.css'
 import { useUserSelector } from "../../../contexts/UserContext"
 

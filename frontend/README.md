@@ -1,17 +1,17 @@
 <!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
 <h1 align="center">
-  My frontend
+  Frontend của hệ thống
 </h1>
 
-## 🚀 Quick start
-* Require: node 14
-* Install dependencies: `npm install`
-* Run project: `npm run develop` or `gatsby develop`
-* Run test: `npm test`
+## 🚀 Bắt đầu
+* Yêu cầu: nodejs phiên bản 14 hoặc hơn
+* Cài đặt thư viện: `npm install`
+* Chạy chương trình: `npm run develop` or `gatsby develop`
+* Chạy test: `npm test`
 
-## 🎓 Learning Gatsby
+## 🎓 Giới thiệu về gatsby
 
-Looking for more guidance? Full documentation for Gatsby lives [on the website](https://www.gatsbyjs.com/). Here are some places to start:
+Tìm hiểu nhiều hơn về gatsby?Tài liệu chi tiết của gatsby [ở website](https://www.gatsbyjs.com/). Here are some places to start:
 
 - **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.com/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
 

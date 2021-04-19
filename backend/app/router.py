@@ -13,3 +13,4 @@ def setup_routes(app):
 
     # develop
     app.router.add_route('POST', '/v1/develop/add-user', add_user)
+    app.router.add_route('POST', '/v1/develop/add-publications', add_publications)

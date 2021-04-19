@@ -71,14 +71,10 @@ add_publication = {
         "authors": {"type": "string"},
         "conference": {"type": "string"},
         "issuedDate": {
-          "type": "string"
+            "type": "string"
         },
         "url": {
-            "type": "string",
-            "pattern": "^[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)",
-            "messages": {
-                "pattern": message.INVALID_URL_PATTERN
-            }
+            "type": "string"
         },
         "numberOfPage": {"type": "number"},
         "typePublish": {"type": "string"},
@@ -87,6 +83,38 @@ add_publication = {
         "benefit": {"type": "number"}
     },
     "required": ["title", "mainAuthor", "authors", "conference", "issuedDate", "numberOfPage", "typePublish"]
+}
+
+add_list_publications = {
+    "type": "object",
+    "properties": {
+        "publications": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "title": {"type": "string"},
+                    "mainAuthor": {"type": "string"},
+                    "authors": {"type": "string"},
+                    "conference": {"type": "string"},
+                    "issuedDate": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "numberOfPage": {"type": "number"},
+                    "typePublish": {"type": "string"},
+                    "certification": {"type": "object"},
+                    "book": {"type": "object"},
+                    "benefit": {"type": "number"}
+                },
+                "required": ["title", "mainAuthor", "authors", "conference", "issuedDate", "numberOfPage",
+                             "typePublish"]
+            }
+        }
+    },
+    "required": ["publications"]
 }
 
 # courses

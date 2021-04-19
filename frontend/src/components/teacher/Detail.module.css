@@ -5,7 +5,7 @@
     @apply flex items-center space-x-2 font-semibold text-gray-900 leading-8
 }
 .mainSection{
-    @apply w-full md:w-full mx-2 h-64
+    @apply w-full md:w-full mx-2
 }
 .mainSectionContainer{
     @apply grid md:grid-cols-2 text-sm
@@ -15,4 +15,10 @@
 }
 .elementList{
     @apply p-4 hover:bg-gray-50 cursor-pointer
+}
+.element{
+    @apply text-gray-700
+}
+.elementContainer{
+    @apply grid md:grid-cols-2 text-sm
 }

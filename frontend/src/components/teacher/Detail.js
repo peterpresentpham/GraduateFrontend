@@ -1,6 +1,8 @@
 import React, { memo } from "react"
 import { useTranslation } from "react-i18next";
 import { useUserSelector } from "../../contexts/UserContext";
+import DetailElement from "../students/Detail/DetailElement";
+import cx from 'classnames';
 import { CoursesSvg, ProjectSvg, PublicationSvg, ResearchSvg, SummarySvg } from "../Svg";
 import * as styles from './Detail.module.css';
 
@@ -18,19 +20,8 @@ const Detail = () => {
                                 <img class="h-auto w-full mx-auto" src={user.avatar_url} alt="" />
                             </div>
                             <h1 class="text-gray-900 font-bold text-xl leading-8 my-1">{user.name}</h1>
-                            <h3 class="text-gray-600 font-lg text-semibold leading-6">Công nghệ thông tin 09 -K62</h3>
-                            <ul
-                                class="bg-gray-100 text-gray-600 hover:text-gray-700 hover:shadow py-2 px-3 mt-3 divide-y rounded shadow-sm">
-                                <li class="flex items-center py-3">
-                                    <span>{t('user.student.status')}</span>
-                                    <span class="ml-auto"><span
-                                        class="bg-green-500 py-1 px-2 rounded text-white text-sm">{t('user.student.studing')}</span></span>
-                                </li>
-                                <li class="flex items-center py-3">
-                                    <span>{t('user.student.yearInUniversity')}</span>
-                                    <span class="ml-auto">2017</span>
-                                </li>
-                            </ul>
+                            <h3 class="text-gray-600 font-lg text-semibold leading-6">{user.teacher_information.degree}</h3>
+                            <h3 class="text-gray-600 font-lg text-semibold leading-6">{user.teacher_information.position}</h3>
                         </div>
                         <div class="my-4"></div>
                     </div>
@@ -53,12 +44,22 @@ const Detail = () => {
                         <span clas="text-green-500">
                             <PublicationSvg />
                         </span>
-                        <span class="tracking-wide">{t('user.teacher.publication')}</span>
+                        <span class="tracking-wide">{t('user.teacher.publication.text')}</span>
                     </div>
                     <div class={styles.mainSection}>
                         <ul class={styles.uList}>
                             {user.publication.map((element, index) => (
-                                <li class={styles.elementList}>{element.title}</li>
+                                <li class={styles.elementList}>
+                                    {element.title}
+                                    <div class={cx('h-0 invisible', styles.element)}>
+                                        <div class={styles.elementContainer}>
+                                            <DetailElement title={t('shared.title')} text={element.title} />
+                                            <DetailElement title={t('user.teacher.publication.mainAuthor')} text={element.mainAuthor} />
+                                            <DetailElement title={t('user.teacher.publication.authors')} text={element.authors} />
+                                            <DetailElement title={t('user.teacher.publication.conference')} text={element.conference} />
+                                        </div>
+                                    </div>
+                                </li>
                             ))}
                         </ul>
                     </div>
@@ -74,7 +75,15 @@ const Detail = () => {
                     <div class={styles.mainSection}>
                         <ul class={styles.uList}>
                             {user.research.map((element, index) => (
-                                <li class={styles.elementList}>{element.title}</li>
+                                <li class={styles.elementList}>
+                                    {element.title}
+                                    <div class={cx('h-0 invisible', styles.element)}>
+                                        <div class={styles.elementContainer}>
+                                            <DetailElement title={t('shared.title')} text={element.title} />
+                                            <DetailElement title={t('shared.summary')} text={element.summary} />
+                                        </div>
+                                    </div>
+                                </li>
                             ))}
                         </ul>
                     </div>
@@ -86,12 +95,23 @@ const Detail = () => {
                         <span clas="text-green-500">
                             <ProjectSvg />
                         </span>
-                        <span class="tracking-wide">{t('user.teacher.project')}</span>
+                        <span class="tracking-wide">{t('user.teacher.project.text')}</span>
                     </div>
                     <div class={styles.mainSection}>
                         <ul class={styles.uList}>
                             {user.project.map((element, index) => (
-                                <li class={styles.elementList}>{element.title}</li>
+                                <li class={styles.elementList}>
+                                    {element.title}
+                                    <div class={cx('h-0 invisible', styles.element)}>
+                                        <div class={styles.elementContainer}>
+                                            <DetailElement title={t('shared.title')} text={element.title} />
+                                            <DetailElement title={t('user.teacher.project.mainAuthor')} text={element.mainAuthor} />
+                                            <DetailElement title={t('user.teacher.project.authors')} text={element.authors} />
+                                            <DetailElement title={t('user.teacher.project.idNumber')} text={element.idNumber} />
+                                            <DetailElement title={t('shared.date')} text={element.issuedDate} />
+                                        </div>
+                                    </div>
+                                </li>
                             ))}
                         </ul>
                     </div>
@@ -102,12 +122,22 @@ const Detail = () => {
                         <span clas="text-green-500">
                             <CoursesSvg />
                         </span>
-                        <span class="tracking-wide">{t('user.teacher.course')}</span>
+                        <span class="tracking-wide">{t('user.teacher.course.text')}</span>
                     </div>
                     <div class={styles.mainSection}>
                         <ul class={styles.uList}>
                             {user.courses.map((element, index) => (
-                                <li class={styles.elementList}>{element.title}</li>
+                                <li class={styles.elementList}>
+                                    {element.title}
+                                    <div class={cx('h-0 invisible', styles.element)}>
+                                        <div class={styles.elementContainer}>
+                                            <DetailElement title={t('shared.name')} text={element.name} />
+                                            <DetailElement title={t('user.teacher.course.courseId')} text={element.courseId} />
+                                            <DetailElement title={t('user.teacher.course.classId')} text={element.classId} />
+                                            <DetailElement title={t('user.teacher.course.program')} text={element.program} />
+                                        </div>
+                                    </div>
+                                </li>
                             ))}
                         </ul>
                     </div>

@@ -37,43 +37,43 @@ const Sidebar = () => {
                 <li>
                     <button onClick={() => handleSwitchPage(HOME)} className={page == HOME ? style[0] : style[1]}>
                         <HomeSvg />
-                        <span class="text-gray-900">{t('shared.home')}</span>
+                        <span class={page == HOME ? "text-black" : ""}>{t('shared.home')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(ANNOUNCEMENT)} className={page == ANNOUNCEMENT ? style[0] : style[1]}>
                         <AnnouncementSvg />
-                        <span>{t('shared.announcements')}</span>
+                        <span class={page == ANNOUNCEMENT ? "text-black" : ""}>{t('shared.announcements')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(ACCOUNT)} className={page == ACCOUNT ? style[0] : style[1]}>
                         <UserSvg />
-                        <span>{t('shared.account')}</span>
+                        <span class={page == ACCOUNT ? "text-black" : ""}>{t('shared.account')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(EVALUATE)} className={page == EVALUATE ? style[0] : style[1]}>
                         <ChartSvg />
-                        <span>{t('shared.evaluate')}</span>
+                        <span class={page == EVALUATE ? "text-black" : ""}>{t('shared.evaluate')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(PUBLICATION)} className={page == PUBLICATION ? style[0] : style[1]}>
                         <PublicationSvg />
-                        <span>{t('shared.publication')}</span>
+                        <span class={page == PUBLICATION ? "text-black" : ""}>{t('shared.publication')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(COURSES)} className={page == COURSES ? style[0] : style[1]}>
                         <CoursesSvg />
-                        <span>{t('shared.courses')}</span>
+                        <span class={page == COURSES ? "text-black" : ""}>{t('shared.courses')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(SETTING)} className={page == SETTING ? style[0] : style[1]}>
                         <SettingSvg color={'rgba(75, 85, 99, var(--tw-text-opacity))'} />
-                        <span>{t('shared.setting')}</span>
+                        <span class={page == SETTING ? "text-black" : ""}>{t('shared.setting')}</span>
                     </button>
                 </li>
                 <li>

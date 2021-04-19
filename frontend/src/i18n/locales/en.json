@@ -9,7 +9,14 @@
         "courses": "Courses",
         "setting": "Setting",
         "tool": "Tool",
-        "logout": "Logout"
+        "logout": "Logout",
+        "title": "Title",
+        "summary": "Summary",
+        "date": "Date",
+        "url": "Url",
+        "numberOfPage": "Number of page",
+        "typePublish": "Type publish",
+        "name": "Name"
     },
     "user": {
         "name": "Fullname",
@@ -38,10 +45,25 @@
         },
         "teacher": {
             "summary": "Introduction",
-            "publication": "Representative publications",
+            "publication": {
+                "text": "Representative publications",
+                "mainAuthor": "Main author",
+                "authors": "Author",
+                "conference": "Conference"
+            },
             "research": "Research",
-            "project": "Current projects",
-            "course": "Course"
+            "project": {
+                "text": "Current projects",
+                "authors": "Authors",
+                "idNumber": "Id number",
+                "mainAuthor": "Main author"
+            },
+            "course": {
+                "text": "Course",
+                "courseId": "Course id",
+                "classId": "Class id",
+                "program": "Program"
+            }
         },
         "admin": {}
     },

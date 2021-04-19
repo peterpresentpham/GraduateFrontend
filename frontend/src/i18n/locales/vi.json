@@ -9,7 +9,14 @@
         "courses": "Giảng dạy",
         "setting": "Cài đặt",
         "tool": "Công cụ",
-        "logout": "Đăng xuất"
+        "logout": "Đăng xuất",
+        "title": "Đề mục",
+        "summary": "Miêu tả",
+        "date": "Ngày",
+        "url": "Url",
+        "numberOfPage": "Số trang",
+        "typePublish": "Loại xuất bản",
+        "name": "Tên"
     },
     "user": {
         "name": "Họ và tên",
@@ -38,10 +45,25 @@
         },
         "teacher": {
             "summary": "Giới thiệu",
-            "publication": "Các công trình khoa học tiêu biểu",
+            "publication": {
+                "text": "Các công trình khoa học tiêu biểu",
+                "mainAuthor": "Tác giả chính",
+                "authors": "Tác giả",
+                "conference": "Hội nghị"
+            },
             "research": "Nghiên cứu",
-            "project": "Các dự án hiện tại",
-            "course": "Giảng dạy"
+            "project": {
+                "text": "Dự án hiện tại",
+                "authors": "Authors",
+                "idNumber": "Id number",
+                "mainAuthor": "Main author"
+            },
+            "course": {
+                "text": "Học phần",
+                "courseId": "Mã học phần",
+                "classId": "Mã lớp",
+                "program": "Chương trình"
+            }
         },
         "admin": {
             

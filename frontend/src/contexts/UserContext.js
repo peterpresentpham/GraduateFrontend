@@ -25,6 +25,9 @@ const UserProvider = ({ children }) => {
                     }
                     newState = payload
                     return newState;
+                case UserEvent.ON_INPUT:
+                    newState = setWith(clone(state), payload.path, payload.value, clone);
+					return newState
                 case UserEvent.SET_DETAIL:
                     items = clone(get(state, payload.path));
                     items[payload.index].detail = payload.detail;

@@ -22,6 +22,36 @@
         "detail": "Chi tiết",
         "accuracy": "Xác thực"
     },
+    "button": {
+        "cancel": "Hủy",
+        "edit": "Chỉnh sửa",
+        "add": "Thêm",
+        "loading": "Đang tải"
+    },
+    "form": {
+        "validation": {
+            "required": "Bắt buộc",
+            "url": "Url"
+        },
+        "title": "Tiêu đề",
+        "enterTitle": "Nhập tiêu đề",
+        "mainAuthor": "Tác giả chính",
+        "enterMainAuthor": "Nhập tác giả chính",
+        "authors": "Các tác giả",
+        "enterAuthors": "Nhập tác giả",
+        "conference": "Hội nghị/tạp chí",
+        "enterConference": "Nhập hội nghị/tạp chí",
+        "issuedDate": "Ngày ban hành",
+        "enterIssuedDate": "Nhập ngày ban hành",
+        "url": "Url",
+        "enterUrl:": "Nhập url",
+        "numberOfPage": "Số trang",
+        "enterNumberOfPage": "Nhập số trang",
+        "typePublish": "Loại phát hành",
+        "enterTypePublish": "Nhập loại phát hành",
+        "benefit": "Lợi nhuận",
+        "enterBenefit": "Nhập lợi nhuận"
+    },
     "user": {
         "name": "Họ và tên",
         "gender": "Giới tính",
@@ -111,5 +141,10 @@
         "confirmPlaceholder": "Nhập lại mật khẩu",
         "aldreadyAccount": "Bạn đã có tài khoản?",
         "loginAccount": "Đăng nhập"
+    },
+    "modal": {
+        "publication": {
+            "title": "Công bố"
+        }
     }
 }

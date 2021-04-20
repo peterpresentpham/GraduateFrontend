@@ -22,6 +22,36 @@
         "detail": "Detail",
         "accuracy": "Accuracy"
     },
+    "button": {
+        "cancel": "Cancel",
+        "edit": "Edit",
+        "add": "Add",
+        "loading": "Loading"
+    },
+    "form": {
+        "validation": {
+            "required": "Required",
+            "url": "Url"
+        },
+        "title": "Title",
+        "enterTitle": "Enter title",
+        "mainAuthor": "Main author",
+        "enterMainAuthor": "Enter main author",
+        "authors": "Authors",
+        "enterAuthors": "Enter authors",
+        "conference": "Conference",
+        "enterConference": "Enter conference",
+        "issuedDate": "Issued date",
+        "enterIssuedDate": "Enter inssued date",
+        "url": "Url",
+        "enterUrl:": "Enter url",
+        "numberOfPage": "Number of page",
+        "enterNumberOfPage": "Enter number of page",
+        "typePublish": "Type publish",
+        "enterTypePublish": "Enter type publish",
+        "benefit": "Benefit",
+        "enterBenefit": "Enter benefit"
+        },
     "user": {
         "name": "Fullname",
         "gender": "Gender",
@@ -111,5 +141,10 @@
         "confirmPlaceholder": "Confirm password",
         "aldreadyAccount": "You have an Account?",
         "loginAccount": "Login your Account"
+    },
+    "modal": {
+        "publication": {
+            "title": "Publication"
+        }
     }
 }

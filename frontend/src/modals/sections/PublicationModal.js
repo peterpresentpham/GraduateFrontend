@@ -1,0 +1,112 @@
+import React, { memo } from "react"
+import { Formik } from "formik"
+import { useTranslation } from "react-i18next"
+import * as Yup from "yup"
+import { getFieldProps } from "../../utils"
+import ModalEvents from "../../constants/ModalEvents"
+import DataModal from '../DataModal';
+import Input from "../../components/shared/input/Input"
+
+const initialValues = {
+    title: "",
+    mainAuthor: "",
+    authors: "",
+    conference: "",
+    issuedDate: "",
+    url: "",
+    numberOfPage: "",
+    typePublish: "",
+    benefit: ""
+}
+
+const PublicationModal = () => {
+    const { t } = useTranslation()
+
+    const schema = Yup.object().shape({
+        title: Yup.string().required(t("forms.validation.required")),
+        mainAuthor: Yup.string().required(t("forms.validation.required")),
+        authors: Yup.string().required(t("forms.validation.required")),
+        conference: Yup.string().required(t("forms.validation.required")),
+        issuedDate: Yup.date().max(new Date()),
+        url: Yup.string().url(t('forms.validation.url')),
+        numberOfPage: Yup.string(),
+        typePublish: Yup.string(),
+        benefit: Yup.string()
+    })
+
+    return (
+        <Formik
+            validateOnBlur
+            initialValues={initialValues}
+            validationSchema={schema}
+        >
+            {(formik) => (
+                <DataModal
+                    name={t("modal.publication.title")}
+                    path="publication"
+                    event={ModalEvents.PUBLICATION_MODAL}
+                    style={{ width: '900px' }}
+                >
+                    <div className="grid grid-cols-4 gap-8">
+                        <Input
+                            label={t("form.title")}
+                            className="col-span-4"
+                            placeholder={t('form.enterTitle')}
+                            {...getFieldProps(formik, schema, "title")}
+                        />
+                        <Input
+                            label={t("form.mainAuthor")}
+                            className="col-span-1"
+                            placeholder={t('form.enterMainAuthor')}
+                            {...getFieldProps(formik, schema, "mainAuthor")}
+                        />
+                        <Input
+                            label={t("form.authors")}
+                            className="col-span-3"
+                            placeholder={t('form.enterAuthors')}
+                            {...getFieldProps(formik, schema, "authors")}
+                        />
+                        <Input
+                            label={t("form.conference")}
+                            className="col-span-4"
+                            placeholder={t('form.enterConference')}
+                            {...getFieldProps(formik, schema, "conference")}
+                        />
+                        <Input
+                            label={t("form.issuedDate")}
+                            className="col-span-1"
+                            placeholder={t('form.enterIssuedDate')}
+                            {...getFieldProps(formik, schema, "issuedDate")}
+                        />
+                        <Input
+                            label={t("form.benefit")}
+                            className="col-span-1"
+                            placeholder={t('form.enterBenefit')}
+                            {...getFieldProps(formik, schema, "benefit")}
+                        />
+                        <Input
+                            label={t("form.numberOfPage")}
+                            className="col-span-1"
+                            placeholder={t('form.enterNumberOfPage')}
+                            {...getFieldProps(formik, schema, "numberOfPage")}
+                        />
+                        <Input
+                            label={t("form.typePublish")}
+                            className="col-span-1"
+                            placeholder={t('form.enterTypePublish')}
+                            {...getFieldProps(formik, schema, "typePublish")}
+                        />
+                        <Input
+                            label={t("form.url")}
+                            className="col-span-2"
+                            placeholder={t('form.enterUrl')}
+                            {...getFieldProps(formik, schema, "url")}
+                        />
+                    </div>
+                </DataModal>
+            )}
+        </Formik>
+    )
+}
+
+export default memo(PublicationModal);

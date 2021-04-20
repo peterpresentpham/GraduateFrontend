@@ -3,7 +3,7 @@ label {
   }
   
   label > span:first-child {
-    @apply mb-1 text-primary-600 font-semibold tracking-wide text-xs uppercase;
+    @apply mb-1 text-gray-900 font-semibold tracking-wide text-xs uppercase;
   }
   
   label > p {
@@ -13,7 +13,7 @@ label {
   label input,
   label textarea,
   label select {
-    @apply w-full py-3 px-4 rounded text-primary-900 bg-primary-200 border border-transparent appearance-none;
+    @apply w-full py-3 px-4 rounded text-gray-900 bg-gray-200 border border-transparent appearance-none;
   }
   
   label input::placeholder,
@@ -25,12 +25,12 @@ label {
   label input:hover,
   label textarea:hover,
   label select:hover {
-    @apply outline-none border-primary-400;
+    @apply outline-none border-gray-400;
   }
   
   label input:focus,
   label textarea:focus,
   label select:focus {
-    @apply outline-none border-primary-600;
+    @apply outline-none border-gray-600;
   }
   

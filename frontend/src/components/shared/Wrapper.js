@@ -1,7 +1,6 @@
 import React, { memo } from 'react';
 import { Helmet } from 'react-helmet';
 import { APP_NAME, FRONTEND_ROOT_URL } from '../../constants/Common';
-import ModalRegistrar from '../../modals/ModalRegistrar';
 
 const Wrapper = ({ children }) => {
 	return (
@@ -17,7 +16,6 @@ const Wrapper = ({ children }) => {
 				<meta property="og:image" content="http://rxresu.me/images/share.png" />
 			</Helmet>
 			{children}
-			<ModalRegistrar />
 		</>
 	);
 };

@@ -10,7 +10,6 @@ import React from 'react';
 import { SettingsProvider } from './src/contexts/SettingContext';
 import { UserProvider } from './src/contexts/UserContext';
 import { SwitchProvider } from './src/contexts/SwitchContext';
-import { ModalProvider } from './src/contexts/ModalContext';
 import './src/i18n';
 import './src/styles/forms.css';
 import './src/styles/global.css';
@@ -28,13 +27,11 @@ const theme = createMuiTheme({
 export const wrapRootElement = ({ element }) => (
 	<SettingsProvider>
 		<MuiThemeProvider theme={theme}>
-			<ModalProvider>
-				<SwitchProvider>
-					<UserProvider>
-						{element}
-					</UserProvider>
-				</SwitchProvider>
-			</ModalProvider>
+			<SwitchProvider>
+				<UserProvider>
+					{element}
+				</UserProvider>
+			</SwitchProvider>
 		</MuiThemeProvider>
 	</SettingsProvider>
 );

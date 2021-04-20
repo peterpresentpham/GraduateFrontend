@@ -8,7 +8,7 @@
     overflow-x: hidden; 
     overflow-y: auto;
   
-    @apply p-8 rounded bg-primary-50 outline-none;
+    @apply p-8 rounded bg-white outline-none;
   }
   
   .modal .title {

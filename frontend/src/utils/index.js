@@ -3,8 +3,8 @@ import { get, isArray, isEmpty, isFunction } from 'lodash';
 
 export const getModalText = (isEditMode, type, t) =>
     isEditMode
-        ? `${t('shared.buttons.edit')} ${type}`
-        : `${t('shared.buttons.add')} ${type}`;
+        ? `${t('button.edit')} ${type}`
+        : `${t('button.add')} ${type}`;
 
 export const handleKeyUp = (event, action) => {
     (event.which === 13 || event.which === 32) && action();
@@ -40,9 +40,14 @@ export const initAdminState = (state) => {
     return state;
 }
 
-export const getFieldProps = (formik, schema, name) => ({
-	touched: get(formik, `touched.${name}`, false),
-	error: get(formik, `errors.${name}`, ''),
-	isRequired: get(schema, `fields.${name}._exclusive.required`),
-	...formik.getFieldProps(name),
-});
+export const getFieldProps = (formik, schema, name) => {
+    console.log({
+        ...formik.getFieldProps(name),
+    })
+    return {
+        touched: get(formik, `touched.${name}`, false),
+        error: get(formik, `errors.${name}`, ''),
+        isRequired: get(schema, `fields.${name}._exclusive.required`),
+        ...formik.getFieldProps(name),
+    }
+};

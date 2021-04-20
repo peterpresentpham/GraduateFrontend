@@ -5,6 +5,7 @@ import { GetUserProfile } from "../../api/user"
 import Admin from "../../components/admin/Admin"
 import Landing from "../../components/landing/Landing"
 import CustomHelmet from "../../components/shared/CustomHelmet"
+import Wrapper from "../../components/shared/Wrapper"
 import Student from "../../components/students/Student"
 import Teacher from "../../components/teacher/Teacher"
 import { ADMIN, HOME, JWT, STUDENT, TEACHER } from "../../constants/Common"
@@ -51,8 +52,10 @@ const Home = () => {
 
     return (
         <>
-            <CustomHelmet title={t('page.home')} />
-            {handleDisplay()}
+            <Wrapper>
+                {/* <CustomHelmet title={t('page.home')} /> */}
+                {handleDisplay()}
+            </Wrapper>
         </>
     )
 }

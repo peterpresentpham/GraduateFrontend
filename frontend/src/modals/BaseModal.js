@@ -3,9 +3,8 @@ import { isFunction } from "lodash"
 import React, { forwardRef, memo, useImperativeHandle } from "react"
 import { useTranslation } from "react-i18next"
 import { MdClose } from "react-icons/md"
-// import Button from "../components/shared/button/Button"
 import { handleKeyUp } from "../utils"
-import styles from "./BaseModal.module.css"
+import * as styles from "./BaseModal.module.css"
 
 const BaseModal = forwardRef(({ title, state, children, action, hideActions = false, onDestroy, style }, ref) => {
 	const [open, setOpen] = state
@@ -44,11 +43,8 @@ const BaseModal = forwardRef(({ title, state, children, action, hideActions = fa
 					<div className={styles.body}>{children}</div>
 					{!hideActions && (
 						<div className={styles.actions}>
-							{/* <Button outline className="mr-8" onClick={() => handleClose()}>
-								{t("shared.buttons.cancel")}
-							</Button> */}
 							<button outline className="mr-8" onClick={() => handleClose()}>
-								{t("shared.buttons.cancel")}
+								{t("button.cancel")}
 							</button>
 							{action}
 						</div>

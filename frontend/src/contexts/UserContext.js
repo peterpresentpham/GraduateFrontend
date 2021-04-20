@@ -27,8 +27,8 @@ const UserProvider = ({ children }) => {
                     return newState;
                 case UserEvent.SET_DETAIL:
                     items = clone(get(state, payload.path));
-                    payload.value.detail = !payload.value.detail;
-                    newState = setWith(clone(state), `${payload.path}[${payload.index}]`, payload.value, clone);
+                    items[payload.index].detail = payload.detail;
+                    newState = setWith(clone(state), `${payload.path}[${payload.index}]`, items[payload.index], clone);
 					return newState;
                 case UserEvent.RE_AUTH:
                     state.user = payload;

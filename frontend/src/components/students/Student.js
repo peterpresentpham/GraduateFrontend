@@ -2,7 +2,7 @@ import React, { memo } from "react"
 import { HOME } from "../../constants/Common"
 import { useSwitchSelector } from "../../contexts/SwitchContext"
 import Header from "../header/Header"
-import Detail from "./Detail/Detail"
+import Detail from "./detail/Detail"
 import Sidebar from "./Sidebar"
 
 const Student = () => {

@@ -17,7 +17,10 @@
         "numberOfPage": "Số trang",
         "typePublish": "Loại xuất bản",
         "benefit": "Lợi nhuận",
-        "name": "Tên"
+        "name": "Tên",
+        "all": "Tất cả",
+        "detail": "Chi tiết",
+        "accuracy": "Xác thực"
     },
     "user": {
         "name": "Họ và tên",
@@ -50,7 +53,8 @@
                 "text": "Các công trình khoa học tiêu biểu",
                 "mainAuthor": "Tác giả chính",
                 "authors": "Tác giả",
-                "conference": "Hội nghị"
+                "conference": "Hội nghị",
+                "searchText": "Tìm kiếm công bố khoa học"
             },
             "research": "Nghiên cứu",
             "project": {

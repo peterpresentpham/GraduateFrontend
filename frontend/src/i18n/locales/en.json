@@ -17,7 +17,10 @@
         "numberOfPage": "Number of page",
         "typePublish": "Type publish",
         "benefit": "Benefit",
-        "name": "Name"
+        "name": "Name",
+        "all": "All",
+        "detail": "Detail",
+        "accuracy": "Accuracy"
     },
     "user": {
         "name": "Fullname",
@@ -50,7 +53,8 @@
                 "text": "Representative publications",
                 "mainAuthor": "Main author",
                 "authors": "Author",
-                "conference": "Conference"
+                "conference": "Conference",
+                "searchText": "Search publications"
             },
             "research": "Research",
             "project": {

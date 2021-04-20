@@ -1,24 +1,24 @@
 import React, { memo } from "react"
 import { useTranslation } from "react-i18next";
-import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
-import DetailElement from "../shared/DetailElement";
+import { useUserDispatch, useUserSelector } from "../../../contexts/UserContext";
+import DetailElement from "../../shared/DetailElement";
 import cx from 'classnames';
-import { CoursesSvg, ProjectSvg, PublicationSvg, ResearchSvg, SummarySvg } from "../Svg";
+import { CoursesSvg, ProjectSvg, PublicationSvg, ResearchSvg, SummarySvg } from "../../Svg";
 import * as styles from './Detail.module.css';
-import { UserEvent } from "../../constants/ContextEvent";
+import { UserEvent } from "../../../constants/ContextEvent";
 
 const Detail = () => {
     const { t } = useTranslation();
     const user = useUserSelector();
     const userDispatch = useUserDispatch();
 
-    const handleDisplayDetail = (path, index, value) => {
+    const handleDisplayDetail = (path, index, detail) => {
         userDispatch({
             'type': UserEvent.SET_DETAIL,
             'payload': {
                 'path': path,
                 'index': index,
-                'value': value
+                'detail': !detail
             }
         })
     }
@@ -62,9 +62,8 @@ const Detail = () => {
                     <div className={styles.mainSection}>
                         <ul className={styles.uList}>
                             {user.publication.map((element, index) => {
-                                console.log(element);
                                 return (
-                                    <li className={styles.elementList} onClick={() => handleDisplayDetail('publication', index, element)}>
+                                    <li className={styles.elementList} onClick={() => handleDisplayDetail('publication', index, element.detail)}>
                                         {element.title}
                                         <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
                                             <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
@@ -75,7 +74,7 @@ const Detail = () => {
                                                 <DetailElement title={t('shared.date')} text={element.issuedDate} />
                                                 <div class="grid grid-cols-12">
                                                     <div class="px-4 py-2 font-semibold col-span-2">{t('shared.url')}</div>
-                                                    <a class="px-4 py-2 col-span-10">{element.url}</a>
+                                                    <a href={element.url} target="_blank" class="px-4 py-2 col-span-10">{element.url}</a>
                                                 </div>
                                                 <DetailElement title={t('shared.numberOfPage')} text={element.numberOfPage} />
                                                 <DetailElement title={t('shared.typePublish')} text={element.typePublish} />
@@ -99,7 +98,7 @@ const Detail = () => {
                     <div className={styles.mainSection}>
                         <ul className={styles.uList}>
                             {user.research.map((element, index) => (
-                                <li className={styles.elementList} onClick={() => handleDisplayDetail('research', index, element)}>
+                                <li className={styles.elementList} onClick={() => handleDisplayDetail('research', index, element.detail)}>
                                     {element.title}
                                     <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
                                         <div className={styles.elementContainer}>
@@ -124,7 +123,7 @@ const Detail = () => {
                     <div class={styles.mainSection}>
                         <ul class={styles.uList}>
                             {user.project.map((element, index) => (
-                                <li class={styles.elementList} onClick={() => handleDisplayDetail('project', index, element)}>
+                                <li class={styles.elementList} onClick={() => handleDisplayDetail('project', index, element.detail)}>
                                     {element.title}
                                     <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
                                         <div class={styles.elementContainer}>
@@ -151,7 +150,7 @@ const Detail = () => {
                     <div class={styles.mainSection}>
                         <ul class={styles.uList}>
                             {user.courses.map((element, index) => (
-                                <li class={styles.elementList} onClick={() => handleDisplayDetail('course', index, element)}>
+                                <li class={styles.elementList} onClick={() => handleDisplayDetail('course', index, element.detail)}>
                                     {element.title}
                                     <div class={cx('h-0 invisible', styles.element)}>
                                         <div class={styles.elementContainer}>

@@ -3,7 +3,7 @@ import { isFunction } from "lodash"
 import React, { forwardRef, memo, useImperativeHandle } from "react"
 import { useTranslation } from "react-i18next"
 import { MdClose } from "react-icons/md"
-import Button from "../components/shared/button/Button"
+// import Button from "../components/shared/button/Button"
 import { handleKeyUp } from "../utils"
 import styles from "./BaseModal.module.css"
 
@@ -44,9 +44,12 @@ const BaseModal = forwardRef(({ title, state, children, action, hideActions = fa
 					<div className={styles.body}>{children}</div>
 					{!hideActions && (
 						<div className={styles.actions}>
-							<Button outline className="mr-8" onClick={() => handleClose()}>
+							{/* <Button outline className="mr-8" onClick={() => handleClose()}>
 								{t("shared.buttons.cancel")}
-							</Button>
+							</Button> */}
+							<button outline className="mr-8" onClick={() => handleClose()}>
+								{t("shared.buttons.cancel")}
+							</button>
 							{action}
 						</div>
 					)}
@@ -54,7 +57,6 @@ const BaseModal = forwardRef(({ title, state, children, action, hideActions = fa
 			</Fade>
 		</Modal>
 	)
-}
-)
+})
 
 export default memo(BaseModal)

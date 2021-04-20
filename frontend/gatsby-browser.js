@@ -12,9 +12,11 @@ import { UserProvider } from './src/contexts/UserContext';
 import { SwitchProvider } from './src/contexts/SwitchContext';
 import { ModalProvider } from './src/contexts/ModalContext';
 import './src/i18n';
+import './src/styles/forms.css';
 import './src/styles/global.css';
-import './src/styles/toastify.css';
+import './src/styles/shadows.css';
 import './src/styles/tailwind.css';
+import './src/styles/toastify.css';
 
 const theme = createMuiTheme({
 	typography: {
@@ -26,13 +28,13 @@ const theme = createMuiTheme({
 export const wrapRootElement = ({ element }) => (
 	<SettingsProvider>
 		<MuiThemeProvider theme={theme}>
-			<SwitchProvider>
-				<ModalProvider>
+			<ModalProvider>
+				<SwitchProvider>
 					<UserProvider>
 						{element}
 					</UserProvider>
-				</ModalProvider>
-			</SwitchProvider>
+				</SwitchProvider>
+			</ModalProvider>
 		</MuiThemeProvider>
 	</SettingsProvider>
 );

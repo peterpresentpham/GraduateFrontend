@@ -3,17 +3,17 @@ import { isEmpty, isFunction } from "lodash"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { v4 as uuidv4 } from "uuid"
 import { useTranslation } from "react-i18next"
-import Button from "../components/shared/button/Button"
+// import Button from "../components/shared/button/Button"
 import ModalContext from "../contexts/ModalContext"
-import { useDispatch } from "../contexts/ResumeContext"
-import { ResumeEvent } from '../constants/ContextEvent'
+// import { useDispatch } from "../contexts/ResumeContext"
+// import { ResumeEvent } from '../constants/ContextEvent'
 import { getModalText } from "../utils"
 import BaseModal from "./BaseModal"
 import { ToastError } from "../components/shared/CustomToast"
 
 const DataModal = ({ name, path, event, title, onEdit, onCreate, children }) => {
 	const modalRef = useRef(null)
-	const dispatch = useDispatch()
+	// const dispatch = useDispatch()
 	const { t } = useTranslation()
 
 	const [data, setData] = useState(null)
@@ -29,7 +29,8 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children }) => 
 			setOpen(true)
 			setData(payload)
 		})
-
+		console.log('11111111111111111111111111111111111113333331111111111111111');
+		console.log('abc');
 		return () => unbind()
 	}, [emitter, event])
 
@@ -44,24 +45,24 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children }) => 
 		if (isEmpty(errors)) {
 			if (isEditMode) {
 				if (data !== newData) {
-					isFunction(onEdit) ? await onEdit(newData) : dispatch({
-						type: ResumeEvent.ON_EDIT_ITEM,
-						payload: {
-							path,
-							value: newData
-						}
-					})
+					// isFunction(onEdit) ? await onEdit(newData) : dispatch({
+					// 	type: ResumeEvent.ON_EDIT_ITEM,
+					// 	payload: {
+					// 		path,
+					// 		value: newData
+					// 	}
+					// })
 				}
 			} else {
 				newData.id = uuidv4()
 
-				isFunction(onCreate) ? await onCreate(newData) : dispatch({
-					type: ResumeEvent.ON_ADD_ITEM,
-					payload: {
-						path,
-						value: newData
-					}
-				})
+				// isFunction(onCreate) ? await onCreate(newData) : dispatch({
+				// 	type: ResumeEvent.ON_ADD_ITEM,
+				// 	payload: {
+				// 		path,
+				// 		value: newData
+				// 	}
+				// })
 			}
 
 			setLoading(false)
@@ -76,9 +77,12 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children }) => 
 		: isEditMode ? title.edit : title.create
 
 	const submitAction = (
-		<Button type="submit" onClick={() => onSubmit(values)}>
+		// <Button type="submit" onClick={() => onSubmit(values)}>
+		// 	{loading ? t("shared.buttons.loading") : getTitle}
+		// </Button>
+        <button type="submit" onClick={() => onSubmit(values)}>
 			{loading ? t("shared.buttons.loading") : getTitle}
-		</Button>
+		</button>
 	)
 
 	const onDestroy = () => {

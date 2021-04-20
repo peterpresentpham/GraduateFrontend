@@ -1,13 +1,19 @@
-import React, { memo } from "react"
+import React, { memo, useContext } from "react"
 import { useTranslation } from "react-i18next"
 import { useUserSelector } from "../../../contexts/UserContext"
 import { SearchSvg } from "../../Svg"
 import cx from 'classnames'
+import Button from '../../shared/button/Button'
 import * as styles from './Publication.module.css'
+import ModalEvents from "../../../constants/ModalEvents"
+import ModalContext from "../../../contexts/ModalContext"
 
 const Publication = () => {
     const { t } = useTranslation();
     const publications = useUserSelector('publication');
+    const { emitter } = useContext(ModalContext)
+
+    const handleAdd = () => emitter.emit(ModalEvents.PUBLICATION_MODAL)
 
     return (
         <div className="box col-span-5 grid grid-rows-6 gap-4">
@@ -31,8 +37,10 @@ const Publication = () => {
                     {publications.map((element, index) => (
                         <li className={styles.elementList}>
                             <div className="w-full text-grey-darkest">{`${index + 1}) ${element.title}`}</div>
-                            <button className={cx(styles.button, styles.greenButton)}>{t('shared.detail')}</button>
-                            <button className={cx(styles.button, styles.redButton)}>{t('shared.accuracy')}</button>
+                            <Button className={cx(styles.button, styles.greenButton)}
+                                onClick={() => handleAdd()}>{t('shared.detail')}</Button>
+                            <Button className={cx(styles.button, styles.redButton)}
+                                onClick={() => handleAdd()}>{t('shared.accuracy')}</Button>
                         </li>
                     ))}
                 </ul>

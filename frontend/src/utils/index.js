@@ -1,10 +1,14 @@
 import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common"
-import { isArray } from 'lodash'
+import { get, isArray, isEmpty, isFunction } from 'lodash';
 
 export const getModalText = (isEditMode, type, t) =>
-	isEditMode
-		? `${t('shared.buttons.edit')} ${type}`
-		: `${t('shared.buttons.add')} ${type}`;
+    isEditMode
+        ? `${t('shared.buttons.edit')} ${type}`
+        : `${t('shared.buttons.add')} ${type}`;
+
+export const handleKeyUp = (event, action) => {
+    (event.which === 13 || event.which === 32) && action();
+};
 
 export const ConvertStatus = (status) => {
     if (status == SUCCESS) return true;
@@ -35,3 +39,10 @@ export const initAdminState = (state) => {
     state.role = ADMIN;
     return state;
 }
+
+export const getFieldProps = (formik, schema, name) => ({
+	touched: get(formik, `touched.${name}`, false),
+	error: get(formik, `errors.${name}`, ''),
+	isRequired: get(schema, `fields.${name}._exclusive.required`),
+	...formik.getFieldProps(name),
+});

@@ -21,6 +21,7 @@
         "all": "All",
         "detail": "Detail",
         "accuracy": "Accuracy",
+        "returnAccuracy": "Return accyracy",
         "inaccuracy": "Inaccuracy"
     },
     "button": {

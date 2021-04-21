@@ -31,7 +31,7 @@ export const initTeacherState = (state) => {
         if (isArray(state[key])) {
             state[key] = state[key].map((element, index) => {
                 element['detail'] = false;
-                element['id'] = uuidv4();
+                // element['id'] = uuidv4();
                 return element;
             })
         }

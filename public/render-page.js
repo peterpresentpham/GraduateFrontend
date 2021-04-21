@@ -11396,24 +11396,24 @@ module.exports = withSideEffect;
 /***/ }),
 
 /***/ "react-dom/server":
-/*!*********************************************************************************************!*\
-  !*** external "/home/phuc/Documents/DATN/GraduateProject/node_modules/react-dom/server.js" ***!
-  \*********************************************************************************************/
+/*!**********************************************************************************************!*\
+  !*** external "/home/phuc/Documents/DATN/GraduateFrontend/node_modules/react-dom/server.js" ***!
+  \**********************************************************************************************/
 /***/ ((module) => {
 
 "use strict";
-module.exports = require("/home/phuc/Documents/DATN/GraduateProject/node_modules/react-dom/server.js");;
+module.exports = require("/home/phuc/Documents/DATN/GraduateFrontend/node_modules/react-dom/server.js");;
 
 /***/ }),
 
 /***/ "react":
-/*!****************************************************************************************!*\
-  !*** external "/home/phuc/Documents/DATN/GraduateProject/node_modules/react/index.js" ***!
-  \****************************************************************************************/
+/*!*****************************************************************************************!*\
+  !*** external "/home/phuc/Documents/DATN/GraduateFrontend/node_modules/react/index.js" ***!
+  \*****************************************************************************************/
 /***/ ((module) => {
 
 "use strict";
-module.exports = require("/home/phuc/Documents/DATN/GraduateProject/node_modules/react/index.js");;
+module.exports = require("/home/phuc/Documents/DATN/GraduateFrontend/node_modules/react/index.js");;
 
 /***/ }),
 

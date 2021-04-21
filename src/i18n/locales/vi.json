@@ -21,6 +21,7 @@
         "all": "Tất cả",
         "detail": "Chi tiết",
         "accuracy": "Xác thực",
+        "returnAccuracy": "Quay lại xác thực",
         "inaccuracy": "Không xác thực"
     },
     "button": {

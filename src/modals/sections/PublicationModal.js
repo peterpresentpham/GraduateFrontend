@@ -9,6 +9,10 @@ import Input from "../../components/shared/input/Input"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { useUserDispatch } from "../../contexts/UserContext"
 import { UserEvent } from "../../constants/ContextEvent"
+import { AddNewPublication, EditPublication } from "../../api/publication"
+import { GetItem } from "../../Storages/ClientStorage"
+import { JWT } from "../../constants/Common"
+import { ToastError } from "../../components/shared/CustomToast"
 
 const initialValues = {
     title: "",
@@ -77,17 +81,26 @@ const PublicationModal = () => {
     }
 
     const onEdit = async (newData) => {
-        userDispatch({
-            'type': UserEvent.ON_EDIT_PUBLICATION,
-            'payload': newData
-        })
+        const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
+        if (res.status) {
+            userDispatch({
+                'type': UserEvent.ON_EDIT_PUBLICATION,
+                'payload': res.data
+            })
+        }
+        else ToastError(res.data)
     }
 
     const onCreate = async (newData) => {
-        userDispatch({
-            'type': UserEvent.ON_CREATE_PUBLICATION,
-            'payload': newData
-        })
+        const res = await AddNewPublication(newData, GetItem(JWT, 'local'));
+        if (res.status) {
+            userDispatch({
+                'type': UserEvent.ON_CREATE_PUBLICATION,
+                'payload': res.data
+            })
+        }
+        else ToastError(res.data)
+
     }
 
     return (

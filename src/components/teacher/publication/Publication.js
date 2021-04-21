@@ -23,6 +23,10 @@ const Publication = () => {
 
     }
 
+    const handleReturnAccuracy = () =>{
+
+    }
+
     return (
         <div className="box col-span-5 grid grid-rows-6 gap-4">
             <div className="box-wrapper row-span-1">
@@ -39,8 +43,12 @@ const Publication = () => {
                             <div className="w-full text-grey-darkest">{`${index + 1}) ${element.title}`}</div>
                             <button className={cx(styles.button, styles.greenButton)}
                                 onClick={() => handleEdit(element)}>{t('shared.detail')}</button>
-                            {element.accuracy ? null : <button className={cx(styles.button, styles.redButton)}
-                                onClick={() => handleAccuracy()}>{t('shared.accuracy')}</button>}
+                            {element.accuracy ? null : <>
+                                <button className={cx(styles.button, styles.redButton)}
+                                    onClick={() => handleAccuracy()}>{t('shared.accuracy')}</button>
+                                <button className={cx(styles.button, styles.yellowButton)}
+                                    onClick={() => handleReturnAccuracy()}>{t('shared.returnAccuracy')}</button>
+                            </>}
                         </li>
                     ))}
                 </ul>

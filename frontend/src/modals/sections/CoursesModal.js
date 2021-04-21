@@ -44,7 +44,7 @@ const CoursesModal = () => {
                 <DataModal
                     name={t("modal.publication.title")}
                     path="publication"
-                    event={ModalEvents.PUBLICATION_MODAL}
+                    event={ModalEvents.COURSES_MODAL}
                     style={{ width: '900px' }}
                 >
                     <div className="grid grid-cols-4 gap-8">

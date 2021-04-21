@@ -1,19 +1,18 @@
 import { useFormikContext } from "formik"
 import { isEmpty, isFunction } from "lodash"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
-import { v4 as uuidv4 } from "uuid"
 import { useTranslation } from "react-i18next"
 import ModalContext from "../contexts/ModalContext"
-// import { useDispatch } from "../contexts/ResumeContext"
-// import { ResumeEvent } from '../constants/ContextEvent'
 import { getModalText } from "../utils"
 import BaseModal from "./BaseModal"
 import { ToastError } from "../components/shared/CustomToast"
+import { useUserDispatch } from "../contexts/UserContext"
+import { UserEvent } from "../constants/ContextEvent"
 
 const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style }) => {
 	const modalRef = useRef(null)
-	// const dispatch = useDispatch()
 	const { t } = useTranslation()
+	const userDispatch = useUserDispatch();
 
 	const [data, setData] = useState(null)
 	const [open, setOpen] = useState(false)
@@ -42,30 +41,24 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 		if (isEmpty(errors)) {
 			if (isEditMode) {
 				if (data !== newData) {
-					// isFunction(onEdit) ? await onEdit(newData) : dispatch({
-					// 	type: ResumeEvent.ON_EDIT_ITEM,
-					// 	payload: {
-					// 		path,
-					// 		value: newData
-					// 	}
-					// })
+					isFunction(onEdit) ? await onEdit(newData) : userDispatch({
+						'type': UserEvent.ON_INPUT,
+						'payload': { path, value: newData },
+					})
 				}
-			} else {
-				newData.id = uuidv4()
-
-				// isFunction(onCreate) ? await onCreate(newData) : dispatch({
-				// 	type: ResumeEvent.ON_ADD_ITEM,
-				// 	payload: {
-				// 		path,
-				// 		value: newData
-				// 	}
-				// })
+			}
+			else {
+				isFunction(onCreate) ? await onCreate(newData) : userDispatch({
+					'type': UserEvent.ON_INPUT,
+					'payload': { path, value: newData },
+				})
 			}
 
 			setLoading(false)
 			modalRef.current.handleClose()
-		} else {
-			ToastError(t("shared.toasts.formErrors"))
+		}
+		else {
+			ToastError(t("toasts.formErrors"))
 			setLoading(false)
 		}
 	}
@@ -74,7 +67,7 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 		: isEditMode ? title.edit : title.create
 
 	const submitAction = (
-        <button type="submit" onClick={() => onSubmit(values)}>
+		<button type="submit" onClick={() => onSubmit(values)}>
 			{loading ? t("button.loading") : getTitle}
 		</button>
 	)

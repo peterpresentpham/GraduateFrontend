@@ -1,5 +1,7 @@
-import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common"
-import { get, isArray, isEmpty, isFunction } from 'lodash';
+import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common";
+import { get, isArray } from 'lodash';
+import { v4 as uuidv4 } from "uuid";
+import dayjs from 'dayjs';
 
 export const getModalText = (isEditMode, type, t) =>
     isEditMode
@@ -8,6 +10,12 @@ export const getModalText = (isEditMode, type, t) =>
 
 export const handleKeyUp = (event, action) => {
     (event.which === 13 || event.which === 32) && action();
+};
+
+export const formatDate = ({ date, language = 'vi', includeDay = false }) => {
+	const template = includeDay ? 'DD MMMM YYYY' : 'MMMM YYYY';
+
+	return dayjs(date).locale(language.substr(0, 2)).format(template);
 };
 
 export const ConvertStatus = (status) => {
@@ -23,6 +31,7 @@ export const initTeacherState = (state) => {
         if (isArray(state[key])) {
             state[key] = state[key].map((element, index) => {
                 element['detail'] = false;
+                element['id'] = uuidv4();
                 return element;
             })
         }
@@ -41,9 +50,6 @@ export const initAdminState = (state) => {
 }
 
 export const getFieldProps = (formik, schema, name) => {
-    console.log({
-        ...formik.getFieldProps(name),
-    })
     return {
         touched: get(formik, `touched.${name}`, false),
         error: get(formik, `errors.${name}`, ''),

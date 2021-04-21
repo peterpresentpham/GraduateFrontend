@@ -17,13 +17,21 @@ const Publication = () => {
 
     const handleEdit = (data) => emitter.emit(ModalEvents.PUBLICATION_MODAL, data)
 
+    const handleAdd = () => emitter.emit(ModalEvents.PUBLICATION_MODAL);
+
     const handleAccuracy = () => {
 
     }
 
     return (
         <div className="box col-span-5 grid grid-rows-6 gap-4">
-            <SearchInput options={searchOptions} />
+            <div className="box-wrapper row-span-1">
+                <SearchInput options={searchOptions} />
+                <button className={cx(styles.button, styles.greenButton, 'mt-4')}
+                    onClick={() => handleAdd()}>
+                    {`${t('button.add')} ${t('modal.publication.title')}`}
+                </button>
+            </div>
             <div className="row-span-5">
                 <ul className={styles.uList}>
                     {publications.map((element, index) => (

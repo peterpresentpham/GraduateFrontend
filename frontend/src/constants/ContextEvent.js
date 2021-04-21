@@ -1,6 +1,8 @@
 export const UserEvent = {
     INIT_USER: 'init_user',
     ON_INPUT: 'on_input',
+    ON_CREATE_PUBLICATION: 'on_create_publication',
+    ON_EDIT_PUBLICATION: 'on_edit_publication',
     SET_DETAIL: 'set_detail',
     RE_AUTH: 're_auth',
     INIT_ROLE: 'init_role',

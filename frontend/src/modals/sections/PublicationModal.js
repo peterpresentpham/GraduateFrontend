@@ -6,6 +6,9 @@ import { getFieldProps } from "../../utils"
 import ModalEvents from "../../constants/ModalEvents"
 import DataModal from '../DataModal';
 import Input from "../../components/shared/input/Input"
+import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
+import { useUserDispatch } from "../../contexts/UserContext"
+import { UserEvent } from "../../constants/ContextEvent"
 
 const initialValues = {
     title: "",
@@ -20,19 +23,72 @@ const initialValues = {
 }
 
 const PublicationModal = () => {
-    const { t } = useTranslation()
+    const { t } = useTranslation();
+    const userDispatch = useUserDispatch();
 
     const schema = Yup.object().shape({
         title: Yup.string().required(t("forms.validation.required")),
         mainAuthor: Yup.string().required(t("forms.validation.required")),
         authors: Yup.string().required(t("forms.validation.required")),
         conference: Yup.string().required(t("forms.validation.required")),
-        issuedDate: Yup.date().max(new Date()),
+        // issuedDate: Yup.date().max(new Date()),
+        issuedDate: Yup.string(),
         url: Yup.string().url(t('forms.validation.url')),
         numberOfPage: Yup.string(),
         typePublish: Yup.string(),
         benefit: Yup.string()
     })
+
+    const displayAccuracy = (formik) => {
+        const { value } = formik.getFieldProps('accuracy');
+        if (value == undefined) return <Input
+            label={t("form.title")}
+            className="col-span-4"
+            placeholder={t('form.enterTitle')}
+            {...getFieldProps(formik, schema, "title")}
+        />
+        if (value) return <>
+            <Input
+                label={t("form.title")}
+                className="col-span-3"
+                placeholder={t('form.enterTitle')}
+                {...getFieldProps(formik, schema, "title")}
+            />
+            <div className='col-span-1 items-center'>
+                <AccuracyPoint
+                    className={'text-right inline-block'}
+                    title={t('shared.accuracy')}
+                    isAccuracy={true} />
+            </div></>
+        else return <>
+            <Input
+                label={t("form.title")}
+                className="col-span-3"
+                placeholder={t('form.enterTitle')}
+                {...getFieldProps(formik, schema, "title")}
+            />
+            <div className='col-span-1 items-center'>
+                <AccuracyPoint
+                    className={'text-right inline-block'}
+                    title={t('shared.inaccuracy')}
+                    isAccuracy={false} />
+            </div>
+        </>
+    }
+
+    const onEdit = async (newData) => {
+        userDispatch({
+            'type': UserEvent.ON_EDIT_PUBLICATION,
+            'payload': newData
+        })
+    }
+
+    const onCreate = async (newData) => {
+        userDispatch({
+            'type': UserEvent.ON_CREATE_PUBLICATION,
+            'payload': newData
+        })
+    }
 
     return (
         <Formik
@@ -45,15 +101,12 @@ const PublicationModal = () => {
                     name={t("modal.publication.title")}
                     path="publication"
                     event={ModalEvents.PUBLICATION_MODAL}
+                    onEdit={onEdit}
+                    onCreate={onCreate}
                     style={{ width: '900px' }}
                 >
                     <div className="grid grid-cols-4 gap-8">
-                        <Input
-                            label={t("form.title")}
-                            className="col-span-4"
-                            placeholder={t('form.enterTitle')}
-                            {...getFieldProps(formik, schema, "title")}
-                        />
+                        {displayAccuracy(formik)}
                         <Input
                             label={t("form.mainAuthor")}
                             className="col-span-1"
@@ -98,7 +151,7 @@ const PublicationModal = () => {
                         />
                         <Input
                             label={t("form.url")}
-                            className="col-span-2"
+                            className="col-span-4"
                             placeholder={t('form.enterUrl')}
                             {...getFieldProps(formik, schema, "url")}
                         />

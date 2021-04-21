@@ -152,10 +152,34 @@ def get_users():
 
 
 # -------------publication----------------
-def create_publication(data):
+def create_publication(data, user_id):
     try:
+        user = users_collection.find_one({'_id': ObjectId(user_id)})
         _id = publication_collection.insert_one(data).inserted_id
-        user = publication_collection.find_one({'_id': ObjectId(_id)})
+        publication_list = user.publication
+        publication_list.append({
+            'id': _id,
+            'isMainAuthor': true
+        })
+        user = users_collection.find_one_and_update({'_id': ObjectId(user_id)}, {'$inc': {'publication': publication_list}})
+        # publication = publication_collection.find_one({'_id': ObjectId(_id)})
+        return convert_mongo_id(user)
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def add_exist_publication(publication_id, user_id):
+    try:
+        user = users_collection.find_one({'_id': ObjectId(user_id)})
+        publication_list = user.publication
+        publication_list.append({
+            'id': publication_id,
+            'isMainAuthor': true
+        })
+        user = users_collection.find_one_and_update({'_id': ObjectId(user_id)}, {'$inc': {'publication': publication_list}})
         return convert_mongo_id(user)
     except InvalidId:
         pass
@@ -184,6 +208,17 @@ def get_publications_by_list_names(publication_names):
 def get_publication_by_id(publication_id):
     try:
         publication = publication_collection.find_one({'_id': ObjectId(publication_id)})
+        return convert_mongo_id(publication)
+    except InvalidId:
+        pass
+    except Exception as e:
+        LOGGER.exception(e)
+    return None
+
+
+def get_publication_by_filter(filter):
+    try:
+        publication = publication_collection.find_one(filter)
         return convert_mongo_id(publication)
     except InvalidId:
         pass

@@ -1,5 +1,6 @@
 import React, { createContext, memo, useContext, useCallback, useReducer } from "react"
 import { ADMIN, JWT, STUDENT, TEACHER, USER } from "../constants/Common";
+import { v4 as uuidv4 } from "uuid";
 import { UserEvent } from "../constants/ContextEvent";
 import { SetItem } from "../Storages/ClientStorage";
 import { get, isUndefined, isArray, clone, findIndex, setWith } from "lodash"
@@ -28,6 +29,16 @@ const UserProvider = ({ children }) => {
                 case UserEvent.ON_INPUT:
                     newState = setWith(clone(state), payload.path, payload.value, clone);
 					return newState
+                case UserEvent.ON_CREATE_PUBLICATION:
+                    payload.accuracy = false;
+                    payload.id = uuidv4();
+                    newState = setWith(clone(state), 'publication', [...state.publication, payload], clone);
+                    return newState;
+                case UserEvent.ON_EDIT_PUBLICATION:
+                    payload.accuracy = false;
+                    index = findIndex(state.publication, ['id', payload.id]);
+                    newState = setWith(clone(state), `publication[${index}]`, payload, clone);
+                    return newState;
                 case UserEvent.SET_DETAIL:
                     items = clone(get(state, payload.path));
                     items[payload.index].detail = payload.detail;

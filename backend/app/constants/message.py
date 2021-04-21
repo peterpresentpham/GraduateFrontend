@@ -16,6 +16,7 @@ PAGE_NOT_FOUND = "page_not_found"
 PERMISSION_DENIES = "permission_denies"
 DO_NOT_DELETE_USER = "do_not_delete_user"
 EXISTING_PUBLICATION = "existing_publication"
+NOT_FOUND_PUBLICATION = "not_found_publication"
 
 list_langs = ["en", "vi"]
 DEFAULT_LANG = "en"
@@ -33,7 +34,8 @@ lang_enUS = {
     INVALID_URL_PATTERN: "Url wrong pattern",
     PERMISSION_DENIES: "The client is not permitted access to the resource",
     DO_NOT_DELETE_USER: "Something wrong, do not delete user",
-    EXISTING_PUBLICATION: "publication existed"
+    EXISTING_PUBLICATION: "publication existed",
+    NOT_FOUND_PUBLICATION: "publication not found"
 }
 
 lang_vi = {
@@ -49,7 +51,8 @@ lang_vi = {
     INVALID_URL_PATTERN: "Nhập lại một đường l",
     PERMISSION_DENIES: "Không được phép truy cập vào tài nguyên",
     DO_NOT_DELETE_USER: "có lỗi xảy ra, không thể xóa được tài khoản",
-    EXISTING_PUBLICATION: "công bố khoa học đã tồn tại"
+    EXISTING_PUBLICATION: "công bố khoa học đã tồn tại",
+    NOT_FOUND_PUBLICATION: "Công bố khoa học không tồn tại"
 }
 
 messages_mapping = {

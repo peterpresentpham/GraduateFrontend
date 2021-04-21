@@ -7,6 +7,8 @@ import ModalEvents from "../../constants/ModalEvents"
 import DataModal from '../DataModal';
 import Input from "../../components/shared/input/Input"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
+import { useUserDispatch } from "../../contexts/UserContext"
+import { UserEvent } from "../../constants/ContextEvent"
 
 const initialValues = {
     title: "",
@@ -21,7 +23,8 @@ const initialValues = {
 }
 
 const PublicationModal = () => {
-    const { t } = useTranslation()
+    const { t } = useTranslation();
+    const userDispatch = useUserDispatch();
 
     const schema = Yup.object().shape({
         title: Yup.string().required(t("forms.validation.required")),
@@ -73,6 +76,20 @@ const PublicationModal = () => {
         </>
     }
 
+    const onEdit = async (newData) => {
+        userDispatch({
+            'type': UserEvent.ON_EDIT_PUBLICATION,
+            'payload': newData
+        })
+    }
+
+    const onCreate = async (newData) => {
+        userDispatch({
+            'type': UserEvent.ON_CREATE_PUBLICATION,
+            'payload': newData
+        })
+    }
+
     return (
         <Formik
             validateOnBlur
@@ -84,6 +101,8 @@ const PublicationModal = () => {
                     name={t("modal.publication.title")}
                     path="publication"
                     event={ModalEvents.PUBLICATION_MODAL}
+                    onEdit={onEdit}
+                    onCreate={onCreate}
                     style={{ width: '900px' }}
                 >
                     <div className="grid grid-cols-4 gap-8">

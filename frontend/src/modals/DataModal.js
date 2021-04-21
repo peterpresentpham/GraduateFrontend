@@ -36,8 +36,10 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 	}, [data])
 
 	const onSubmit = async (newData) => {
+		console.log(newData);
 		setLoading(true)
 		const errors = await validateForm()
+		console.log(errors);
 
 		if (isEmpty(errors)) {
 			if (isEditMode) {
@@ -64,8 +66,9 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 
 			setLoading(false)
 			modalRef.current.handleClose()
-		} else {
-			ToastError(t("shared.toasts.formErrors"))
+		} 
+		else {
+			ToastError(t("toasts.formErrors"))
 			setLoading(false)
 		}
 	}

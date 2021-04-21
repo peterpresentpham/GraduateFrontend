@@ -12,6 +12,7 @@ import { UserProvider } from './src/contexts/UserContext';
 import { SwitchProvider } from './src/contexts/SwitchContext';
 import { ModalProvider } from './src/contexts/ModalContext';
 import './src/i18n';
+import './src/utils/dayjs';
 import './src/styles/forms.css';
 import './src/styles/global.css';
 import './src/styles/shadows.css';

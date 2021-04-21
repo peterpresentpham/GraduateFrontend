@@ -20,7 +20,8 @@
         "name": "Tên",
         "all": "Tất cả",
         "detail": "Chi tiết",
-        "accuracy": "Xác thực"
+        "accuracy": "Xác thực",
+        "inaccuracy": "Không xác thực"
     },
     "button": {
         "cancel": "Hủy",
@@ -146,5 +147,8 @@
         "publication": {
             "title": "Công bố"
         }
+    },
+    "toasts": {
+        "formErrors": "Bạn có thể cần điền vào tất cả các phần bắt buộc trước khi gửi biểu mẫu này."
     }
 }

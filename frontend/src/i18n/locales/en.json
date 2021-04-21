@@ -20,7 +20,8 @@
         "name": "Name",
         "all": "All",
         "detail": "Detail",
-        "accuracy": "Accuracy"
+        "accuracy": "Accuracy",
+        "inaccuracy": "Inaccuracy"
     },
     "button": {
         "cancel": "Cancel",
@@ -146,5 +147,8 @@
         "publication": {
             "title": "Publication"
         }
+    },
+    "toasts": {
+        "formErrors": "You might need to fill up all the required fields before submitting this form."
     }
 }

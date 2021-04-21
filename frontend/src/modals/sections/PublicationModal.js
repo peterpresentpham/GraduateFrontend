@@ -6,6 +6,7 @@ import { getFieldProps } from "../../utils"
 import ModalEvents from "../../constants/ModalEvents"
 import DataModal from '../DataModal';
 import Input from "../../components/shared/input/Input"
+import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 
 const initialValues = {
     title: "",
@@ -27,12 +28,50 @@ const PublicationModal = () => {
         mainAuthor: Yup.string().required(t("forms.validation.required")),
         authors: Yup.string().required(t("forms.validation.required")),
         conference: Yup.string().required(t("forms.validation.required")),
-        issuedDate: Yup.date().max(new Date()),
+        // issuedDate: Yup.date().max(new Date()),
+        issuedDate: Yup.string(),
         url: Yup.string().url(t('forms.validation.url')),
         numberOfPage: Yup.string(),
         typePublish: Yup.string(),
         benefit: Yup.string()
     })
+
+    const displayAccuracy = (formik) => {
+        const { value } = formik.getFieldProps('accuracy');
+        if (value == undefined) return <Input
+            label={t("form.title")}
+            className="col-span-4"
+            placeholder={t('form.enterTitle')}
+            {...getFieldProps(formik, schema, "title")}
+        />
+        if (value) return <>
+            <Input
+                label={t("form.title")}
+                className="col-span-3"
+                placeholder={t('form.enterTitle')}
+                {...getFieldProps(formik, schema, "title")}
+            />
+            <div className='col-span-1 items-center'>
+                <AccuracyPoint
+                    className={'text-right inline-block'}
+                    title={t('shared.accuracy')}
+                    isAccuracy={true} />
+            </div></>
+        else return <>
+            <Input
+                label={t("form.title")}
+                className="col-span-3"
+                placeholder={t('form.enterTitle')}
+                {...getFieldProps(formik, schema, "title")}
+            />
+            <div className='col-span-1 items-center'>
+                <AccuracyPoint
+                    className={'text-right inline-block'}
+                    title={t('shared.inaccuracy')}
+                    isAccuracy={false} />
+            </div>
+        </>
+    }
 
     return (
         <Formik
@@ -48,12 +87,7 @@ const PublicationModal = () => {
                     style={{ width: '900px' }}
                 >
                     <div className="grid grid-cols-4 gap-8">
-                        <Input
-                            label={t("form.title")}
-                            className="col-span-4"
-                            placeholder={t('form.enterTitle')}
-                            {...getFieldProps(formik, schema, "title")}
-                        />
+                        {displayAccuracy(formik)}
                         <Input
                             label={t("form.mainAuthor")}
                             className="col-span-1"
@@ -98,7 +132,7 @@ const PublicationModal = () => {
                         />
                         <Input
                             label={t("form.url")}
-                            className="col-span-2"
+                            className="col-span-4"
                             placeholder={t('form.enterUrl')}
                             {...getFieldProps(formik, schema, "url")}
                         />

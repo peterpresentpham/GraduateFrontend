@@ -9,3 +9,8 @@ export const EditPublication = async (publicationId, data, auth) => {
     const res = await PUT(`publication/${publicationId}`, data, auth);
     return res;
 }
+
+export const ProcessAccuracyPublication = async (publicationId, auth) =>{
+    const res = await POST(`accuracy/publication/${publicationId}`, {}, auth);
+    return res;
+}

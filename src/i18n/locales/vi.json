@@ -24,7 +24,8 @@
         "detail": "Chi tiết",
         "accuracy": "Xác thực",
         "returnAccuracy": "Quay lại xác thực",
-        "inaccuracy": "Không xác thực"
+        "inaccuracy": "Không xác thực",
+        "delete": "Xóa"
     },
     "button": {
         "cancel": "Hủy",
@@ -78,11 +79,14 @@
             "cpa": "CPA",
             "educationLevel": "Trình độ sinh viên",
             "debt": "Nợ tín chỉ",
-            "warningLevel": "Mức cảnh báo học tập"
+            "warningLevel": "Mức cảnh báo học tập",
+            "info": "Thông tin sinh viên"
         },
         "teacher": {
             "summary": "Giới thiệu",
+            "info": "Thông tin giảng viên",
             "publication": {
+                "title": "Công bố",
                 "text": "Các công trình khoa học tiêu biểu",
                 "mainAuthor": "Tác giả chính",
                 "authors": "Tác giả",

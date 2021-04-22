@@ -1,16 +1,26 @@
 import React, { memo, useContext } from "react"
 import { useTranslation } from "react-i18next"
-import { useUserSelector } from "../../../contexts/UserContext"
+import { useUserDispatch, useUserSelector } from "../../../contexts/UserContext"
 import cx from 'classnames'
 import * as styles from './Publication.module.css'
 import ModalEvents from "../../../constants/ModalEvents"
 import ModalContext from "../../../contexts/ModalContext"
 import SearchInput from "../../shared/input/SearchInput"
-import { OK_PUBLICATION } from "../../../constants/Common"
+import { JWT, LOADING_PUBLICATION, OK_PUBLICATION } from "../../../constants/Common"
+import { ProcessAccuracyPublication } from "../../../api/publication"
+import { GetItem } from "../../../Storages/ClientStorage"
+import { UserEvent } from "../../../constants/ContextEvent"
+import { ToastError } from "../../shared/CustomToast"
+import { BiDetail } from 'react-icons/bi'
+import { AiOutlineCheckCircle, AiFillDelete } from 'react-icons/ai'
+import { BsArrowReturnLeft } from 'react-icons/bs'
+import { Tooltip } from "@material-ui/core"
+import AccuracyPoint from "../../shared/tooltip/AccuracyPoint"
 
 const Publication = () => {
     const { t } = useTranslation();
     const publications = useUserSelector('publication');
+    const userDispatch = useUserDispatch();
     const { emitter } = useContext(ModalContext);
     const searchOptions = [
         t('shared.all'), t('user.teacher.publication.mainAuthor'), t('user.teacher.publication.authors')
@@ -20,11 +30,22 @@ const Publication = () => {
 
     const handleAdd = () => emitter.emit(ModalEvents.PUBLICATION_MODAL);
 
-    const handleAccuracy = () => {
-
+    const handleAccuracy = async (publicationId) => {
+        const res = await ProcessAccuracyPublication(publicationId, GetItem(JWT, 'local'));
+        if (res.status) {
+            userDispatch({
+                'type': UserEvent.ON_EDIT_PUBLICATION,
+                'payload': res.data
+            })
+        }
+        else ToastError(res.data);
     }
 
     const handleReturnAccuracy = () => {
+
+    }
+
+    const handleDelete = () => {
 
     }
 
@@ -43,14 +64,26 @@ const Publication = () => {
                         return (
                             <li className={styles.elementList}>
                                 <div className="w-full text-grey-darkest">{`${index + 1}) ${element.title}`}</div>
-                                <button className={cx(styles.button, styles.greenButton)}
-                                    onClick={() => handleEdit(element)}>{t('shared.detail')}</button>
-                                {element.status == OK_PUBLICATION ? null : <>
-                                    <button className={cx(styles.button, styles.redButton)}
-                                        onClick={() => handleAccuracy()}>{t('shared.accuracy')}</button>
-                                    <button className={cx(styles.button, styles.yellowButton)}
-                                        onClick={() => handleReturnAccuracy()}>{t('shared.returnAccuracy')}</button>
+                                <Tooltip title={t('shared.detail')} placement='top' arrow>
+                                    <button className={cx(styles.button, styles.greenButton)}
+                                        onClick={() => handleEdit(element)}><BiDetail /></button>
+                                </Tooltip>
+                                {element.status == OK_PUBLICATION || element.status == LOADING_PUBLICATION ? null : <>
+                                    <Tooltip title={t('shared.accuracy')} placement='top' arrow>
+                                        <button className={cx(styles.button, styles.redButton)}
+                                            onClick={() => handleAccuracy(element.id)}><AiOutlineCheckCircle /></button>
+                                    </Tooltip>
+                                    <Tooltip title={t('shared.returnAccuracy')} placement='top' arrow>
+                                        <button className={cx(styles.button, styles.yellowButton)}
+                                            onClick={() => handleReturnAccuracy()}><BsArrowReturnLeft /></button>
+                                    </Tooltip>
                                 </>}
+                                {element.status != LOADING_PUBLICATION ?
+                                    <Tooltip title={t('shared.delete')} placement='top' arrow>
+                                        <button className={cx(styles.button, styles.yellowButton)}
+                                            onClick={() => handleDelete()}><AiFillDelete /></button>
+                                    </Tooltip> : null}
+                                <AccuracyPoint className={'text-right inline-block'} status={element.status} />
                             </li>
                         )
                     })}

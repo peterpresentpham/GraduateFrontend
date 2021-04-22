@@ -4,3 +4,6 @@
 .item{
     @apply no-underline opacity-50 flex items-center py-4 border-b border-transparent focus:outline-none
 }
+.itemList{
+    @apply flex space-x-2 items-center text-gray-600 p-2 rounded-lg w-full focus:outline-none
+}

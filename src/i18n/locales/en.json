@@ -24,7 +24,8 @@
         "detail": "Detail",
         "accuracy": "Accuracy",
         "returnAccuracy": "Return accyracy",
-        "inaccuracy": "Inaccuracy"
+        "inaccuracy": "Inaccuracy",
+        "delete": "Delete"
     },
     "button": {
         "cancel": "Cancel",
@@ -78,11 +79,14 @@
             "cpa": "CPA",
             "educationLevel": "Student level",
             "debt": "Debt",
-            "warningLevel": "Cause level"
+            "warningLevel": "Cause level",
+            "info": "Student information"
         },
         "teacher": {
             "summary": "Introduction",
+            "info": "Teacher information",
             "publication": {
+                "title": "Publication",
                 "text": "Representative publications",
                 "mainAuthor": "Main author",
                 "authors": "Author",

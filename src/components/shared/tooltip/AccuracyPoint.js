@@ -1,9 +1,8 @@
 import { Tooltip } from '@material-ui/core';
 import React, { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AiOutlineCheckCircle, AiOutlineCloseCircle, AiFillEdit } from 'react-icons/ai';
+import { AiOutlineCheckCircle, AiOutlineCloseCircle, AiFillEdit, AiOutlineHistory } from 'react-icons/ai';
 import { MdFiberNew, MdVisibility } from 'react-icons/md';
-import { VscLoading } from 'react-icons/vsc';
 import { EDIT_PUBLICATION, EXIST_PUBLICATION, INACCURACY_PUBLICATION, LOADING_PUBLICATION, NEW_PUBLICATION, OK_PUBLICATION } from '../../../constants/Common';
 
 const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
@@ -13,10 +12,10 @@ const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
 
     useEffect(() => {
         if (status == OK_PUBLICATION) setDisplay({ 'color': 'green', 'title': t('user.teacher.publication.status.ok'), 'status': 'ok' })
-        else if (status == NEW_PUBLICATION) setDisplay({ 'color': 'yellow', 'title': t('user.teacher.publication.status.new'), 'status': 'new' })
-        else if (status == EDIT_PUBLICATION) setDisplay({ 'color': 'yellow', 'title': t('user.teacher.publication.status.edit'), 'status': 'edit' })
-        else if (status == EXIST_PUBLICATION) setDisplay({ 'color': 'yellow', 'title': t('user.teacher.publication.status.exist'), 'status': 'exist' })
-        else if (status == LOADING_PUBLICATION) setDisplay({ 'color': 'yellow', 'title': t('user.teacher.publication.status.loading'), 'status': 'loading' })
+        else if (status == NEW_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.new'), 'status': 'new' })
+        else if (status == EDIT_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.edit'), 'status': 'edit' })
+        else if (status == EXIST_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.exist'), 'status': 'exist' })
+        else if (status == LOADING_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.loading'), 'status': 'loading' })
         else if (status == INACCURACY_PUBLICATION) setDisplay({ 'color': 'red', 'title': t('user.teacher.publication.status.inaccuracy'), 'status': 'inaccuracy' })
     }, [])
     return (
@@ -30,7 +29,7 @@ const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
                 {display['status'] == 'new' && <MdFiberNew size="30px" />}
                 {display['status'] == 'edit' && <AiFillEdit size="30px" />}
                 {display['status'] == 'exist' && <MdVisibility size="30px" />}
-                {display['status'] == 'loading' && <VscLoading size="30px" />}
+                {display['status'] == 'loading' && <AiOutlineHistory size="30px" />}
                 {display['status'] == 'inaccuracy' && <AiOutlineCloseCircle size="30px" />}
             </div>
         </Tooltip>

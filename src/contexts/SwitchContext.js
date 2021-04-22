@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useReducer, memo } from "react";
-import { get, isUndefined } from "lodash"
+import { get, isUndefined } from "lodash";
 import { SwitchEvent } from "../constants/ContextEvent";
 
 const SwitchContext = createContext({'current': ''});

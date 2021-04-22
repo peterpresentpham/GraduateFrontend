@@ -1,6 +1,7 @@
 export const APP_NAME = "my web";
 export const LANGUAGE = "lang";
 export const JWT = 'jwt';
+export const PAGE = 'page';
 
 export const USER = 'user';
 export const STUDENT = 'student';
@@ -16,7 +17,6 @@ export const ACCOUNT = 'account';
 export const EVALUATE = 'evaluate';
 export const PUBLICATION = 'publication';
 export const COURSES = 'courses';
-export const TOOL = 'tool';
 export const SETTING = 'setting';
 
 export const NEW_PUBLICATION = 'new_publication';

@@ -1,0 +1,84 @@
+import React, { memo, useState } from "react"
+import { AccountSvg, DashboardSvg, LogoutSvg, SettingSvg, TeacherSvg, StudentSvg } from "../../Svg"
+import cx from 'classnames'
+import { useTranslation } from "react-i18next"
+import { useUserDispatch } from "../../../contexts/UserContext"
+import { useSwitchDispatch } from "../../../contexts/SwitchContext"
+import { SwitchEvent, UserEvent } from "../../../constants/ContextEvent"
+import { navigate } from "gatsby-link"
+import { ACCOUNT, HOME, SETTING, TEACHER, STUDENT } from "../../../constants/Common"
+import * as styles from './TopSidebar.module.css'
+
+const TopSidebar = () => {
+    const { t } = useTranslation();
+    const userDispatch = useUserDispatch();
+    const switchDispatch = useSwitchDispatch();
+    const [style, setStyle] = useState([cx("md:text-blue-900", styles.active), cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-grey-dark", styles.item)])
+    const [color, setColor] = useState(['rgba(30, 58, 138, var(--tw-text-opacity))', 'rgba(17, 24, 39, var(--tw-text-opacity))'])
+    const [page, setPage] = useState(HOME);
+
+    const handleSwitch = (page) => {
+        switchDispatch({
+            'type': SwitchEvent.CHANGE_PAGE,
+            'payload': { 'current': page }
+        })
+        setPage(page);
+    }
+
+    const handleLogout = () => {
+        userDispatch({
+            'type': UserEvent.LOGOUT
+        })
+        navigate('/app/login');
+    }
+
+    return (
+
+        <div class="hidden bg-blue-100 md:block md:bg-gray-200 md:border-b">
+            <div class="container mx-auto px-4">
+                <div class="md:flex">
+                    <div class="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(HOME)} class={page == HOME ? style[0] : style[1]}>
+                            <DashboardSvg color={page == HOME ? color[0] : color[1]} />
+                            {t('shared.home')}
+                        </button>
+                    </div>
+                    <div class="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(TEACHER)} class={page == TEACHER ? style[0] : style[1]}>
+                            <TeacherSvg color={page == TEACHER ? color[0] : color[1]} />
+                            {t('shared.teacher')}
+                        </button>
+                    </div>
+                    <div class="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(STUDENT)} class={page == STUDENT ? style[0] : style[1]}>
+                            <StudentSvg color={page == STUDENT ? color[0] : color[1]} />
+                            {t('shared.student')}
+                        </button>
+                    </div>
+                    <div class="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(ACCOUNT)} class={page == ACCOUNT ? style[0] : style[1]}>
+                            <AccountSvg color={page == ACCOUNT ? color[0] : color[1]} />
+                            {t('shared.account')}
+                        </button>
+                    </div>
+                    <div class="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(SETTING)} class={page == SETTING ? style[0] : style[1]}>
+                            <SettingSvg color={page == SETTING ? color[0] : color[1]} />
+                            {t('shared.setting')}
+                        </button>
+                    </div>
+                    <div class="flex -mb-px">
+                        <button onClick={() => handleLogout()} class={style[1]}>
+                            <LogoutSvg
+                                color={'rgba(17, 24, 39, var(--tw-text-opacity))'}
+                                className="h-6 w-6 mr-2" />
+                            {t('shared.logout')}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default memo(TopSidebar);

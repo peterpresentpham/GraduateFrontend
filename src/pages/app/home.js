@@ -7,7 +7,7 @@ import Landing from "../../components/landing/Landing"
 import Wrapper from "../../components/shared/Wrapper"
 import Student from "../../components/students/Student"
 import Teacher from "../../components/teacher/Teacher"
-import { ADMIN, HOME, JWT, STUDENT, TEACHER } from "../../constants/Common"
+import { ADMIN, HOME, JWT, PAGE, STUDENT, TEACHER } from "../../constants/Common"
 import { SwitchEvent, UserEvent } from "../../constants/ContextEvent"
 import { useSwitchDispatch } from "../../contexts/SwitchContext"
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
@@ -29,6 +29,11 @@ const Home = () => {
                         'type': UserEvent.INIT_USER,
                         'payload': result.data
                     })
+                    // let page = GetItem(PAGE, 'local');
+                    // let payload = {};
+                    // if(page != undefined){
+                    //     page = page.split(' ');
+                    // }
                     switchDispatch({
                         'type': SwitchEvent.INIT_PAGE,
                         'payload': { 'current': HOME }

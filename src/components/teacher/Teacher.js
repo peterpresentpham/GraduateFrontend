@@ -11,11 +11,11 @@ import Account from "./account/Account"
 const Teacher = () => {
     const currentPage = useSwitchSelector('current');
 
-    const handleDisplayPage = () =>{
-        if(currentPage == HOME) return <Detail />
-        else if(currentPage == PUBLICATION) return <Publication />
-        else if(currentPage == COURSES) return <Courses />
-        else if(currentPage == ACCOUNT) return <Account />
+    const handleDisplayPage = () => {
+        if (currentPage == HOME) return <Detail />
+        else if (currentPage == PUBLICATION) return <Publication />
+        else if (currentPage == COURSES) return <Courses />
+        else if (currentPage == ACCOUNT) return <Account />
     }
 
     return (

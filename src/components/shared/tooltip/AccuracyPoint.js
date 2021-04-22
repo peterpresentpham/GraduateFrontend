@@ -1,27 +1,40 @@
 import { Tooltip } from '@material-ui/core';
-import React, { memo } from 'react';
-import { AiOutlineCheckCircle, AiOutlineCloseCircle } from 'react-icons/ai';
+import React, { memo, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AiOutlineCheckCircle, AiOutlineCloseCircle, AiFillEdit } from 'react-icons/ai';
+import { MdFiberNew, MdVisibility } from 'react-icons/md';
+import { VscLoading } from 'react-icons/vsc';
+import { EDIT_PUBLICATION, EXIST_PUBLICATION, INACCURACY_PUBLICATION, LOADING_PUBLICATION, NEW_PUBLICATION, OK_PUBLICATION } from '../../../constants/Common';
 
-const AccuracyPoint = ({ title, placement, className, isAccuracy = true }) => {
-    return isAccuracy ?
+const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
+    const { t } = useTranslation();
+
+    const [display, setDisplay] = useState({ 'color': 'green', 'title': t('user.teacher.publication.status.ok'), 'icon': <AiOutlineCheckCircle /> })
+
+    useEffect(() => {
+        if (status == OK_PUBLICATION) setDisplay({ 'color': 'green', 'title': t('user.teacher.publication.status.ok'), 'status': 'ok' })
+        else if (status == NEW_PUBLICATION) setDisplay({ 'color': 'yellow', 'title': t('user.teacher.publication.status.new'), 'status': 'new' })
+        else if (status == EDIT_PUBLICATION) setDisplay({ 'color': 'yellow', 'title': t('user.teacher.publication.status.edit'), 'status': 'edit' })
+        else if (status == EXIST_PUBLICATION) setDisplay({ 'color': 'yellow', 'title': t('user.teacher.publication.status.exist'), 'status': 'exist' })
+        else if (status == LOADING_PUBLICATION) setDisplay({ 'color': 'yellow', 'title': t('user.teacher.publication.status.loading'), 'status': 'loading' })
+        else if (status == INACCURACY_PUBLICATION) setDisplay({ 'color': 'red', 'title': t('user.teacher.publication.status.inaccuracy'), 'status': 'inaccuracy' })
+    }, [])
+    return (
         <Tooltip
             className={className}
-            title={title ? title : 'accuracy'}
+            title={display['title']}
             placement={placement ? placement : 'top'}
             arrow>
-            <div className={className} style={{ color: "green", marginLeft: "10px" }}>
-                <AiOutlineCheckCircle size="30px" />
-            </div>
-        </Tooltip> :
-        <Tooltip
-            className={className}
-            title={title ? title : 'inaccuracy'}
-            placement={placement ? placement : 'top'}
-            arrow>
-            <div className={className} style={{ color: "red", marginLeft: "10px" }}>
-                <AiOutlineCloseCircle size="30px" />
+            <div className={className} style={{ color: `${display['color']}`, marginLeft: "10px" }}>
+                {display['status'] == 'ok' && <AiOutlineCheckCircle size="30px" />}
+                {display['status'] == 'new' && <MdFiberNew size="30px" />}
+                {display['status'] == 'edit' && <AiFillEdit size="30px" />}
+                {display['status'] == 'exist' && <MdVisibility size="30px" />}
+                {display['status'] == 'loading' && <VscLoading size="30px" />}
+                {display['status'] == 'inaccuracy' && <AiOutlineCloseCircle size="30px" />}
             </div>
         </Tooltip>
+    )
 }
 
 export default memo(AccuracyPoint);

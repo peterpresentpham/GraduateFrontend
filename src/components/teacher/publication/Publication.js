@@ -6,6 +6,7 @@ import * as styles from './Publication.module.css'
 import ModalEvents from "../../../constants/ModalEvents"
 import ModalContext from "../../../contexts/ModalContext"
 import SearchInput from "../../shared/input/SearchInput"
+import { OK_PUBLICATION } from "../../../constants/Common"
 
 const Publication = () => {
     const { t } = useTranslation();
@@ -23,7 +24,7 @@ const Publication = () => {
 
     }
 
-    const handleReturnAccuracy = () =>{
+    const handleReturnAccuracy = () => {
 
     }
 
@@ -38,19 +39,21 @@ const Publication = () => {
             </div>
             <div className="row-span-5">
                 <ul className={styles.uList}>
-                    {publications.map((element, index) => (
-                        <li className={styles.elementList}>
-                            <div className="w-full text-grey-darkest">{`${index + 1}) ${element.title}`}</div>
-                            <button className={cx(styles.button, styles.greenButton)}
-                                onClick={() => handleEdit(element)}>{t('shared.detail')}</button>
-                            {element.accuracy ? null : <>
-                                <button className={cx(styles.button, styles.redButton)}
-                                    onClick={() => handleAccuracy()}>{t('shared.accuracy')}</button>
-                                <button className={cx(styles.button, styles.yellowButton)}
-                                    onClick={() => handleReturnAccuracy()}>{t('shared.returnAccuracy')}</button>
-                            </>}
-                        </li>
-                    ))}
+                    {publications.map((element, index) => {
+                        return (
+                            <li className={styles.elementList}>
+                                <div className="w-full text-grey-darkest">{`${index + 1}) ${element.title}`}</div>
+                                <button className={cx(styles.button, styles.greenButton)}
+                                    onClick={() => handleEdit(element)}>{t('shared.detail')}</button>
+                                {element.status == OK_PUBLICATION ? null : <>
+                                    <button className={cx(styles.button, styles.redButton)}
+                                        onClick={() => handleAccuracy()}>{t('shared.accuracy')}</button>
+                                    <button className={cx(styles.button, styles.yellowButton)}
+                                        onClick={() => handleReturnAccuracy()}>{t('shared.returnAccuracy')}</button>
+                                </>}
+                            </li>
+                        )
+                    })}
                 </ul>
             </div>
         </div>

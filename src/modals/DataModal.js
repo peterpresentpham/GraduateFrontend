@@ -67,7 +67,8 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 		: isEditMode ? title.edit : title.create
 
 	const submitAction = (
-		<button type="submit" onClick={() => onSubmit(values)}>
+		<button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300"
+			type="submit" onClick={() => onSubmit(values)}>
 			{loading ? t("button.loading") : getTitle}
 		</button>
 	)

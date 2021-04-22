@@ -23,12 +23,12 @@ const CoursesModal = () => {
     const { t } = useTranslation()
 
     const schema = Yup.object().shape({
-        title: Yup.string().required(t("forms.validation.required")),
-        mainAuthor: Yup.string().required(t("forms.validation.required")),
-        authors: Yup.string().required(t("forms.validation.required")),
-        conference: Yup.string().required(t("forms.validation.required")),
+        title: Yup.string().required(t("form.validation.required")),
+        mainAuthor: Yup.string().required(t("form.validation.required")),
+        authors: Yup.string().required(t("form.validation.required")),
+        conference: Yup.string().required(t("form.validation.required")),
         issuedDate: Yup.date().max(new Date()),
-        url: Yup.string().url(t('forms.validation.url')),
+        url: Yup.string().url(t('form.validation.url')),
         numberOfPage: Yup.string(),
         typePublish: Yup.string(),
         benefit: Yup.string()

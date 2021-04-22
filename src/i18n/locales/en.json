@@ -44,9 +44,8 @@
         "conference": "Conference",
         "enterConference": "Enter conference",
         "issuedDate": "Issued date",
-        "enterIssuedDate": "Enter inssued date",
         "url": "Url",
-        "enterUrl:": "Enter url",
+        "enterUrl": "Enter url",
         "numberOfPage": "Number of page",
         "enterNumberOfPage": "Enter number of page",
         "typePublish": "Type publish",
@@ -86,7 +85,15 @@
                 "mainAuthor": "Main author",
                 "authors": "Author",
                 "conference": "Conference",
-                "searchText": "Search publications"
+                "searchText": "Search publications",
+                "status": {
+                    "new": "New publication",
+                    "exist": "Exist publication",
+                    "edit": "Edit publication",
+                    "ok": "Ok publication",
+                    "loading": "Loading publication",
+                    "inaccuracy": "Inaccuracy publication"
+                }
             },
             "research": "Research",
             "project": {

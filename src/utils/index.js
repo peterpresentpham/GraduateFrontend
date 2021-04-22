@@ -1,6 +1,5 @@
 import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common";
 import { get, isArray } from 'lodash';
-import { v4 as uuidv4 } from "uuid";
 import dayjs from 'dayjs';
 
 export const getModalText = (isEditMode, type, t) =>
@@ -31,7 +30,6 @@ export const initTeacherState = (state) => {
         if (isArray(state[key])) {
             state[key] = state[key].map((element, index) => {
                 element['detail'] = false;
-                // element['id'] = uuidv4();
                 return element;
             })
         }

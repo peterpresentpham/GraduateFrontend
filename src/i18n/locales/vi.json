@@ -44,9 +44,8 @@
         "conference": "Hội nghị/tạp chí",
         "enterConference": "Nhập hội nghị/tạp chí",
         "issuedDate": "Ngày ban hành",
-        "enterIssuedDate": "Nhập ngày ban hành",
         "url": "Url",
-        "enterUrl:": "Nhập url",
+        "enterUrl": "Nhập url",
         "numberOfPage": "Số trang",
         "enterNumberOfPage": "Nhập số trang",
         "typePublish": "Loại phát hành",
@@ -86,7 +85,15 @@
                 "mainAuthor": "Tác giả chính",
                 "authors": "Tác giả",
                 "conference": "Hội nghị",
-                "searchText": "Tìm kiếm công bố khoa học"
+                "searchText": "Tìm kiếm công bố khoa học",
+                "status": {
+                    "new": "Công bố khoa học mới",
+                    "exist": "Công bố khoa học đã tồn tại",
+                    "edit": "Công bố khoa học đã chỉnh sửa",
+                    "ok": "Công bố khoa học được xac thực",
+                    "loading": "Đang trong quá trình chờ xác thực",
+                    "inaccuracy": "công bố khoa học không xác thực"
+                }
             },
             "research": "Nghiên cứu",
             "project": {

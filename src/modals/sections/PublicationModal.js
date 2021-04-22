@@ -13,6 +13,7 @@ import { AddNewPublication, EditPublication } from "../../api/publication"
 import { GetItem } from "../../Storages/ClientStorage"
 import { JWT } from "../../constants/Common"
 import { ToastError } from "../../components/shared/CustomToast"
+import DateInput from "../../components/shared/input/DateInput"
 
 const initialValues = {
     title: "",
@@ -31,27 +32,26 @@ const PublicationModal = () => {
     const userDispatch = useUserDispatch();
 
     const schema = Yup.object().shape({
-        title: Yup.string().required(t("forms.validation.required")),
-        mainAuthor: Yup.string().required(t("forms.validation.required")),
-        authors: Yup.string().required(t("forms.validation.required")),
-        conference: Yup.string().required(t("forms.validation.required")),
-        // issuedDate: Yup.date().max(new Date()),
-        issuedDate: Yup.string(),
-        url: Yup.string().url(t('forms.validation.url')),
+        title: Yup.string().required(t("form.validation.required")),
+        mainAuthor: Yup.string().required(t("form.validation.required")),
+        authors: Yup.string().required(t("form.validation.required")),
+        conference: Yup.string().required(t("form.validation.required")),
+        issuedDate: Yup.date().max(new Date()),
+        url: Yup.string().url(t('form.validation.url')),
         numberOfPage: Yup.string(),
         typePublish: Yup.string(),
         benefit: Yup.string()
     })
 
     const displayAccuracy = (formik) => {
-        const { value } = formik.getFieldProps('accuracy');
+        const { value } = formik.getFieldProps('status');
         if (value == undefined) return <Input
             label={t("form.title")}
             className="col-span-4"
             placeholder={t('form.enterTitle')}
             {...getFieldProps(formik, schema, "title")}
         />
-        if (value) return <>
+        return <>
             <Input
                 label={t("form.title")}
                 className="col-span-3"
@@ -61,21 +61,7 @@ const PublicationModal = () => {
             <div className='col-span-1 items-center'>
                 <AccuracyPoint
                     className={'text-right inline-block'}
-                    title={t('shared.accuracy')}
-                    isAccuracy={true} />
-            </div></>
-        else return <>
-            <Input
-                label={t("form.title")}
-                className="col-span-3"
-                placeholder={t('form.enterTitle')}
-                {...getFieldProps(formik, schema, "title")}
-            />
-            <div className='col-span-1 items-center'>
-                <AccuracyPoint
-                    className={'text-right inline-block'}
-                    title={t('shared.inaccuracy')}
-                    isAccuracy={false} />
+                    status={value} />
             </div>
         </>
     }
@@ -138,10 +124,9 @@ const PublicationModal = () => {
                             placeholder={t('form.enterConference')}
                             {...getFieldProps(formik, schema, "conference")}
                         />
-                        <Input
+                        <DateInput
                             label={t("form.issuedDate")}
                             className="col-span-1"
-                            placeholder={t('form.enterIssuedDate')}
                             {...getFieldProps(formik, schema, "issuedDate")}
                         />
                         <Input

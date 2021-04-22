@@ -19,5 +19,13 @@ export const COURSES = 'courses';
 export const TOOL = 'tool';
 export const SETTING = 'setting';
 
+export const NEW_PUBLICATION = 'new_publication';
+export const EXIST_PUBLICATION = 'exist_publication';
+export const EDIT_PUBLICATION = 'edit_publication';
+export const OK_PUBLICATION = 'ok_publication';
+export const LOADING_PUBLICATION = 'loading_publication';
+export const INACCURACY_PUBLICATION = 'inaccuracy_publication';
+
+
 export const BACKEND_ROOT_URL = "http://localhost:8080/v1";
 export const FRONTEND_ROOT_URL = "http://localhost:8000";

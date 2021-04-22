@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
 import { UserEvent } from '../../../constants/ContextEvent';
 
-const Input = ({ name, path, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, type = 'text' }) => {
+const Input = ({ name, path, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder }) => {
     const { t } = useTranslation();
     const [uuid, setUuid] = useState(null);
     const userDispatch = useUserDispatch();
@@ -19,8 +19,8 @@ const Input = ({ name, path, label, error, value, onBlur, touched, onChange, cla
     onChange = isFunction(onChange)
         ? onChange : (e) => {
             userDispatch({
-            	type: UserEvent.ON_INPUT,
-            	payload: { path, value: e.target.value },
+                type: UserEvent.ON_INPUT,
+                payload: { path, value: e.target.value },
             });
         };
 
@@ -30,20 +30,20 @@ const Input = ({ name, path, label, error, value, onBlur, touched, onChange, cla
                 <span>
                     {label}
                 </span>
-                {(type === 'text' || type === 'date') && (
+                {
                     <div className="relative grid items-center">
                         <input
                             id={uuid}
                             name={name}
-                            type={type}
+                            type={'text'}
                             value={value}
                             onBlur={onBlur}
                             onChange={onChange}
                             placeholder={placeholder}
-                            style={{ textAlign: "justify" }}
+                            style={{ textAlign: "justify"}}
                         />
                     </div>
-                )}
+                }
 
                 {error && touched && <p>{error}</p>}
                 {isRequired && (

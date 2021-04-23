@@ -32,68 +32,68 @@ const Sidebar = () => {
     }
 
     return (
-        <nav class="h-screen flex flex-col col-span-1 bg-gray-50">
-            <ul class="p-2 space-y-2 flex-1 overflow-auto" style={{ "scrollbarWidth": "thin" }}>
+        <nav className="h-screen flex flex-col col-span-1 bg-gray-50">
+            <ul className="p-2 space-y-2 flex-1 overflow-auto" style={{ "scrollbarWidth": "thin" }}>
                 <li>
                     <button onClick={() => handleSwitchPage(HOME)} className={page == HOME ? style[0] : style[1]}>
                         <HomeSvg />
-                        <span class={page == HOME ? "text-black" : ""}>{t('shared.home')}</span>
+                        <span className={page == HOME ? "text-black" : ""}>{t('shared.home')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(ANNOUNCEMENT)} className={page == ANNOUNCEMENT ? style[0] : style[1]}>
                         <AnnouncementSvg />
-                        <span class={page == ANNOUNCEMENT ? "text-black" : ""}>{t('shared.announcements')}</span>
+                        <span className={page == ANNOUNCEMENT ? "text-black" : ""}>{t('shared.announcements')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(ACCOUNT)} className={page == ACCOUNT ? style[0] : style[1]}>
                         <UserSvg />
-                        <span class={page == ACCOUNT ? "text-black" : ""}>{t('shared.account')}</span>
+                        <span className={page == ACCOUNT ? "text-black" : ""}>{t('shared.account')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(PUBLICATION)} className={page == PUBLICATION ? style[0] : style[1]}>
                         <PublicationSvg />
-                        <span class={page == PUBLICATION ? "text-black" : ""}>{t('shared.publication')}</span>
+                        <span className={page == PUBLICATION ? "text-black" : ""}>{t('shared.publication')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(COURSES)} className={page == COURSES ? style[0] : style[1]}>
                         <CoursesSvg />
-                        <span class={page == COURSES ? "text-black" : ""}>{t('shared.courses')}</span>
+                        <span className={page == COURSES ? "text-black" : ""}>{t('shared.courses')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(EVALUATE)} className={page == EVALUATE ? style[0] : style[1]}>
                         <ChartSvg />
-                        <span class={page == EVALUATE ? "text-black" : ""}>{t('shared.evaluate')}</span>
+                        <span className={page == EVALUATE ? "text-black" : ""}>{t('shared.evaluate')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(SETTING)} className={page == SETTING ? style[0] : style[1]}>
                         <SettingSvg color={'rgba(75, 85, 99, var(--tw-text-opacity))'} />
-                        <span class={page == SETTING ? "text-black" : ""}>{t('shared.setting')}</span>
+                        <span className={page == SETTING ? "text-black" : ""}>{t('shared.setting')}</span>
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleLogout()} class={style[1]}>
+                    <button onClick={() => handleLogout()} className={style[1]}>
                         <LogoutSvg />
                         <span>{t('shared.logout')}</span>
                     </button>
                 </li>
             </ul>
 
-            <div class="p-2 flex items-center border-t-2 border-gray-300 space-x-4">
-                <div class="relative inline-flex">
-                    <span class="inline-flex bg-red-500 w-2 h-2 absolute right-0 bottom-0 rounded-full ring-2 ring-white transform translate-x-1/3 translate-y-1/3"></span>
-                    <img class='w-8 h-8 object-cover rounded-full' alt='User avatar' src='https://images.unsplash.com/photo-1477118476589-bff2c5c4cfbb?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=200&q=200' />
+            <div className="p-2 flex items-center border-t-2 border-gray-300 space-x-4">
+                <div className="relative inline-flex">
+                    <span className="inline-flex bg-red-500 w-2 h-2 absolute right-0 bottom-0 rounded-full ring-2 ring-white transform translate-x-1/3 translate-y-1/3"></span>
+                    <img className='w-8 h-8 object-cover rounded-full' alt='User avatar' src='https://images.unsplash.com/photo-1477118476589-bff2c5c4cfbb?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=200&q=200' />
                 </div>
                 <div>
-                    <h3 class="font-semibold tracking-wide text-gray-800">
+                    <h3 className="font-semibold tracking-wide text-gray-800">
                         Danimai
                 </h3>
-                    <p class="text-sm text-gray-700">
+                    <p className="text-sm text-gray-700">
                         view profile
                 </p>
                 </div>

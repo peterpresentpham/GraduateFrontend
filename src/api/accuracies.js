@@ -6,6 +6,21 @@ export const GetListAccuracies = async (auth) => {
 }
 
 export const AccuracyAdminEdit = async (isAccuracy, accuracyId, auth) => {
-    const res = await PUT(`accuracy/submit-edit/${accuracyId}`, { 'isAccuracy': isAccuracy }, auth)
+    const res = await PUT(`submit-edit/accuracy/${accuracyId}`,
+        { 'isAccuracy': isAccuracy }, auth)
+    return res;
+}
+
+export const AccuracyAdminNew = async (isAccuracy, accuracyId, auth) => {
+    const res = await PUT(`submit-new/accuracy/${accuracyId}`, {
+        'isAccuracy': isAccuracy
+    }, auth)
+    return res;
+}
+
+export const AccuracyAdminExist = async (isAccuracy, accuracyId, auth) => {
+    const res = await PUT(`submit-exist/accuracy/${accuracyId}`, {
+        'isAccuracy': isAccuracy
+    }, auth)
     return res;
 }

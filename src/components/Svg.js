@@ -86,7 +86,7 @@ export const SettingSvg = ({ color }) => (
 )
 
 export const PublicationSvg = () => (
-    <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 128 128" style={{ "enableBackground": "new 0 0 128 128;" }}>
+    <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 128 128" style={{ "enableBackground": "new 0 0 128 128" }}>
         <path d="M32.9,110c0,0,0-3.3,0-3.8h47.5c-0.7,1.4-1.2,3-1.5,4.5c-0.4,2.1-0.2,4.1,0.3,6l-39.7-0.1C35.8,116.6,32.9,113.6,32.9,110
 	 M85.4,24.4c0,6.8-0.1,67-0.1,73.8H39.9l28.4-23.8l-0.1-50.1C70.8,24.4,82.9,24.4,85.4,24.4 M89.8,116.7h-1.9
 	c-1.1-1.2-1.5-2.8-1.2-4.7c0.5-3.1,2.8-5.7,3.9-6.1l0,0c1.5-0.5,2.7-2,2.7-3.7l0.1-81.8c0-2.2-1.8-4-4-4c0,0-16.5,0-21.1,0
@@ -96,7 +96,7 @@ export const PublicationSvg = () => (
 )
 
 export const CoursesSvg = () => (
-    <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 60 60" style={{ "enableBackground": "new 0 0 60 60;" }}>
+    <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 60 60" style={{ "enableBackground": "new 0 0 60 60" }}>
         <g>
             <path d="M53,12c0-0.1,0-0.2-0.1-0.3v-0.1c-0.1-0.1-0.1-0.2-0.2-0.3l-11-11c-0.1-0.1-0.2-0.1-0.3-0.2h-0.1C41.2,0.1,41.1,0,41,0
 			l0,0H8C7.4,0,7,0.4,7,1v58c0,0.6,0.4,1,1,1h5h6h5h9h19c0.6,0,1-0.4,1-1V12L53,12z M49.6,11H42V3.4L49.6,11z M14,23h4v29h-4V23z
@@ -145,7 +145,7 @@ export const SummarySvg = () => (
 )
 
 export const ProjectSvg = () => (
-    <svg version="1.1" width="24" height="24" xmlns="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100.353 100.352" style={{ "enableBackground": "new 0 0 100.353 100.352;" }}>
+    <svg version="1.1" width="24" height="24" xmlns="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100.353 100.352" style={{ "enableBackground": "new 0 0 100.353 100.352" }}>
         <path d="M90.584,66.621H74.722V54.417h15.621c0.828,0,1.5-0.672,1.5-1.5V36.106c0-0.829-0.672-1.5-1.5-1.5H74.875V20.218
 	c0-0.829-0.672-1.5-1.5-1.5H33.958v-6.906c0-0.829-0.671-1.5-1.5-1.5H9.417c-0.829,0-1.5,0.671-1.5,1.5v16.812
 	c0,0.829,0.671,1.5,1.5,1.5h10.02l0,9.736l0.312,16.783v9.708H9.73c-0.829,0-1.5,0.672-1.5,1.5v16.812c0,0.828,0.671,1.5,1.5,1.5
@@ -158,7 +158,7 @@ export const ProjectSvg = () => (
 )
 
 export const ResearchSvg = () => (
-    <svg version="1.1" width="24" height="24" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 64 64" style={{ "enableBackground": "new 0 0 64 64;" }}>
+    <svg version="1.1" width="24" height="24" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 64 64" style={{ "enableBackground": "new 0 0 64 64" }}>
         <path fill="#3A4249" d="M15,3C7.82,3,2,8.82,2,16s5.82,13,13,13s13-5.82,13-13S22.18,3,15,3z M22.661,22.732l-1.732-1
 	l0.5-0.866l-1.805-1.042C18.725,20.909,17.45,21.666,16,21.91V24h1v2h-4v-2h1v-2.09c-1.449-0.244-2.724-1.001-3.623-2.086
 	l-1.805,1.042l0.5,0.866l-1.732,1l-2-3.465l1.732-1l0.5,0.866l1.81-1.045C9.139,17.437,9,16.736,9,16s0.139-1.437,0.381-2.089

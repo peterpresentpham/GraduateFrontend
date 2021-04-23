@@ -24,7 +24,7 @@ const Admin = () => {
     return (
         <>
             <Header />
-            <div class="font-sans bg-grey-lighter flex flex-col min-h-screen w-full">
+            <div className="font-sans bg-grey-lighter flex flex-col min-h-screen w-full">
                 <TopSidebar />
                 {handleDisplayPage()}
             </div>

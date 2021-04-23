@@ -27,9 +27,7 @@ const Input = ({ name, path, label, error, value, onBlur, touched, onChange, cla
     return (
         <div className={className}>
             <label htmlFor={uuid}>
-                <span>
-                    {label}
-                </span>
+                <span>{label}</span>
                 {
                     <div className="relative grid items-center">
                         <input
@@ -40,7 +38,7 @@ const Input = ({ name, path, label, error, value, onBlur, touched, onChange, cla
                             onBlur={onBlur}
                             onChange={onChange}
                             placeholder={placeholder}
-                            style={{ textAlign: "justify"}}
+                            style={{ textAlign: "justify" }}
                         />
                     </div>
                 }

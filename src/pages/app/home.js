@@ -7,7 +7,7 @@ import Landing from "../../components/landing/Landing"
 import Wrapper from "../../components/shared/Wrapper"
 import Student from "../../components/students/Student"
 import Teacher from "../../components/teacher/Teacher"
-import { ADMIN, HOME, JWT, PAGE, STUDENT, TEACHER } from "../../constants/Common"
+import { ADMIN, HOME, JWT, STUDENT, TEACHER } from "../../constants/Common"
 import { AccuracyEvent, SwitchEvent, UserEvent } from "../../constants/ContextEvent"
 import { useSwitchDispatch } from "../../contexts/SwitchContext"
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
@@ -38,11 +38,11 @@ const Home = () => {
                         'payload': { 'current': HOME }
                     })
                     if (result.data.role == ADMIN) {
-                        const accuracies_info = GetListAccuracies(jwt);
-                        if(accuracies_info.status){
+                        const accuracies = await GetListAccuracies(jwt);
+                        if (accuracies.status) {
                             accuracyDispatch({
                                 'type': AccuracyEvent.INIT_ACCURACY,
-                                'payload': accuracies_info.data
+                                'payload': accuracies.data
                             })
                         }
                         else ToastError('wrong');

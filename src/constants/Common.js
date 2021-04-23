@@ -20,6 +20,9 @@ export const COURSES = 'courses';
 export const SETTING = 'setting';
 export const LIST = 'list';
 
+export const ACCURACY = 'accuracy';
+export const INACCURACY = 'inaccuracy';
+
 export const NEW_PUBLICATION = 'new_publication';
 export const EXIST_PUBLICATION = 'exist_publication';
 export const EDIT_PUBLICATION = 'edit_publication';

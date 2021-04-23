@@ -15,5 +15,6 @@ export const SwitchEvent = {
 }
 
 export const AccuracyEvent = {
-    INIT_ACCURACY: 'init_accuracy'
+    INIT_ACCURACY: 'init_accuracy',
+    ON_EDIT_ACCURACY: 'on_edit_accuracy'
 }

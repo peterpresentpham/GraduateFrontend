@@ -85,9 +85,6 @@ const Publication = () => {
                                         <button className={cx(styles.button, styles.yellowButton, styles.toolButton)}
                                             onClick={() => handleDelete(element.id)}>
                                             <AiFillDelete />
-                                            {/* <span class={id == element.id ? cx(styles.tooltiptext, "visible opacity-100") : cx(styles.tooltiptext, "invisible opacity-0")}>
-                                                Tooltip text
-                                            </span> */}
                                         </button>
                                     </Tooltip> : null}
                                 <AccuracyPoint className={'text-right inline-block'} status={element.status} />

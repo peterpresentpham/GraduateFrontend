@@ -21,7 +21,7 @@ const Teacher = () => {
     return (
         <>
             <Header />
-            <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
+            <div className="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <Sidebar />
                 {handleDisplayPage()}
             </div>

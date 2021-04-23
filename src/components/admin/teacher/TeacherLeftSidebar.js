@@ -1,9 +1,9 @@
 import React, { memo, useState } from 'react'
 import cx from 'classnames'
 import { useTranslation } from 'react-i18next'
-import { HomeSvg, ListSvg, PublicationSvg } from '../../Svg';
+import { ListSvg, PublicationSvg } from '../../Svg';
 import * as styles from '../sidebar/TopSidebar.module.css';
-import { HOME, LIST, PUBLICATION } from '../../../constants/Common';
+import { LIST, PUBLICATION } from '../../../constants/Common';
 
 const StudentLeftSidebar = ({ state }) => {
     const { t } = useTranslation();
@@ -15,24 +15,18 @@ const StudentLeftSidebar = ({ state }) => {
     }
 
     return (
-        <nav class="h-screen flex flex-col col-span-1 bg-gray-50">
-            <ul class="p-2 space-y-2 flex-1 overflow-auto" style={{ "scrollbarWidth": "thin" }}>
-                <li>
-                    <button className={current == HOME ? style[0] : style[1]} onClick={() => handleSwitchSubpage(HOME)}>
-                        <HomeSvg />
-                        <span class={"text-black"}>{t('shared.home')}</span>
-                    </button>
-                </li>
+        <nav className="h-screen flex flex-col col-span-1 bg-gray-50">
+            <ul className="p-2 space-y-2 flex-1 overflow-auto" style={{ "scrollbarWidth": "thin" }}>
                 <li>
                     <button className={current == LIST ? style[0] : style[1]} onClick={() => handleSwitchSubpage(LIST)}>
                         <ListSvg />
-                        <span class={"text-black"}>{t('user.teacher.info')}</span>
+                        <span className={"text-black"}>{t('user.teacher.info')}</span>
                     </button>
                 </li>
                 <li>
                     <button className={current == PUBLICATION ? style[0] : style[1]} onClick={() => handleSwitchSubpage(PUBLICATION)}>
                         <PublicationSvg />
-                        <span class={"text-black"}>{t('user.teacher.publication.title')}</span>
+                        <span className={"text-black"}>{t('user.teacher.publication.title')}</span>
                     </button>
                 </li>
             </ul>

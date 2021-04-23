@@ -34,41 +34,41 @@ const TopSidebar = () => {
 
     return (
 
-        <div class="hidden bg-blue-100 md:block md:bg-gray-200 md:border-b">
-            <div class="container mx-auto px-4">
-                <div class="md:flex">
-                    <div class="flex -mb-px mr-8">
-                        <button onClick={() => handleSwitch(HOME)} class={page == HOME ? style[0] : style[1]}>
+        <div className="hidden bg-blue-100 md:block md:bg-gray-200 md:border-b">
+            <div className="container mx-auto px-4">
+                <div className="md:flex">
+                    <div className="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(HOME)} className={page == HOME ? style[0] : style[1]}>
                             <DashboardSvg color={page == HOME ? color[0] : color[1]} />
                             {t('shared.home')}
                         </button>
                     </div>
-                    <div class="flex -mb-px mr-8">
-                        <button onClick={() => handleSwitch(TEACHER)} class={page == TEACHER ? style[0] : style[1]}>
+                    <div className="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(TEACHER)} className={page == TEACHER ? style[0] : style[1]}>
                             <TeacherSvg color={page == TEACHER ? color[0] : color[1]} />
                             {t('shared.teacher')}
                         </button>
                     </div>
-                    <div class="flex -mb-px mr-8">
-                        <button onClick={() => handleSwitch(STUDENT)} class={page == STUDENT ? style[0] : style[1]}>
+                    <div className="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(STUDENT)} className={page == STUDENT ? style[0] : style[1]}>
                             <StudentSvg color={page == STUDENT ? color[0] : color[1]} />
                             {t('shared.student')}
                         </button>
                     </div>
-                    <div class="flex -mb-px mr-8">
-                        <button onClick={() => handleSwitch(ACCOUNT)} class={page == ACCOUNT ? style[0] : style[1]}>
+                    <div className="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(ACCOUNT)} className={page == ACCOUNT ? style[0] : style[1]}>
                             <AccountSvg color={page == ACCOUNT ? color[0] : color[1]} />
                             {t('shared.account')}
                         </button>
                     </div>
-                    <div class="flex -mb-px mr-8">
-                        <button onClick={() => handleSwitch(SETTING)} class={page == SETTING ? style[0] : style[1]}>
+                    <div className="flex -mb-px mr-8">
+                        <button onClick={() => handleSwitch(SETTING)} className={page == SETTING ? style[0] : style[1]}>
                             <SettingSvg color={page == SETTING ? color[0] : color[1]} />
                             {t('shared.setting')}
                         </button>
                     </div>
-                    <div class="flex -mb-px">
-                        <button onClick={() => handleLogout()} class={style[1]}>
+                    <div className="flex -mb-px">
+                        <button onClick={() => handleLogout()} className={style[1]}>
                             <LogoutSvg
                                 color={'rgba(17, 24, 39, var(--tw-text-opacity))'}
                                 className="h-6 w-6 mr-2" />

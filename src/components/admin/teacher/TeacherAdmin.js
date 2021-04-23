@@ -1,10 +1,10 @@
 import React, { memo, useState } from "react"
-import { HOME, PUBLICATION } from "../../../constants/Common"
+import { LIST, PUBLICATION } from "../../../constants/Common"
 import AccuracyPublication from "./AccuracyPublication";
 import TeacherLeftSidebar from "./TeacherLeftSidebar"
 
 const TeacherAdmin = () => {
-    const [current, setCurrent] = useState(HOME);
+    const [current, setCurrent] = useState(LIST);
 
     const handleDisplay = () => {
         if (current == PUBLICATION) return <AccuracyPublication />

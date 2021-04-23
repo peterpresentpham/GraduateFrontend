@@ -32,7 +32,6 @@ const UserProvider = ({ children }) => {
                     newState = setWith(clone(state), 'publication', [...state.publication, payload], clone);
                     return newState;
                 case UserEvent.ON_EDIT_PUBLICATION:
-                    payload.accuracy = false;
                     index = findIndex(state.publication, ['id', payload.id]);
                     newState = setWith(clone(state), `publication[${index}]`, payload, clone);
                     return newState;

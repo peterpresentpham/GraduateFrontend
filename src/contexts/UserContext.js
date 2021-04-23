@@ -30,7 +30,6 @@ const UserProvider = ({ children }) => {
 					return newState
                 case UserEvent.ON_CREATE_PUBLICATION:
                     newState = setWith(clone(state), 'publication', [...state.publication, payload], clone);
-                    console.log(newState);
                     return newState;
                 case UserEvent.ON_EDIT_PUBLICATION:
                     payload.accuracy = false;

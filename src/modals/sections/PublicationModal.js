@@ -11,8 +11,8 @@ import { useUserDispatch } from "../../contexts/UserContext"
 import { UserEvent } from "../../constants/ContextEvent"
 import { AddNewPublication, EditPublication } from "../../api/publication"
 import { GetItem } from "../../Storages/ClientStorage"
-import { JWT } from "../../constants/Common"
-import { ToastError } from "../../components/shared/CustomToast"
+import { JWT, LOADING_PUBLICATION } from "../../constants/Common"
+import { ToastError, ToastInfo } from "../../components/shared/CustomToast"
 import DateInput from "../../components/shared/input/DateInput"
 
 const initialValues = {
@@ -67,14 +67,17 @@ const PublicationModal = () => {
     }
 
     const onEdit = async (newData) => {
-        const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
-        if (res.status) {
-            userDispatch({
-                'type': UserEvent.ON_EDIT_PUBLICATION,
-                'payload': res.data
-            })
+        if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        else {
+            const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
+            if (res.status) {
+                userDispatch({
+                    'type': UserEvent.ON_EDIT_PUBLICATION,
+                    'payload': res.data
+                })
+            }
+            else ToastError(res.data)
         }
-        else ToastError(res.data)
     }
 
     const onCreate = async (newData) => {

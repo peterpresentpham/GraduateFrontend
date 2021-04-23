@@ -15,7 +15,6 @@ const MainFormLogin = () => {
 
     const handleLogin = (event) => {
         Login(username, password).then(res => {
-            console.log(res);
             if (res.status) {
                 SetItem(JWT, res.data.token, 'local')
                 navigate('/app/home')

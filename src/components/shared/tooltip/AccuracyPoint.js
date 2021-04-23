@@ -17,7 +17,7 @@ const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
         else if (status == EXIST_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.exist'), 'status': 'exist' })
         else if (status == LOADING_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.loading'), 'status': 'loading' })
         else if (status == INACCURACY_PUBLICATION) setDisplay({ 'color': 'red', 'title': t('user.teacher.publication.status.inaccuracy'), 'status': 'inaccuracy' })
-    }, [])
+    }, [status])
     return (
         <Tooltip
             className={className}

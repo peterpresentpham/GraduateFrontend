@@ -86,7 +86,7 @@
             "summary": "Giới thiệu",
             "info": "Thông tin giảng viên",
             "publication": {
-                "title": "Công bố",
+                "title": "Xác thực công bố",
                 "text": "Các công trình khoa học tiêu biểu",
                 "mainAuthor": "Tác giả chính",
                 "authors": "Tác giả",
@@ -99,6 +99,9 @@
                     "ok": "Công bố khoa học được xac thực",
                     "loading": "Đang trong quá trình chờ xác thực",
                     "inaccuracy": "công bố khoa học không xác thực"
+                },
+                "message": {
+                    "loading": "Không thể chỉnh sửa công bố khoa học đang trong quá trình xác thực"
                 }
             },
             "research": "Nghiên cứu",

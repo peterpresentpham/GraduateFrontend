@@ -53,12 +53,6 @@ const Sidebar = () => {
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleSwitchPage(EVALUATE)} className={page == EVALUATE ? style[0] : style[1]}>
-                        <ChartSvg />
-                        <span class={page == EVALUATE ? "text-black" : ""}>{t('shared.evaluate')}</span>
-                    </button>
-                </li>
-                <li>
                     <button onClick={() => handleSwitchPage(PUBLICATION)} className={page == PUBLICATION ? style[0] : style[1]}>
                         <PublicationSvg />
                         <span class={page == PUBLICATION ? "text-black" : ""}>{t('shared.publication')}</span>
@@ -68,6 +62,12 @@ const Sidebar = () => {
                     <button onClick={() => handleSwitchPage(COURSES)} className={page == COURSES ? style[0] : style[1]}>
                         <CoursesSvg />
                         <span class={page == COURSES ? "text-black" : ""}>{t('shared.courses')}</span>
+                    </button>
+                </li>
+                <li>
+                    <button onClick={() => handleSwitchPage(EVALUATE)} className={page == EVALUATE ? style[0] : style[1]}>
+                        <ChartSvg />
+                        <span class={page == EVALUATE ? "text-black" : ""}>{t('shared.evaluate')}</span>
                     </button>
                 </li>
                 <li>

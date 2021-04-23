@@ -18,6 +18,7 @@ export const EVALUATE = 'evaluate';
 export const PUBLICATION = 'publication';
 export const COURSES = 'courses';
 export const SETTING = 'setting';
+export const LIST = 'list';
 
 export const NEW_PUBLICATION = 'new_publication';
 export const EXIST_PUBLICATION = 'exist_publication';

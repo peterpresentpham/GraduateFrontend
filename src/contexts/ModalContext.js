@@ -9,7 +9,7 @@ const defaultState = { events: ModalEvents, emitter };
 const ModalContext = createContext(defaultState);
 
 const ModalProvider = ({ children }) => (
-  <ModalContext.Provider value={defaultState}>{children}</ModalContext.Provider>
+	<ModalContext.Provider value={defaultState}>{children}</ModalContext.Provider>
 );
 
 export default ModalContext;

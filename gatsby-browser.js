@@ -11,6 +11,7 @@ import { SettingsProvider } from './src/contexts/SettingContext';
 import { UserProvider } from './src/contexts/UserContext';
 import { SwitchProvider } from './src/contexts/SwitchContext';
 import { ModalProvider } from './src/contexts/ModalContext';
+import { AccuracyProvider } from './src/contexts/AccuracyContext';
 import './src/i18n';
 import './src/utils/dayjs';
 import './src/styles/forms.css';
@@ -29,13 +30,15 @@ const theme = createMuiTheme({
 export const wrapRootElement = ({ element }) => (
 	<SettingsProvider>
 		<MuiThemeProvider theme={theme}>
-			<ModalProvider>
-				<SwitchProvider>
-					<UserProvider>
-						{element}
-					</UserProvider>
-				</SwitchProvider>
-			</ModalProvider>
+			<AccuracyProvider>
+				<ModalProvider>
+					<SwitchProvider>
+						<UserProvider>
+							{element}
+						</UserProvider>
+					</SwitchProvider>
+				</ModalProvider>
+			</AccuracyProvider>
 		</MuiThemeProvider>
 	</SettingsProvider>
 );

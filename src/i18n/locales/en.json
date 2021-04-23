@@ -86,7 +86,7 @@
             "summary": "Introduction",
             "info": "Teacher information",
             "publication": {
-                "title": "Publication",
+                "title": "Accuracy publication",
                 "text": "Representative publications",
                 "mainAuthor": "Main author",
                 "authors": "Author",
@@ -99,6 +99,9 @@
                     "ok": "Ok publication",
                     "loading": "Loading publication",
                     "inaccuracy": "Inaccuracy publication"
+                },
+                "message": {
+                    "loading": "You can't edit loading publication"
                 }
             },
             "research": "Research",

@@ -22,6 +22,7 @@ const Publication = () => {
     const publications = useUserSelector('publication');
     const userDispatch = useUserDispatch();
     const { emitter } = useContext(ModalContext);
+
     const searchOptions = [
         t('shared.all'), t('user.teacher.publication.mainAuthor'), t('user.teacher.publication.authors')
     ]
@@ -45,9 +46,10 @@ const Publication = () => {
 
     }
 
-    const handleDelete = () => {
+    const handleDelete = (publicationId) => {
 
     }
+
 
     return (
         <div className="box col-span-5 grid grid-rows-6 gap-4">
@@ -80,8 +82,13 @@ const Publication = () => {
                                 </>}
                                 {element.status != LOADING_PUBLICATION ?
                                     <Tooltip title={t('shared.delete')} placement='top' arrow>
-                                        <button className={cx(styles.button, styles.yellowButton)}
-                                            onClick={() => handleDelete()}><AiFillDelete /></button>
+                                        <button className={cx(styles.button, styles.yellowButton, styles.toolButton)}
+                                            onClick={() => handleDelete(element.id)}>
+                                            <AiFillDelete />
+                                            {/* <span class={id == element.id ? cx(styles.tooltiptext, "visible opacity-100") : cx(styles.tooltiptext, "invisible opacity-0")}>
+                                                Tooltip text
+                                            </span> */}
+                                        </button>
                                     </Tooltip> : null}
                                 <AccuracyPoint className={'text-right inline-block'} status={element.status} />
                             </li>

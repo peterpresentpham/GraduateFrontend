@@ -13,3 +13,7 @@ export const SwitchEvent = {
     INIT_PAGE: 'init_page',
     CHANGE_PAGE: 'change_page'
 }
+
+export const AccuracyEvent = {
+    INIT_ACCURACY: 'init_accuracy'
+}

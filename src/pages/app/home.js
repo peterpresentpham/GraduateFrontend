@@ -8,16 +8,20 @@ import Wrapper from "../../components/shared/Wrapper"
 import Student from "../../components/students/Student"
 import Teacher from "../../components/teacher/Teacher"
 import { ADMIN, HOME, JWT, PAGE, STUDENT, TEACHER } from "../../constants/Common"
-import { SwitchEvent, UserEvent } from "../../constants/ContextEvent"
+import { AccuracyEvent, SwitchEvent, UserEvent } from "../../constants/ContextEvent"
 import { useSwitchDispatch } from "../../contexts/SwitchContext"
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
+import { useAccuracyDispatch } from '../../contexts/AccuracyContext'
 import { GetItem } from "../../Storages/ClientStorage"
+import { GetListAccuracies } from "../../api/accuracies"
+import { ToastError } from "../../components/shared/CustomToast"
 
 const Home = () => {
     const { t } = useTranslation();
     const user = useUserSelector();
     const userDispatch = useUserDispatch();
     const switchDispatch = useSwitchDispatch();
+    const accuracyDispatch = useAccuracyDispatch();
 
     useEffect(() => {
         (async () => {
@@ -29,15 +33,20 @@ const Home = () => {
                         'type': UserEvent.INIT_USER,
                         'payload': result.data
                     })
-                    // let page = GetItem(PAGE, 'local');
-                    // let payload = {};
-                    // if(page != undefined){
-                    //     page = page.split(' ');
-                    // }
                     switchDispatch({
                         'type': SwitchEvent.INIT_PAGE,
                         'payload': { 'current': HOME }
                     })
+                    if (result.data.role == ADMIN) {
+                        const accuracies_info = GetListAccuracies(jwt);
+                        if(accuracies_info.status){
+                            accuracyDispatch({
+                                'type': AccuracyEvent.INIT_ACCURACY,
+                                'payload': accuracies_info.data
+                            })
+                        }
+                        else ToastError('wrong');
+                    }
                 }
                 else navigate('/app/login');
             }

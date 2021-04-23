@@ -40,18 +40,18 @@ const Sidebar = () => {
                         <span className={page == HOME ? "text-black" : ""}>{t('shared.home')}</span>
                     </button>
                 </li>
-                <li>
+                {/* <li>
                     <button onClick={() => handleSwitchPage(ANNOUNCEMENT)} className={page == ANNOUNCEMENT ? style[0] : style[1]}>
                         <AnnouncementSvg />
                         <span className={page == ANNOUNCEMENT ? "text-black" : ""}>{t('shared.announcements')}</span>
                     </button>
-                </li>
-                <li>
+                </li> */}
+                {/* <li>
                     <button onClick={() => handleSwitchPage(ACCOUNT)} className={page == ACCOUNT ? style[0] : style[1]}>
                         <UserSvg />
                         <span className={page == ACCOUNT ? "text-black" : ""}>{t('shared.account')}</span>
                     </button>
-                </li>
+                </li> */}
                 <li>
                     <button onClick={() => handleSwitchPage(PUBLICATION)} className={page == PUBLICATION ? style[0] : style[1]}>
                         <PublicationSvg />

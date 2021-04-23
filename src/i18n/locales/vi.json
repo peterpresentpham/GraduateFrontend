@@ -25,7 +25,8 @@
         "accuracy": "Xác thực",
         "returnAccuracy": "Quay lại xác thực",
         "inaccuracy": "Không xác thực",
-        "delete": "Xóa"
+        "delete": "Xóa",
+        "send": "Gửi"
     },
     "button": {
         "cancel": "Hủy",

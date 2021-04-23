@@ -25,7 +25,8 @@
         "accuracy": "Accuracy",
         "returnAccuracy": "Return accyracy",
         "inaccuracy": "Inaccuracy",
-        "delete": "Delete"
+        "delete": "Delete",
+        "send": "Send"
     },
     "button": {
         "cancel": "Cancel",

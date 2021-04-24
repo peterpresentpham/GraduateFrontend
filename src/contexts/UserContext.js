@@ -35,6 +35,12 @@ const UserProvider = ({ children }) => {
                     index = findIndex(state.publication, ['id', payload.id]);
                     newState = setWith(clone(state), `publication[${index}]`, payload, clone);
                     return newState;
+                case UserEvent.ON_DELETE_PUBLICATION:
+                    items = clone(get(state, 'publication'));
+                    index = findIndex(state.publication, ['id', payload.id]);
+                    items.splice(index, 1);
+                    newState = setWith(clone(state), 'publication', items, clone);
+                    return newState
                 case UserEvent.SET_DETAIL:
                     items = clone(get(state, payload.path));
                     items[payload.index].detail = payload.detail;

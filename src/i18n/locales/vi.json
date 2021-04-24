@@ -26,13 +26,17 @@
         "returnAccuracy": "Quay lại xác thực",
         "inaccuracy": "Không xác thực",
         "delete": "Xóa",
-        "send": "Gửi"
+        "send": "Gửi",
+        "question": "Câu",
+        "message": "Thông báo"
     },
     "button": {
         "cancel": "Hủy",
         "edit": "Chỉnh sửa",
         "add": "Thêm",
-        "loading": "Đang tải"
+        "loading": "Đang tải",
+        "yes": "Có",
+        "continue": "Tiếp tục"
     },
     "form": {
         "validation": {
@@ -167,6 +171,7 @@
         }
     },
     "toasts": {
-        "formErrors": "Bạn có thể cần điền vào tất cả các phần bắt buộc trước khi gửi biểu mẫu này."
+        "formErrors": "Bạn có thể cần điền vào tất cả các phần bắt buộc trước khi gửi biểu mẫu này.",
+        "deletePublication": "Bạn có chắc muốn xóa công bố không học này không, bấm {0} để tiếp tục hoặc {1} để hủy"
     }
 }

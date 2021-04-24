@@ -1,4 +1,4 @@
-import { POST, PUT } from "../utils/agent"
+import { POST, PUT, DELETE } from "../utils/agent"
 
 export const AddNewPublication = async (data, auth) => {
     const res = await POST(`publication`, data, auth);
@@ -12,5 +12,10 @@ export const EditPublication = async (publicationId, data, auth) => {
 
 export const ProcessAccuracyPublication = async (publicationId, auth) =>{
     const res = await PUT(`process/publication/${publicationId}`, {'process': 'process'}, auth);
+    return res;
+}
+
+export const DeletePublication = async (publicationId, auth) =>{
+    const res = await DELETE(`publication/${publicationId}`, auth);
     return res;
 }

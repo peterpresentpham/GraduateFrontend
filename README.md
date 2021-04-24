@@ -23,4 +23,7 @@ Tìm hiểu nhiều hơn về gatsby?Tài liệu chi tiết của gatsby [ở we
 
 Gatsby Cloud is an end-to-end cloud platform specifically built for the Gatsby framework that combines a modern developer experience with an optimized, global edge network.
 
+## Note
+- backend của chương trình có thể tìm ở [đây](https://github.com/phamhongphuc1999/GraduateBackend)
+
 <!-- AUTO-GENERATED-CONTENT:END -->

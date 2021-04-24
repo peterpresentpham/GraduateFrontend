@@ -7,10 +7,10 @@ import ModalEvents from "../../../constants/ModalEvents"
 import ModalContext from "../../../contexts/ModalContext"
 import SearchInput from "../../shared/input/SearchInput"
 import { JWT, LOADING_PUBLICATION, OK_PUBLICATION } from "../../../constants/Common"
-import { ProcessAccuracyPublication } from "../../../api/publication"
+import { DeletePublication, ProcessAccuracyPublication } from "../../../api/publication"
 import { GetItem } from "../../../Storages/ClientStorage"
 import { UserEvent } from "../../../constants/ContextEvent"
-import { ToastError } from "../../shared/CustomToast"
+import { ToastError, ToastInfo } from "../../shared/CustomToast"
 import { BiDetail } from 'react-icons/bi'
 import { AiOutlineCheckCircle, AiFillDelete } from 'react-icons/ai'
 import { BsArrowReturnLeft } from 'react-icons/bs'
@@ -42,12 +42,44 @@ const Publication = () => {
         else ToastError(res.data);
     }
 
-    const handleReturnAccuracy = () => {
+    const onDeleteSubmit = (publicationId) => {
+        DeletePublication(publicationId, GetItem(JWT, 'local')).then(res => {
+            if (res.status) {
+                userDispatch({
+                    'type': UserEvent.ON_DELETE_PUBLICATION,
+                    'payload': {
+                        'id': publicationId
+                    }
+                })
+            }
+        }).catch(error => ToastError(error));
+    }
+
+    const onReturnSubmit = () => {
 
     }
 
-    const handleDelete = (publicationId) => {
+    const handleReturnAccuracy = (publication) => {
+        if (publication.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        else {
+            emitter.emit(ModalEvents.MESSAGE_MODAL, {
+                'submit': onReturnSubmit,
+                'title': t('shared.message'),
+                'subtitle': t('toasts.deletePublication')
+            });
+        }
+    }
 
+    const handleDelete = (publication) => {
+        if (publication.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        else {
+            emitter.emit(ModalEvents.MESSAGE_MODAL, {
+                'submit': onDeleteSubmit,
+                'param': publication.id,
+                'title': t('shared.message'),
+                'subtitle': t('toasts.deletePublication')
+            });
+        }
     }
 
 
@@ -77,13 +109,13 @@ const Publication = () => {
                                     </Tooltip>
                                     <Tooltip title={t('shared.returnAccuracy')} placement='top' arrow>
                                         <button className={cx(styles.button, styles.yellowButton)}
-                                            onClick={() => handleReturnAccuracy()}><BsArrowReturnLeft /></button>
+                                            onClick={() => handleReturnAccuracy(element)}><BsArrowReturnLeft /></button>
                                     </Tooltip>
                                 </>}
                                 {element.status != LOADING_PUBLICATION ?
                                     <Tooltip title={t('shared.delete')} placement='top' arrow>
                                         <button className={cx(styles.button, styles.yellowButton, styles.toolButton)}
-                                            onClick={() => handleDelete(element.id)}>
+                                            onClick={() => handleDelete(element)}>
                                             <AiFillDelete />
                                         </button>
                                     </Tooltip> : null}

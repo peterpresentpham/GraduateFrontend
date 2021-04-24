@@ -101,3 +101,36 @@ export const PUT = async (url, data, auth) => {
         }
     }
 }
+
+export const DELETE = async (url, auth) => {
+    try {
+        let config = {}
+        if (auth !== undefined) config.headers = {
+            'Authorization': `Bearer ${auth}`,
+            'Language': GetItem(LANGUAGE, 'local')
+        }
+        config.transformResponse = (data) => {
+            return data;
+        }
+        const res = await axios.delete(`${BACKEND_ROOT_URL}/${url}`, config)
+        const realData = JSON.parse(res.data);
+        return {
+            'data': realData.data,
+            'status': ConvertStatus(realData.status)
+        }
+    }
+    catch (error) {
+        const response = error.response;
+        if (response) {
+            const result = JSON.parse(response);
+            return {
+                'data': result.data,
+                'status': ConvertStatus(result.status)
+            }
+        }
+        return {
+            'data': 'network failed',
+            'status': false
+        }
+    }
+}

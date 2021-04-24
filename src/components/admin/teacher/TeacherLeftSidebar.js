@@ -3,7 +3,8 @@ import cx from 'classnames'
 import { useTranslation } from 'react-i18next'
 import { ListSvg, PublicationSvg } from '../../Svg';
 import * as styles from '../sidebar/TopSidebar.module.css';
-import { LIST, PUBLICATION } from '../../../constants/Common';
+import { LIST, PUBLICATION, SUB_PAGE } from '../../../constants/Common';
+import { SetItem } from '../../../Storages/ClientStorage';
 
 const StudentLeftSidebar = ({ state }) => {
     const { t } = useTranslation();
@@ -11,6 +12,7 @@ const StudentLeftSidebar = ({ state }) => {
     const [style, setStyle] = useState([cx("bg-gray-200", styles.itemList), cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)]);
 
     const handleSwitchSubpage = (page) => {
+        SetItem(SUB_PAGE, page, 'local');
         setCurrent(page);
     }
 

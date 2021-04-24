@@ -1,13 +1,14 @@
-import React, { memo, useState } from "react"
+import React, { memo, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next";
-import { AnnouncementSvg, ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, PublicationSvg, SettingSvg, UserSvg } from "../Svg";
+import { ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, PublicationSvg, SettingSvg } from "../Svg";
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
 import { useUserDispatch } from "../../contexts/UserContext";
 import { SwitchEvent, UserEvent } from "../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
 import { useSwitchDispatch } from "../../contexts/SwitchContext";
-import { ACCOUNT, ANNOUNCEMENT, COURSES, EVALUATE, HOME, PUBLICATION, SETTING } from "../../constants/Common";
+import { COURSES, EVALUATE, HOME, PAGE, PUBLICATION, SETTING } from "../../constants/Common";
+import { GetItem, SetItem } from "../../Storages/ClientStorage";
 
 const Sidebar = () => {
     const { t } = useTranslation();
@@ -16,7 +17,13 @@ const Sidebar = () => {
     const [style, setStyle] = useState([cx("bg-gray-200", styles.itemList), cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)]);
     const [page, setPage] = useState(HOME);
 
+    useEffect(() =>{
+        const page = GetItem(PAGE, 'local');
+        setPage(page);
+    }, [])
+
     const handleSwitchPage = (page) => {
+        SetItem(PAGE, page, 'local');
         switchDispatch({
             'type': SwitchEvent.CHANGE_PAGE,
             'payload': { 'current': page }

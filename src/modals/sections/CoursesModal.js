@@ -1,111 +1,74 @@
-import React, { memo } from "react"
-import { Formik } from "formik"
+import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import * as Yup from "yup"
-import { getFieldProps } from "../../utils"
 import ModalEvents from "../../constants/ModalEvents"
-import DataModal from '../DataModal';
-import Input from "../../components/shared/input/Input"
-
-const initialValues = {
-    title: "",
-    mainAuthor: "",
-    authors: "",
-    conference: "",
-    issuedDate: "",
-    url: "",
-    numberOfPage: "",
-    typePublish: "",
-    benefit: ""
-}
+import ModalContext from "../../contexts/ModalContext"
+import BaseModal from "../BaseModal"
+import ReadonlyInput from '../../components/shared/input/ReadonlyInput'
 
 const CoursesModal = () => {
+    const modalRef = useRef(null)
     const { t } = useTranslation()
+    const [open, setOpen] = useState(false)
+    const [data, setData] = useState(null)
+    const [loading, setLoading] = useState(false)
 
-    const schema = Yup.object().shape({
-        title: Yup.string().required(t("form.validation.required")),
-        mainAuthor: Yup.string().required(t("form.validation.required")),
-        authors: Yup.string().required(t("form.validation.required")),
-        conference: Yup.string().required(t("form.validation.required")),
-        issuedDate: Yup.date().max(new Date()),
-        url: Yup.string().url(t('form.validation.url')),
-        numberOfPage: Yup.string(),
-        typePublish: Yup.string(),
-        benefit: Yup.string()
-    })
+    const { emitter } = useContext(ModalContext)
+
+    useEffect(() => {
+        const unbind = emitter.on(ModalEvents.COURSES_MODAL, (payload) => {
+            setOpen(true)
+            setData(payload)
+        })
+        return () => unbind()
+    }, [emitter])
+
+    const onDestroy = () => {
+        setData(null)
+    }
 
     return (
-        <Formik
-            validateOnBlur
-            initialValues={initialValues}
-            validationSchema={schema}
+        <BaseModal
+            ref={modalRef}
+            onDestroy={onDestroy}
+            state={[open, setOpen]}
+            title={'title'}
+            style={{ width: '90%' }}
         >
-            {(formik) => (
-                <DataModal
-                    name={t("modal.publication.title")}
-                    path="publication"
-                    event={ModalEvents.COURSES_MODAL}
-                    style={{ width: '900px' }}
-                >
-                    <div className="grid grid-cols-4 gap-8">
-                        <Input
-                            label={t("form.title")}
-                            className="col-span-4"
-                            placeholder={t('form.enterTitle')}
-                            {...getFieldProps(formik, schema, "title")}
-                        />
-                        <Input
-                            label={t("form.mainAuthor")}
-                            className="col-span-1"
-                            placeholder={t('form.enterMainAuthor')}
-                            {...getFieldProps(formik, schema, "mainAuthor")}
-                        />
-                        <Input
-                            label={t("form.authors")}
-                            className="col-span-3"
-                            placeholder={t('form.enterAuthors')}
-                            {...getFieldProps(formik, schema, "authors")}
-                        />
-                        <Input
-                            label={t("form.conference")}
-                            className="col-span-4"
-                            placeholder={t('form.enterConference')}
-                            {...getFieldProps(formik, schema, "conference")}
-                        />
-                        <Input
-                            label={t("form.issuedDate")}
-                            className="col-span-1"
-                            placeholder={t('form.enterIssuedDate')}
-                            {...getFieldProps(formik, schema, "issuedDate")}
-                        />
-                        <Input
-                            label={t("form.benefit")}
-                            className="col-span-1"
-                            placeholder={t('form.enterBenefit')}
-                            {...getFieldProps(formik, schema, "benefit")}
-                        />
-                        <Input
-                            label={t("form.numberOfPage")}
-                            className="col-span-1"
-                            placeholder={t('form.enterNumberOfPage')}
-                            {...getFieldProps(formik, schema, "numberOfPage")}
-                        />
-                        <Input
-                            label={t("form.typePublish")}
-                            className="col-span-1"
-                            placeholder={t('form.enterTypePublish')}
-                            {...getFieldProps(formik, schema, "typePublish")}
-                        />
-                        <Input
-                            label={t("form.url")}
-                            className="col-span-2"
-                            placeholder={t('form.enterUrl')}
-                            {...getFieldProps(formik, schema, "url")}
-                        />
-                    </div>
-                </DataModal>
-            )}
-        </Formik>
+            {data ?
+                <div className="grid grid-cols-4 gap-8">
+                    <ReadonlyInput
+                        label={t("form.mainAuthor")}
+                        className="col-span-4"
+                        placeholder={t('form.enterMainAuthor')}
+                        value={data.name}
+                    />
+                    <ReadonlyInput
+                        label={t("form.mainAuthor")}
+                        className="col-span-2"
+                        placeholder={t('form.enterMainAuthor')}
+                        value={data.courseId}
+                    />
+                    <ReadonlyInput
+                        label={t("form.mainAuthor")}
+                        className="col-span-2"
+                        placeholder={t('form.enterMainAuthor')}
+                        value={data.classId}
+                    />
+                    <ReadonlyInput
+                        label={t("form.mainAuthor")}
+                        className="col-span-2"
+                        placeholder={t('form.enterMainAuthor')}
+                        value={data.semester}
+                    />
+                    <ReadonlyInput
+                        label={t("form.mainAuthor")}
+                        className="col-span-2"
+                        placeholder={t('form.enterMainAuthor')}
+                        value={data.program}
+                    />
+                </div> : null}
+
+        </BaseModal>
     )
 }
 

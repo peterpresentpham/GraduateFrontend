@@ -5,18 +5,32 @@ import DetailElement from "../../shared/DetailElement";
 import cx from 'classnames';
 import { CoursesSvg, ProjectSvg, PublicationSvg, ResearchSvg, SummarySvg } from "../../Svg";
 import * as styles from './Detail.module.css';
-import { UserEvent } from "../../../constants/ContextEvent";
+import { ClassEvent, UserEvent } from "../../../constants/ContextEvent";
+import { useClassDispatch, useClassSelector } from "../../../contexts/ClassContext";
+import { isArray } from 'lodash';
 
 const Detail = () => {
     const { t } = useTranslation();
     const user = useUserSelector();
+    const classList = useClassSelector();
     const userDispatch = useUserDispatch();
+    const classDispatch = useClassDispatch();
 
     const handleDisplayDetail = (path, index, detail) => {
         userDispatch({
             'type': UserEvent.SET_DETAIL,
             'payload': {
                 'path': path,
+                'index': index,
+                'detail': !detail
+            }
+        })
+    }
+
+    const handleDisplayCourseDetail = (index, detail) => {
+        classDispatch({
+            'type': ClassEvent.SET_DETAIL,
+            'payload': {
                 'index': index,
                 'detail': !detail
             }
@@ -149,9 +163,9 @@ const Detail = () => {
                     </div>
                     <div class={styles.mainSection}>
                         <ul class={styles.uList}>
-                            {user.courses.map((element, index) => (
-                                <li class={styles.elementList} onClick={() => handleDisplayDetail('course', index, element.detail)}>
-                                    {element.title}
+                            {isArray(classList) && classList.map((element, index) => (
+                                <li class={styles.elementList} onClick={() => handleDisplayCourseDetail(index, element.detail)}>
+                                    {element.name}
                                     <div class={cx('h-0 invisible', styles.element)}>
                                         <div class={styles.elementContainer}>
                                             <DetailElement title={t('shared.name')} text={element.name} />

@@ -28,7 +28,8 @@
         "delete": "Delete",
         "send": "Send",
         "question": "Question",
-        "message": "Message"
+        "message": "Message",
+        "rate": "Rate"
     },
     "button": {
         "cancel": "Cancel",

@@ -28,7 +28,8 @@
         "delete": "Xóa",
         "send": "Gửi",
         "question": "Câu",
-        "message": "Thông báo"
+        "message": "Thông báo",
+        "rate": "Đánh giá"
     },
     "button": {
         "cancel": "Hủy",

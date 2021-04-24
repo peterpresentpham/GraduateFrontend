@@ -19,3 +19,8 @@ export const AccuracyEvent = {
     INIT_ACCURACY: 'init_accuracy',
     ON_EDIT_ACCURACY: 'on_edit_accuracy'
 }
+
+export const ClassEvent = {
+    INIT_CLASS: 'init_class',
+    SET_DETAIL: 'set_detail'
+}

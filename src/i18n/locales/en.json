@@ -178,7 +178,14 @@
             "classId": "Class id",
             "semester": "Semester",
             "program": "Program",
-            "teacherName": "Teacher name"
+            "teacherName": "Teacher name",
+            "chart": {
+                "error": "No data to display chart",
+                "oneTwo": "From one to two",
+                "twoThree": "From two to three",
+                "threeFour": "From three to four",
+                "fourFive": "From four to five"
+            }
         }
     },
     "toasts": {

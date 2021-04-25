@@ -75,7 +75,6 @@ const RateModal = () => {
     }, [question, edit])
 
     const handleClick = (questionTitle, answerTitle, index) => {
-        console.log(check);
         let _check = check;
         _check[index] = {
             'questionTitle': questionTitle,

@@ -26,7 +26,6 @@ const MessageModal = () => {
         setLoading(true)
         const onSubmit = data['submit'];
         if (isFunction(onSubmit)) onSubmit(data['param']);
-        else console.log('data');
         setLoading(false)
         modalRef.current.handleClose()
     }

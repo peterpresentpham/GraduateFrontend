@@ -178,7 +178,14 @@
             "classId": "Mã lớp",
             "semester": "Kỳ học",
             "program": "Chương trình",
-            "teacherName": "Tên giảng viên"
+            "teacherName": "Tên giảng viên",
+            "chart": {
+                "error": "Không có dữ liệu để hiển thị",
+                "oneTwo": "Từ một đến hai điểm",
+                "twoThree": "Từ hai đến ba điểm",
+                "threeFour": "Từ ba đến bốn điểm",
+                "fourFive": "Từ bốn đến năm điểm"
+            }
         }
     },
     "toasts": {

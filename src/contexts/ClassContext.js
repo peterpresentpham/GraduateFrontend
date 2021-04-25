@@ -17,8 +17,6 @@ const ClassProvider = ({ children }) => {
                     })
                     return newState;
                 case ClassEvent.SET_DETAIL:
-                    console.log(payload);
-                    console.log('1111111');
                     newState = state;
                     newState[payload.index]['detail'] = payload.detail;
                     return newState;

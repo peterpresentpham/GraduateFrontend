@@ -2,7 +2,7 @@ import React, { memo, useEffect, useState } from 'react';
 import { useUserSelector } from '../../../contexts/UserContext';
 import { v4 as uuidv4 } from 'uuid';
 
-const Input = ({ name, path, label, value, className, placeholder }) => {
+const Input = ({ name, path, label, value, className }) => {
     const [uuid, setUuid] = useState(null);
     const stateValue = useUserSelector(path, '');
 
@@ -24,7 +24,6 @@ const Input = ({ name, path, label, value, className, placeholder }) => {
                             type={'text'}
                             value={value}
                             readonly
-                            placeholder={placeholder}
                             style={{ textAlign: "justify"}}
                         />
                     </div>

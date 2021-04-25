@@ -31,39 +31,40 @@ const CoursesModal = () => {
             ref={modalRef}
             onDestroy={onDestroy}
             state={[open, setOpen]}
-            title={'title'}
+            title={`${t('modal.course.title')}: ${data ? data.name : null}`}
             style={{ width: '90%' }}
+            cancelTitle={t('button.close')}
         >
             {data ?
                 <div className="grid grid-cols-4 gap-8">
                     <ReadonlyInput
-                        label={t("form.mainAuthor")}
-                        className="col-span-4"
-                        placeholder={t('form.enterMainAuthor')}
+                        label={t("modal.course.name")}
+                        className="col-span-2"
                         value={data.name}
                     />
                     <ReadonlyInput
-                        label={t("form.mainAuthor")}
+                        label={t('modal.course.teacherName')}
                         className="col-span-2"
-                        placeholder={t('form.enterMainAuthor')}
+                        value={data.teacherName}
+                    />
+                    <ReadonlyInput
+                        label={t("modal.course.courseId")}
+                        className="col-span-2"
                         value={data.courseId}
                     />
                     <ReadonlyInput
-                        label={t("form.mainAuthor")}
+                        label={t("modal.course.classId")}
                         className="col-span-2"
-                        placeholder={t('form.enterMainAuthor')}
                         value={data.classId}
                     />
                     <ReadonlyInput
-                        label={t("form.mainAuthor")}
+                        label={t("modal.course.semester")}
                         className="col-span-2"
-                        placeholder={t('form.enterMainAuthor')}
                         value={data.semester}
                     />
                     <ReadonlyInput
-                        label={t("form.mainAuthor")}
+                        label={t("modal.course.program")}
                         className="col-span-2"
-                        placeholder={t('form.enterMainAuthor')}
                         value={data.program}
                     />
                 </div> : null}

@@ -10,7 +10,6 @@ const CoursesModal = () => {
     const { t } = useTranslation()
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
-    const [loading, setLoading] = useState(false)
 
     const { emitter } = useContext(ModalContext)
 
@@ -68,7 +67,6 @@ const CoursesModal = () => {
                         value={data.program}
                     />
                 </div> : null}
-
         </BaseModal>
     )
 }

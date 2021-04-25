@@ -52,11 +52,30 @@ const RateModal = () => {
     }, [open]);
 
     useEffect(() => {
-        if (isArray(question)) setCheck(new Array(question.length));
-    }, [question])
+        if (isArray(question)) {
+            if (!edit) setCheck(new Array(question.length));
+            else {
+                var questionLength = question.length;
+                let _check = new Array(questionLength);
+                for (var i = 0; i < questionLength; i++) {
+                    const answers = question[i]['answers'];
+                    var length = answers.length;
+                    for (var j = 0; j < length; j++) {
+                        if (!!answers[j]['select']) {
+                            _check[i] = {
+                                "questionTitle": question[i]['title'],
+                                "answersTitle": answers[j]['title']
+                            }
+                        }
+                    }
+                }
+                setCheck(_check);
+            }
+        }
+    }, [question, edit])
 
     const handleClick = (questionTitle, answerTitle, index) => {
-        console.log(data);
+        console.log(check);
         let _check = check;
         _check[index] = {
             'questionTitle': questionTitle,
@@ -100,7 +119,7 @@ const RateModal = () => {
         <>
             <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300"
                 type="submit" onClick={() => onSubmit()}>
-                {loading ? t("button.loading") : t('shared.send')}
+                {loading ? t("button.loading") : !!edit ? t('button.edit') : t('shared.send')}
             </button>
         </>
     )
@@ -126,12 +145,20 @@ const RateModal = () => {
                             <span className="text-black">{`${element.title}?`}</span>
                         </p>
                         <p className="text-justify">
-                            {element.answers.map((answer, i) => (
-                                <>
-                                    <input type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
-                                    <span for="male">{answer.title}</span><br />
-                                </>
-                            ))}
+                            {element.answers.map((answer, i) => {
+                                if (edit && !!answer.select) return (
+                                    <>
+                                        <input checked="checked" type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
+                                        <span for="male">{answer.title}</span><br />
+                                    </>
+                                )
+                                else return (
+                                    <>
+                                        <input type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
+                                        <span for="male">{answer.title}</span><br />
+                                    </>
+                                )
+                            })}
                         </p>
                     </div>
                 )

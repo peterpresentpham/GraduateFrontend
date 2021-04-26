@@ -88,7 +88,9 @@ const PublicationModal = () => {
                 'payload': res.data
             })
         }
-        else ToastError(res.data)
+        else{
+            
+        }
 
     }
 

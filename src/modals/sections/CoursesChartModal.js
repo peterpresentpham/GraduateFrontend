@@ -1,7 +1,5 @@
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
-import * as am4core from "@amcharts/amcharts4/core";
-import * as am4charts from "@amcharts/amcharts4/charts";
-import am4themes_animated from "@amcharts/amcharts4/themes/animated";
+import { Pie } from 'react-chartjs-2';
 import { useTranslation } from "react-i18next"
 import { GetAnswerByTeacher } from "../../api/answer"
 import { ToastError } from "../../components/shared/CustomToast"
@@ -10,8 +8,8 @@ import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import { GetItem } from "../../Storages/ClientStorage"
 import BaseModal from "../BaseModal"
-
-am4core.useTheme(am4themes_animated);
+import { Colors } from '../../constants/Colors'
+import { Doughnut } from 'react-chartjs-2'
 
 const CoursesChartModal = () => {
     const modalRef = useRef(null)
@@ -42,13 +40,7 @@ const CoursesChartModal = () => {
                         else if (3 <= element && element < 4) temp[2] += 1;
                         else temp[3] += 1;
                     });
-
-                    setStatistic([
-                        { 'data': temp[0], 'title': t('modal.course.chart.oneTwo') },
-                        { 'data': temp[1], 'title': t('modal.course.chart.twoThree') },
-                        { 'data': temp[2], 'title': t('modal.course.chart.threeFour') },
-                        { 'data': temp[3], 'title': t('modal.course.chart.fourFive') }
-                    ]);
+                    setStatistic(temp)
                 }
                 else ToastError(result.data.message);
             }
@@ -56,13 +48,7 @@ const CoursesChartModal = () => {
     }, [open]);
 
     useEffect(() => {
-        let chart = am4core.create("chartdiv", am4charts.PieChart);
-        chart.data = statistic;
-        var pieSeries = chart.series.push(new am4charts.PieSeries());
-        pieSeries.dataFields.value = "data";
-        pieSeries.dataFields.category = "title";
-        pieSeries.labels.template.disabled = true;
-        pieSeries.ticks.template.disabled = true;
+
     }, [statistic])
 
     const onDestroy = () => {
@@ -75,12 +61,36 @@ const CoursesChartModal = () => {
             onDestroy={onDestroy}
             state={[open, setOpen]}
             title={`${t('modal.course.title')}: ${data ? data.name : null}`}
-            style={{ width: '90%' }}
+            style={{ width: '50%', maxHeight: '650px' }}
             cancelTitle={t('button.close')}
         >
-            {statistic.length > 0 ? <div id="chartdiv" style={{ width: "100%", height: "300px" }}></div> :
-                <div>{t('modal.course.chart.error')}</div>}
-
+            <div style={{width: '100%', height: '300px'}}>
+                <Doughnut
+                    data={{
+                        labels: [t('modal.course.chart.oneTwo'), t('modal.course.chart.twoThree'), t('modal.course.chart.threeFour'), t('modal.course.chart.fourFive')],
+                        datasets: [{
+                            data: statistic,
+                            label: '# of Votes',
+                            backgroundColor: Colors,
+                            borderColor: Colors,
+                            borderWidth: 1,
+                        }]
+                    }}
+                    options={{
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        title: {
+                            display: true,
+                            text: 'Average Rainfall per month',
+                            fontSize: 20
+                        },
+                        legend: {
+                            display: true,
+                            position: 'right'
+                        }
+                    }}
+                />
+            </div>
         </BaseModal>
     )
 }

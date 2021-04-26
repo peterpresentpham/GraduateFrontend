@@ -1,12 +1,10 @@
 import { navigate } from 'gatsby';
 import React, { memo } from 'react';
-import { useUserSelector } from '../../contexts/UserContext';
+import { JWT } from '../../constants/Common';
+import { GetItem } from '../../Storages/ClientStorage';
 
 const PrivateRoute = ({ component: Component, ...props }) => {
-    const user = useUserSelector('user');
-    const jwt = useUserSelector('jwt');
-
-    if (!user) {
+    if (!GetItem(JWT, 'local')) {
         navigate('/');
         return null;
     }

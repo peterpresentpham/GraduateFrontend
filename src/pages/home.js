@@ -1,23 +1,23 @@
 import { navigate } from "gatsby-link"
 import React, { memo, useEffect } from "react"
-import { GetUserProfile } from "../../api/user"
-import Admin from "../../components/admin/Admin"
-import Landing from "../../components/landing/Landing"
-import Wrapper from "../../components/shared/Wrapper"
-import Student from "../../components/students/Student"
-import Teacher from "../../components/teacher/Teacher"
-import { ADMIN, HOME, JWT, PAGE, STUDENT, TEACHER } from "../../constants/Common"
-import { AccuracyEvent, ClassEvent, PublicationEvent, SwitchEvent, UserEvent } from "../../constants/ContextEvent"
-import { useSwitchDispatch } from "../../contexts/SwitchContext"
-import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
-import { useAccuracyDispatch } from '../../contexts/AccuracyContext'
-import { GetItem, SetItem } from "../../Storages/ClientStorage"
-import { GetListAccuracies } from "../../api/accuracies"
-import { ToastError } from "../../components/shared/CustomToast"
-import { GetBasicClassForTeacher, GetClassForStudent } from "../../api/classApi"
-import { useClassDispatch } from "../../contexts/ClassContext"
-import { usePublicationDispatch } from "../../contexts/PublicationContext"
-import { GetPublicationByTeacher } from "../../api/publication"
+import { GetUserProfile } from "../api/user"
+import Admin from "../components/admin/Admin"
+import Landing from "../components/landing/Landing"
+import Wrapper from "../components/shared/Wrapper"
+import Student from "../components/students/Student"
+import Teacher from "../components/teacher/Teacher"
+import { ADMIN, HOME, JWT, PAGE, STUDENT, TEACHER } from "../constants/Common"
+import { AccuracyEvent, ClassEvent, PublicationEvent, SwitchEvent, UserEvent } from "../constants/ContextEvent"
+import { useSwitchDispatch } from "../contexts/SwitchContext"
+import { useUserDispatch, useUserSelector } from "../contexts/UserContext"
+import { useAccuracyDispatch } from '../contexts/AccuracyContext'
+import { GetItem, SetItem } from "../Storages/ClientStorage"
+import { GetListAccuracies } from "../api/accuracies"
+import { ToastError } from "../components/shared/CustomToast"
+import { GetBasicClassForTeacher, GetClassForStudent } from "../api/classApi"
+import { useClassDispatch } from "../contexts/ClassContext"
+import { usePublicationDispatch } from "../contexts/PublicationContext"
+import { GetPublicationByTeacher } from '../api/publication'
 
 const Home = () => {
     const user = useUserSelector();
@@ -75,7 +75,7 @@ const Home = () => {
                         'type': UserEvent.INIT_USER,
                         'payload': result.data
                     })
-                    const page = GetItem(PAGE, 'local');
+                    let page = GetItem(PAGE, 'local');
                     if (page == undefined) {
                         page = HOME;
                         SetItem(PAGE, HOME, 'local');
@@ -88,9 +88,9 @@ const Home = () => {
                     else if (result.data.role == TEACHER) await InitTeacherInfo(jwt);
                     else await InitStudentInfo(jwt);
                 }
-                else navigate('/app/login');
+                else navigate('/login');
             }
-            else navigate('/app/login');
+            else navigate('/login');
         })();
     }, []);
 

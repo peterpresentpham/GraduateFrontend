@@ -1,8 +1,8 @@
 .active{
-    @apply no-underline flex items-center py-4 border-b border-blue-900 focus:outline-none
+    @apply no-underline flex items-center py-4 border-b border-red-700 focus:outline-none uppercase
 }
 .item{
-    @apply no-underline opacity-50 flex items-center py-4 border-b border-transparent focus:outline-none
+    @apply no-underline opacity-50 flex items-center py-4 border-b border-transparent focus:outline-none uppercase
 }
 .itemList{
     @apply flex space-x-2 items-center text-gray-600 p-2 rounded-lg w-full focus:outline-none

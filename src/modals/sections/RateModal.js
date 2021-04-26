@@ -116,7 +116,7 @@ const RateModal = () => {
 
     const submitAction = (
         <>
-            <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300"
+            <button className="p-2 border-2 text-white rounded flex-shrink-0 ml-2 bg-red-700 border-red-700"
                 type="submit" onClick={() => onSubmit()}>
                 {loading ? t("button.loading") : !!edit ? t('button.edit') : t('shared.send')}
             </button>
@@ -125,6 +125,8 @@ const RateModal = () => {
 
     const onDestroy = () => {
         setData(null)
+        setCheck([])
+        setEdit(false)
     }
 
     return (
@@ -134,7 +136,7 @@ const RateModal = () => {
             onDestroy={onDestroy}
             state={[open, setOpen]}
             title={`${t('modal.course.title')}: ${data ? data.name : null} / ${t('modal.course.teacherName')}: ${data ? data.teacherName : null}`}
-            style={{ width: '90%' }}
+            style={{ width: '90%', maxHeight: '650px' }}
         >
             {question ? question.map((element, index) => {
                 return (
@@ -145,17 +147,19 @@ const RateModal = () => {
                         </p>
                         <p className="text-justify">
                             {element.answers.map((answer, i) => {
-                                if (edit && !!answer.select) return (
-                                    <>
-                                        <input checked="checked" type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
-                                        <span for="male">{answer.title}</span><br />
-                                    </>
-                                )
+                                if (edit && answer.select == true) {
+                                    return (
+                                        <div className="flex items-center">
+                                            <input defaultChecked id={`${index}-${i}`} type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
+                                            <label className="ml-2" htmlFor={i}>{answer.title}</label><br />
+                                        </div>
+                                    )
+                                }
                                 else return (
-                                    <>
-                                        <input type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
-                                        <span for="male">{answer.title}</span><br />
-                                    </>
+                                    <div className="flex items-center">
+                                        <input id={`${index}-${i}`} type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
+                                        <label className="ml-2" htmlFor={i}>{answer.title}</label><br />
+                                    </div>
                                 )
                             })}
                         </p>

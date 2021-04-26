@@ -22,3 +22,6 @@
 .elementContainer{
     @apply grid md:grid-cols-2 text-sm
 }
+.textHeader{
+    @apply tracking-wide text-red-500
+}

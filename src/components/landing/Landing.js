@@ -16,7 +16,7 @@ const Landing = () => {
             type: UserEvent.INIT_ROLE,
             payload: role
         })
-        navigate('/app/login');
+        navigate('/login');
     }
 
     return (

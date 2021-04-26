@@ -4,7 +4,6 @@
   
   .modal {
     width: min(600px, calc(100vw - 100px));
-    max-height: 650px;
     overflow-x: hidden; 
     overflow-y: auto;
   
@@ -12,7 +11,7 @@
   }
   
   .modal .title {
-    @apply flex items-center justify-between;
+    @apply flex items-center justify-between focus:outline-none;
   }
   
   .modal .title h2 {

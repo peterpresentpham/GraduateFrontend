@@ -1,5 +1,4 @@
 import React, { memo } from "react"
-import Header from '../header/Header'
 import TopSidebar from "./sidebar/TopSidebar"
 import * as styles from './Admin.module.css'
 import { useSwitchSelector } from "../../contexts/SwitchContext"
@@ -9,6 +8,7 @@ import StudentAdmin from "./student/StudentAdmin"
 import Home from "./home/Home"
 import Account from "./account/Account"
 import Setting from "./setting/Setting"
+import Layout from "../shared/layout/Layout"
 
 const Admin = () => {
     const currentPage = useSwitchSelector('current');
@@ -17,18 +17,15 @@ const Admin = () => {
         if (currentPage == HOME) return <Home />
         else if (currentPage == TEACHER) return <TeacherAdmin />
         else if (currentPage == STUDENT) return <StudentAdmin />
-        else if(currentPage == ACCOUNT) return <Account />
-        else if(currentPage == SETTING) return <Setting />
+        else if (currentPage == ACCOUNT) return <Account />
+        else if (currentPage == SETTING) return <Setting />
     }
 
     return (
-        <>
-            <Header />
-            <div className="font-sans bg-grey-lighter flex flex-col min-h-screen w-full">
-                <TopSidebar />
-                {handleDisplayPage()}
-            </div>
-        </>
+        <Layout isAdmin={true}>
+            <TopSidebar />
+            {handleDisplayPage()}
+        </Layout>
     )
 }
 

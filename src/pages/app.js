@@ -1,16 +1,17 @@
 import React, { memo } from 'react';
-import { Router } from '@reach/router';
-import Login from './app/login';
-import Register from './app/register';
-import Home from './app/home';
+import { Redirect, Router } from '@reach/router';
+import Login from './login';
+import Register from './register';
+import Home from './home';
 import PrivateRouter from '../components/router/PrivateRouter';
 
 const App = () => {
     return (
         <Router>
-            <Login path="/app/login" />
-            <Register path="/app/register" />
-            <PrivateRouter path="/app/home" component={Home} />
+            <Redirect noThrow from="/" to="/home" exact />
+            <Login path="/login" />
+            <Register path="/register" />
+            <PrivateRouter path="/home" component={Home} />
         </Router>
     )
 };

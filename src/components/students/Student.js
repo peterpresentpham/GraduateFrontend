@@ -3,7 +3,7 @@ import { COURSES, HOME, PAGE } from "../../constants/Common"
 import { SwitchEvent } from "../../constants/ContextEvent"
 import { useSwitchDispatch, useSwitchSelector } from "../../contexts/SwitchContext"
 import { SetItem } from "../../Storages/ClientStorage"
-import Header from "../header/Header"
+import Layout from "../shared/layout/Layout"
 import Courses from "./courses/Courses"
 import Detail from "./detail/Detail"
 import Sidebar from "./Sidebar"
@@ -26,13 +26,10 @@ const Student = () => {
     }
 
     return (
-        <>
-            <Header />
-            <div className="min-h-screen bg-white grid grid-cols-6 gap-4">
-                <Sidebar />
-                {handleDisplayPage()}
-            </div>
-        </>
+        <Layout>
+            <Sidebar />
+            {handleDisplayPage()}
+        </Layout>
     )
 }
 

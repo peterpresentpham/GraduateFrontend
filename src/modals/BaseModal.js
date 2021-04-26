@@ -43,7 +43,7 @@ const BaseModal = forwardRef(({ title, cancelTitle, state, children, action, hid
 					<div className={styles.body}>{children}</div>
 					{!hideActions && (
 						<div className={styles.actions}>
-							<button outline className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300"
+							<button outline className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300 border-gray-300 focus:outline-none"
 								onClick={() => handleClose()}>
 								{cancelTitle ? cancelTitle : t("button.cancel")}
 							</button>

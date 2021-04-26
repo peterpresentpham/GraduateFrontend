@@ -7,6 +7,7 @@ import { SetItem } from '../../../Storages/ClientStorage'
 import { ToastError } from '../../shared/CustomToast'
 import { GoogleSvg } from '../../Svg'
 import * as styles from './MainFormLogin.module.css'
+import loginImage from '../../../images/bk_login.jpg'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
@@ -17,7 +18,7 @@ const MainFormLogin = () => {
         Login(username, password).then(res => {
             if (res.status) {
                 SetItem(JWT, res.data.token, 'local')
-                navigate('/app/home')
+                navigate('/home')
             }
             else ToastError(res.data);
         })
@@ -27,7 +28,7 @@ const MainFormLogin = () => {
     return (
         <section className="flex flex-col md:flex-row h-screen items-center">
             <div className="bg-indigo-600 hidden lg:block w-full md:w-1/2 xl:w-2/3 h-screen">
-                <img src="https://source.unsplash.com/random" alt="" className="w-full h-full object-cover" />
+                <img src={loginImage} alt="" className="w-full h-full object-cover" />
             </div>
             <div className="bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:mx-0 md:w-1/2 xl:w-1/3 h-screen px-6 lg:px-16 xl:px-12 flex items-center justify-center">
                 <div className="w-full h-100">

@@ -13,8 +13,8 @@ const TopSidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
     const switchDispatch = useSwitchDispatch();
-    const [style, setStyle] = useState([cx("md:text-blue-900", styles.active), cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-grey-dark", styles.item)])
-    const [color, setColor] = useState(['rgba(30, 58, 138, var(--tw-text-opacity))', 'rgba(17, 24, 39, var(--tw-text-opacity))'])
+    const [style, setStyle] = useState([cx("md:text-red-700", styles.active), cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-red-700 md:hover:text-red-700", styles.item)])
+    const [color, setColor] = useState(['rgba(185, 28, 28, var(--tw-text-opacity))', 'rgba(17, 24, 39, var(--tw-text-opacity))'])
     const [page, setPage] = useState(HOME);
 
     const handleSwitch = (page) => {
@@ -29,7 +29,7 @@ const TopSidebar = () => {
         userDispatch({
             'type': UserEvent.LOGOUT
         })
-        navigate('/app/login');
+        navigate('/login');
     }
 
     return (

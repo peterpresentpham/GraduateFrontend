@@ -1,13 +1,12 @@
 import cx from 'classnames';
-import { isArray } from 'lodash';
 import React, { memo } from "react"
 import * as styles from './Detail.module.css';
 import { useTranslation } from "react-i18next";
 import DetailElement from "../../shared/DetailElement";
-import { ClassEvent, PublicationEvent, UserEvent } from "../../../constants/ContextEvent";
-import { useUserDispatch, useUserSelector } from "../../../contexts/UserContext";
+import { ClassEvent, PublicationEvent } from "../../../constants/ContextEvent";
+import { useUserSelector } from "../../../contexts/UserContext";
 import { useClassDispatch, useClassSelector } from "../../../contexts/ClassContext";
-import { CoursesSvg, ProjectSvg, PublicationSvg, ResearchSvg, SummarySvg } from "../../Svg";
+import { CoursesSvg, PublicationSvg, SummarySvg } from "../../Svg";
 import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext";
 
 const Detail = () => {
@@ -15,20 +14,8 @@ const Detail = () => {
     const user = useUserSelector();
     const classList = useClassSelector();
     const publications = usePublicationSelector();
-    const userDispatch = useUserDispatch();
     const classDispatch = useClassDispatch();
     const publicationDispatch = usePublicationDispatch();
-
-    const handleDisplayDetail = (path, index, detail) => {
-        userDispatch({
-            'type': UserEvent.SET_DETAIL,
-            'payload': {
-                'path': path,
-                'index': index,
-                'detail': !detail
-            }
-        })
-    }
 
     const handleDisplayCourseDetail = (index, detail) => {
         classDispatch({
@@ -55,7 +42,7 @@ const Detail = () => {
             <div className="container mx-auto my-5 p-5">
                 <div className="md:flex no-wrap md:-mx-2 ">
                     <div className="w-full md:w-3/12 md:mx-2">
-                        <div className="bg-white p-3 border-t-4 border-green-400">
+                        <div className="bg-white p-3 border-t-4 border-red-400">
                             <div className="image overflow-hidden">
                                 <img className="h-auto w-full mx-auto" src={user.avatar_url} alt="" />
                             </div>
@@ -70,9 +57,9 @@ const Detail = () => {
                         <div className={styles.section}>
                             <div className={styles.heading}>
                                 <span clas="text-green-500">
-                                    <SummarySvg />
+                                    <SummarySvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
                                 </span>
-                                <span className="tracking-wide">{t('user.teacher.summary')}</span>
+                                <span className={styles.textHeader}>{t('user.teacher.summary')}</span>
                             </div>
                             <div className={"text-gray-700 text-justify"}>{user.teacher_information.introduction}</div>
                         </div>
@@ -82,9 +69,9 @@ const Detail = () => {
                 <div className={styles.mainSection}>
                     <div className={styles.heading}>
                         <span clas="text-green-500">
-                            <PublicationSvg />
+                            <PublicationSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
                         </span>
-                        <span className="tracking-wide">{t('user.teacher.publication.text')}</span>
+                        <span className={styles.textHeader}>{t('user.teacher.publication.text')}</span>
                     </div>
                     <div className={styles.mainSection}>
                         <ul className={styles.uList}>
@@ -115,73 +102,20 @@ const Detail = () => {
                     </div>
                 </div>
 
-                {/* <div className={styles.mainSection}>
-                    <div className={styles.heading}>
-                        <span clas="text-green-500">
-                            <ResearchSvg />
-                        </span>
-                        <span className="tracking-wide">{t('user.teacher.research')}</span>
-                    </div>
-                    <div className={styles.mainSection}>
-                        <ul className={styles.uList}>
-                            {user.research.map((element, index) => (
-                                <li className={styles.elementList} onClick={() => handleDisplayDetail('research', index, element.detail)}>
-                                    {element.title}
-                                    <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
-                                        <div className={styles.elementContainer}>
-                                            <DetailElement title={t('shared.title')} text={element.title} />
-                                            <DetailElement title={t('shared.summary')} text={element.summary} />
-                                        </div>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-
                 <div class="my-4"></div>
                 <div class={styles.mainSection}>
                     <div class={styles.heading}>
                         <span clas="text-green-500">
-                            <ProjectSvg />
+                            <CoursesSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
                         </span>
-                        <span class="tracking-wide">{t('user.teacher.project.text')}</span>
+                        <span class={styles.textHeader}>{t('user.teacher.course.text')}</span>
                     </div>
                     <div class={styles.mainSection}>
                         <ul class={styles.uList}>
-                            {user.project.map((element, index) => (
-                                <li class={styles.elementList} onClick={() => handleDisplayDetail('project', index, element.detail)}>
-                                    {element.title}
-                                    <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
-                                        <div class={styles.elementContainer}>
-                                            <DetailElement title={t('shared.title')} text={element.title} />
-                                            <DetailElement title={t('user.teacher.project.mainAuthor')} text={element.mainAuthor} />
-                                            <DetailElement title={t('user.teacher.project.authors')} text={element.authors} />
-                                            <DetailElement title={t('user.teacher.project.idNumber')} text={element.idNumber} />
-                                            <DetailElement title={t('shared.date')} text={element.issuedDate} />
-                                        </div>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-                 */}
-
-                <div class="my-4"></div>
-                <div class={styles.mainSection}>
-                    <div class={styles.heading}>
-                        <span clas="text-green-500">
-                            <CoursesSvg />
-                        </span>
-                        <span class="tracking-wide">{t('user.teacher.course.text')}</span>
-                    </div>
-                    <div class={styles.mainSection}>
-                        <ul class={styles.uList}>
-                            {isArray(classList) && classList.map((element, index) => (
+                            {classList?.map((element, index) => (
                                 <li class={styles.elementList} onClick={() => handleDisplayCourseDetail(index, element.detail)}>
                                     {element.name}
-                                    <div class={cx('h-0 invisible', styles.element)}>
+                                    <div class={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
                                         <div class={styles.elementContainer}>
                                             <DetailElement title={t('shared.name')} text={element.name} />
                                             <DetailElement title={t('user.teacher.course.courseId')} text={element.courseId} />

@@ -190,7 +190,8 @@
     },
     "toasts": {
         "formErrors": "Bạn có thể cần điền vào tất cả các phần bắt buộc trước khi gửi biểu mẫu này.",
-        "deletePublication": "Bạn có chắc muốn xóa công bố không học này không, bấm {0} để tiếp tục hoặc {1} để hủy",
-        "courseEvalute": "Trả lời đầy đủ các câu hỏi rồi gửi lại"
+        "deletePublication": "Bạn có chắc muốn xóa công bố không học này không, bấm {{submit}} để tiếp tục hoặc {{cancel}} để hủy",
+        "courseEvalute": "Trả lời đầy đủ các câu hỏi rồi gửi lại",
+        "returnPublication": "Bạn có chắc muốn quay lại phiên bản xác thực, bấm {{submit}} để tiếp tuc hoặc {{cancel}} để hủy"
     }
 }

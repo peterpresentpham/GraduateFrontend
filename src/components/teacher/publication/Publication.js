@@ -1,12 +1,13 @@
-import React, { memo, useContext } from "react"
+import React, { memo, useContext, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import cx from 'classnames'
+import { isArray } from 'lodash'
 import * as styles from './Publication.module.css'
 import ModalEvents from "../../../constants/ModalEvents"
 import ModalContext from "../../../contexts/ModalContext"
 import SearchInput from "../../shared/input/SearchInput"
-import { JWT, LOADING_PUBLICATION, OK_PUBLICATION } from "../../../constants/Common"
-import { DeletePublication, ProcessAccuracyPublication } from "../../../api/publication"
+import { EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION, NEW_PUBLICATION, OK_PUBLICATION } from "../../../constants/Common"
+import { DeletePublication, ProcessAccuracyPublication, ReturnAccuracyPublication } from "../../../api/publication"
 import { GetItem } from "../../../Storages/ClientStorage"
 import { PublicationEvent } from "../../../constants/ContextEvent"
 import { ToastError, ToastInfo } from "../../shared/CustomToast"
@@ -16,12 +17,30 @@ import { BsArrowReturnLeft } from 'react-icons/bs'
 import { Tooltip } from "@material-ui/core"
 import AccuracyPoint from "../../shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext"
+import { Doughnut } from 'react-chartjs-2'
+import { Colors } from '../../../constants/Colors'
 
 const Publication = () => {
     const { t } = useTranslation();
     const publications = usePublicationSelector();
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
+    const [statistic, setStatistic] = useState([0, 0, 0, 0, 0, 0]);
+
+    useEffect(() => {
+        if (isArray(publications)) {
+            let temp = [0, 0, 0, 0, 0, 0]
+            publications.forEach(element => {
+                if (element.status == OK_PUBLICATION) temp[0] += 1;
+                else if (element.status == LOADING_PUBLICATION) temp[1] += 1;
+                else if (element.status == EDIT_PUBLICATION) temp[2] += 1;
+                else if (element.status == INACCURACY_PUBLICATION) temp[3] += 1;
+                else if (element.status == NEW_PUBLICATION) temp[4] += 1;
+                else temp[5] += 1;
+            })
+            setStatistic(temp);
+        }
+    }, [publications])
 
     const searchOptions = [
         t('shared.all'), t('user.teacher.publication.mainAuthor'), t('user.teacher.publication.authors')
@@ -55,8 +74,15 @@ const Publication = () => {
         }).catch(error => ToastError(error));
     }
 
-    const onReturnSubmit = () => {
-
+    const onReturnSubmit = (publicationId) => {
+        ReturnAccuracyPublication(publicationId, GetItem(JWT, 'local')).then(res => {
+            if (res.status) {
+                publicationDispatch({
+                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
+                    'payload': res.data
+                })
+            }
+        }).catch(error => ToastError(error))
     }
 
     const handleReturnAccuracy = (publication) => {
@@ -65,7 +91,7 @@ const Publication = () => {
             emitter.emit(ModalEvents.MESSAGE_MODAL, {
                 'submit': onReturnSubmit,
                 'title': t('shared.message'),
-                'subtitle': t('toasts.deletePublication')
+                'subtitle': t('toasts.returnPublication', { submit: t('button.continue'), cancel: t("button.cancel") })
             });
         }
     }
@@ -77,22 +103,56 @@ const Publication = () => {
                 'submit': onDeleteSubmit,
                 'param': publication.id,
                 'title': t('shared.message'),
-                'subtitle': t('toasts.deletePublication')
+                'subtitle': t('toasts.deletePublication', { submit: t('button.continue'), cancel: t("button.cancel") })
             });
         }
     }
 
 
     return (
-        <div className="box col-span-5 grid grid-rows-6 gap-4">
+        <div className="box col-span-5 grid grid-rows-6 gap-4 inline">
             <div className="box-wrapper row-span-1">
                 <SearchInput options={searchOptions} />
+            </div>
+            <div style={{ width: '100%' }} className="inline-block row-span-1">
+                <Doughnut
+                    data={{
+                        labels: [
+                            t('user.teacher.publication.status.ok'),
+                            t('user.teacher.publication.status.loading'),
+                            t('user.teacher.publication.status.edit'),
+                            t('user.teacher.publication.status.inaccuracy'),
+                            t('user.teacher.publication.status.new'),
+                            t('user.teacher.publication.status.exist')
+                        ],
+                        datasets: [{
+                            data: statistic,
+                            label: '# of Votes',
+                            backgroundColor: Colors,
+                            borderColor: Colors,
+                            borderWidth: 1,
+                        }]
+                    }}
+                    options={{
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        title: {
+                            display: true,
+                            text: 'Average Rainfall per month',
+                            fontSize: 20
+                        },
+                        legend: {
+                            display: true,
+                            position: 'right'
+                        }
+                    }} />
+            </div>
+
+            <div className="row-span-4">
                 <button className={cx(styles.button, styles.greenButton, 'mt-4')}
                     onClick={() => handleAdd()}>
                     {`${t('button.add')} ${t('modal.publication.title')}`}
                 </button>
-            </div>
-            <div className="row-span-5">
                 <ul className={styles.uList}>
                     {publications?.map((element, index) => {
                         return (
@@ -107,11 +167,13 @@ const Publication = () => {
                                         <button className={cx(styles.button, styles.redButton)}
                                             onClick={() => handleAccuracy(element.id)}><AiOutlineCheckCircle /></button>
                                     </Tooltip>
+                                </>}
+                                {element.status == EDIT_PUBLICATION ? <>
                                     <Tooltip title={t('shared.returnAccuracy')} placement='top' arrow>
                                         <button className={cx(styles.button, styles.yellowButton)}
                                             onClick={() => handleReturnAccuracy(element)}><BsArrowReturnLeft /></button>
                                     </Tooltip>
-                                </>}
+                                </> : null}
                                 {element.status != LOADING_PUBLICATION ?
                                     <Tooltip title={t('shared.delete')} placement='top' arrow>
                                         <button className={cx(styles.button, styles.yellowButton, styles.toolButton)}

@@ -14,9 +14,9 @@ export const AccountSvg = ({ color }) => (
     </svg>
 )
 
-export const HomeSvg = () => (
+export const HomeSvg = ({ color }) => (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-7 fill-current" width="24" height="24" viewBox="0 0 24 24">
-        <path d="M20 7.093v-5.093h-3v2.093l3 3zm4 5.907l-12-12-12 12h3v10h7v-5h4v5h7v-10h3zm-5 8h-3v-5h-8v5h-3v-10.26l7-6.912 7 6.99v10.182z" />
+        <path fill={color ? color : 'none'} d="M20 7.093v-5.093h-3v2.093l3 3zm4 5.907l-12-12-12 12h3v10h7v-5h4v5h7v-10h3zm-5 8h-3v-5h-8v5h-3v-10.26l7-6.912 7 6.99v10.182z" />
     </svg>
 )
 
@@ -85,9 +85,9 @@ export const SettingSvg = ({ color }) => (
     </svg>
 )
 
-export const PublicationSvg = () => (
+export const PublicationSvg = ({ color }) => (
     <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 128 128" style={{ "enableBackground": "new 0 0 128 128" }}>
-        <path d="M32.9,110c0,0,0-3.3,0-3.8h47.5c-0.7,1.4-1.2,3-1.5,4.5c-0.4,2.1-0.2,4.1,0.3,6l-39.7-0.1C35.8,116.6,32.9,113.6,32.9,110
+        <path fill={color ? color : 'none'} d="M32.9,110c0,0,0-3.3,0-3.8h47.5c-0.7,1.4-1.2,3-1.5,4.5c-0.4,2.1-0.2,4.1,0.3,6l-39.7-0.1C35.8,116.6,32.9,113.6,32.9,110
 	 M85.4,24.4c0,6.8-0.1,67-0.1,73.8H39.9l28.4-23.8l-0.1-50.1C70.8,24.4,82.9,24.4,85.4,24.4 M89.8,116.7h-1.9
 	c-1.1-1.2-1.5-2.8-1.2-4.7c0.5-3.1,2.8-5.7,3.9-6.1l0,0c1.5-0.5,2.7-2,2.7-3.7l0.1-81.8c0-2.2-1.8-4-4-4c0,0-16.5,0-21.1,0
 	c0-3.9,0-9.2,0-9.2c0-1.6-0.9-3.1-2.4-3.7c-1.5-0.6-3.2-0.3-4.3,0.8L33.8,31.9c-4.9,4.8-8.7,14-8.7,20.8L24.9,110
@@ -95,32 +95,17 @@ export const PublicationSvg = () => (
     </svg>
 )
 
-export const CoursesSvg = () => (
-    <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 60 60" style={{ "enableBackground": "new 0 0 60 60" }}>
-        <g>
-            <path d="M53,12c0-0.1,0-0.2-0.1-0.3v-0.1c-0.1-0.1-0.1-0.2-0.2-0.3l-11-11c-0.1-0.1-0.2-0.1-0.3-0.2h-0.1C41.2,0.1,41.1,0,41,0
-			l0,0H8C7.4,0,7,0.4,7,1v58c0,0.6,0.4,1,1,1h5h6h5h9h19c0.6,0,1-0.4,1-1V12L53,12z M49.6,11H42V3.4L49.6,11z M14,23h4v29h-4V23z
-			 M14.5,21l1.5-3.5l1.5,3.5H14.5z M14,58v-4h4v4H14z M25,58v-6h4v-2h-4v-6h4v-2h-4v-7h4v-2h-4v-6h4v-2h-4v-5h7v38H25z M34,58V19
-			c0-0.6-0.4-1-1-1h-9c-0.6,0-1,0.4-1,1v39h-3v-5V22c0-0.3-0.1-0.6-0.3-0.7l-2.8-6.6c-0.1-0.4-0.5-0.6-0.9-0.6s-0.7,0.2-0.9,0.6
-			l-2.8,6.6C12.1,21.5,12,21.7,12,22v31v5H9V2h31v10c0,0.6,0.4,1,1,1h10v45H34z"/>
-            <rect x="12" y="5" width="8" height="2" />
-            <rect x="38" y="22" width="9" height="2" />
-            <rect x="38" y="27" width="9" height="2" />
-            <rect x="38" y="32" width="9" height="2" />
-            <rect x="38" y="37" width="9" height="2" />
-            <rect x="38" y="42" width="9" height="2" />
-            <rect x="38" y="47" width="9" height="2" />
-            <rect x="38" y="52" width="9" height="2" />
-            <rect x="12" y="9" width="16" height="2" />
-        </g>
+export const CoursesSvg = ({ color }) => (
+    <svg height="24" viewBox="0 0 512 512" width="24" xmlns="http://www.w3.org/2000/svg">
+        <path fill={color ? color : 'none'} d="m496 56a8 8 0 0 0 8-8v-24a8 8 0 0 0 -8-8h-480a8 8 0 0 0 -8 8v24a8 8 0 0 0 8 8h8v336h-8a8 8 0 0 0 -8 8v24a8 8 0 0 0 8 8h232v16a8.451 8.451 0 0 0 .12 1.34 24 24 0 1 0 15.76 0 8.451 8.451 0 0 0 .12-1.34v-16h232a8 8 0 0 0 8-8v-24a8 8 0 0 0 -8-8h-8v-336zm-232 416a8 8 0 1 1 -8-8 8.011 8.011 0 0 1 8 8zm224-56h-464v-8h464zm-448-24v-336h432v336zm-16-352v-8h464v8z" />
     </svg>
 )
 
-export const ChartSvg = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="12" y1="20" x2="12" y2="10"></line>
-        <line x1="18" y1="20" x2="18" y2="4"></line>
-        <line x1="6" y1="20" x2="6" y2="16"></line>
+export const ChartSvg = ({ color }) => (
+    <svg enable-background="new 0 0 24 24" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+        <path fill={color ? color : 'none'} d="m19.93 20.99c-2.12 1.88-4.89 3.01-7.93 3.01-6.62 0-12-5.38-12-12 0-6.37 4.98-11.59 11.25-11.97v5.02c-3.51.37-6.25 3.35-6.25 6.95 0 3.86 3.14 7 7 7 1.66 0 3.19-.58 4.39-1.55z" />
+        <path fill={color ? color : 'none'} d="m23.97 12.75c-.16 2.74-1.25 5.24-2.98 7.18l-3.54-3.54c.82-1.01 1.36-2.27 1.5-3.64z" />
+        <path fill={color ? color : 'none'} d="m23.97 11.25h-5.02c-.34-3.26-2.94-5.86-6.2-6.2v-5.02c6.02.36 10.86 5.2 11.22 11.22z" />
     </svg>
 )
 
@@ -137,10 +122,13 @@ export const ToolSvg = ({ color }) => (
     </svg>
 )
 
-export const SummarySvg = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+export const SummarySvg = ({ color }) => (
+    <svg height="24" viewBox="-2 0 428 428" width="24" xmlns="http://www.w3.org/2000/svg">
+        <path fill={color ? color : 'none'} d="m317 278.90625-25 25.402344c-.71875.839844-1.648438 1.476562-2.691406 1.84375l-62.886719 20.847656h38.695313c4.417968 0 8 3.582031 8 8s-3.582032 8-8 8h-213.007813c-4.417969 0-8-3.582031-8-8s3.582031-8 8-8h166.382813c-.679688 0-1.3125-.738281-1.875-1.300781-2.140626-2.105469-2.890626-5.253907-1.929688-8.097657l4.820312-14.601562h-167.398437c-4.417969 0-8-3.582031-8-8s3.582031-8 8-8h172.746094l11.28125-33.898438c.28125-1.105468.835937-2.121093 1.617187-2.949218l79.246094-79.507813v-89.644531h-72.089844c-4.417968 0-7.910156-3.128906-7.910156-7.550781v-73.449219h-237v428h317zm-264.890625-31.90625h113.007813c4.417968 0 8 3.582031 8 8s-3.582032 8-8 8h-113.007813c-4.417969 0-8-3.582031-8-8s3.582031-8 8-8zm213.007813 136h-213.007813c-4.417969 0-8-3.582031-8-8s3.582031-8 8-8h213.007813c4.417968 0 8 3.582031 8 8s-3.582032 8-8 8zm0 0" />
+        <path fill={color ? color : 'none'} d="m253 11.808594v53.191406h53.554688zm0 0" />
+        <path fill={color ? color : 'none'} d="m234.945312 307.640625 37.027344-12.378906-24.648437-24.648438zm0 0" />
+        <path fill={color ? color : 'none'} d="m286.765625 287.425781 101.289063-101.511719-31.382813-31.382812-101.511719 101.289062zm0 0" />
+        <path fill={color ? color : 'none'} d="m423.589844 150.296875-31.304688-31.300781-24.289062 24.234375 31.359375 31.355469zm0 0" />
     </svg>
 )
 

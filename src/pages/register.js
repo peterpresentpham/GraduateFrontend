@@ -1,7 +1,7 @@
 import React, { memo } from "react"
 import { useTranslation } from "react-i18next";
-import CustomHelmet from "../../components/shared/CustomHelmet";
-import MainFormRegister from "../../components/user/register/MainFormRegister"
+import CustomHelmet from "../components/shared/CustomHelmet";
+import MainFormRegister from "../components/user/register/MainFormRegister"
 
 const Register = () => {
     const { t } = useTranslation();

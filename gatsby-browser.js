@@ -13,6 +13,7 @@ import { SwitchProvider } from './src/contexts/SwitchContext';
 import { ModalProvider } from './src/contexts/ModalContext';
 import { AccuracyProvider } from './src/contexts/AccuracyContext';
 import { ClassProvider } from './src/contexts/ClassContext';
+import { PublicationProvider } from './src/contexts/PublicationContext';
 import './src/i18n';
 import './src/utils/dayjs';
 import './src/styles/forms.css';
@@ -34,11 +35,13 @@ export const wrapRootElement = ({ element }) => (
 			<AccuracyProvider>
 				<ModalProvider>
 					<SwitchProvider>
-						<ClassProvider>
-							<UserProvider>
-								{element}
-							</UserProvider>
-						</ClassProvider>
+						<PublicationProvider>
+							<ClassProvider>
+								<UserProvider>
+									{element}
+								</UserProvider>
+							</ClassProvider>
+						</PublicationProvider>
 					</SwitchProvider>
 				</ModalProvider>
 			</AccuracyProvider>

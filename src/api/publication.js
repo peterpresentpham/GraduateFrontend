@@ -1,7 +1,12 @@
-import { POST, PUT, DELETE } from "../utils/agent"
+import { POST, PUT, DELETE, GET } from "../utils/agent"
 
 export const AddNewPublication = async (data, auth) => {
     const res = await POST(`publication`, data, auth);
+    return res;
+}
+
+export const GetPublicationByTeacher = async (auth) =>{
+    const res = await GET(`publication-status`, auth);
     return res;
 }
 

@@ -1,6 +1,5 @@
 import React, { memo, useContext } from "react"
 import { useTranslation } from "react-i18next"
-import { useUserDispatch, useUserSelector } from "../../../contexts/UserContext"
 import cx from 'classnames'
 import * as styles from './Publication.module.css'
 import ModalEvents from "../../../constants/ModalEvents"
@@ -9,18 +8,19 @@ import SearchInput from "../../shared/input/SearchInput"
 import { JWT, LOADING_PUBLICATION, OK_PUBLICATION } from "../../../constants/Common"
 import { DeletePublication, ProcessAccuracyPublication } from "../../../api/publication"
 import { GetItem } from "../../../Storages/ClientStorage"
-import { UserEvent } from "../../../constants/ContextEvent"
+import { PublicationEvent } from "../../../constants/ContextEvent"
 import { ToastError, ToastInfo } from "../../shared/CustomToast"
 import { BiDetail } from 'react-icons/bi'
 import { AiOutlineCheckCircle, AiFillDelete } from 'react-icons/ai'
 import { BsArrowReturnLeft } from 'react-icons/bs'
 import { Tooltip } from "@material-ui/core"
 import AccuracyPoint from "../../shared/tooltip/AccuracyPoint"
+import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext"
 
 const Publication = () => {
     const { t } = useTranslation();
-    const publications = useUserSelector('publication');
-    const userDispatch = useUserDispatch();
+    const publications = usePublicationSelector();
+    const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
 
     const searchOptions = [
@@ -34,8 +34,8 @@ const Publication = () => {
     const handleAccuracy = async (publicationId) => {
         const res = await ProcessAccuracyPublication(publicationId, GetItem(JWT, 'local'));
         if (res.status) {
-            userDispatch({
-                'type': UserEvent.ON_EDIT_PUBLICATION,
+            publicationDispatch({
+                'type': PublicationEvent.ON_EDIT_PUBLICATION,
                 'payload': res.data
             })
         }
@@ -45,8 +45,8 @@ const Publication = () => {
     const onDeleteSubmit = (publicationId) => {
         DeletePublication(publicationId, GetItem(JWT, 'local')).then(res => {
             if (res.status) {
-                userDispatch({
-                    'type': UserEvent.ON_DELETE_PUBLICATION,
+                publicationDispatch({
+                    'type': PublicationEvent.ON_DELETE_PUBLICATION,
                     'payload': {
                         'id': publicationId
                     }
@@ -94,7 +94,7 @@ const Publication = () => {
             </div>
             <div className="row-span-5">
                 <ul className={styles.uList}>
-                    {publications.map((element, index) => {
+                    {publications?.map((element, index) => {
                         return (
                             <li className={styles.elementList}>
                                 <div className="w-full text-grey-darkest">{`${index + 1}) ${element.title}`}</div>

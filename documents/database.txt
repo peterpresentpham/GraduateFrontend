@@ -1,0 +1,84 @@
+Table users{
+  _id ObjectId [pk]
+  name string
+  username string
+  password string
+  gender string
+  email string
+  active boolean
+  role array
+  create_at string
+  last_login string
+  avatar_url string
+}
+
+Table publications{
+  _id ObjectId [pk]
+  title string
+  mainAuthor string
+  authors string
+  conference string
+  issuedDate string
+  url string
+  numberOfPage numeric
+  typePublish string
+  status string
+  certification Object
+  book Object
+  benefit Object
+}
+
+Table publication_status{
+  _id ObjectId [pk]
+  teacher_id string [ref: - users._id]
+  publication_id string [ref: - publications._id]
+  edit_id string [ref: - publications._id]
+  accuracy_id string [ref: - accuracy._id]
+  publication_status string
+  isMainAuthor boolean
+}
+
+Table courses{
+  _id ObjectId [pk]
+  name string
+  courseId string
+  program string
+}
+
+Table class{
+  _id ObjectId [pk]
+  classId string
+  semester string
+  courseId string [ref: > courses._id]
+  teacherId string
+  studentsId array
+}
+
+Table accuracy{
+  _id ObjectId [pk]
+  user_id string
+  admin_id string
+  publication_id string [not null, ref: - publications._id]
+  edit_id string [ref: - publications._id]
+  publication_status string
+  status string
+  create_at string
+  submit_at string
+}
+
+Table question{
+  _id ObjectId [pk]
+  title string
+  type string
+  answers array
+}
+
+Table answers{
+  _id ObjectId [pk]
+  studentId string [ref: - users._id]
+  courseId string [ref: - courses._id]
+  classId string [ref: - class._id]
+  update_at string
+  answersDetail array
+}
+

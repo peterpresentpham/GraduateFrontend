@@ -16,8 +16,9 @@ const AccuracyProvider = ({ children }) => {
                     newState = payload
                     return newState;
                 case AccuracyEvent.ON_EDIT_ACCURACY:
-                    index = findIndex(state.publication, ['id', payload.id]);
+                    index = findIndex(state, ['id', payload.id]);
                     newState = setWith(clone(state), `[${index}]`, payload, clone);
+                    return newState;
                 default:
                     throw new Error()
             }

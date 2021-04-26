@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useReducer, memo } from "react";
-import { get, isUndefined } from "lodash";
+import { get, isUndefined, clone } from "lodash";
 import { ClassEvent } from "../constants/ContextEvent";
 
 const ClassContext = createContext({ 'current': '' });
@@ -17,7 +17,7 @@ const ClassProvider = ({ children }) => {
                     })
                     return newState;
                 case ClassEvent.SET_DETAIL:
-                    newState = state;
+                    newState = clone(state);
                     newState[payload.index]['detail'] = payload.detail;
                     return newState;
                 default:

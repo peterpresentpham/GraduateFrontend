@@ -18,7 +18,7 @@ const Courses = () => {
         t('shared.all'), t('user.teacher.publication.mainAuthor'), t('user.teacher.publication.authors')
     ]
 
-    const handleEdit = (data) => emitter.emit(ModalEvents.COURSES_MODAL, data)
+    const handleEdit = (data) => emitter.emit(ModalEvents.COURSES_MODAL, data);
 
     const handleRate = (data) => emitter.emit(ModalEvents.RATE_MODAL, data);
 

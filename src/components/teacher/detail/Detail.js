@@ -1,20 +1,23 @@
-import React, { memo } from "react"
-import { useTranslation } from "react-i18next";
-import { useUserDispatch, useUserSelector } from "../../../contexts/UserContext";
-import DetailElement from "../../shared/DetailElement";
 import cx from 'classnames';
-import { CoursesSvg, ProjectSvg, PublicationSvg, ResearchSvg, SummarySvg } from "../../Svg";
-import * as styles from './Detail.module.css';
-import { ClassEvent, UserEvent } from "../../../constants/ContextEvent";
-import { useClassDispatch, useClassSelector } from "../../../contexts/ClassContext";
 import { isArray } from 'lodash';
+import React, { memo } from "react"
+import * as styles from './Detail.module.css';
+import { useTranslation } from "react-i18next";
+import DetailElement from "../../shared/DetailElement";
+import { ClassEvent, PublicationEvent, UserEvent } from "../../../constants/ContextEvent";
+import { useUserDispatch, useUserSelector } from "../../../contexts/UserContext";
+import { useClassDispatch, useClassSelector } from "../../../contexts/ClassContext";
+import { CoursesSvg, ProjectSvg, PublicationSvg, ResearchSvg, SummarySvg } from "../../Svg";
+import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext";
 
 const Detail = () => {
     const { t } = useTranslation();
     const user = useUserSelector();
     const classList = useClassSelector();
+    const publications = usePublicationSelector();
     const userDispatch = useUserDispatch();
     const classDispatch = useClassDispatch();
+    const publicationDispatch = usePublicationDispatch();
 
     const handleDisplayDetail = (path, index, detail) => {
         userDispatch({
@@ -30,6 +33,16 @@ const Detail = () => {
     const handleDisplayCourseDetail = (index, detail) => {
         classDispatch({
             'type': ClassEvent.SET_DETAIL,
+            'payload': {
+                'index': index,
+                'detail': !detail
+            }
+        })
+    }
+
+    const handleDisplayPublicationDetail = (index, detail) => {
+        publicationDispatch({
+            'type': PublicationEvent.SET_DETAIL,
             'payload': {
                 'index': index,
                 'detail': !detail
@@ -75,9 +88,9 @@ const Detail = () => {
                     </div>
                     <div className={styles.mainSection}>
                         <ul className={styles.uList}>
-                            {user.publication.map((element, index) => {
+                            {publications?.map((element, index) => {
                                 return (
-                                    <li className={styles.elementList} onClick={() => handleDisplayDetail('publication', index, element.detail)}>
+                                    <li className={styles.elementList} onClick={() => handleDisplayPublicationDetail(index, element.detail)}>
                                         {element.title}
                                         <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
                                             <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
@@ -102,7 +115,7 @@ const Detail = () => {
                     </div>
                 </div>
 
-                <div className={styles.mainSection}>
+                {/* <div className={styles.mainSection}>
                     <div className={styles.heading}>
                         <span clas="text-green-500">
                             <ResearchSvg />
@@ -153,6 +166,8 @@ const Detail = () => {
                         </ul>
                     </div>
                 </div>
+                 */}
+
                 <div class="my-4"></div>
                 <div class={styles.mainSection}>
                     <div class={styles.heading}>

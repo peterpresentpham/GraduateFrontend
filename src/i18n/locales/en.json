@@ -37,7 +37,8 @@
         "add": "Add",
         "loading": "Loading",
         "yes": "Yes",
-        "continue": "Continue"
+        "continue": "Continue",
+        "close": "Close"
     },
     "form": {
         "validation": {
@@ -169,10 +170,27 @@
     "modal": {
         "publication": {
             "title": "Publication"
+        },
+        "course": {
+            "title": "Course",
+            "name": "Name",
+            "courseId": "Course id",
+            "classId": "Class id",
+            "semester": "Semester",
+            "program": "Program",
+            "teacherName": "Teacher name",
+            "chart": {
+                "error": "No data to display chart",
+                "oneTwo": "From one to two",
+                "twoThree": "From two to three",
+                "threeFour": "From three to four",
+                "fourFive": "From four to five"
+            }
         }
     },
     "toasts": {
         "formErrors": "You might need to fill up all the required fields before submitting this form.",
-        "deletePublication": "Are you sure delete this publication, click {0} for continue or {1} for cancel"
+        "deletePublication": "Are you sure delete this publication, click {0} for continue or {1} for cancel",
+        "courseEvalute": ""
     }
 }

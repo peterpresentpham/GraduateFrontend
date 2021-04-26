@@ -7,13 +7,13 @@ import ModalEvents from "../../constants/ModalEvents"
 import DataModal from '../DataModal';
 import Input from "../../components/shared/input/Input"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
-import { useUserDispatch } from "../../contexts/UserContext"
-import { UserEvent } from "../../constants/ContextEvent"
+import { PublicationEvent } from "../../constants/ContextEvent"
 import { AddNewPublication, EditPublication } from "../../api/publication"
 import { GetItem } from "../../Storages/ClientStorage"
 import { JWT, LOADING_PUBLICATION } from "../../constants/Common"
 import { ToastError, ToastInfo } from "../../components/shared/CustomToast"
 import DateInput from "../../components/shared/input/DateInput"
+import { usePublicationDispatch } from "../../contexts/PublicationContext"
 
 const initialValues = {
     title: "",
@@ -29,7 +29,7 @@ const initialValues = {
 
 const PublicationModal = () => {
     const { t } = useTranslation();
-    const userDispatch = useUserDispatch();
+    const publicationDispatch = usePublicationDispatch();
 
     const schema = Yup.object().shape({
         title: Yup.string().required(t("form.validation.required")),
@@ -71,8 +71,8 @@ const PublicationModal = () => {
         else {
             const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
             if (res.status) {
-                userDispatch({
-                    'type': UserEvent.ON_EDIT_PUBLICATION,
+                publicationDispatch({
+                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
                     'payload': res.data
                 })
             }
@@ -83,8 +83,8 @@ const PublicationModal = () => {
     const onCreate = async (newData) => {
         const res = await AddNewPublication(newData, GetItem(JWT, 'local'));
         if (res.status) {
-            userDispatch({
-                'type': UserEvent.ON_CREATE_PUBLICATION,
+            publicationDispatch({
+                'type': PublicationEvent.ON_CREATE_PUBLICATION,
                 'payload': res.data
             })
         }

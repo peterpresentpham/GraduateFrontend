@@ -27,7 +27,8 @@ const AccuracyPublication = () => {
             </div>
             <div className="row-span-5">
                 <ul className={styles.uList}>
-                    {accuracyState.map((element, index) => {
+                    {accuracyState?.map((element, index) => {
+                        console.log(accuracyState);
                         return (
                             <li className={styles.elementList}>
                                 <div className="grid grid-rows-3 gap-4 w-full">

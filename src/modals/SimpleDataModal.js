@@ -24,7 +24,6 @@ const SimpleDataModal = ({ event, title, onSubmit, children, style }) => {
     const onRealSubmit = async (data) => {
         setLoading(true)
         if (isFunction(onSubmit)) onSubmit(data);
-        else console.log(data);
         setLoading(false)
         modalRef.current.handleClose()
     }

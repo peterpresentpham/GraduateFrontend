@@ -9,10 +9,13 @@ import DetailElement from "../../components/shared/DetailElement"
 import { ACCURACY, EDIT_PUBLICATION, INACCURACY, JWT } from "../../constants/Common"
 import { AccuracyAdminEdit } from "../../api/accuracies"
 import { GetItem } from "../../Storages/ClientStorage"
+import { useAccuracyDispatch } from "../../contexts/AccuracyContext"
+import { AccuracyEvent } from "../../constants/ContextEvent"
 
 const DetailAccuracyModal = () => {
     const modalRef = useRef(null)
     const { t } = useTranslation()
+    const accuracyDispatch = useAccuracyDispatch();
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
     const [loading, setLoading] = useState(false)
@@ -31,8 +34,13 @@ const DetailAccuracyModal = () => {
         setLoading(true)
         let res = ''
         let isAccuracy = data == ACCURACY ? true : false;
-        if (status == EDIT_PUBLICATION) res = await AccuracyAdminEdit(isAccuracy, accuracyId, GetItem(JWT, 'local'))
-        
+        if (status == EDIT_PUBLICATION) res = await AccuracyAdminEdit(isAccuracy, accuracyId, GetItem(JWT, 'local'));
+        if (res.status) {
+            accuracyDispatch({
+                'type': AccuracyEvent.ON_EDIT_ACCURACY,
+                'payload': res.data
+            })
+        }
         setLoading(false)
         modalRef.current.handleClose()
     }

@@ -2,12 +2,13 @@ import { navigate } from 'gatsby-link'
 import React, { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Login } from '../../../api/user'
-import { JWT } from '../../../constants/Common'
+import { ADMIN, JWT, TEACHER, STUDENT, PAGE, HOME } from '../../../constants/Common'
 import { SetItem } from '../../../Storages/ClientStorage'
 import { ToastError } from '../../shared/CustomToast'
 import { GoogleSvg } from '../../Svg'
 import * as styles from './MainFormLogin.module.css'
 import loginImage from '../../../images/bk_login.jpg'
+import { useUserSelector } from '../../../contexts/UserContext'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
@@ -17,8 +18,21 @@ const MainFormLogin = () => {
     const handleLogin = (event) => {
         Login(username, password).then(res => {
             if (res.status) {
-                SetItem(JWT, res.data.token, 'local')
-                navigate('/home')
+                const role = res.data.user.role;
+                if (role.includes(STUDENT)) {
+                    SetItem(JWT, res.data.token, 'local');
+                    SetItem(PAGE, HOME);
+                    navigate(`/student/Detail`);
+                }
+                else if (role.includes(TEACHER)) {
+                    SetItem(JWT, res.data.token, 'local');
+                    SetItem(PAGE, HOME);
+                    navigate(`/teacher/Detail`);
+                }
+                else if (role.includes(ADMIN)) {
+
+                }
+
             }
             else ToastError(res.data);
         })

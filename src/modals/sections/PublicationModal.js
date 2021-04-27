@@ -1,4 +1,4 @@
-import React, { memo } from "react"
+import React, { memo, useContext, useEffect, useState } from "react"
 import { Formik } from "formik"
 import { useTranslation } from "react-i18next"
 import * as Yup from "yup"
@@ -14,6 +14,9 @@ import { JWT, LOADING_PUBLICATION } from "../../constants/Common"
 import { ToastError, ToastInfo } from "../../components/shared/CustomToast"
 import DateInput from "../../components/shared/input/DateInput"
 import { usePublicationDispatch } from "../../contexts/PublicationContext"
+import SelectedInput from "../../components/shared/input/SelectedInput"
+import ButtonInput from "../../components/shared/input/ButtonInput"
+import ModalContext from "../../contexts/ModalContext"
 
 const initialValues = {
     title: "",
@@ -30,6 +33,8 @@ const initialValues = {
 const PublicationModal = () => {
     const { t } = useTranslation();
     const publicationDispatch = usePublicationDispatch();
+    const { emitter } = useContext(ModalContext);
+    const [authors, setAuthors] = useState(null);
 
     const schema = Yup.object().shape({
         title: Yup.string().required(t("form.validation.required")),
@@ -67,17 +72,22 @@ const PublicationModal = () => {
     }
 
     const onEdit = async (newData) => {
-        if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
-        else {
-            const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
-            if (res.status) {
-                publicationDispatch({
-                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
-                    'payload': res.data
-                })
-            }
-            else ToastError(res.data)
-        }
+        newData['authors'] = authors ? authors : formik.getFieldProps('authors')['value']
+        publicationDispatch({
+            'type': PublicationEvent.ON_EDIT_PUBLICATION,
+            'payload': newData
+        })
+        // if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        // else {
+        //     const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
+        //     if (res.status) {
+        //         publicationDispatch({
+        //             'type': PublicationEvent.ON_EDIT_PUBLICATION,
+        //             'payload': res.data
+        //         })
+        //     }
+        //     else ToastError(res.data)
+        // }
     }
 
     const onCreate = async (newData) => {
@@ -88,40 +98,57 @@ const PublicationModal = () => {
                 'payload': res.data
             })
         }
-        else{
-            
+        else {
+
         }
 
     }
 
+    const onDestroy = () => {
+        setAuthors(null);
+    }
+
+    const onButtonInputClick = (formik) => emitter.emit(ModalEvents.ADD_MODAL,
+        {
+            'options': ['Nguyen Binh Minh', "Pham Hong Phuc"],
+            'data': formik.getFieldProps('authors')['value'],
+            'submit': (value) => {
+                setAuthors(value);
+            }
+        })
+
     return (
-        <Formik
+        < Formik
             validateOnBlur
             initialValues={initialValues}
             validationSchema={schema}
         >
             {(formik) => (
                 <DataModal
-                    name={t("modal.publication.title")}
+                    name={t('user.teacher.publication.title')}
                     path="publication"
                     event={ModalEvents.PUBLICATION_MODAL}
                     onEdit={onEdit}
                     onCreate={onCreate}
                     style={{ width: '900px' }}
+                    rootDestroy={onDestroy}
                 >
                     <div className="grid grid-cols-4 gap-8">
                         {displayAccuracy(formik)}
-                        <Input
+                        <SelectedInput
                             label={t("form.mainAuthor")}
-                            className="col-span-1"
+                            className="col-span-2"
                             placeholder={t('form.enterMainAuthor')}
+                            options={['Nguyen Binh Minh', "Pham Hong Phuc"]}
                             {...getFieldProps(formik, schema, "mainAuthor")}
                         />
-                        <Input
+                        <ButtonInput
+                            onClick={() => onButtonInputClick(formik)}
                             label={t("form.authors")}
-                            className="col-span-3"
+                            className="col-span-2"
                             placeholder={t('form.enterAuthors')}
-                            {...getFieldProps(formik, schema, "authors")}
+                            options={['Nguyen Binh Minh', "Pham Hong Phuc"]}
+                            value={authors ? authors : formik.getFieldProps('authors')['value']}
                         />
                         <Input
                             label={t("form.conference")}
@@ -161,8 +188,8 @@ const PublicationModal = () => {
                     </div>
                 </DataModal>
             )}
-        </Formik>
+        </Formik >
     )
 }
 
-export default memo(PublicationModal);
+export default PublicationModal;

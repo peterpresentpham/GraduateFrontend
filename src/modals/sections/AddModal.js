@@ -1,0 +1,106 @@
+import React, { memo, useContext, useEffect, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
+import SelectedInput from "../../components/shared/input/SelectedInput"
+import ModalEvents from "../../constants/ModalEvents"
+import ModalContext from "../../contexts/ModalContext"
+import BaseModal from "../BaseModal"
+import { v4 as uuidv4 } from 'uuid';
+import cx from 'classnames'
+
+const AddModal = () => {
+    const modalRef = useRef(null)
+    const { t } = useTranslation()
+    const [open, setOpen] = useState(false)
+    const [data, setData] = useState([])
+    const [loading, setLoading] = useState(false)
+    const [uuid, setUuid] = useState(null);
+    const [value, setValue] = useState('');
+    const [author, setAuthor] = useState('');
+    const [style, setStyle] = useState('border-2 rounded flex-shrink-0 hover:text-white focus:outline-none text-green-500 border-green-500 hover:bg-green-500')
+
+    const { emitter } = useContext(ModalContext)
+
+    useEffect(() => {
+        setUuid(uuidv4());
+    }, []);
+
+    useEffect(() => {
+        const unbind = emitter.on(ModalEvents.ADD_MODAL, (payload) => {
+            setOpen(true)
+            setData(payload)
+            setValue(payload['data'])
+        })
+        return () => unbind()
+    }, [emitter])
+
+    const onSubmit = () => {
+        setLoading(true);
+        data['submit'](value);
+        modalRef.current.handleClose()
+        setLoading(false);
+    }
+
+    const onDestroy = () => {
+        setData(null)
+        setAuthor(null)
+        setValue('')
+    }
+
+    const handleAdd = () => {
+        let _value = value;
+        if (value == '') _value = author;
+        else _value += `, ${author}`;
+        setValue(_value);
+    }
+
+    const onChanged = (e) => {
+        setAuthor(e.target.value);
+    }
+
+    const submitAction = (
+        <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+            type="submit" onClick={() => onSubmit()}>
+            {loading ? t("button.loading") : t('button.add')}
+        </button>
+    )
+
+    return (
+        <BaseModal
+            ref={modalRef}
+            action={submitAction}
+            onDestroy={onDestroy}
+            state={[open, setOpen]}
+            title={`${t('modal.course.title')}: ${data ? data.name : null}`}
+            style={{ width: '900px' }}
+            cancelTitle={t('button.close')}
+        >
+            {data ?
+                <div className="grid grid-cols-4 gap-8">
+                    <SelectedInput
+                        label={t("form.authors")}
+                        className="col-span-3"
+                        placeholder={t('form.enterAuthors')}
+                        options={data['options']}
+                        onChange={onChanged}
+                    />
+                    <button className={cx(style, 'mt-5 mx-2 col-span-1')}
+                        onClick={() => handleAdd()}>{t('button.add')}</button>
+                    <div className="col-span-4">
+                        <label htmlFor={uuid}>
+                            <span>{t('form.authors')}</span>
+                            <div className="flex flex-col text-justify">
+                                <textarea
+                                    id={uuid}
+                                    rows={4}
+                                    value={value}
+                                />
+                            </div>
+                        </label>
+                    </div>
+                </div> : null}
+
+        </BaseModal>
+    )
+}
+
+export default memo(AddModal);

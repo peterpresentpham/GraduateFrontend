@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from "react"
+import React, { memo, useState } from "react"
 import { useTranslation } from "react-i18next";
 import { ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, PublicationSvg, SettingSvg } from "../../Svg";
 import cx from 'classnames';
@@ -13,25 +13,21 @@ const Sidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
     const [style, setStyle] = useState([cx("bg-red-700 font-bold", styles.itemList), cx("hover:text-red-900 hover:bg-gray-200", styles.itemList)]);
-    const [page, setPage] = useState(HOME);
+    const [page, setPage] = useState(GetItem(PAGE, 'local'));
 
-    useEffect(() => {
-        const page = GetItem(PAGE, 'local');
-        setPage(page);
-    }, [])
-
-    const handleSwitchPage = (page) => {
-        if (page == HOME) navigate('/teacher/Detail');
-        else if (page == PUBLICATION) navigate('/teacher/Publication');
-        else if(page == COURSES) navigate('/teacher/Courses');
-        setPage(page);
-        SetItem(PAGE, page, 'local');
+    const handleSwitchPage = (agr) => {
+        setPage(agr);
+        SetItem(PAGE, agr, 'local');
+        if (agr == HOME) navigate('/teacher/Detail');
+        else if (agr == PUBLICATION) navigate('/teacher/Publication');
+        else if(agr == COURSES) navigate('/teacher/Courses');
     }
 
     const handleLogout = () => {
         userDispatch({
             'type': UserEvent.LOGOUT
         })
+        SetItem(PAGE, HOME, 'local');
         navigate('/login')
     }
 

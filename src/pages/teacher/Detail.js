@@ -14,8 +14,7 @@ import { GetUserProfile } from '../../api/user';
 import { navigate } from 'gatsby-link';
 import { GetBasicClassForTeacher } from '../../api/classApi';
 import { GetPublicationByTeacher } from '../../api/publication';
-import Layout from '../../components/shared/layout/Layout';
-import Sidebar from '../../components/sidebar/teacher/Sidebar';
+import TeacherLayout from '../../components/shared/layout/TeacherLayout';
 
 const Detail = () => {
     const { t } = useTranslation();
@@ -79,8 +78,7 @@ const Detail = () => {
     }
 
     return (
-        <Layout>
-            <Sidebar />
+        <TeacherLayout>
             <div className="bg-gray-100 col-span-5">
                 <div className="container mx-auto my-5 p-5">
                     {user && <div className="md:flex no-wrap md:-mx-2 ">
@@ -90,8 +88,11 @@ const Detail = () => {
                                     <img className="h-auto w-full mx-auto" src={user.avatar_url} alt="" />
                                 </div>
                                 <h1 className="text-gray-900 font-bold text-xl leading-8 my-1">{user.name}</h1>
-                                <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.teacher_information.degree}</h3>
-                                <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.teacher_information.position}</h3>
+                                {user.teacher_information &&
+                                    <>
+                                        <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.teacher_information.degree}</h3>
+                                        <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.teacher_information.position}</h3>
+                                    </>}
                             </div>
                             <div className="my-4"></div>
                         </div>
@@ -104,7 +105,9 @@ const Detail = () => {
                                     </span>
                                     <span className={styles.textHeader}>{t('user.teacher.summary')}</span>
                                 </div>
-                                <div className={"text-gray-700 text-justify"}>{user.teacher_information.introduction}</div>
+                                {user.teacher_information && <div className={"text-gray-700 text-justify"}>
+                                    {user.teacher_information.introduction}
+                                </div>}
                             </div>
                         </div>
                     </div>
@@ -174,7 +177,7 @@ const Detail = () => {
                     </div>
                 </div>
             </div>
-        </Layout>
+        </TeacherLayout>
     )
 }
 

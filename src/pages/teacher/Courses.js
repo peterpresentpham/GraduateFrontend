@@ -14,8 +14,7 @@ import { GetBasicClassForTeacher } from "../../api/classApi"
 import { navigate } from 'gatsby-link';
 import { ClassEvent } from "../../constants/ContextEvent"
 import { JWT } from "../../constants/Common"
-import Layout from "../../components/shared/layout/Layout"
-import Sidebar from "../../components/sidebar/teacher/Sidebar"
+import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 
 const Courses = () => {
     const { t } = useTranslation();
@@ -47,15 +46,14 @@ const Courses = () => {
     const handleChartDisplay = (data) => emitter.emit(ModalEvents.COURSES_CHART_MODAL, data)
 
     return (
-        <Layout>
-            <Sidebar />
+        <TeacherLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4">
                 <div className="box-wrapper row-span-1">
                     <SearchInput options={searchOptions} />
                 </div>
                 <div className="row-span-5">
                     <ul className={styles.uList}>
-                        {courses.map((element, index) => (
+                        {courses?.map((element, index) => (
                             <li className={styles.elementList}>
                                 <div className="w-full text-grey-darkest">{`${index + 1}) ${element.name}`}</div>
                                 <Tooltip title={t('shared.detail')} placement='top' arrow>
@@ -71,7 +69,7 @@ const Courses = () => {
                     </ul>
                 </div>
             </div>
-        </Layout>
+        </TeacherLayout>
     )
 }
 

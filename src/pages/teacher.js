@@ -8,7 +8,7 @@ import PrivateRouter from "../components/router/PrivateRouter"
 const Teacher = () => {
     return (
         <Router>
-            <Redirect noThrow from="/teacher" to="/teacher/Detail/" exact />
+            <Redirect noThrow from="/teacher" to="/teacher/Detail" exact />
             <PrivateRouter path="/teacher/Detail/" component={Detail} />
             <PrivateRouter path="/teacher/Courses/" component={Courses} />
             <PrivateRouter path="/teacher/Publication/" component={Publication} />

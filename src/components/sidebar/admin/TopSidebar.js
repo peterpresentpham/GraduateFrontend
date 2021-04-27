@@ -3,8 +3,7 @@ import { AccountSvg, DashboardSvg, LogoutSvg, SettingSvg, TeacherSvg, StudentSvg
 import cx from 'classnames'
 import { useTranslation } from "react-i18next"
 import { useUserDispatch } from "../../../contexts/UserContext"
-import { useSwitchDispatch } from "../../../contexts/SwitchContext"
-import { SwitchEvent, UserEvent } from "../../../constants/ContextEvent"
+import { UserEvent } from "../../../constants/ContextEvent"
 import { navigate } from "gatsby-link"
 import { ACCOUNT, HOME, SETTING, TEACHER, STUDENT } from "../../../constants/Common"
 import * as styles from './TopSidebar.module.css'
@@ -12,16 +11,11 @@ import * as styles from './TopSidebar.module.css'
 const TopSidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
-    const switchDispatch = useSwitchDispatch();
     const [style, setStyle] = useState([cx("md:text-red-700", styles.active), cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-red-700 md:hover:text-red-700", styles.item)])
     const [color, setColor] = useState(['rgba(185, 28, 28, var(--tw-text-opacity))', 'rgba(17, 24, 39, var(--tw-text-opacity))'])
     const [page, setPage] = useState(HOME);
 
     const handleSwitch = (page) => {
-        switchDispatch({
-            'type': SwitchEvent.CHANGE_PAGE,
-            'payload': { 'current': page }
-        })
         setPage(page);
     }
 

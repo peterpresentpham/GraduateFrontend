@@ -2,7 +2,7 @@ import { navigate } from 'gatsby-link'
 import React, { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Login } from '../../../api/user'
-import { ADMIN, JWT, TEACHER, STUDENT } from '../../../constants/Common'
+import { ADMIN, JWT, TEACHER, STUDENT, PAGE, HOME } from '../../../constants/Common'
 import { SetItem } from '../../../Storages/ClientStorage'
 import { ToastError } from '../../shared/CustomToast'
 import { GoogleSvg } from '../../Svg'
@@ -19,12 +19,20 @@ const MainFormLogin = () => {
         Login(username, password).then(res => {
             if (res.status) {
                 const role = res.data.user.role;
-                let temp = '';
-                if (role.includes(STUDENT)) temp = STUDENT;
-                else if (role.includes(TEACHER)) temp = TEACHER;
-                else if (role.includes(ADMIN)) temp = ADMIN;
-                SetItem(JWT, res.data.token, 'local');
-                navigate(`/${temp}`);
+                if (role.includes(STUDENT)) {
+                    SetItem(JWT, res.data.token, 'local');
+                    SetItem(PAGE, HOME);
+                    navigate(`/student/Detail`);
+                }
+                else if (role.includes(TEACHER)) {
+                    SetItem(JWT, res.data.token, 'local');
+                    SetItem(PAGE, HOME);
+                    navigate(`/teacher/Detail`);
+                }
+                else if (role.includes(ADMIN)) {
+
+                }
+
             }
             else ToastError(res.data);
         })

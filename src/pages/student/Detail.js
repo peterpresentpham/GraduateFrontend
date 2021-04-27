@@ -4,13 +4,12 @@ import { EducationSvg, UserSvg, CoursesSvg } from "../../components/Svg"
 import DetailElement from "../../components/shared/DetailElement"
 import * as styles from './Detail.module.css'
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
-import Layout from "../../components/shared/layout/Layout"
-import Sidebar from "../../components/sidebar/student/Sidebar"
 import { GetItem } from "../../Storages/ClientStorage"
 import { JWT } from "../../constants/Common"
 import { GetUserProfile } from "../../api/user"
 import { UserEvent } from "../../constants/ContextEvent"
 import { navigate } from "gatsby-link"
+import StudentLayout from "../../components/shared/layout/StudentLayout"
 
 const Detail = () => {
     const { t } = useTranslation();
@@ -34,8 +33,7 @@ const Detail = () => {
     }, []);
 
     return (
-        <Layout>
-            <Sidebar />
+        <StudentLayout>
             {user && user.name ?
                 <div className="bg-gray-100 col-span-5">
                     <div className="container mx-auto my-5 p-5">
@@ -132,7 +130,7 @@ const Detail = () => {
                     </div>
                 </div>
                 : null}
-        </Layout>
+        </StudentLayout>
     )
 }
 

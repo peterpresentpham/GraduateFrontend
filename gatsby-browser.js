@@ -9,7 +9,6 @@ import { createMuiTheme, MuiThemeProvider } from '@material-ui/core';
 import React from 'react';
 import { SettingsProvider } from './src/contexts/SettingContext';
 import { UserProvider } from './src/contexts/UserContext';
-import { SwitchProvider } from './src/contexts/SwitchContext';
 import { ModalProvider } from './src/contexts/ModalContext';
 import { AccuracyProvider } from './src/contexts/AccuracyContext';
 import { ClassProvider } from './src/contexts/ClassContext';
@@ -34,15 +33,13 @@ export const wrapRootElement = ({ element }) => (
 		<MuiThemeProvider theme={theme}>
 			<AccuracyProvider>
 				<ModalProvider>
-					<SwitchProvider>
-						<PublicationProvider>
-							<ClassProvider>
-								<UserProvider>
-									{element}
-								</UserProvider>
-							</ClassProvider>
-						</PublicationProvider>
-					</SwitchProvider>
+					<PublicationProvider>
+						<ClassProvider>
+							<UserProvider>
+								{element}
+							</UserProvider>
+						</ClassProvider>
+					</PublicationProvider>
 				</ModalProvider>
 			</AccuracyProvider>
 		</MuiThemeProvider>

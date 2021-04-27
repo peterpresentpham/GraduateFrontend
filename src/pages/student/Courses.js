@@ -8,14 +8,13 @@ import { useClassDispatch, useClassSelector } from '../../contexts/ClassContext'
 import ModalContext from '../../contexts/ModalContext';
 import SearchInput from '../../components/shared/input/SearchInput';
 import cx from 'classnames';
-import Layout from '../../components/shared/layout/Layout';
 import * as styles from './Courses.module.css';
-import Sidebar from '../../components/sidebar/student/Sidebar';
 import { GetItem } from '../../Storages/ClientStorage';
 import { JWT } from '../../constants/Common';
 import { GetClassForStudent } from '../../api/classApi';
 import { ClassEvent } from '../../constants/ContextEvent';
 import { navigate } from "gatsby-link"
+import StudentLayout from '../../components/shared/layout/StudentLayout';
 
 const Courses = () => {
     const { t } = useTranslation();
@@ -47,8 +46,7 @@ const Courses = () => {
     const handleRate = (data) => emitter.emit(ModalEvents.RATE_MODAL, data);
 
     return (
-        <Layout>
-            <Sidebar />
+        <StudentLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4">
                 <div className="box-wrapper row-span-1">
                     <SearchInput options={searchOptions} />
@@ -71,7 +69,7 @@ const Courses = () => {
                     </ul>
                 </div>
             </div>
-        </Layout>
+        </StudentLayout>
     )
 }
 

@@ -20,8 +20,7 @@ import { usePublicationDispatch, usePublicationSelector } from "../../contexts/P
 import { Doughnut } from 'react-chartjs-2'
 import { Colors } from '../../constants/Colors'
 import { navigate } from "gatsby-link"
-import Layout from "../../components/shared/layout/Layout"
-import Sidebar from "../../components/sidebar/teacher/Sidebar"
+import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 
 const Publication = () => {
     const { t } = useTranslation();
@@ -129,8 +128,7 @@ const Publication = () => {
 
 
     return (
-        <Layout>
-            <Sidebar />
+        <TeacherLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4 inline">
                 <div className="box-wrapper row-span-1">
                     <SearchInput options={searchOptions} />
@@ -209,7 +207,7 @@ const Publication = () => {
                     </ul>
                 </div>
             </div>
-        </Layout>
+        </TeacherLayout>
     )
 }
 

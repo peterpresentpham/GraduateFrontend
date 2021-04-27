@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from "react"
+import React, { memo, useState } from "react"
 import { useTranslation } from "react-i18next";
 import { ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, SettingSvg } from "../../Svg";
 import cx from 'classnames';
@@ -6,31 +6,27 @@ import * as styles from './Sidebar.module.css';
 import { useUserDispatch } from "../../../contexts/UserContext";
 import { UserEvent } from "../../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
-import { COURSES, EVALUATE, HOME, PAGE, SETTING } from "../../../constants/Common";
+import { COURSES, EVALUATE, HOME, SETTING, PAGE } from "../../../constants/Common";
 import { GetItem, SetItem } from "../../../Storages/ClientStorage";
 
 const Sidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
     const [style, setStyle] = useState([cx("bg-red-700 font-bold", styles.itemList), cx("hover:text-red-900 hover:bg-gray-200", styles.itemList)]);
-    const [page, setPage] = useState(HOME);
+    const [page, setPage] = useState(GetItem(GetItem(PAGE, 'local')));
 
-    useEffect(() => {
-        const page = GetItem(PAGE, 'local');
-        setPage(page);
-    }, [])
-
-    const handleSwitchPage = (page) => {
-        if (page == HOME) navigate('/student/Detail');
-        else if (page == COURSES) navigate('/student/Courses');
-        setPage(page);
-        SetItem(PAGE, page, 'local');
+    const handleSwitchPage = (agr) => {
+        setPage(agr);
+        SetItem(PAGE, agr, 'local');
+        if (agr == HOME) navigate('/student/Detail');
+        else if (agr == COURSES) navigate('/student/Courses');
     }
 
     const handleLogout = () => {
         userDispatch({
             'type': UserEvent.LOGOUT
         })
+        SetItem(PAGE, HOME, 'local');
         navigate('/login')
     }
 

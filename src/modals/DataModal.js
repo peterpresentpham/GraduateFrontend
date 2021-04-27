@@ -53,7 +53,6 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 					'payload': { path, value: newData },
 				})
 			}
-
 			setLoading(false)
 			modalRef.current.handleClose()
 		}

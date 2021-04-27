@@ -6,13 +6,10 @@ import ModalContext from "../contexts/ModalContext"
 import { getModalText } from "../utils"
 import BaseModal from "./BaseModal"
 import { ToastError } from "../components/shared/CustomToast"
-import { useUserDispatch } from "../contexts/UserContext"
-import { UserEvent } from "../constants/ContextEvent"
 
-const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style }) => {
+const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children, style }) => {
 	const modalRef = useRef(null)
 	const { t } = useTranslation()
-	const userDispatch = useUserDispatch();
 
 	const [data, setData] = useState(null)
 	const [open, setOpen] = useState(false)
@@ -30,6 +27,9 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 		return () => unbind()
 	}, [emitter, event])
 
+	const defaultEdit = async (data) => { }
+	const defaultCreate = async (data) => { }
+
 	useEffect(() => {
 		data && setValues(data) && setEditMode(true)
 	}, [data])
@@ -37,21 +37,12 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 	const onSubmit = async (newData) => {
 		setLoading(true)
 		const errors = await validateForm()
-
 		if (isEmpty(errors)) {
 			if (isEditMode) {
-				if (data !== newData) {
-					isFunction(onEdit) ? await onEdit(newData) : userDispatch({
-						'type': UserEvent.ON_INPUT,
-						'payload': { path, value: newData },
-					})
-				}
+				isFunction(onEdit) ? await onEdit(newData) : await defaultEdit(newData);
 			}
 			else {
-				isFunction(onCreate) ? await onCreate(newData) : userDispatch({
-					'type': UserEvent.ON_INPUT,
-					'payload': { path, value: newData },
-				})
+				isFunction(onCreate) ? await onCreate(newData) : await defaultCreate(newData);
 			}
 			setLoading(false)
 			modalRef.current.handleClose()
@@ -76,6 +67,7 @@ const DataModal = ({ name, path, event, title, onEdit, onCreate, children, style
 		resetForm()
 		setEditMode(false)
 		setData(null)
+		if (isFunction(rootDestroy)) rootDestroy();
 	}
 
 	return (

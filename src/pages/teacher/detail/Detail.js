@@ -2,11 +2,11 @@ import cx from 'classnames';
 import React, { memo } from "react"
 import * as styles from './Detail.module.css';
 import { useTranslation } from "react-i18next";
-import DetailElement from "../../shared/DetailElement";
+import DetailElement from "../../../components/shared/DetailElement";
 import { ClassEvent, PublicationEvent } from "../../../constants/ContextEvent";
 import { useUserSelector } from "../../../contexts/UserContext";
 import { useClassDispatch, useClassSelector } from "../../../contexts/ClassContext";
-import { CoursesSvg, PublicationSvg, SummarySvg } from "../../Svg";
+import { CoursesSvg, PublicationSvg, SummarySvg } from "../../../components/Svg";
 import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext";
 
 const Detail = () => {

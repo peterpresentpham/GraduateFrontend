@@ -5,17 +5,17 @@ import { isArray } from 'lodash'
 import * as styles from './Publication.module.css'
 import ModalEvents from "../../../constants/ModalEvents"
 import ModalContext from "../../../contexts/ModalContext"
-import SearchInput from "../../shared/input/SearchInput"
+import SearchInput from "../../../components/shared/input/SearchInput"
 import { EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION, NEW_PUBLICATION, OK_PUBLICATION } from "../../../constants/Common"
 import { DeletePublication, ProcessAccuracyPublication, ReturnAccuracyPublication } from "../../../api/publication"
 import { GetItem } from "../../../Storages/ClientStorage"
 import { PublicationEvent } from "../../../constants/ContextEvent"
-import { ToastError, ToastInfo } from "../../shared/CustomToast"
+import { ToastError, ToastInfo } from "../../../components/shared/CustomToast"
 import { BiDetail } from 'react-icons/bi'
 import { AiOutlineCheckCircle, AiFillDelete } from 'react-icons/ai'
 import { BsArrowReturnLeft } from 'react-icons/bs'
 import { Tooltip } from "@material-ui/core"
-import AccuracyPoint from "../../shared/tooltip/AccuracyPoint"
+import AccuracyPoint from "../../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext"
 import { Doughnut } from 'react-chartjs-2'
 import { Colors } from '../../../constants/Colors'

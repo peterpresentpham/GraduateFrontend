@@ -1,26 +1,26 @@
-import { Tooltip } from '@material-ui/core';
-import React, { memo, useContext } from 'react'
-import { useTranslation } from 'react-i18next'
-import { BiDetail } from 'react-icons/bi';
-import { SiOpslevel } from 'react-icons/si';
-import ModalEvents from '../../../constants/ModalEvents';
-import { useClassSelector } from '../../../contexts/ClassContext';
-import ModalContext from '../../../contexts/ModalContext';
-import SearchInput from '../../shared/input/SearchInput';
-import cx from 'classnames';
-import * as styles from './Courses.module.css'
+import React, { memo, useContext } from "react"
+import { useTranslation } from "react-i18next"
+import cx from 'classnames'
+import ModalEvents from "../../../constants/ModalEvents"
+import ModalContext from "../../../contexts/ModalContext"
+import SearchInput from "../../../components/shared/input/SearchInput"
+import * as styles from './Courses.module.css';
+import { useClassSelector } from "../../../contexts/ClassContext"
+import { Tooltip } from "@material-ui/core"
+import { BiDetail } from "react-icons/bi"
+import { AiOutlineAreaChart } from 'react-icons/ai'
 
 const Courses = () => {
     const { t } = useTranslation();
     const courses = useClassSelector();
-    const { emitter } = useContext(ModalContext)
+    const { emitter } = useContext(ModalContext);
     const searchOptions = [
         t('shared.all'), t('user.teacher.publication.mainAuthor'), t('user.teacher.publication.authors')
     ]
 
-    const handleEdit = (data) => emitter.emit(ModalEvents.COURSES_MODAL, data);
+    const handleDetail = (data) => emitter.emit(ModalEvents.COURSES_MODAL, data)
 
-    const handleRate = (data) => emitter.emit(ModalEvents.RATE_MODAL, data);
+    const handleChartDisplay = (data) => emitter.emit(ModalEvents.COURSES_CHART_MODAL, data)
 
     return (
         <div className="box col-span-5 grid grid-rows-6 gap-4">
@@ -35,11 +35,11 @@ const Courses = () => {
                             <div className="w-full text-grey-darkest">{`${index + 1}) ${element.name}`}</div>
                             <Tooltip title={t('shared.detail')} placement='top' arrow>
                                 <button className={cx(styles.button, styles.greenButton)}
-                                    onClick={() => handleEdit(element)}><BiDetail /></button>
+                                    onClick={() => handleDetail(element)}><BiDetail /></button>
                             </Tooltip>
-                            <Tooltip title={t('shared.rate')} placement='top' arrow>
+                            <Tooltip title={t('shared.evaluate')} placement='top' arrow>
                                 <button className={cx(styles.button, styles.greenButton)}
-                                    onClick={() => handleRate(element)}><SiOpslevel /></button>
+                                    onClick={() => handleChartDisplay(element)}><AiOutlineAreaChart /></button>
                             </Tooltip>
                         </li>
                     ))}
@@ -49,4 +49,4 @@ const Courses = () => {
     )
 }
 
-export default memo(Courses)
+export default memo(Courses);

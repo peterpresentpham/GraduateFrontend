@@ -1,14 +1,14 @@
 import React, { memo } from "react"
-import Sidebar from "./Sidebar"
-import Detail from './detail/Detail'
-import Publication from "./publication/Publication"
-import { useSwitchDispatch, useSwitchSelector } from "../../contexts/SwitchContext"
-import { ACCOUNT, COURSES, HOME, PAGE, PUBLICATION } from "../../constants/Common"
-import Courses from "./courses/Courses"
-import Account from "./account/Account"
-import { SetItem } from "../../Storages/ClientStorage"
-import { SwitchEvent } from "../../constants/ContextEvent"
-import Layout from "../shared/layout/Layout"
+import Sidebar from "../components/sidebar/teacher/Sidebar"
+import Detail from './teacher/detail/Detail'
+import Publication from "./teacher/publication/Publication"
+import { useSwitchDispatch, useSwitchSelector } from "../contexts/SwitchContext"
+import { ACCOUNT, COURSES, HOME, PAGE, PUBLICATION } from "../constants/Common"
+import Courses from "./teacher/courses/Courses"
+import Account from "./teacher/account/Account"
+import { SetItem } from "../Storages/ClientStorage"
+import { SwitchEvent } from "../constants/ContextEvent"
+import Layout from "../components/shared/layout/Layout"
 
 const Teacher = () => {
     const currentPage = useSwitchSelector('current');

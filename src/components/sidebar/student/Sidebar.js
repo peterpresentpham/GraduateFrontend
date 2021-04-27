@@ -4,31 +4,27 @@ import { ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, SettingSvg } from "../../Svg"
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
 import { useUserDispatch } from "../../../contexts/UserContext";
-import { SwitchEvent, UserEvent } from "../../../constants/ContextEvent";
+import { UserEvent } from "../../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
 import { COURSES, EVALUATE, HOME, PAGE, SETTING } from "../../../constants/Common";
-import { useSwitchDispatch } from "../../../contexts/SwitchContext";
 import { GetItem, SetItem } from "../../../Storages/ClientStorage";
 
 const Sidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
-    const switchDispatch = useSwitchDispatch();
     const [style, setStyle] = useState([cx("bg-red-700 font-bold", styles.itemList), cx("hover:text-red-900 hover:bg-gray-200", styles.itemList)]);
     const [page, setPage] = useState(HOME);
 
-    useEffect(() =>{
+    useEffect(() => {
         const page = GetItem(PAGE, 'local');
         setPage(page);
     }, [])
 
     const handleSwitchPage = (page) => {
-        SetItem(PAGE, page, 'local');
-        switchDispatch({
-            'type': SwitchEvent.CHANGE_PAGE,
-            'payload': { 'current': page }
-        })
+        if (page == HOME) navigate('/student/Detail');
+        else if (page == COURSES) navigate('/student/Courses');
         setPage(page);
+        SetItem(PAGE, page, 'local');
     }
 
     const handleLogout = () => {

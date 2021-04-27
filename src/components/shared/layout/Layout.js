@@ -1,6 +1,7 @@
 import React, { memo } from 'react'
 import Footer from '../../footer/Footer';
 import Header from '../../header/Header';
+import Wrapper from '../Wrapper';
 import * as styles from './Layout.module.css'
 
 const Layout = ({ children, isAdmin = false }) => {
@@ -9,7 +10,10 @@ const Layout = ({ children, isAdmin = false }) => {
         <>
             <Header />
             <div className={style}>
-                {children}
+                <Wrapper>
+                    {children}
+                </Wrapper>
+
             </div>
             <Footer />
         </>

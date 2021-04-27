@@ -2,7 +2,7 @@ import React, { memo, useState } from 'react'
 import cx from 'classnames'
 import { useTranslation } from 'react-i18next'
 import { HomeSvg, ListSvg } from '../../Svg';
-import * as styles from '../sidebar/TopSidebar.module.css';
+import * as styles from './TopSidebar.module.css';
 
 const StudentLeftSidebar = () => {
     const { t } = useTranslation();

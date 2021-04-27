@@ -1,9 +1,8 @@
-import React, { memo, useContext, useEffect, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdAddCircle } from 'react-icons/md';
 import { v4 as uuidv4 } from 'uuid';
 import { isFunction } from 'lodash';
-import ModalContext from '../../../contexts/ModalContext';
 
 const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, className, isRequired, placeholder }) => {
     const { t } = useTranslation();
@@ -13,7 +12,7 @@ const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, 
     useEffect(() => {
         setUuid(uuidv4());
         setData(value);
-    }, []);
+    }, [value]);
 
     onClick = isFunction(onClick) ? onClick : () => { }
 

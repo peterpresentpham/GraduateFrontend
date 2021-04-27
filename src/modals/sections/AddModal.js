@@ -28,6 +28,7 @@ const AddModal = () => {
         const unbind = emitter.on(ModalEvents.ADD_MODAL, (payload) => {
             setOpen(true)
             setData(payload)
+            setValue(payload['data'])
         })
         return () => unbind()
     }, [emitter])

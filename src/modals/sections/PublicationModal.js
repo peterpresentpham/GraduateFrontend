@@ -73,18 +73,21 @@ const PublicationModal = () => {
 
     const onEdit = async (newData) => {
         newData['authors'] = authors ? authors : formik.getFieldProps('authors')['value']
-        console.log(newData);
-        if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
-        else {
-            const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
-            if (res.status) {
-                publicationDispatch({
-                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
-                    'payload': res.data
-                })
-            }
-            else ToastError(res.data)
-        }
+        publicationDispatch({
+            'type': PublicationEvent.ON_EDIT_PUBLICATION,
+            'payload': newData
+        })
+        // if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        // else {
+        //     const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
+        //     if (res.status) {
+        //         publicationDispatch({
+        //             'type': PublicationEvent.ON_EDIT_PUBLICATION,
+        //             'payload': res.data
+        //         })
+        //     }
+        //     else ToastError(res.data)
+        // }
     }
 
     const onCreate = async (newData) => {
@@ -101,29 +104,34 @@ const PublicationModal = () => {
 
     }
 
-    const onButtonInputClick = () => emitter.emit(ModalEvents.ADD_MODAL,
+    const onDestroy = () => {
+        setAuthors(null);
+    }
+
+    const onButtonInputClick = (formik) => emitter.emit(ModalEvents.ADD_MODAL,
         {
             'options': ['Nguyen Binh Minh', "Pham Hong Phuc"],
+            'data': formik.getFieldProps('authors')['value'],
             'submit': (value) => {
-                console.log(value);
                 setAuthors(value);
             }
         })
 
     return (
-        <Formik
+        < Formik
             validateOnBlur
             initialValues={initialValues}
             validationSchema={schema}
         >
             {(formik) => (
                 <DataModal
-                    name={t("modal.publication.title")}
+                    name={t('user.teacher.publication.title')}
                     path="publication"
                     event={ModalEvents.PUBLICATION_MODAL}
                     onEdit={onEdit}
                     onCreate={onCreate}
                     style={{ width: '900px' }}
+                    rootDestroy={onDestroy}
                 >
                     <div className="grid grid-cols-4 gap-8">
                         {displayAccuracy(formik)}
@@ -135,7 +143,7 @@ const PublicationModal = () => {
                             {...getFieldProps(formik, schema, "mainAuthor")}
                         />
                         <ButtonInput
-                            onClick={() => onButtonInputClick()}
+                            onClick={() => onButtonInputClick(formik)}
                             label={t("form.authors")}
                             className="col-span-2"
                             placeholder={t('form.enterAuthors')}
@@ -180,8 +188,8 @@ const PublicationModal = () => {
                     </div>
                 </DataModal>
             )}
-        </Formik>
+        </Formik >
     )
 }
 
-export default memo(PublicationModal);
+export default PublicationModal;

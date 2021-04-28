@@ -126,7 +126,16 @@
             }
         },
         "admin": {
-            
+            "accuracy": {
+                "time": "Time",
+                "user": "User",
+                "status": {
+                    "new": "New accuracy",
+                    "success": "Success accuracy",
+                    "fail": "Fail accuracy",
+                    "complete": "Complate accuracy"
+                }
+            }
         }
     },
     "page": {
@@ -192,6 +201,7 @@
         "formErrors": "You might need to fill up all the required fields before submitting this form.",
         "deletePublication": "Are you sure delete this publication, click {{submit}} for continue or {{cancel}} for cancel",
         "courseEvalute": "",
-        "returnPublication": "Are you sure return accuracy version, click {{submit}} for continue or {{cancel}} for cancel"
+        "returnPublication": "Are you sure return accuracy version, click {{submit}} for continue or {{cancel}} for cancel",
+        "editSuccess": "Edit success"
     }
 }

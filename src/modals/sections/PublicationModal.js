@@ -1,4 +1,4 @@
-import React, { memo, useContext, useEffect, useState } from "react"
+import React, { memo, useContext, useState } from "react"
 import { Formik } from "formik"
 import { useTranslation } from "react-i18next"
 import * as Yup from "yup"
@@ -11,12 +11,12 @@ import { PublicationEvent } from "../../constants/ContextEvent"
 import { AddNewPublication, EditPublication } from "../../api/publication"
 import { GetItem } from "../../Storages/ClientStorage"
 import { JWT, LOADING_PUBLICATION } from "../../constants/Common"
-import { ToastError, ToastInfo } from "../../components/shared/CustomToast"
+import { ToastError, ToastInfo, ToastSuccess } from "../../components/shared/CustomToast"
 import DateInput from "../../components/shared/input/DateInput"
-import { usePublicationDispatch } from "../../contexts/PublicationContext"
+import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import SelectedInput from "../../components/shared/input/SelectedInput"
 import ButtonInput from "../../components/shared/input/ButtonInput"
-import ModalContext from "../../contexts/ModalContext"
+import ModalContext from "../../contexts/ModalContext";
 
 const initialValues = {
     title: "",
@@ -33,6 +33,7 @@ const initialValues = {
 const PublicationModal = () => {
     const { t } = useTranslation();
     const publicationDispatch = usePublicationDispatch();
+    const publicationState = usePublicationSelector();
     const { emitter } = useContext(ModalContext);
     const [authors, setAuthors] = useState(null);
 
@@ -71,26 +72,24 @@ const PublicationModal = () => {
         </>
     }
 
-    const onEdit = async (newData) => {
-        newData['authors'] = authors ? authors : formik.getFieldProps('authors')['value']
-        publicationDispatch({
-            'type': PublicationEvent.ON_EDIT_PUBLICATION,
-            'payload': newData
-        })
-        // if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
-        // else {
-        //     const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
-        //     if (res.status) {
-        //         publicationDispatch({
-        //             'type': PublicationEvent.ON_EDIT_PUBLICATION,
-        //             'payload': res.data
-        //         })
-        //     }
-        //     else ToastError(res.data)
-        // }
+    const onEdit = async (newData, data) => {
+        newData['authors'] = authors ? authors : data['authors']
+        if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        else {
+            const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
+            console.log(res);
+            if (res.status) {
+                publicationDispatch({
+                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
+                    'payload': res.data
+                })
+                ToastSuccess(t('toasts.editSuccess'));
+            }
+            else ToastError(res.data.message);
+        }
     }
 
-    const onCreate = async (newData) => {
+    const onCreate = async (newData, data) => {
         const res = await AddNewPublication(newData, GetItem(JWT, 'local'));
         if (res.status) {
             publicationDispatch({
@@ -125,7 +124,7 @@ const PublicationModal = () => {
         >
             {(formik) => (
                 <DataModal
-                    name={t('user.teacher.publication.title')}
+                    name={t('shared.publication')}
                     path="publication"
                     event={ModalEvents.PUBLICATION_MODAL}
                     onEdit={onEdit}
@@ -192,4 +191,4 @@ const PublicationModal = () => {
     )
 }
 
-export default PublicationModal;
+export default memo(PublicationModal);

@@ -55,21 +55,20 @@ const publication = () => {
                     <div className="row-span-5">
                         <ul className={styles.uList}>
                             {accuracyState?.map((element, index) => {
-                                console.log(accuracyState);
                                 return (
                                     <li className={styles.elementList}>
                                         <div className="grid grid-rows-3 gap-4 w-full">
                                             <div className="row-span-1 flex">
                                                 <div className="text-grey-darkest w-full">{`${index + 1}) ${element.publication.title}`}</div>
-                                                <AccuracyPoint className={'text-right inline-block'} status={element.publication_status} />
+                                                <AccuracyPoint className={'text-right inline-block'} status={element.status} />
                                             </div>
                                             <div className="row-span-1 grid grid-cols-2 gap-4">
                                                 <div className="col-span-1 flex">
-                                                    <label className="pr-3 font-semibold">nguoi thuc hien</label>
+                                                    <label className="pr-3 font-semibold">{t('user.admin.accuracy.user')}</label>
                                                     <div className="text-grey-darkest">{element.user.username}</div>
                                                 </div>
                                                 <div className="col-span-1 flex">
-                                                    <label className="pr-3 font-semibold">thoi gian thuc hien</label>
+                                                    <label className="pr-3 font-semibold">{t('user.admin.accuracy.time')}</label>
                                                     <div className="text-grey-darkest">{element['create_at']}</div>
                                                 </div>
                                             </div>

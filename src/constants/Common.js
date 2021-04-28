@@ -32,6 +32,11 @@ export const OK_PUBLICATION = 'ok_publication';
 export const LOADING_PUBLICATION = 'loading_publication';
 export const INACCURACY_PUBLICATION = 'inaccuracy_publication';
 
+export const NEW_ACCURACY = 'new_accuracy';
+export const SUCCESS_ACCURACY = 'success_accuracy';
+export const FAIL_ACCURACY = 'fail_accuracy';
+export const COMPLETE_ACCURACY = 'complete_accuracy';
+
 
 export const BACKEND_ROOT_URL = "http://localhost:8080/v1";
 export const FRONTEND_ROOT_URL = "http://localhost:8000";

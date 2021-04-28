@@ -29,11 +29,12 @@ const MainFormLogin = () => {
                     navigate(`/teacher/home`);
                 }
                 else if (role.includes(ADMIN)) {
-
+                    SetItem(JWT, res.data.token, 'local');
+                    SetItem(PAGE, HOME);
+                    navigate(`/admin/dashboard`);
                 }
-
             }
-            else ToastError(res.data);
+            else ToastError(res.data.message);
         })
         event.preventDefault();
     }

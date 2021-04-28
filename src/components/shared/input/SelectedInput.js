@@ -34,7 +34,7 @@ const SelectedInput = ({ name, path, label, error, value, onBlur, touched, optio
                             placeholder={placeholder}
                         />
                         {isArray(options) ?
-                            <datalist id={list} className="gird text-justify">
+                            <datalist id={list} className="absolute h-full">
                                 {options.map((element, index) => (<option>{element}</option>))}
                             </datalist> : null}
                     </div>

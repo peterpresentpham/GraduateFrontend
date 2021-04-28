@@ -15,7 +15,7 @@ const AddModal = () => {
     const [data, setData] = useState([])
     const [loading, setLoading] = useState(false)
     const [uuid, setUuid] = useState(null);
-    const [value, setValue] = useState([]);
+    const [value, setValue] = useState('');
     const [author, setAuthor] = useState('');
     const [style, setStyle] = useState('border-2 rounded flex-shrink-0 hover:text-white focus:outline-none text-green-500 border-green-500 hover:bg-green-500')
 
@@ -29,7 +29,7 @@ const AddModal = () => {
         const unbind = emitter.on(ModalEvents.ADD_MODAL, (payload) => {
             setOpen(true)
             setData(payload)
-            setValue(payload['data'].split(", "))
+            setValue(payload['data']);
         })
         return () => unbind()
     }, [emitter])
@@ -49,7 +49,7 @@ const AddModal = () => {
 
     const handleAdd = () => {
         let _value = value;
-        _value.push(author);
+        _value += `, ${author}`;
         setValue(_value);
     }
 
@@ -58,7 +58,15 @@ const AddModal = () => {
     }
 
     const handleDeleteAuthor = (index) => {
-        let authors = value.splice(index, 1);
+        let tempArray = value.split(', ');
+        let authors = '';
+        var len = tempArray.length;
+        for (var i = 0; i < len; i++) {
+            if (i != index) {
+                if (i == len - 1) authors += tempArray[i];
+                else authors += tempArray[i] + ', ';
+            }
+        }
         setValue(authors);
     }
 
@@ -93,10 +101,10 @@ const AddModal = () => {
                         <label htmlFor={uuid}>
                             <span>{t('form.authors')}</span>
                             <div className="flex flex-col text-justify">
-                                <ul className="flex flex-wrap gap-2 my-4 border-solid">
-                                    {value.map((element, index) => {
+                                <ul className="flex flex-wrap gap-2 my-4 border-solid border-2 p-1 rounded-lg">
+                                    {value.split(', ').map((element, index) => {
                                         return (
-                                            <li className="flex flex-wrap px-2 py-1 text-xs leading-none text-blue-600 bg-blue-100 rounded-full hover:bg-blue-200">
+                                            <li className="flex flex-wrap px-2 py-1 text-xs leading-none items-center text-blue-600 bg-blue-100 rounded-full hover:bg-blue-200">
                                                 <span className="align-middle">{element}</span>
                                                 <AiFillCloseCircle size="25px" className="pl-2" onClick={() => handleDeleteAuthor(index)} />
                                             </li>

@@ -27,8 +27,8 @@ const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children
 		return () => unbind()
 	}, [emitter, event])
 
-	const defaultEdit = async (data) => { }
-	const defaultCreate = async (data) => { }
+	const defaultEdit = async (newData, data) => { }
+	const defaultCreate = async (newData, data) => { }
 
 	useEffect(() => {
 		data && setValues(data) && setEditMode(true)
@@ -39,10 +39,10 @@ const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children
 		const errors = await validateForm()
 		if (isEmpty(errors)) {
 			if (isEditMode) {
-				isFunction(onEdit) ? await onEdit(newData) : await defaultEdit(newData);
+				isFunction(onEdit) ? await onEdit(newData, data) : await defaultEdit(newData, data);
 			}
 			else {
-				isFunction(onCreate) ? await onCreate(newData) : await defaultCreate(newData);
+				isFunction(onCreate) ? await onCreate(newData, data) : await defaultCreate(newData, data);
 			}
 			setLoading(false)
 			modalRef.current.handleClose()

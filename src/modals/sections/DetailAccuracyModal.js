@@ -64,22 +64,23 @@ const DetailAccuracyModal = () => {
 
     const displayPublication = (publication) => (
         <>
-            <DetailElement title={t('shared.title')} text={publication.title} />
-            <DetailElement title={t('user.teacher.publication.mainAuthor')} text={publication.mainAuthor} />
-            <DetailElement title={t('user.teacher.publication.authors')} text={publication.authors} />
-            <DetailElement title={t('user.teacher.publication.conference')} text={publication.conference} />
-            <DetailElement title={t('shared.date')} text={publication.issuedDate} />
+            <DetailElement title={t('shared.title')} text={publication?.title} />
+            <DetailElement title={t('user.teacher.publication.mainAuthor')} text={publication?.mainAuthor} />
+            <DetailElement title={t('user.teacher.publication.authors')} text={publication?.authors} />
+            <DetailElement title={t('user.teacher.publication.conference')} text={publication?.conference} />
+            <DetailElement title={t('shared.date')} text={publication?.issuedDate} />
             <div class="grid grid-cols-12">
                 <div class="px-4 py-2 font-semibold col-span-2">{t('shared.url')}</div>
-                <a href={publication.url} target="_blank" class="px-4 py-2 col-span-10">{publication.url}</a>
+                <a href={publication?.url} target="_blank" class="px-4 py-2 col-span-10">{publication?.url}</a>
             </div>
-            <DetailElement title={t('shared.numberOfPage')} text={publication.numberOfPage} />
-            <DetailElement title={t('shared.typePublish')} text={publication.typePublish} />
-            <DetailElement title={t('shared.benefit')} text={publication.benefit} />
+            <DetailElement title={t('shared.numberOfPage')} text={publication?.numberOfPage} />
+            <DetailElement title={t('shared.typePublish')} text={publication?.typePublish} />
+            <DetailElement title={t('shared.benefit')} text={publication?.benefit} />
         </>
     )
 
     const displayEditAccuracy = () => {
+        console.log(data);
         return (
             <div className="col-span-4 grid grid-cols-2 gap-4">
                 <div className="col-span-1">{displayPublication(data.publication)}</div>

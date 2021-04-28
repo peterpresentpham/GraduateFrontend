@@ -8,7 +8,6 @@ import { ToastError } from '../../shared/CustomToast'
 import { GoogleSvg } from '../../Svg'
 import * as styles from './MainFormLogin.module.css'
 import loginImage from '../../../images/bk_login.jpg'
-import { useUserSelector } from '../../../contexts/UserContext'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
@@ -22,12 +21,12 @@ const MainFormLogin = () => {
                 if (role.includes(STUDENT)) {
                     SetItem(JWT, res.data.token, 'local');
                     SetItem(PAGE, HOME);
-                    navigate(`/student/Detail`);
+                    navigate(`/student/home`);
                 }
                 else if (role.includes(TEACHER)) {
                     SetItem(JWT, res.data.token, 'local');
                     SetItem(PAGE, HOME);
-                    navigate(`/teacher/Detail`);
+                    navigate(`/teacher/home`);
                 }
                 else if (role.includes(ADMIN)) {
 

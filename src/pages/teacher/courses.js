@@ -4,7 +4,7 @@ import cx from 'classnames'
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import SearchInput from "../../components/shared/input/SearchInput"
-import * as styles from './Courses.module.css';
+import * as styles from './courses.module.css';
 import { useClassDispatch, useClassSelector } from "../../contexts/ClassContext"
 import { Tooltip } from "@material-ui/core"
 import { BiDetail } from "react-icons/bi"

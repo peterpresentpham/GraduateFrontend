@@ -2,7 +2,7 @@ import React, { memo, useContext, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import cx from 'classnames'
 import { isArray } from 'lodash'
-import * as styles from './Publication.module.css'
+import * as styles from './publication.module.css'
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import SearchInput from "../../components/shared/input/SearchInput"

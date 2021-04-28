@@ -8,7 +8,7 @@ import { useClassDispatch, useClassSelector } from '../../contexts/ClassContext'
 import ModalContext from '../../contexts/ModalContext';
 import SearchInput from '../../components/shared/input/SearchInput';
 import cx from 'classnames';
-import * as styles from './Courses.module.css';
+import * as styles from './courses.module.css';
 import { GetItem } from '../../Storages/ClientStorage';
 import { JWT } from '../../constants/Common';
 import { GetClassForStudent } from '../../api/classApi';

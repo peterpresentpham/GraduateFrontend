@@ -3,19 +3,19 @@ import cx from 'classnames'
 import { useTranslation } from 'react-i18next'
 import { ListSvg, PublicationSvg } from '../../Svg';
 import * as styles from './TopSidebar.module.css';
-import { LIST, PAGE, PUBLICATION } from '../../../constants/Common';
-import { SetItem } from '../../../Storages/ClientStorage';
+import { ADMIN_PUBLICATION, LIST, PAGE } from '../../../constants/Common';
+import { GetItem, SetItem } from '../../../Storages/ClientStorage';
 import { navigate } from 'gatsby-link';
 
 const TeacherLeftSidebar = () => {
     const { t } = useTranslation();
     const [style, setStyle] = useState([cx("bg-gray-200", styles.itemList), cx("hover:text-gray-900 hover:bg-gray-200", styles.itemList)]);
-    const [page, setPage] = useState(PUBLICATION);
+    const [page, setPage] = useState(GetItem(PAGE, 'local'));
 
     const handleSwitchPage = (page) => {
-        SetItem(PAGE, page, 'local');
-        if (page == PUBLICATION) navigate('/admin/teacher/publication');
         setPage(page);
+        SetItem(PAGE, page, 'local');
+        if (page == ADMIN_PUBLICATION) navigate('/admin/teacher/publication');
     }
 
     return (
@@ -28,7 +28,7 @@ const TeacherLeftSidebar = () => {
                     </button>
                 </li>
                 <li>
-                    <button className={page == PUBLICATION ? style[0] : style[1]} onClick={() => handleSwitchPage(PUBLICATION)}>
+                    <button className={page == ADMIN_PUBLICATION ? style[0] : style[1]} onClick={() => handleSwitchPage(ADMIN_PUBLICATION)}>
                         <PublicationSvg />
                         <span className={"text-black"}>{t('user.teacher.publication.title')}</span>
                     </button>

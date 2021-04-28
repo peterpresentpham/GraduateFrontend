@@ -18,9 +18,9 @@ const Sidebar = () => {
     const handleSwitchPage = (agr) => {
         setPage(agr);
         SetItem(PAGE, agr, 'local');
-        if (agr == HOME) navigate('/teacher/Detail');
-        else if (agr == PUBLICATION) navigate('/teacher/Publication');
-        else if(agr == COURSES) navigate('/teacher/Courses');
+        if (agr == HOME) navigate('/teacher/home');
+        else if (agr == PUBLICATION) navigate('/teacher/publication');
+        else if(agr == COURSES) navigate('/teacher/courses');
     }
 
     const handleLogout = () => {

@@ -4,6 +4,7 @@ import SelectedInput from "../../components/shared/input/SelectedInput"
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import BaseModal from "../BaseModal"
+import { AiFillCloseCircle } from 'react-icons/ai'
 import { v4 as uuidv4 } from 'uuid';
 import cx from 'classnames'
 
@@ -14,7 +15,7 @@ const AddModal = () => {
     const [data, setData] = useState([])
     const [loading, setLoading] = useState(false)
     const [uuid, setUuid] = useState(null);
-    const [value, setValue] = useState('');
+    const [value, setValue] = useState([]);
     const [author, setAuthor] = useState('');
     const [style, setStyle] = useState('border-2 rounded flex-shrink-0 hover:text-white focus:outline-none text-green-500 border-green-500 hover:bg-green-500')
 
@@ -28,7 +29,7 @@ const AddModal = () => {
         const unbind = emitter.on(ModalEvents.ADD_MODAL, (payload) => {
             setOpen(true)
             setData(payload)
-            setValue(payload['data'])
+            setValue(payload['data'].split(", "))
         })
         return () => unbind()
     }, [emitter])
@@ -48,13 +49,17 @@ const AddModal = () => {
 
     const handleAdd = () => {
         let _value = value;
-        if (value == '') _value = author;
-        else _value += `, ${author}`;
+        _value.push(author);
         setValue(_value);
     }
 
     const onChanged = (e) => {
         setAuthor(e.target.value);
+    }
+
+    const handleDeleteAuthor = (index) => {
+        let authors = value.splice(index, 1);
+        setValue(authors);
     }
 
     const submitAction = (
@@ -70,16 +75,15 @@ const AddModal = () => {
             action={submitAction}
             onDestroy={onDestroy}
             state={[open, setOpen]}
-            title={`${t('modal.course.title')}: ${data ? data.name : null}`}
+            title={`${t('form.authors')}`}
             style={{ width: '900px' }}
             cancelTitle={t('button.close')}
         >
             {data ?
                 <div className="grid grid-cols-4 gap-8">
                     <SelectedInput
-                        label={t("form.authors")}
+                        label={t("form.enterAuthors")}
                         className="col-span-3"
-                        placeholder={t('form.enterAuthors')}
                         options={data['options']}
                         onChange={onChanged}
                     />
@@ -89,16 +93,20 @@ const AddModal = () => {
                         <label htmlFor={uuid}>
                             <span>{t('form.authors')}</span>
                             <div className="flex flex-col text-justify">
-                                <textarea
-                                    id={uuid}
-                                    rows={4}
-                                    value={value}
-                                />
+                                <ul className="flex flex-wrap gap-2 my-4 border-solid">
+                                    {value.map((element, index) => {
+                                        return (
+                                            <li className="flex flex-wrap px-2 py-1 text-xs leading-none text-blue-600 bg-blue-100 rounded-full hover:bg-blue-200">
+                                                <span className="align-middle">{element}</span>
+                                                <AiFillCloseCircle size="25px" className="pl-2" onClick={() => handleDeleteAuthor(index)} />
+                                            </li>
+                                        )
+                                    })}
+                                </ul>
                             </div>
                         </label>
                     </div>
                 </div> : null}
-
         </BaseModal>
     )
 }

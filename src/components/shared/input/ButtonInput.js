@@ -32,7 +32,7 @@ const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, 
                             placeholder={placeholder}
                         />
                         <MdAddCircle
-                            color="text-blue-300"
+                            color="#1584e6"
                             size="25px"
                             className="absolute right-0.5"
                             onClick={() => onClick()}

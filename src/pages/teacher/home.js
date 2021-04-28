@@ -1,6 +1,6 @@
 import cx from 'classnames';
 import React, { memo, useEffect } from "react"
-import * as styles from './Detail.module.css';
+import * as styles from './home.module.css';
 import { useTranslation } from "react-i18next";
 import DetailElement from "../../components/shared/DetailElement";
 import { ClassEvent, PublicationEvent, UserEvent } from "../../constants/ContextEvent";
@@ -16,7 +16,7 @@ import { GetBasicClassForTeacher } from '../../api/classApi';
 import { GetPublicationByTeacher } from '../../api/publication';
 import TeacherLayout from '../../components/shared/layout/TeacherLayout';
 
-const Detail = () => {
+const Home = () => {
     const { t } = useTranslation();
     const user = useUserSelector();
     const userDispatch = useUserDispatch();
@@ -181,4 +181,4 @@ const Detail = () => {
     )
 }
 
-export default memo(Detail);
+export default memo(Home);

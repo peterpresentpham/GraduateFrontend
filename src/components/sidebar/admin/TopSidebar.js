@@ -5,18 +5,22 @@ import { useTranslation } from "react-i18next"
 import { useUserDispatch } from "../../../contexts/UserContext"
 import { UserEvent } from "../../../constants/ContextEvent"
 import { navigate } from "gatsby-link"
-import { ACCOUNT, HOME, SETTING, TEACHER, STUDENT } from "../../../constants/Common"
+import { ACCOUNT, HOME, SETTING, TEACHER, STUDENT, PAGE, ADMIN_PUBLICATION } from "../../../constants/Common"
 import * as styles from './TopSidebar.module.css'
+import { GetItem, SetItem } from "../../../Storages/ClientStorage"
 
 const TopSidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
     const [style, setStyle] = useState([cx("md:text-red-700", styles.active), cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-red-700 md:hover:text-red-700", styles.item)])
     const [color, setColor] = useState(['rgba(185, 28, 28, var(--tw-text-opacity))', 'rgba(17, 24, 39, var(--tw-text-opacity))'])
-    const [page, setPage] = useState(HOME);
+    const [page, setPage] = useState(GetItem(PAGE, 'local'));
 
     const handleSwitch = (page) => {
         setPage(page);
+        SetItem(PAGE, page, 'local');
+        if(page == HOME) navigate('/admin/dashboard');
+        else if(page == ADMIN_PUBLICATION) navigate('/admin/teacher/publication');
     }
 
     const handleLogout = () => {

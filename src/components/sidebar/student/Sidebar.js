@@ -13,13 +13,14 @@ const Sidebar = () => {
     const { t } = useTranslation();
     const userDispatch = useUserDispatch();
     const [style, setStyle] = useState([cx("bg-red-700 font-bold", styles.itemList), cx("hover:text-red-900 hover:bg-gray-200", styles.itemList)]);
-    const [page, setPage] = useState(GetItem(GetItem(PAGE, 'local')));
+    const [page, setPage] = useState(GetItem(PAGE, 'local'));
+    console.log(page);
 
     const handleSwitchPage = (agr) => {
         setPage(agr);
         SetItem(PAGE, agr, 'local');
-        if (agr == HOME) navigate('/student/Detail');
-        else if (agr == COURSES) navigate('/student/Courses');
+        if (agr == HOME) navigate('/student/home');
+        else if (agr == COURSES) navigate('/student/courses');
     }
 
     const handleLogout = () => {

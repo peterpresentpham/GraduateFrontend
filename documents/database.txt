@@ -33,9 +33,8 @@ Table publication_status{
   teacher_id string [ref: - users._id]
   publication_id string [ref: - publications._id]
   edit_id string [ref: - publications._id]
-  accuracy_id string [ref: - accuracy._id]
   publication_status string
-  isMainAuthor boolean
+  status string
 }
 
 Table courses{
@@ -58,9 +57,7 @@ Table accuracy{
   _id ObjectId [pk]
   user_id string
   admin_id string
-  publication_id string [not null, ref: - publications._id]
-  edit_id string [ref: - publications._id]
-  publication_status string
+  publication_status_id string [ref: - publication_status._id]
   status string
   create_at string
   submit_at string
@@ -76,9 +73,20 @@ Table question{
 Table answers{
   _id ObjectId [pk]
   studentId string [ref: - users._id]
-  courseId string [ref: - courses._id]
   classId string [ref: - class._id]
   update_at string
   answersDetail array
+}
+
+Table question_manage{
+  _id ObjectId [pk]
+  courseId string [ref: - courses._id]
+  questionId string [ref: - question._id]
+}
+
+Table class_manage{
+  _id ObjectId [pk]
+  studentId string [ref: - users._id]
+  classId string [ref: - class._id]
 }
 

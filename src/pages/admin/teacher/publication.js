@@ -59,7 +59,7 @@ const publication = () => {
                                     <li className={styles.elementList}>
                                         <div className="grid grid-rows-3 gap-4 w-full">
                                             <div className="row-span-1 flex">
-                                                <div className="text-grey-darkest w-full">{`${index + 1}) ${element.publication.title}`}</div>
+                                                <div className="text-grey-darkest w-full">{`${index + 1}) ${element.publication?.title}`}</div>
                                                 <AccuracyPoint className={'text-right inline-block'} status={element.status} />
                                             </div>
                                             <div className="row-span-1 grid grid-cols-2 gap-4">

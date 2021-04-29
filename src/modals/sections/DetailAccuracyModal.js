@@ -6,7 +6,7 @@ import ModalEvents from "../../constants/ModalEvents"
 import ReadonlyInput from '../../components/shared/input/ReadonlyInput'
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import DetailElement from "../../components/shared/DetailElement"
-import { ACCURACY, EDIT_PUBLICATION, INACCURACY, JWT } from "../../constants/Common"
+import { SUCCESS_ACCURACY, EDIT_PUBLICATION, FAIL_ACCURACY, JWT } from "../../constants/Common"
 import { AccuracyAdminEdit } from "../../api/accuracies"
 import { GetItem } from "../../Storages/ClientStorage"
 import { useAccuracyDispatch } from "../../contexts/AccuracyContext"
@@ -33,8 +33,7 @@ const DetailAccuracyModal = () => {
     const onSubmit = async (data, accuracyId, status) => {
         setLoading(true)
         let res = ''
-        let isAccuracy = data == ACCURACY ? true : false;
-        if (status == EDIT_PUBLICATION) res = await AccuracyAdminEdit(isAccuracy, accuracyId, GetItem(JWT, 'local'));
+        if (status == EDIT_PUBLICATION) res = await AccuracyAdminEdit(data, accuracyId, GetItem(JWT, 'local'));
         if (res.status) {
             accuracyDispatch({
                 'type': AccuracyEvent.ON_EDIT_ACCURACY,
@@ -48,11 +47,11 @@ const DetailAccuracyModal = () => {
     const submitAction = (
         <>
             <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300"
-                type="submit" onClick={() => onSubmit(ACCURACY, data['id'], data['publication_status'])}>
+                type="submit" onClick={() => onSubmit(SUCCESS_ACCURACY, data['id'], data['type'])}>
                 {loading ? t("button.loading") : t('shared.accuracy')}
             </button>
             <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300"
-                type="submit" onClick={() => onSubmit(INACCURACY, data['id'], data['publication_status'])}>
+                type="submit" onClick={() => onSubmit(FAIL_ACCURACY, data['id'], data['type'])}>
                 {loading ? t("button.loading") : t('shared.inaccuracy')}
             </button>
         </>
@@ -106,7 +105,7 @@ const DetailAccuracyModal = () => {
                         className='col-span-3'
                     />
                     <div className='col-span-1 items-center'>
-                        <AccuracyPoint className={'text-right inline-block'} status={data.publication_status} />
+                        <AccuracyPoint className={'text-right inline-block'} status={data.type} />
                     </div>
                     {displayEditAccuracy()}
                 </div> : null}

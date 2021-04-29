@@ -5,9 +5,9 @@ export const GetListAccuracies = async (auth) => {
     return res;
 }
 
-export const AccuracyAdminEdit = async (isAccuracy, accuracyId, auth) => {
+export const AccuracyAdminEdit = async (accuracy, accuracyId, auth) => {
     const res = await PUT(`submit-edit/accuracy/${accuracyId}`,
-        { 'isAccuracy': isAccuracy }, auth)
+        { 'status': accuracy }, auth)
     return res;
 }
 

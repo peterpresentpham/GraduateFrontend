@@ -1,6 +1,9 @@
 import { POST, PUT, DELETE, GET } from "../utils/agent"
 
-// export const CheckExistPublication = async ()
+export const CheckExistPublication = async (data, auth) =>{
+    const res = await PUT(`check/exist-publication`, data, auth);
+    return res;
+}
 
 export const AddNewPublication = async (data, auth) => {
     const res = await POST(`publication`, data, auth);
@@ -29,5 +32,10 @@ export const DeletePublication = async (publicationId, auth) => {
 
 export const ReturnAccuracyPublication = async (publicationId, auth) => {
     const res = await PUT(`return/publication/${publicationId}`, {}, auth);
+    return res;
+}
+
+export const PermitAccuracyPublication = async (publicationId, auth) => {
+    const res = await PUT(`permit/publication/${publicationId}`, {}, auth);
     return res;
 }

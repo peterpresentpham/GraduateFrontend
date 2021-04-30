@@ -8,12 +8,12 @@ import DataModal from '../DataModal';
 import Input from "../../components/shared/input/Input"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { PublicationEvent } from "../../constants/ContextEvent"
-import { AddNewPublication, EditPublication } from "../../api/publication"
+import { AddNewPublication, CheckExistPublication, EditPublication } from "../../api/publication"
 import { GetItem } from "../../Storages/ClientStorage"
 import { JWT, LOADING_PUBLICATION } from "../../constants/Common"
 import { ToastError, ToastInfo, ToastSuccess } from "../../components/shared/CustomToast"
 import DateInput from "../../components/shared/input/DateInput"
-import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
+import { usePublicationDispatch } from "../../contexts/PublicationContext"
 import SelectedInput from "../../components/shared/input/SelectedInput"
 import ButtonInput from "../../components/shared/input/ButtonInput"
 import ModalContext from "../../contexts/ModalContext";
@@ -33,9 +33,9 @@ const initialValues = {
 const PublicationModal = () => {
     const { t } = useTranslation();
     const publicationDispatch = usePublicationDispatch();
-    const publicationState = usePublicationSelector();
     const { emitter } = useContext(ModalContext);
     const [authors, setAuthors] = useState(null);
+    const [loading, setLoading] = useState(false);
 
     const schema = Yup.object().shape({
         title: Yup.string().required(t("form.validation.required")),
@@ -72,12 +72,25 @@ const PublicationModal = () => {
         </>
     }
 
+    // const onCheckExsistPublication = async (data) => {
+    //     setLoading(true);
+    //     if (data?.title == null || data?.mainAuthor == null || data?.conference == null)
+    //         return ToastInfo("Điền đầy đủ thông tin trước khi kiểm tra");
+    //     const res = await CheckExistPublication(data, GetItem(JWT, 'local'));
+    //     if (res.status) {
+    //         if (res.data) alert('da ton tai')
+    //     }
+    //     else alert('khong ton tai')
+    // }
+
     const onEdit = async (newData, data) => {
         newData['authors'] = authors ? authors : data['authors']
         if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
         else {
-            const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
-            console.log(res);
+            const id = newData['id']
+            delete newData['id'];
+            delete newData['detail'];
+            const res = await EditPublication(id, newData, GetItem(JWT, 'local'))
             if (res.status) {
                 publicationDispatch({
                     'type': PublicationEvent.ON_EDIT_PUBLICATION,
@@ -116,6 +129,13 @@ const PublicationModal = () => {
             }
         })
 
+    const extendSubmit = (
+        <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+            type="submit" onClick={() => onCheckExsistPublication(values)}>
+            {loading ? t("button.loading") : t("modal.publication.check")}
+        </button>
+    )
+
     return (
         < Formik
             validateOnBlur
@@ -127,6 +147,7 @@ const PublicationModal = () => {
                     name={t('shared.publication')}
                     path="publication"
                     event={ModalEvents.PUBLICATION_MODAL}
+                    // createExtendSubmit={extendSubmit}
                     onEdit={onEdit}
                     onCreate={onCreate}
                     style={{ width: '900px' }}

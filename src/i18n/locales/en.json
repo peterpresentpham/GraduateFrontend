@@ -23,13 +23,15 @@
         "all": "All",
         "detail": "Detail",
         "accuracy": "Accuracy",
+        "accuracyAgain": "Accuracy again",
         "returnAccuracy": "Return accyracy",
         "inaccuracy": "Inaccuracy",
         "delete": "Delete",
         "send": "Send",
         "question": "Question",
         "message": "Message",
-        "rate": "Rate"
+        "rate": "Rate",
+        "permit": "Permit"
     },
     "button": {
         "cancel": "Cancel",
@@ -105,7 +107,8 @@
                     "edit": "Edit publication",
                     "ok": "Ok publication",
                     "loading": "Loading publication",
-                    "inaccuracy": "Inaccuracy publication"
+                    "inaccuracy": "Inaccuracy publication",
+                    "pending": "Pending publication"
                 },
                 "message": {
                     "loading": "You can't edit loading publication"
@@ -127,13 +130,17 @@
         },
         "admin": {
             "accuracy": {
+                "title": "Accuracy publication",
                 "time": "Time",
                 "user": "User",
+                "origin": "Origin",
+                "edit": "Edit",
                 "status": {
                     "new": "New accuracy",
                     "success": "Success accuracy",
                     "fail": "Fail accuracy",
-                    "complete": "Complate accuracy"
+                    "complete": "Complate accuracy",
+                    "reaccuracy": "Reaccyracy"
                 }
             }
         }
@@ -178,7 +185,8 @@
     },
     "modal": {
         "publication": {
-            "title": "Publication"
+            "title": "Publication",
+            "check": "Check exsist publication"
         },
         "course": {
             "title": "Course",

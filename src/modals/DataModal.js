@@ -7,7 +7,8 @@ import { getModalText } from "../utils"
 import BaseModal from "./BaseModal"
 import { ToastError } from "../components/shared/CustomToast"
 
-const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children, style }) => {
+const DataModal = ({ name, event, title, onEdit, onCreate, createExtendSubmit, editExtendSubmit,
+	rootDestroy, children, style }) => {
 	const modalRef = useRef(null)
 	const { t } = useTranslation()
 
@@ -74,6 +75,7 @@ const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children
 		<BaseModal
 			ref={modalRef}
 			action={submitAction}
+			extendAction={isEditMode ? editExtendSubmit : createExtendSubmit}
 			onDestroy={onDestroy}
 			state={[open, setOpen]}
 			title={getTitle}

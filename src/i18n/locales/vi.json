@@ -23,13 +23,15 @@
         "all": "Tất cả",
         "detail": "Chi tiết",
         "accuracy": "Xác thực",
+        "accuracyAgain": "Xác thực lại",
         "returnAccuracy": "Quay lại xác thực",
         "inaccuracy": "Không xác thực",
         "delete": "Xóa",
         "send": "Gửi",
         "question": "Câu",
         "message": "Thông báo",
-        "rate": "Đánh giá"
+        "rate": "Đánh giá",
+        "permit": "Xác nhận"
     },
     "button": {
         "cancel": "Hủy",
@@ -105,7 +107,8 @@
                     "edit": "Công bố khoa học đã chỉnh sửa",
                     "ok": "Công bố khoa học được xac thực",
                     "loading": "Đang trong quá trình chờ xác thực",
-                    "inaccuracy": "công bố khoa học không xác thực"
+                    "inaccuracy": "công bố khoa học không xác thực",
+                    "pending": "Chờ xác nhận"
                 },
                 "message": {
                     "loading": "Không thể chỉnh sửa công bố khoa học đang trong quá trình xác thực"
@@ -127,13 +130,17 @@
         },
         "admin": {
             "accuracy": {
+                "title": "Xác thực công bố khoa học",
                 "time": "Thời gian",
                 "user": "Người thực hiện",
+                "origin": "Bản gốc",
+                "edit": "Bản chỉnh sửa",
                 "status": {
                     "new": "Bản xác thực mới",
                     "success": "Xác thực thành công",
                     "fail": "Xác thực thất bại",
-                    "complete": "Xác thực đầy đủ"
+                    "complete": "Xác thực đầy đủ",
+                    "reaccuracy": "Xác thực lại"
                 }
             }
         }
@@ -178,7 +185,8 @@
     },
     "modal": {
         "publication": {
-            "title": "Công bố"
+            "title": "Công bố",
+            "check": "Kiểm tra"
         },
         "course": {
             "title": "Học phần",

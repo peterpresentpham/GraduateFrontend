@@ -3,8 +3,6 @@ import { isArray } from 'lodash'
 import * as styles from './publication.module.css'
 import React, { memo, useContext, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Pie } from 'react-chartjs-2'
-import { Colors } from '../../constants/Colors'
 import { navigate } from "gatsby-link"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import ModalEvents from "../../constants/ModalEvents"
@@ -22,6 +20,7 @@ import { EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION, NEW
 import { DeletePublication, GetPublicationByTeacher, PermitAccuracyPublication, ProcessAccuracyPublication, ReturnAccuracyPublication } from "../../api/publication"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
+import CustomPie from '../../components/customchar/CustomPie'
 
 
 const Publication = () => {
@@ -30,43 +29,6 @@ const Publication = () => {
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
     const [statistic, setStatistic] = useState([0, 0, 0, 0, 0, 0]);
-
-    const data = {
-        labels: [
-            t('user.teacher.publication.status.ok'),
-            t('user.teacher.publication.status.loading'),
-            t('user.teacher.publication.status.edit'),
-            t('user.teacher.publication.status.inaccuracy'),
-            t('user.teacher.publication.status.new'),
-            t('user.teacher.publication.status.pending'),
-            t('user.teacher.publication.status.exist')
-        ],
-        datasets: [{
-            data: statistic,
-            label: '# of Votes',
-            backgroundColor: Colors,
-            borderColor: Colors,
-            borderWidth: 1,
-        }]
-    }
-
-    const options = {
-        responsive: true,
-        maintainAspectRatio: false,
-        title: {
-            display: true,
-            text: 'Average Rainfall per month',
-            fontSize: 20
-        },
-        legend: {
-            display: true,
-            position: 'left'
-        },
-        datalabels: {
-            display: true,
-            color: "white",
-        },
-    }
 
     useEffect(() => {
         (async () => {
@@ -94,9 +56,30 @@ const Publication = () => {
                 else if (element.status == INACCURACY_PUBLICATION) temp[3] += 1;
                 else if (element.status == NEW_PUBLICATION) temp[4] += 1;
                 else if (element.status == PENDING_PUBLICATION) temp[5] += 1;
-                else temp[5] += 1;
+                else temp[6] += 1;
             })
-            setStatistic(temp);
+            setStatistic([{
+                publication: t('user.teacher.publication.status.ok'),
+                value: temp[0]
+            }, {
+                publication: t('user.teacher.publication.status.loading'),
+                value: temp[1]
+            }, {
+                publication: t('user.teacher.publication.status.edit'),
+                value: temp[2]
+            }, {
+                publication: t('user.teacher.publication.status.inaccuracy'),
+                value: temp[3]
+            }, {
+                publication: t('user.teacher.publication.status.new'),
+                value: temp[4]
+            }, {
+                publication: t('user.teacher.publication.status.pending'),
+                value: temp[5]
+            }, {
+                publication: t('user.teacher.publication.status.exist'),
+                value: temp[6]
+            }])
         }
     }, [publications])
 
@@ -189,38 +172,14 @@ const Publication = () => {
             <div className="box col-span-5 grid grid-rows-6 gap-4 inline">
                 <div className="box-wrapper row-span-1">
                     <SearchInput options={searchOptions} />
-                </div>
-                <div style={{ width: '100%' }} className="inline-block row-span-1">
-                    <Pie
-                        data={data}
-                        options={options}
-                    />
-                    {/* <Pie id="pie"
-                        palette="Bright"
+                    <CustomPie
                         dataSource={statistic}
-                        title="Olympic Medals in 2008"
-                    >
-                        <Legend
-                            orientation="horizontal"
-                            itemTextPosition="right"
-                            horizontalAlignment="center"
-                            verticalAlignment="bottom"
-                            columnCount={4} />
-                        <Export enabled={true} />
-                        <Series argumentField="country" valueField="medals">
-                            <Label
-                                visible={true}
-                                position="columns"
-                                customizeText={customizeText}>
-                                <Font size={16} />
-                                <Connector visible={true} width={0.5} />
-                            </Label>
-                        </Series>
-                    </Pie>
-                 */}
+                        title={t('user.teacher.publication.title')}
+                        argumentField='publication'
+                        valueField='value'
+                    />
                 </div>
-
-                <div className="row-span-4">
+                <div className="row-span-5">
                     <button className={cx(styles.button, styles.greenButton, 'mt-4')}
                         onClick={() => handleAdd()}>
                         {`${t('button.add')} ${t('modal.publication.title')}`}
@@ -266,7 +225,7 @@ const Publication = () => {
                     </ul>
                 </div>
             </div>
-        </TeacherLayout>
+        </TeacherLayout >
     )
 }
 

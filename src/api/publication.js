@@ -1,12 +1,17 @@
 import { POST, PUT, DELETE, GET } from "../utils/agent"
 
-export const CheckExistPublication = async (data, auth) =>{
+export const CheckExistPublication = async (data, auth) => {
     const res = await PUT(`check/exist-publication`, data, auth);
     return res;
 }
 
 export const AddNewPublication = async (data, auth) => {
     const res = await POST(`publication`, data, auth);
+    return res;
+}
+
+export const AddExistPublication = async (data, auth) => {
+    const res = await POST(`exist-publication`, data, auth);
     return res;
 }
 

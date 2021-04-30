@@ -64,7 +64,7 @@
         "enterTypePublish": "Enter type publish",
         "benefit": "Benefit",
         "enterBenefit": "Enter benefit"
-        },
+    },
     "user": {
         "name": "Fullname",
         "gender": "Gender",
@@ -111,7 +111,9 @@
                     "pending": "Pending publication"
                 },
                 "message": {
-                    "loading": "You can't edit loading publication"
+                    "loading": "You can't edit loading publication",
+                    "new": "You can't edit new publication",
+                    "exist": "You can't edit exist publication"
                 }
             },
             "research": "Research",
@@ -207,9 +209,12 @@
     },
     "toasts": {
         "formErrors": "You might need to fill up all the required fields before submitting this form.",
+        "addPublicationError": "Add publication fail",
         "deletePublication": "Are you sure delete this publication, click {{submit}} for continue or {{cancel}} for cancel",
         "courseEvalute": "",
         "returnPublication": "Are you sure return accuracy version, click {{submit}} for continue or {{cancel}} for cancel",
-        "editSuccess": "Edit success"
+        "editSuccess": "Edit success",
+        "addSuccess": "Add success",
+        "addExistPublication": "Do you want to add exist publication?, click {{submit}} for continue or {{cancel}} for cancel"
     }
 }

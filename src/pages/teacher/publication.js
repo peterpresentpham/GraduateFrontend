@@ -118,7 +118,7 @@ const Publication = () => {
     }
 
     // Execute return the accuracy publication
-    const onReturnSubmit = (publicationId) => {
+    const onReturnSubmit = async (publicationId) => {
         ReturnAccuracyPublication(publicationId, GetItem(JWT, 'local')).then(res => {
             if (res.status) {
                 publicationDispatch({
@@ -169,7 +169,7 @@ const Publication = () => {
 
     return (
         <TeacherLayout>
-            <div className="box col-span-5 grid grid-rows-6 gap-4 inline">
+            <div className="box col-span-5 grid grid-rows-6 gap-4" style={{display: 'block'}}>
                 <div className="box-wrapper row-span-1">
                     <SearchInput options={searchOptions} />
                     <CustomPie

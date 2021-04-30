@@ -47,7 +47,7 @@ const Courses = () => {
 
     return (
         <TeacherLayout>
-            <div className="box col-span-5 grid grid-rows-6 gap-4">
+            <div className="box col-span-5 grid grid-rows-6 gap-4" style={{display: 'block'}}>
                 <div className="box-wrapper row-span-1">
                     <SearchInput options={searchOptions} />
                 </div>

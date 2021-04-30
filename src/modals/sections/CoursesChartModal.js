@@ -1,5 +1,4 @@
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
-import { Pie } from 'react-chartjs-2';
 import { useTranslation } from "react-i18next"
 import { GetAnswerByTeacher } from "../../api/answer"
 import { ToastError } from "../../components/shared/CustomToast"
@@ -8,8 +7,7 @@ import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import { GetItem } from "../../Storages/ClientStorage"
 import BaseModal from "../BaseModal"
-import { Colors } from '../../constants/Colors'
-import { Doughnut } from 'react-chartjs-2'
+import CustomPie from "../../components/customchar/CustomPie";
 
 const CoursesChartModal = () => {
     const modalRef = useRef(null)
@@ -40,16 +38,24 @@ const CoursesChartModal = () => {
                         else if (3 <= element && element < 4) temp[2] += 1;
                         else temp[3] += 1;
                     });
-                    setStatistic(temp)
+                    setStatistic([{
+                        'course': t('modal.course.chart.oneTwo'),
+                        'value': temp[0]
+                    }, {
+                        'course': t('modal.course.chart.twoThree'),
+                        'value': temp[1]
+                    }, {
+                        'course': t('modal.course.chart.threeFour'),
+                        'value': temp[2]
+                    }, {
+                        'course': t('modal.course.chart.fourFive'),
+                        'value': temp[3]
+                    }])
                 }
                 else ToastError(result.data.message);
             }
         })();
     }, [open]);
-
-    useEffect(() => {
-
-    }, [statistic])
 
     const onDestroy = () => {
         setData(null)
@@ -64,31 +70,12 @@ const CoursesChartModal = () => {
             style={{ width: '50%', maxHeight: '650px' }}
             cancelTitle={t('button.close')}
         >
-            <div style={{width: '100%', height: '300px'}}>
-                <Doughnut
-                    data={{
-                        labels: [t('modal.course.chart.oneTwo'), t('modal.course.chart.twoThree'), t('modal.course.chart.threeFour'), t('modal.course.chart.fourFive')],
-                        datasets: [{
-                            data: statistic,
-                            label: '# of Votes',
-                            backgroundColor: Colors,
-                            borderColor: Colors,
-                            borderWidth: 1,
-                        }]
-                    }}
-                    options={{
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        title: {
-                            display: true,
-                            text: 'Average Rainfall per month',
-                            fontSize: 20
-                        },
-                        legend: {
-                            display: true,
-                            position: 'right'
-                        }
-                    }}
+            <div style={{ width: '100%', height: '300px' }}>
+                <CustomPie
+                    dataSource={statistic}
+                    title={t('user.teacher.course.text')}
+                    argumentField='course'
+                    valueField='value'
                 />
             </div>
         </BaseModal>

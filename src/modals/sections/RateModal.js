@@ -4,19 +4,21 @@ import ModalContext from "../../contexts/ModalContext"
 import BaseModal from "../BaseModal"
 import ModalEvents from "../../constants/ModalEvents"
 import { JWT } from "../../constants/Common"
-import { GetAllQuestion } from '../../api/question'
+import { GetQuestionByCourse } from '../../api/question'
 import { GetItem } from "../../Storages/ClientStorage"
 import { v4 as uuidv4 } from 'uuid';
 import { isArray } from "lodash"
 import { ToastError, ToastSuccess } from '../../components/shared/CustomToast';
-import { CreateAnswer, EditAnswerByStudent, GetAnswerByStudent } from "../../api/answer"
+import { UpdateAnswerByStudent, GetAnswerByStudent } from "../../api/answer"
+import TextareaInput from '../../components/shared/input/TextareaInput'
 
 const RateModal = () => {
     const modalRef = useRef(null)
     const { t } = useTranslation()
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
-    const [question, setQuestion] = useState(null)
+    const [question, setQuestion] = useState([])
+    const [feedback, setFeedback] = useState('')
     const [check, setCheck] = useState([])
     const [edit, setEdit] = useState(false)
     const [loading, setLoading] = useState(false)
@@ -34,15 +36,17 @@ const RateModal = () => {
     useEffect(() => {
         (async () => {
             if (open) {
-                let res = await GetAnswerByStudent(data['courseMongoId'], data['classMongoId'], GetItem(JWT, 'local'));
+                let res = await GetAnswerByStudent(data['manageId'], GetItem(JWT, 'local'));
                 if (res.status) {
-                    setQuestion(res.data)
+                    setQuestion(res.data.question)
+                    setFeedback(res.data.feedback)
                     setEdit(true)
                 }
                 else {
-                    res = await GetAllQuestion(GetItem(JWT, 'local'));
+                    res = await GetQuestionByCourse(data['courseMongoId'], GetItem(JWT, 'local'));
                     if (res.status) {
-                        setQuestion(res.data);
+                        setQuestion(res.data.question);
+                        setFeedback(res.data.feedback)
                         setEdit(false);
                     }
                 }
@@ -61,12 +65,7 @@ const RateModal = () => {
                     const answers = question[i]['answers'];
                     var length = answers.length;
                     for (var j = 0; j < length; j++) {
-                        if (!!answers[j]['select']) {
-                            _check[i] = {
-                                "questionTitle": question[i]['title'],
-                                "answersTitle": answers[j]['title']
-                            }
-                        }
+                        if (!!answers[j]['selected']) _check[i] = answers['id']
                     }
                 }
                 setCheck(_check);
@@ -74,17 +73,21 @@ const RateModal = () => {
         }
     }, [question, edit])
 
-    const handleClick = (questionTitle, answerTitle, index) => {
+    const handleClick = (answerId, index) => {
+        console.log(answerId);
         let _check = check;
-        _check[index] = {
-            'questionTitle': questionTitle,
-            'answersTitle': answerTitle
-        }
+        _check[index] = answerId;
+        console.log(_check);
         setCheck(_check);
+    }
+
+    const onChangedFeedback = (e) => {
+        setFeedback(e.target.value)
     }
 
     const onSubmit = async () => {
         if (isArray(check)) {
+            console.log(check);
             let length = check.length;
             for (var i = 0; i < length; i++) {
                 if (!check[i]) {
@@ -93,16 +96,10 @@ const RateModal = () => {
             }
         }
         setLoading(true);
-        let res;
-        if (!edit) {
-            const dataAnswer = {
-                'courseId': data['courseMongoId'],
-                'classId': data['classMongoId'],
-                'answersDetail': check
-            }
-            res = await CreateAnswer(dataAnswer, GetItem(JWT, 'local'));
-        }
-        else res = await EditAnswerByStudent(data['courseMongoId'], data['classMongoId'], check, GetItem(JWT, 'local'));
+        const res = await UpdateAnswerByStudent(data['manageId'], {
+            'answers_id': check,
+            'feedback': feedback
+        }, GetItem(JWT, 'local'));
         if (res.status) {
             ToastSuccess('success');
             setLoading(false)
@@ -138,7 +135,7 @@ const RateModal = () => {
             title={`${t('modal.course.title')}: ${data ? data.name : null} / ${t('modal.course.teacherName')}: ${data ? data.teacherName : null}`}
             style={{ width: '90%', maxHeight: '650px' }}
         >
-            {question ? question.map((element, index) => {
+            {question?.map((element, index) => {
                 return (
                     <div id={uuidv4()}>
                         <p className="font-bold text-justify">
@@ -146,18 +143,18 @@ const RateModal = () => {
                             <span className="text-black">{`${element.title}?`}</span>
                         </p>
                         <p className="text-justify">
-                            {element.answers.map((answer, i) => {
-                                if (edit && answer.select == true) {
+                            {element.answers?.map((answer, i) => {
+                                if (edit && answer.selected == true) {
                                     return (
                                         <div className="flex items-center">
-                                            <input defaultChecked id={`${index}-${i}`} type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
+                                            <input defaultChecked id={`${index}-${i}`} type="radio" name={element.title} value={answer.title} onClick={() => handleClick(answer.id, index)} />
                                             <label className="ml-2" htmlFor={i}>{answer.title}</label><br />
                                         </div>
                                     )
                                 }
                                 else return (
                                     <div className="flex items-center">
-                                        <input id={`${index}-${i}`} type="radio" name={element.title} value={answer.title} onClick={() => handleClick(element.title, answer.title, index)} />
+                                        <input id={`${index}-${i}`} type="radio" name={element.title} value={answer.title} onClick={() => handleClick(answer.id, index)} />
                                         <label className="ml-2" htmlFor={i}>{answer.title}</label><br />
                                     </div>
                                 )
@@ -165,7 +162,16 @@ const RateModal = () => {
                         </p>
                     </div>
                 )
-            }) : null}
+            })}
+            <p className="font-bold text-justify">
+                {`${t('shared.question')} ${question.length + 1}: `}
+                <span className="text-black">{`${t('modal.course.yourFeedback')}?`}</span>
+            </p>
+            <TextareaInput
+                rows={4}
+                value={feedback}
+                onChange={onChangedFeedback}
+            />
         </BaseModal>
     )
 }

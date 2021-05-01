@@ -198,6 +198,7 @@
             "semester": "Semester",
             "program": "Program",
             "teacherName": "Teacher name",
+            "yourFeedback": "Your feedback",
             "chart": {
                 "error": "No data to display chart",
                 "oneTwo": "From one to two",

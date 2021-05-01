@@ -1,21 +1,16 @@
-import { GET, POST, PUT } from "../utils/agent"
+import { GET, POST } from "../utils/agent"
 
-export const CreateAnswer = async (data, auth) => {
-    const res = POST(`answer`, data, auth);
+export const UpdateAnswerByStudent = async (classManageId, data, auth) => {
+    const res = POST(`answer-student?class_manage_id=${classManageId}`, data, auth);
     return res;
 }
 
-export const GetAnswerByStudent = async (courseId, classId, auth) => {
-    const res = GET(`answer-student?courseId=${courseId}&classId=${classId}`, auth);
+export const GetAnswerByStudent = async (classManageId, auth) => {
+    const res = GET(`answer-student?class_manage_id=${classManageId}`, auth);
     return res;
 }
 
 export const GetAnswerByTeacher = async (courseId, classId, auth) =>{
     const res = GET(`answer-teacher?courseId=${courseId}&classId=${classId}`, auth);
-    return res;
-}
-
-export const EditAnswerByStudent = async (courseId, classId, data, auth) =>{
-    const res = PUT(`answer-student?courseId=${courseId}&classId=${classId}`, data, auth);
     return res;
 }

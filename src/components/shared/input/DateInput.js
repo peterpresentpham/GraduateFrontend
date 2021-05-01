@@ -8,21 +8,14 @@ import { UserEvent } from '../../../constants/ContextEvent';
 const DateInput = ({ name, path, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder }) => {
     const { t } = useTranslation();
     const [uuid, setUuid] = useState(null);
-    const userDispatch = useUserDispatch();
-    const stateValue = useUserSelector(path, '');
+    // const userDispatch = useUserDispatch();
+    // const stateValue = useUserSelector(path, '');
 
     useEffect(() => {
         setUuid(uuidv4());
     }, []);
 
-    value = path ? stateValue : value;
-    onChange = isFunction(onChange)
-        ? onChange : (e) => {
-            userDispatch({
-                type: UserEvent.ON_INPUT,
-                payload: { path, value: e.target.value },
-            });
-        };
+    // value = path ? stateValue : value;
 
     return (
         <div className={className}>

@@ -78,7 +78,7 @@
             "studing": "Đang học",
             "yearInUniversity": "Năm vào trường",
             "about": "Thông tin sinh viên",
-            "class": "Lớp",
+            "class": "Học tập",
             "level": "Bậc đại học",
             "course": "Khóa học",
             "program": "Chương trình đào tạo",
@@ -198,6 +198,7 @@
             "semester": "Kỳ học",
             "program": "Chương trình",
             "teacherName": "Tên giảng viên",
+            "yourFeedback": "Phản hồi của bạn",
             "chart": {
                 "error": "Không có dữ liệu để hiển thị",
                 "oneTwo": "Từ một đến hai điểm",

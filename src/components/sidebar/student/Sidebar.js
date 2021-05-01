@@ -43,7 +43,7 @@ const Sidebar = () => {
                 <li>
                     <button onClick={() => handleSwitchPage(COURSES)} className={page == COURSES ? style[0] : style[1]}>
                         <CoursesSvg color={page == COURSES ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == COURSES ? "text-black" : ""}>{t('shared.courses')}</span>
+                        <span className={page == COURSES ? "text-black" : ""}>{t('user.student.class')}</span>
                     </button>
                 </li>
                 <li>

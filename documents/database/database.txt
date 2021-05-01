@@ -34,7 +34,6 @@ Table publication_status{
   publication_id string [ref: - publications._id]
   edit_id string [ref: - publications._id]
   publication_status string
-  status string
 }
 
 Table courses{
@@ -48,45 +47,52 @@ Table class{
   _id ObjectId [pk]
   classId string
   semester string
+  teacherId string [ref: - users._id]
   courseId string [ref: > courses._id]
-  teacherId string
-  studentsId array
 }
 
 Table accuracy{
   _id ObjectId [pk]
   user_id string
-  admin_id string
+  admin_id string [ref: - users._id]
   publication_status_id string [ref: - publication_status._id]
+  type string
   status string
   create_at string
   submit_at string
+}
+
+Table answers{
+  _id ObjectId [pk]
+  question_id string [ref: > question._id]
+  title string
+  score numeric
 }
 
 Table question{
   _id ObjectId [pk]
   title string
   type string
-  answers array
 }
 
-Table answers{
+Table student_answers_manage{
   _id ObjectId [pk]
-  studentId string [ref: - users._id]
-  classId string [ref: - class._id]
-  update_at string
-  answersDetail array
+  answers_id array [ref: - answers._id]
+  class_manage_id string [ref: - class_manage._id]
+  feedback string
 }
 
 Table question_manage{
   _id ObjectId [pk]
-  courseId string [ref: - courses._id]
-  questionId string [ref: - question._id]
+  courseId string [ref: > courses._id]
+  questionId string [ref: > question._id]
 }
 
 Table class_manage{
   _id ObjectId [pk]
-  studentId string [ref: - users._id]
-  classId string [ref: - class._id]
+  studentId string [ref: > users._id]
+  classId string [ref: > class._id]
+  processScore numeric
+  finalScore numeric
 }
 

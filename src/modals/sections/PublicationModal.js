@@ -8,12 +8,12 @@ import DataModal from '../DataModal';
 import Input from "../../components/shared/input/Input"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { PublicationEvent } from "../../constants/ContextEvent"
-import { AddNewPublication, EditPublication } from "../../api/publication"
+import { AddExistPublication, AddNewPublication, CheckExistPublication, EditPublication } from "../../api/publication"
 import { GetItem } from "../../Storages/ClientStorage"
-import { JWT, LOADING_PUBLICATION } from "../../constants/Common"
+import { EXIST_PUBLICATION, JWT, LOADING_PUBLICATION, NEW_PUBLICATION } from "../../constants/Common"
 import { ToastError, ToastInfo, ToastSuccess } from "../../components/shared/CustomToast"
 import DateInput from "../../components/shared/input/DateInput"
-import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
+import { usePublicationDispatch } from "../../contexts/PublicationContext"
 import SelectedInput from "../../components/shared/input/SelectedInput"
 import ButtonInput from "../../components/shared/input/ButtonInput"
 import ModalContext from "../../contexts/ModalContext";
@@ -33,7 +33,6 @@ const initialValues = {
 const PublicationModal = () => {
     const { t } = useTranslation();
     const publicationDispatch = usePublicationDispatch();
-    const publicationState = usePublicationSelector();
     const { emitter } = useContext(ModalContext);
     const [authors, setAuthors] = useState(null);
 
@@ -75,9 +74,13 @@ const PublicationModal = () => {
     const onEdit = async (newData, data) => {
         newData['authors'] = authors ? authors : data['authors']
         if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        else if (newData.status == NEW_PUBLICATION) ToastInfo(t('user.teacher.publication.message.new'))
+        else if (newData.status == EXIST_PUBLICATION) ToastInfo(t('user.teacher.publication.message.exist'))
         else {
-            const res = await EditPublication(newData['id'], newData, GetItem(JWT, 'local'))
-            console.log(res);
+            const id = newData['id']
+            delete newData['id'];
+            delete newData['detail'];
+            const res = await EditPublication(id, newData, GetItem(JWT, 'local'))
             if (res.status) {
                 publicationDispatch({
                     'type': PublicationEvent.ON_EDIT_PUBLICATION,
@@ -89,18 +92,52 @@ const PublicationModal = () => {
         }
     }
 
-    const onCreate = async (newData, data) => {
-        const res = await AddNewPublication(newData, GetItem(JWT, 'local'));
+    const onSubmitExsistPublication = async (newData) => {
+        const res = await AddExistPublication(newData, GetItem(JWT, 'local'));
         if (res.status) {
             publicationDispatch({
                 'type': PublicationEvent.ON_CREATE_PUBLICATION,
                 'payload': res.data
             })
+            ToastSuccess(t('toasts.addSuccess'))
         }
-        else {
+        else ToastError(t('toasts.addPublicationError'))
+    }
 
+    const onCreateExtend = async (newData, data) => {
+        newData['authors'] = authors ? authors : data['authors']
+        const res = await CheckExistPublication(newData, GetItem(JWT, 'local'));
+        if (res.status) {
+            if (res.data) emitter.emit(ModalEvents.MESSAGE_MODAL, {
+                'submit': onSubmitExsistPublication,
+                'title': t('shared.message'),
+                'param': newData,
+                'subtitle': t('toasts.addExistPublication', { submit: t('button.add'), cancel: t("button.cancel") }),
+                'submitButton': t('button.add')
+            });
         }
+        else alert('khong ton tai')
+    }
 
+    const onCreate = async (newData, data) => {
+        const res = await AddNewPublication(newData, GetItem(JWT, 'local'));
+        if (res.status) {
+            if (res.data.status == false) emitter.emit(ModalEvents.MESSAGE_MODAL, {
+                'submit': onSubmitExsistPublication,
+                'title': t('shared.message'),
+                'param': res.data.publication,
+                'subtitle': t('toasts.addExistPublication', { submit: t('button.add'), cancel: t("button.cancel") }),
+                'submitButton': t('button.add')
+            });
+            else {
+                publicationDispatch({
+                    'type': PublicationEvent.ON_CREATE_PUBLICATION,
+                    'payload': res.data
+                })
+                ToastSuccess(t('toasts.addSuccess'))
+            }
+        }
+        else ToastError(res.data.message);
     }
 
     const onDestroy = () => {
@@ -129,6 +166,8 @@ const PublicationModal = () => {
                     event={ModalEvents.PUBLICATION_MODAL}
                     onEdit={onEdit}
                     onCreate={onCreate}
+                    onCreateExtend={onCreateExtend}
+                    isCreateExtend={true}
                     style={{ width: '900px' }}
                     rootDestroy={onDestroy}
                 >

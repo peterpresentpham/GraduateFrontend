@@ -64,6 +64,7 @@ const AddModal = () => {
         for (var i = 0; i < len; i++) {
             if (i != index) {
                 if (i == len - 1) authors += tempArray[i];
+                else if (i == len - 2 && index == len - 2) authors += tempArray[i];
                 else authors += tempArray[i] + ', ';
             }
         }

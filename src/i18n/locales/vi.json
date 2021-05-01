@@ -23,13 +23,15 @@
         "all": "Tất cả",
         "detail": "Chi tiết",
         "accuracy": "Xác thực",
+        "accuracyAgain": "Xác thực lại",
         "returnAccuracy": "Quay lại xác thực",
         "inaccuracy": "Không xác thực",
         "delete": "Xóa",
         "send": "Gửi",
         "question": "Câu",
         "message": "Thông báo",
-        "rate": "Đánh giá"
+        "rate": "Đánh giá",
+        "permit": "Xác nhận"
     },
     "button": {
         "cancel": "Hủy",
@@ -76,7 +78,7 @@
             "studing": "Đang học",
             "yearInUniversity": "Năm vào trường",
             "about": "Thông tin sinh viên",
-            "class": "Lớp",
+            "class": "Học tập",
             "level": "Bậc đại học",
             "course": "Khóa học",
             "program": "Chương trình đào tạo",
@@ -103,12 +105,15 @@
                     "new": "Công bố khoa học mới",
                     "exist": "Công bố khoa học đã tồn tại",
                     "edit": "Công bố khoa học đã chỉnh sửa",
-                    "ok": "Công bố khoa học được xac thực",
+                    "ok": "Công bố khoa học được xác thực",
                     "loading": "Đang trong quá trình chờ xác thực",
-                    "inaccuracy": "công bố khoa học không xác thực"
+                    "inaccuracy": "công bố khoa học không xác thực",
+                    "pending": "Chờ xác nhận"
                 },
                 "message": {
-                    "loading": "Không thể chỉnh sửa công bố khoa học đang trong quá trình xác thực"
+                    "loading": "Không thể chỉnh sửa công bố khoa học đang trong quá trình xác thực",
+                    "new": "Không thể chỉnh sửa công bố khoa học mới",
+                    "exist": "Không thể chỉnh sửa công bố khoa học đã tồn tại"
                 }
             },
             "research": "Nghiên cứu",
@@ -127,13 +132,17 @@
         },
         "admin": {
             "accuracy": {
+                "title": "Xác thực công bố khoa học",
                 "time": "Thời gian",
                 "user": "Người thực hiện",
+                "origin": "Bản gốc",
+                "edit": "Bản chỉnh sửa",
                 "status": {
                     "new": "Bản xác thực mới",
                     "success": "Xác thực thành công",
                     "fail": "Xác thực thất bại",
-                    "complete": "Xác thực đầy đủ"
+                    "complete": "Xác thực đầy đủ",
+                    "reaccuracy": "Xác thực lại"
                 }
             }
         }
@@ -178,7 +187,8 @@
     },
     "modal": {
         "publication": {
-            "title": "Công bố"
+            "title": "Công bố",
+            "check": "Kiểm tra"
         },
         "course": {
             "title": "Học phần",
@@ -188,6 +198,7 @@
             "semester": "Kỳ học",
             "program": "Chương trình",
             "teacherName": "Tên giảng viên",
+            "yourFeedback": "Phản hồi của bạn",
             "chart": {
                 "error": "Không có dữ liệu để hiển thị",
                 "oneTwo": "Từ một đến hai điểm",
@@ -199,9 +210,12 @@
     },
     "toasts": {
         "formErrors": "Bạn có thể cần điền vào tất cả các phần bắt buộc trước khi gửi biểu mẫu này.",
-        "deletePublication": "Bạn có chắc muốn xóa công bố không học này không, bấm {{submit}} để tiếp tục hoặc {{cancel}} để hủy",
+        "addPublicationError": "Lỗi khi thêm công bố khoa học",
+        "deletePublication": "Bạn có chắc muốn xóa công bố không học này không?, bấm {{submit}} để tiếp tục hoặc {{cancel}} để hủy",
         "courseEvalute": "Trả lời đầy đủ các câu hỏi rồi gửi lại",
-        "returnPublication": "Bạn có chắc muốn quay lại phiên bản xác thực, bấm {{submit}} để tiếp tuc hoặc {{cancel}} để hủy",
-        "editSuccess": "Chỉnh sửa thành công"
+        "returnPublication": "Bạn có chắc muốn quay lại phiên bản xác thực?, bấm {{submit}} để tiếp tuc hoặc {{cancel}} để hủy",
+        "editSuccess": "Chỉnh sửa thành công",
+        "addSuccess": "Thêm thành công",
+        "addExistPublication": "Bạn có muốn thêm công bố khoa học đã tồn tại không?, bấm {{submit}} để thêm hoặc {{cancel}} để hủy"
     }
 }

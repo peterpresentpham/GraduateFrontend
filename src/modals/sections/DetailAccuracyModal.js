@@ -6,7 +6,7 @@ import ModalEvents from "../../constants/ModalEvents"
 import ReadonlyInput from '../../components/shared/input/ReadonlyInput'
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import DetailElement from "../../components/shared/DetailElement"
-import { SUCCESS_ACCURACY, EDIT_PUBLICATION, FAIL_ACCURACY, JWT } from "../../constants/Common"
+import { SUCCESS_ACCURACY, EDIT_PUBLICATION, FAIL_ACCURACY, JWT, NEW_ACCURACY } from "../../constants/Common"
 import { AccuracyAdminEdit } from "../../api/accuracies"
 import { GetItem } from "../../Storages/ClientStorage"
 import { useAccuracyDispatch } from "../../contexts/AccuracyContext"
@@ -46,14 +46,14 @@ const DetailAccuracyModal = () => {
 
     const submitAction = (
         <>
-            <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300"
+            {data?.type == NEW_ACCURACY ? <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-green-700 border-green-700 text-white"
                 type="submit" onClick={() => onSubmit(SUCCESS_ACCURACY, data['id'], data['type'])}>
                 {loading ? t("button.loading") : t('shared.accuracy')}
-            </button>
-            <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300"
+            </button> : null}
+            {data?.type == NEW_ACCURACY ? <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
                 type="submit" onClick={() => onSubmit(FAIL_ACCURACY, data['id'], data['type'])}>
                 {loading ? t("button.loading") : t('shared.inaccuracy')}
-            </button>
+            </button> : null}
         </>
     )
 
@@ -79,11 +79,16 @@ const DetailAccuracyModal = () => {
     )
 
     const displayEditAccuracy = () => {
-        console.log(data);
         return (
             <div className="col-span-4 grid grid-cols-2 gap-4">
-                <div className="col-span-1">{displayPublication(data.publication)}</div>
-                <div className="col-span-1">{displayPublication(data.edit_publication)}</div>
+                <div className="col-span-1 grid grid-rows-12 gap-2 bg-green-200">
+                    <div className="row-span-1 text-center font-extrabold">{t('user.admin.accuracy.origin')}</div>
+                    <div className="row-span-11">{displayPublication(data.publication)}</div>
+                </div>
+                <div className="col-span-1 grid grid-rows-12 gap-2 bg-red-200">
+                    <div className="row-span-1 text-center font-extrabold">{t('user.admin.accuracy.edit')}</div>
+                    <div className="row-span-11">{displayPublication(data.edit_publication)}</div>
+                </div>
             </div>
         )
     }
@@ -92,22 +97,23 @@ const DetailAccuracyModal = () => {
         <BaseModal
             ref={modalRef}
             action={submitAction}
+            cancelTitle={t('button.close')}
             onDestroy={onDestroy}
             state={[open, setOpen]}
-            title={'title'}
+            title={t('user.admin.accuracy.title')}
             style={{ width: '90%' }}
         >
             {data ?
                 <div className="grid grid-cols-4 gap-8">
                     <ReadonlyInput
-                        label={'nguoi thuc hien'}
+                        label={t('user.admin.accuracy.user')}
                         value={data.user.username}
                         className='col-span-3'
                     />
                     <div className='col-span-1 items-center'>
                         <AccuracyPoint className={'text-right inline-block'} status={data.type} />
                     </div>
-                    {displayEditAccuracy()}
+                    {data.type == EDIT_PUBLICATION && displayEditAccuracy()}
                 </div> : null}
 
         </BaseModal>

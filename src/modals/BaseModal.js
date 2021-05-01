@@ -6,7 +6,7 @@ import { MdClose } from "react-icons/md"
 import { handleKeyUp } from "../utils"
 import * as styles from "./BaseModal.module.css"
 
-const BaseModal = forwardRef(({ title, cancelTitle, state, children, action, hideActions = false, onDestroy, style }, ref) => {
+const BaseModal = forwardRef(({ title, cancelTitle, state, children, extendAction, action, hideActions = false, onDestroy, style }, ref) => {
 	const [open, setOpen] = state
 	const { t } = useTranslation()
 
@@ -47,6 +47,7 @@ const BaseModal = forwardRef(({ title, cancelTitle, state, children, action, hid
 								onClick={() => handleClose()}>
 								{cancelTitle ? cancelTitle : t("button.cancel")}
 							</button>
+							{extendAction}
 							{action}
 						</div>
 					)}

@@ -24,6 +24,7 @@ const PublicationProvider = ({ children }) => {
                     return newState;
                 case PublicationEvent.ON_CREATE_PUBLICATION:
                     newState = clone(state);
+                    newState['detail'] = false;
                     newState = [...state, payload]
                     return newState;
                 case PublicationEvent.ON_EDIT_PUBLICATION:

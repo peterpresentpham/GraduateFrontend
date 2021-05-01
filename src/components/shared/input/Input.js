@@ -6,13 +6,13 @@ import { v4 as uuidv4 } from 'uuid';
 const Input = ({ name, path, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder }) => {
     const { t } = useTranslation();
     const [uuid, setUuid] = useState(null);
-    const stateValue = useUserSelector(path, '');
+    // const stateValue = useUserSelector(path, '');
 
     useEffect(() => {
         setUuid(uuidv4());
     }, []);
 
-    value = path ? stateValue : value;
+    // value = path ? stateValue : value;
 
     return (
         <div className={className}>

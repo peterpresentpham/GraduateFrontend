@@ -7,7 +7,8 @@ import { getModalText } from "../utils"
 import BaseModal from "./BaseModal"
 import { ToastError } from "../components/shared/CustomToast"
 
-const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children, style }) => {
+const DataModal = ({ name, event, title, onEdit, onCreate, onEditExtend, onCreateExtend,
+	isCreateExtend = false, isEditExtend = false, rootDestroy, children, style }) => {
 	const modalRef = useRef(null)
 	const { t } = useTranslation()
 
@@ -29,6 +30,8 @@ const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children
 
 	const defaultEdit = async (newData, data) => { }
 	const defaultCreate = async (newData, data) => { }
+	const defaultEditExtend = async (newData, data) => { }
+	const defaultCreateExtend = async (newData, data) => { }
 
 	useEffect(() => {
 		data && setValues(data) && setEditMode(true)
@@ -37,6 +40,7 @@ const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children
 	const onSubmit = async (newData) => {
 		setLoading(true)
 		const errors = await validateForm()
+		delete errors['authors']
 		if (isEmpty(errors)) {
 			if (isEditMode) {
 				isFunction(onEdit) ? await onEdit(newData, data) : await defaultEdit(newData, data);
@@ -53,6 +57,23 @@ const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children
 		}
 	}
 
+	const onRealCreateExtend = async (newData,data) => {
+		const errors = await validateForm()
+		delete errors['authors']
+		if (isEmpty(errors)) {
+			isFunction(onCreateExtend) ? onCreateExtend(newData, data) : defaultCreateExtend(newData, data);
+		}
+		else ToastError(t("toasts.formErrors"))
+	}
+
+	const onRealEditExtend = async (newData, data) => {
+		const errors = await validateForm()
+		if (isEmpty(errors)) {
+			isFunction(onEditExtend) ? onEditExtend(newData, data) : defaultEditExtend(newData, data);
+		}
+		else ToastError(t("toasts.formErrors"))
+	}
+
 	const getTitle = isEmpty(title) ? getModalText(isEditMode, name, t)
 		: isEditMode ? title.edit : title.create
 
@@ -60,6 +81,20 @@ const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children
 		<button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
 			type="submit" onClick={() => onSubmit(values)}>
 			{loading ? t("button.loading") : getTitle}
+		</button>
+	)
+
+	const createExtendSubmit = (
+		<button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+			type="submit" onClick={() => onRealCreateExtend(values)}>
+			{loading ? t("button.loading") : t("modal.publication.check")}
+		</button>
+	)
+
+	const editExtendSubmit = (
+		<button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+			type="submit" onClick={() => onRealEditExtend(values)}>
+			{loading ? t("button.loading") : t("modal.publication.check")}
 		</button>
 	)
 
@@ -74,6 +109,7 @@ const DataModal = ({ name, event, title, onEdit, onCreate, rootDestroy, children
 		<BaseModal
 			ref={modalRef}
 			action={submitAction}
+			extendAction={isEditMode ? (isEditExtend ? editExtendSubmit : null) : (isCreateExtend ? createExtendSubmit : null)}
 			onDestroy={onDestroy}
 			state={[open, setOpen]}
 			title={getTitle}

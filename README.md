@@ -13,7 +13,7 @@
 
 Tìm hiểu nhiều hơn về gatsby?Tài liệu chi tiết của gatsby [ở website](https://www.gatsbyjs.com/). Here are some places to start:
 
-- **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.com/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
+- **Để hiểu rõ hơn về gatsby, bạn có thể  [tìm hiểu tutorial tạo trang web bằng gatsby](https://www.gatsbyjs.com/tutorial/).**
 
 - **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.com/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
 

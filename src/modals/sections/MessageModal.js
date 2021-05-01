@@ -25,7 +25,7 @@ const MessageModal = () => {
     const onRealSubmit = async () => {
         setLoading(true)
         const onSubmit = data['submit'];
-        if (isFunction(onSubmit)) onSubmit(data['param']);
+        if (isFunction(onSubmit)) await onSubmit(data['param']);
         setLoading(false)
         modalRef.current.handleClose()
     }
@@ -33,7 +33,7 @@ const MessageModal = () => {
     const submitAction = (
         <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
             type="submit" onClick={() => onRealSubmit()}>
-            {loading ? t("button.loading") : t('button.continue')}
+            {loading ? t("button.loading") : data?.submitButton ? data['submitButton'] : t('button.continue')}
         </button>
     )
 

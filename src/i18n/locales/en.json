@@ -23,13 +23,15 @@
         "all": "All",
         "detail": "Detail",
         "accuracy": "Accuracy",
+        "accuracyAgain": "Accuracy again",
         "returnAccuracy": "Return accyracy",
         "inaccuracy": "Inaccuracy",
         "delete": "Delete",
         "send": "Send",
         "question": "Question",
         "message": "Message",
-        "rate": "Rate"
+        "rate": "Rate",
+        "permit": "Permit"
     },
     "button": {
         "cancel": "Cancel",
@@ -62,7 +64,7 @@
         "enterTypePublish": "Enter type publish",
         "benefit": "Benefit",
         "enterBenefit": "Enter benefit"
-        },
+    },
     "user": {
         "name": "Fullname",
         "gender": "Gender",
@@ -105,10 +107,13 @@
                     "edit": "Edit publication",
                     "ok": "Ok publication",
                     "loading": "Loading publication",
-                    "inaccuracy": "Inaccuracy publication"
+                    "inaccuracy": "Inaccuracy publication",
+                    "pending": "Pending publication"
                 },
                 "message": {
-                    "loading": "You can't edit loading publication"
+                    "loading": "You can't edit loading publication",
+                    "new": "You can't edit new publication",
+                    "exist": "You can't edit exist publication"
                 }
             },
             "research": "Research",
@@ -127,13 +132,17 @@
         },
         "admin": {
             "accuracy": {
+                "title": "Accuracy publication",
                 "time": "Time",
                 "user": "User",
+                "origin": "Origin",
+                "edit": "Edit",
                 "status": {
                     "new": "New accuracy",
                     "success": "Success accuracy",
                     "fail": "Fail accuracy",
-                    "complete": "Complate accuracy"
+                    "complete": "Complate accuracy",
+                    "reaccuracy": "Reaccyracy"
                 }
             }
         }
@@ -178,7 +187,8 @@
     },
     "modal": {
         "publication": {
-            "title": "Publication"
+            "title": "Publication",
+            "check": "Check exsist publication"
         },
         "course": {
             "title": "Course",
@@ -188,6 +198,7 @@
             "semester": "Semester",
             "program": "Program",
             "teacherName": "Teacher name",
+            "yourFeedback": "Your feedback",
             "chart": {
                 "error": "No data to display chart",
                 "oneTwo": "From one to two",
@@ -199,9 +210,12 @@
     },
     "toasts": {
         "formErrors": "You might need to fill up all the required fields before submitting this form.",
+        "addPublicationError": "Add publication fail",
         "deletePublication": "Are you sure delete this publication, click {{submit}} for continue or {{cancel}} for cancel",
         "courseEvalute": "",
         "returnPublication": "Are you sure return accuracy version, click {{submit}} for continue or {{cancel}} for cancel",
-        "editSuccess": "Edit success"
+        "editSuccess": "Edit success",
+        "addSuccess": "Add success",
+        "addExistPublication": "Do you want to add exist publication?, click {{submit}} for continue or {{cancel}} for cancel"
     }
 }

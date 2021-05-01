@@ -216,6 +216,8 @@
         "returnPublication": "Are you sure return accuracy version, click {{submit}} for continue or {{cancel}} for cancel",
         "editSuccess": "Edit success",
         "addSuccess": "Add success",
+        "success": "Success",
+        "fail": "Fail",
         "addExistPublication": "Do you want to add exist publication?, click {{submit}} for continue or {{cancel}} for cancel"
     }
 }

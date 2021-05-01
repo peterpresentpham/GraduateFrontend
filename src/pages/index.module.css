@@ -1,3 +1,6 @@
 .roleButton{
     @apply w-full text-center py-3 rounded bg-blue-600 text-white focus:outline-none my-1
 }
+.span{
+    @apply w-12 h-1 mx-1 bg-blue-400
+}

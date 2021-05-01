@@ -65,7 +65,7 @@ const RateModal = () => {
                     const answers = question[i]['answers'];
                     var length = answers.length;
                     for (var j = 0; j < length; j++) {
-                        if (!!answers[j]['selected']) _check[i] = answers['id']
+                        if (!!answers[j]['selected']) _check[i] = answers[j]['id']
                     }
                 }
                 setCheck(_check);
@@ -74,20 +74,17 @@ const RateModal = () => {
     }, [question, edit])
 
     const handleClick = (answerId, index) => {
-        console.log(answerId);
         let _check = check;
         _check[index] = answerId;
-        console.log(_check);
         setCheck(_check);
     }
 
     const onChangedFeedback = (e) => {
-        setFeedback(e.target.value)
+        setFeedback(e.target.value);
     }
 
     const onSubmit = async () => {
         if (isArray(check)) {
-            console.log(check);
             let length = check.length;
             for (var i = 0; i < length; i++) {
                 if (!check[i]) {
@@ -101,19 +98,19 @@ const RateModal = () => {
             'feedback': feedback
         }, GetItem(JWT, 'local'));
         if (res.status) {
-            ToastSuccess('success');
+            ToastSuccess('toasts.success');
             setLoading(false)
             modalRef.current.handleClose()
         }
         else {
-            ToastError('fail');
+            ToastError('toasts.fail');
             setLoading(false)
         }
     }
 
     const submitAction = (
         <>
-            <button className="p-2 border-2 text-white rounded flex-shrink-0 ml-2 bg-red-700 border-red-700"
+            <button className="p-2 border-2 text-white rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 focus:outline-none"
                 type="submit" onClick={() => onSubmit()}>
                 {loading ? t("button.loading") : !!edit ? t('button.edit') : t('shared.send')}
             </button>

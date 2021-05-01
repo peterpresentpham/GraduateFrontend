@@ -14,7 +14,6 @@ const Sidebar = () => {
     const userDispatch = useUserDispatch();
     const [style, setStyle] = useState([cx("bg-red-700 font-bold", styles.itemList), cx("hover:text-red-900 hover:bg-gray-200", styles.itemList)]);
     const [page, setPage] = useState(GetItem(PAGE, 'local'));
-    console.log(page);
 
     const handleSwitchPage = (agr) => {
         setPage(agr);
@@ -37,25 +36,25 @@ const Sidebar = () => {
                 <li>
                     <button onClick={() => handleSwitchPage(HOME)} className={page == HOME ? style[0] : style[1]}>
                         <HomeSvg color={page == HOME ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == HOME ? "text-black" : ""}>{t('shared.home')}</span>
+                        <span className={page == HOME ? "text-white" : ""}>{t('shared.home')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(COURSES)} className={page == COURSES ? style[0] : style[1]}>
                         <CoursesSvg color={page == COURSES ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == COURSES ? "text-black" : ""}>{t('user.student.class')}</span>
+                        <span className={page == COURSES ? "text-white" : ""}>{t('user.student.class')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(EVALUATE)} className={page == EVALUATE ? style[0] : style[1]}>
                         <ChartSvg color={page == EVALUATE ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == EVALUATE ? "text-black" : ""}>{t('shared.evaluate')}</span>
+                        <span className={page == EVALUATE ? "text-white" : ""}>{t('shared.evaluate')}</span>
                     </button>
                 </li>
                 <li>
                     <button onClick={() => handleSwitchPage(SETTING)} className={page == SETTING ? style[0] : style[1]}>
                         <SettingSvg color={page == SETTING ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == SETTING ? "text-black" : ""}>{t('shared.setting')}</span>
+                        <span className={page == SETTING ? "text-white" : ""}>{t('shared.setting')}</span>
                     </button>
                 </li>
                 <li>

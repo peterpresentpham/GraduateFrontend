@@ -1,16 +1,13 @@
 import React, { memo, useEffect, useState } from 'react';
-import { useUserSelector } from '../../../contexts/UserContext';
 import { v4 as uuidv4 } from 'uuid';
+import * as styles from './Input.module.css';
 
-const Input = ({ name, path, label, value, className }) => {
+const Input = ({ name, label, value, className }) => {
     const [uuid, setUuid] = useState(null);
-    const stateValue = useUserSelector(path, '');
 
     useEffect(() => {
         setUuid(uuidv4());
     }, []);
-
-    value = path ? stateValue : value;
 
     return (
         <div className={className}>
@@ -24,7 +21,8 @@ const Input = ({ name, path, label, value, className }) => {
                             type={'text'}
                             value={value}
                             readonly
-                            style={{ textAlign: "justify"}}
+                            style={{ textAlign: "justify" }}
+                            className={styles.inputBorder}
                         />
                     </div>
                 }

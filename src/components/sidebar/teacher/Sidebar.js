@@ -21,6 +21,7 @@ const Sidebar = () => {
         if (agr == HOME) navigate('/teacher/home');
         else if (agr == PUBLICATION) navigate('/teacher/publication');
         else if(agr == COURSES) navigate('/teacher/courses');
+        else if(agr == EVALUATE) navigate('/teacher/evalute');
     }
 
     const handleLogout = () => {

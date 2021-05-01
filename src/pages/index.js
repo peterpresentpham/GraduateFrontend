@@ -5,6 +5,7 @@ import { ADMIN, STUDENT, TEACHER } from "../constants/Common";
 import { UserEvent } from "../constants/ContextEvent";
 import { useUserDispatch } from "../contexts/UserContext";
 import Header from "../components/header/Header";
+import Footer from '../components/footer/Footer';
 import * as styles from './index.module.css';
 
 const Landing = () => {
@@ -30,9 +31,9 @@ const Landing = () => {
                     <p className="text-center lg:text-left sm:text-lg text-gray-500 lg:pr-40 leading-relaxed">You must be able to convey information via phone, email, and in person. You want to make sure your tone is always professional but friendly.</p>
                     <a href="#" className="bg-blue-400 hover:bg-blue-500 mt-8 py-3 px-8 text-lg rounded-full font-bold uppercase text-white tracking-widest">Apply Now</a>
                     <div className="mt-16 lg:mt-24 flex">
-                        <span className="w-12 h-1 mx-1 bg-blue-400"></span>
-                        <span className="w-12 h-1 mx-1 bg-blue-200"></span>
-                        <span className="w-12 h-1 mx-1 bg-blue-200"></span>
+                        <span className={styles.span}></span>
+                        <span className={styles.span}></span>
+                        <span className={styles.span}></span>
                     </div>
                 </div>
                 <div className="w-full sm:w-2/3 lg:absolute top-0 right-0 bottom-0 mt-16 lg:mr-8">
@@ -54,6 +55,7 @@ const Landing = () => {
                     </div>
                 </div>
             </div>
+            <Footer />
         </main>
     )
 }

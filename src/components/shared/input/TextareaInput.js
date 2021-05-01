@@ -1,6 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
+import * as styles from './Input.module.css'
 
 const TextareaInput = ({ name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, row = 4 }) => {
 	const { t } = useTranslation();
@@ -29,6 +30,7 @@ const TextareaInput = ({ name, label, error, value, onBlur, touched, onChange, c
 						onBlur={onBlur}
 						onChange={onChange}
 						placeholder={placeholder}
+						className={styles.inputBorder}
 					/>
 				</div>
 				{error && touched && <p>{error}</p>}

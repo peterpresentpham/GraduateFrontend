@@ -216,6 +216,8 @@
         "returnPublication": "Bạn có chắc muốn quay lại phiên bản xác thực?, bấm {{submit}} để tiếp tuc hoặc {{cancel}} để hủy",
         "editSuccess": "Chỉnh sửa thành công",
         "addSuccess": "Thêm thành công",
+        "success": "Thành công",
+        "fail": "Thất bại",
         "addExistPublication": "Bạn có muốn thêm công bố khoa học đã tồn tại không?, bấm {{submit}} để thêm hoặc {{cancel}} để hủy"
     }
 }

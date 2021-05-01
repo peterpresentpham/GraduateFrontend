@@ -10,7 +10,7 @@ export const GetAnswerByStudent = async (classManageId, auth) => {
     return res;
 }
 
-export const GetAnswerByTeacher = async (courseId, classId, auth) =>{
-    const res = GET(`answer-teacher?courseId=${courseId}&classId=${classId}`, auth);
+export const GetStatisticByTeacherClass = async (classId, auth) =>{
+    const res = GET(`answer-statistic-teacher?class_id=${classId}`, auth);
     return res;
 }

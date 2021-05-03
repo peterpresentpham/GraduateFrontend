@@ -20,6 +20,7 @@ import './src/styles/global.css';
 import './src/styles/shadows.css';
 import './src/styles/tailwind.css';
 import './src/styles/toastify.css';
+import './src/styles/devexpress.css';
 
 const theme = createMuiTheme({
 	typography: {

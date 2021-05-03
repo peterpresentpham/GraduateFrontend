@@ -20,7 +20,8 @@ export const PUBLICATION = 'publication';
 export const COURSES = 'courses';
 export const SETTING = 'setting';
 export const TEACHER_LIST = 'teacher_list';
-export const STUDENT_LIST = 'student_list'
+export const STUDENT_LIST = 'student_list';
+export const PUBLICATION_LIST = 'publication_list';
 export const ADMIN_PUBLICATION = 'admin_publication';
 
 export const NEW_PUBLICATION = 'new_publication';

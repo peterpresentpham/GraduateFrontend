@@ -132,7 +132,6 @@ const PublicationModal = () => {
         else {
             const id = newData['id']
             delete newData['id'];
-            delete newData['detail'];
             const res = await EditPublication(id, newData, GetItem(JWT, 'local'))
             if (res.status) {
                 publicationDispatch({
@@ -247,7 +246,7 @@ const PublicationModal = () => {
                             placeholder={t('form.enterConference')}
                             {...getFieldProps(formik, schema, "conference")}
                         />
-                        {displayToggleAuthor(formik)}
+                        {/* {displayToggleAuthor(formik)} */}
                         <DateInput
                             label={t("form.issuedDate")}
                             className="col-span-3"

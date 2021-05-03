@@ -1,4 +1,3 @@
-import cx from 'classnames';
 import React, { memo, useEffect } from "react"
 import * as styles from './home.module.css';
 import { useTranslation } from "react-i18next";
@@ -15,6 +14,7 @@ import { navigate } from 'gatsby-link';
 import { GetBasicClassForTeacher } from '../../api/classApi';
 import { GetPublicationByTeacher } from '../../api/publication';
 import TeacherLayout from '../../components/shared/layout/TeacherLayout';
+import CustomAccordion from '../../components/customnavigate/CustomAccordion';
 
 const Home = () => {
     const { t } = useTranslation();
@@ -57,24 +57,40 @@ const Home = () => {
         })();
     }, []);
 
-    const handleDisplayCourseDetail = (index, detail) => {
-        classDispatch({
-            'type': ClassEvent.SET_DETAIL,
-            'payload': {
-                'index': index,
-                'detail': !detail
-            }
-        })
+    const DisplayPublication = (element) => {
+        return (
+            <li className={styles.elementList}>
+                {element.title}
+                <div className={styles.element}>
+                    <DetailElement title={t('shared.title')} text={element.title} />
+                    <DetailElement title={t('user.teacher.publication.mainAuthor')} text={element.mainAuthor} />
+                    <DetailElement title={t('user.teacher.publication.authors')} text={element.authors} />
+                    <DetailElement title={t('user.teacher.publication.conference')} text={element.conference} />
+                    <DetailElement title={t('shared.date')} text={element.issuedDate} />
+                    <div class="grid grid-cols-12">
+                        <div class="px-4 py-2 font-semibold col-span-2">{t('shared.url')}</div>
+                        <a href={element.url} target="_blank" class="px-4 py-2 col-span-10">{element.url}</a>
+                    </div>
+                    <DetailElement title={t('shared.numberOfPage')} text={element.numberOfPage} />
+                    <DetailElement title={t('shared.typePublish')} text={element.typePublish} />
+                    <DetailElement title={t('shared.benefit')} text={element.benefit} />
+                </div>
+            </li>
+        )
     }
 
-    const handleDisplayPublicationDetail = (index, detail) => {
-        publicationDispatch({
-            'type': PublicationEvent.SET_DETAIL,
-            'payload': {
-                'index': index,
-                'detail': !detail
-            }
-        })
+    const DisplayCourses = (element) => {
+        return (
+            <li class={styles.elementList}>
+                {element.name}
+                <div class={styles.element}>
+                    <DetailElement title={t('shared.name')} text={element.name} />
+                    <DetailElement title={t('user.teacher.course.courseId')} text={element.courseId} />
+                    <DetailElement title={t('user.teacher.course.classId')} text={element.classId} />
+                    <DetailElement title={t('user.teacher.course.program')} text={element.program} />
+                </div>
+            </li>
+        )
     }
 
     return (
@@ -121,30 +137,12 @@ const Home = () => {
                             <span className={styles.textHeader}>{t('user.teacher.publication.text')}</span>
                         </div>
                         <div className={styles.mainSection}>
-                            <ul className={styles.uList}>
-                                {publications?.map((element, index) => {
-                                    return (
-                                        <li className={styles.elementList} onClick={() => handleDisplayPublicationDetail(index, element.detail)}>
-                                            {element.title}
-                                            <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
-                                                <div className={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
-                                                    <DetailElement title={t('shared.title')} text={element.title} />
-                                                    <DetailElement title={t('user.teacher.publication.mainAuthor')} text={element.mainAuthor} />
-                                                    <DetailElement title={t('user.teacher.publication.authors')} text={element.authors} />
-                                                    <DetailElement title={t('user.teacher.publication.conference')} text={element.conference} />
-                                                    <DetailElement title={t('shared.date')} text={element.issuedDate} />
-                                                    <div class="grid grid-cols-12">
-                                                        <div class="px-4 py-2 font-semibold col-span-2">{t('shared.url')}</div>
-                                                        <a href={element.url} target="_blank" class="px-4 py-2 col-span-10">{element.url}</a>
-                                                    </div>
-                                                    <DetailElement title={t('shared.numberOfPage')} text={element.numberOfPage} />
-                                                    <DetailElement title={t('shared.typePublish')} text={element.typePublish} />
-                                                    <DetailElement title={t('shared.benefit')} text={element.benefit} />
-                                                </div>
-                                            </div>
-                                        </li>
-                                    )
-                                })}
+                            <ul>
+                                {publications &&
+                                    <CustomAccordion
+                                        dataSource={publications}
+                                        CustomItem={DisplayPublication}
+                                    />}
                             </ul>
                         </div>
                     </div>
@@ -158,20 +156,15 @@ const Home = () => {
                             <span class={styles.textHeader}>{t('user.teacher.course.text')}</span>
                         </div>
                         <div class={styles.mainSection}>
-                            <ul class={styles.uList}>
-                                {classList?.map((element, index) => (
-                                    <li class={styles.elementList} onClick={() => handleDisplayCourseDetail(index, element.detail)}>
-                                        {element.name}
-                                        <div class={element.detail ? styles.element : cx('h-0 invisible', styles.element)}>
-                                            <div class={styles.elementContainer}>
-                                                <DetailElement title={t('shared.name')} text={element.name} />
-                                                <DetailElement title={t('user.teacher.course.courseId')} text={element.courseId} />
-                                                <DetailElement title={t('user.teacher.course.classId')} text={element.classId} />
-                                                <DetailElement title={t('user.teacher.course.program')} text={element.program} />
-                                            </div>
-                                        </div>
-                                    </li>
-                                ))}
+                            <ul>
+                                {classList &&
+                                    <CustomAccordion
+                                        dataSource={classList}
+                                        CustomItem={DisplayCourses}
+                                        CustomTitle={(data) =>{
+                                            return `${data.name}`
+                                        }}
+                                    />}
                             </ul>
                         </div>
                     </div>

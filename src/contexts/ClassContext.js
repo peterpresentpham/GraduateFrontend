@@ -11,14 +11,7 @@ const ClassProvider = ({ children }) => {
             let newState;
             switch (type) {
                 case ClassEvent.INIT_CLASS:
-                    newState = payload.map((element, index) => {
-                        element['detail'] = false
-                        return element;
-                    })
-                    return newState;
-                case ClassEvent.SET_DETAIL:
-                    newState = clone(state);
-                    newState[payload.index]['detail'] = payload.detail;
+                    newState = payload;
                     return newState;
                 default:
                     throw new Error();

@@ -20,6 +20,11 @@ export const GetPublicationByTeacher = async (auth) => {
     return res;
 }
 
+export const GetPublicationByAdmin = async (auth) => {
+    const res = await GET(`publication-admin-status`, auth)
+    return res;
+}
+
 export const EditPublication = async (publicationId, data, auth) => {
     const res = await PUT(`publication/${publicationId}`, data, auth);
     return res;

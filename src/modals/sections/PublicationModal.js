@@ -17,6 +17,7 @@ import { usePublicationDispatch } from "../../contexts/PublicationContext"
 import SelectedInput from "../../components/shared/input/SelectedInput"
 import ButtonInput from "../../components/shared/input/ButtonInput"
 import ModalContext from "../../contexts/ModalContext";
+import * as styles from '../BaseModal.module.css';
 
 const initialValues = {
     title: "",
@@ -35,6 +36,9 @@ const PublicationModal = () => {
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
     const [authors, setAuthors] = useState(null);
+    const [coAuthor, setCoAuthor] = useState(null);
+    const [correspondingAuthor, setCorrespondingAuthor] = useState(false);
+    const [other, setOther] = useState(false);
 
     const schema = Yup.object().shape({
         title: Yup.string().required(t("form.validation.required")),
@@ -50,25 +54,74 @@ const PublicationModal = () => {
 
     const displayAccuracy = (formik) => {
         const { value } = formik.getFieldProps('status');
-        if (value == undefined) return <Input
+        if (value == undefined) return
+        <Input
             label={t("form.title")}
-            className="col-span-4"
+            className="col-span-12"
             placeholder={t('form.enterTitle')}
             {...getFieldProps(formik, schema, "title")}
         />
         return <>
             <Input
                 label={t("form.title")}
-                className="col-span-3"
+                className="col-span-10"
                 placeholder={t('form.enterTitle')}
                 {...getFieldProps(formik, schema, "title")}
             />
-            <div className='col-span-1 items-center'>
+            <div className='col-span-2 items-center'>
                 <AccuracyPoint
                     className={'text-right inline-block'}
                     status={value} />
             </div>
         </>
+    }
+
+    const displayToggleAuthor = (formik) => {
+        let co_author = formik.getFieldProps('co_author')['value'];
+        let corresponding_author = formik.getFieldProps('corresponding_author')['value'];
+        co_author = co_author === undefined ? false : co_author;
+        corresponding_author = corresponding_author === undefined ? false : corresponding_author;
+
+        setCoAuthor(co_author);
+        setCorrespondingAuthor(corresponding_author);
+
+        return (
+            <>
+                <div className="col-span-4 flex">
+                    <div class={styles.toggleContainer}>
+                        <input type="checkbox" name="toggle" id="co_author"
+                            class={styles.toggleCheckbox}
+                            // defaultChecked={coAuthor}
+                            {...getFieldProps(formik, schema, "co_author")}
+                        />
+                        <label for="co_author" class={styles.labelCheckbox}></label>
+                    </div>
+                    <label for="co_author" class={styles.labelText}>{t('modal.publication.coAuthor')}</label>
+                </div>
+                <div className="col-span-4 flex">
+                    <div class={styles.toggleContainer}>
+                        <input type="checkbox" name="toggle" id="corresponding_author"
+                            class={styles.toggleCheckbox}
+                            {...getFieldProps(formik, schema, "corresponding_author")}
+                            // defaultChecked={correspondingAuthor}
+                            // checked={correspondingAuthor}
+                        />
+                        <label for="corresponding_author" class={styles.labelCheckbox}></label>
+                    </div>
+                    <label for="corresponding_author" class={styles.labelText}>{t('modal.publication.correspondingAuthor')}</label>
+                </div>
+                <div className="col-span-4 flex">
+                    <div class={styles.toggleContainer}>
+                        <input type="checkbox" name="toggle" id="other_author"
+                            class={styles.toggleCheckbox}
+                            defaultChecked={!co_author && !corresponding_author}
+                        />
+                        <label for="other_author" class={styles.labelCheckbox}></label>
+                    </div>
+                    <label for="other_author" class={styles.labelText}>{t('modal.publication.otherAuthor')}</label>
+                </div>
+            </>
+        )
     }
 
     const onEdit = async (newData, data) => {
@@ -79,7 +132,6 @@ const PublicationModal = () => {
         else {
             const id = newData['id']
             delete newData['id'];
-            delete newData['detail'];
             const res = await EditPublication(id, newData, GetItem(JWT, 'local'))
             if (res.status) {
                 publicationDispatch({
@@ -171,11 +223,11 @@ const PublicationModal = () => {
                     style={{ width: '900px' }}
                     rootDestroy={onDestroy}
                 >
-                    <div className="grid grid-cols-4 gap-8">
+                    <div className="grid grid-cols-12 gap-8">
                         {displayAccuracy(formik)}
                         <SelectedInput
                             label={t("form.mainAuthor")}
-                            className="col-span-2"
+                            className="col-span-6"
                             placeholder={t('form.enterMainAuthor')}
                             options={['Nguyen Binh Minh', "Pham Hong Phuc"]}
                             {...getFieldProps(formik, schema, "mainAuthor")}
@@ -183,43 +235,44 @@ const PublicationModal = () => {
                         <ButtonInput
                             onClick={() => onButtonInputClick(formik)}
                             label={t("form.authors")}
-                            className="col-span-2"
+                            className="col-span-6"
                             placeholder={t('form.enterAuthors')}
                             options={['Nguyen Binh Minh', "Pham Hong Phuc"]}
                             value={authors ? authors : formik.getFieldProps('authors')['value']}
                         />
                         <Input
                             label={t("form.conference")}
-                            className="col-span-4"
+                            className="col-span-12"
                             placeholder={t('form.enterConference')}
                             {...getFieldProps(formik, schema, "conference")}
                         />
+                        {/* {displayToggleAuthor(formik)} */}
                         <DateInput
                             label={t("form.issuedDate")}
-                            className="col-span-1"
+                            className="col-span-3"
                             {...getFieldProps(formik, schema, "issuedDate")}
                         />
                         <Input
                             label={t("form.benefit")}
-                            className="col-span-1"
+                            className="col-span-3"
                             placeholder={t('form.enterBenefit')}
                             {...getFieldProps(formik, schema, "benefit")}
                         />
                         <Input
                             label={t("form.numberOfPage")}
-                            className="col-span-1"
+                            className="col-span-3"
                             placeholder={t('form.enterNumberOfPage')}
                             {...getFieldProps(formik, schema, "numberOfPage")}
                         />
                         <Input
                             label={t("form.typePublish")}
-                            className="col-span-1"
+                            className="col-span-3"
                             placeholder={t('form.enterTypePublish')}
                             {...getFieldProps(formik, schema, "typePublish")}
                         />
                         <Input
                             label={t("form.url")}
-                            className="col-span-4"
+                            className="col-span-12"
                             placeholder={t('form.enterUrl')}
                             {...getFieldProps(formik, schema, "url")}
                         />

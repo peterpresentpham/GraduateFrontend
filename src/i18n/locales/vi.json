@@ -31,7 +31,10 @@
         "question": "Câu",
         "message": "Thông báo",
         "rate": "Đánh giá",
-        "permit": "Xác nhận"
+        "permit": "Xác nhận",
+        "link": "Link",
+        "true": "Đúng",
+        "false": "Sai"
     },
     "button": {
         "cancel": "Hủy",
@@ -63,7 +66,12 @@
         "typePublish": "Loại phát hành",
         "enterTypePublish": "Nhập loại phát hành",
         "benefit": "Lợi nhuận",
-        "enterBenefit": "Nhập lợi nhuận"
+        "enterBenefit": "Nhập lợi nhuận",
+        "firstAuthor": "Tác giả đầu tiên",
+        "correspondingAuthor": "Tác giả liên hệ",
+        "weight": "Hệ số khối lượng",
+        "ability": "Hệ số năng lực",
+        "knc": "Điểm khối lượng"
     },
     "user": {
         "name": "Họ và tên",
@@ -95,6 +103,7 @@
             "summary": "Giới thiệu",
             "info": "Thông tin giảng viên",
             "publication": {
+                "title1": "Công bố khoa học",
                 "title": "Xác thực công bố",
                 "text": "Các công trình khoa học tiêu biểu",
                 "mainAuthor": "Tác giả chính",
@@ -188,7 +197,10 @@
     "modal": {
         "publication": {
             "title": "Công bố",
-            "check": "Kiểm tra"
+            "check": "Kiểm tra",
+            "coAuthor": "Đồng tác giả",
+            "correspondingAuthor": "Tác giả liên hệ",
+            "otherAuthor": "Tác giả khác"
         },
         "course": {
             "title": "Học phần",

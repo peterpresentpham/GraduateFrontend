@@ -31,7 +31,10 @@
         "question": "Question",
         "message": "Message",
         "rate": "Rate",
-        "permit": "Permit"
+        "permit": "Permit",
+        "link": "Link",
+        "true": "True",
+        "false": "False"
     },
     "button": {
         "cancel": "Cancel",
@@ -63,7 +66,12 @@
         "typePublish": "Type publish",
         "enterTypePublish": "Enter type publish",
         "benefit": "Benefit",
-        "enterBenefit": "Enter benefit"
+        "enterBenefit": "Enter benefit",
+        "firstAuthor": "First author",
+        "correspondingAuthor": "Corresponding author",
+        "weight": "Weight",
+        "ability": "Ability",
+        "knc": "Knc"
     },
     "user": {
         "name": "Fullname",
@@ -95,6 +103,7 @@
             "summary": "Introduction",
             "info": "Teacher information",
             "publication": {
+                "title1": "Publication",
                 "title": "Accuracy publication",
                 "text": "Representative publications",
                 "mainAuthor": "Main author",
@@ -188,7 +197,10 @@
     "modal": {
         "publication": {
             "title": "Publication",
-            "check": "Check exsist publication"
+            "check": "Check exsist publication",
+            "coAuthor": "Co-author",
+            "correspondingAuthor": "Corresponding author",
+            "otherAuthor": "Other author"
         },
         "course": {
             "title": "Course",

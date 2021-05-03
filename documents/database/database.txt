@@ -12,8 +12,16 @@ Table users{
   avatar_url string
 }
 
+Table publication_weight{
+  _id ObjectId [pk]
+  title string
+  weight_value numeric
+  ability_value numeric
+}
+
 Table publications{
   _id ObjectId [pk]
+  publication_weight_id string [ref: > publication_weight._id]
   title string
   mainAuthor string
   authors string
@@ -21,7 +29,6 @@ Table publications{
   issuedDate string
   url string
   numberOfPage numeric
-  typePublish string
   status string
   certification Object
   book Object
@@ -33,6 +40,8 @@ Table publication_status{
   teacher_id string [ref: - users._id]
   publication_id string [ref: - publications._id]
   edit_id string [ref: - publications._id]
+  first_author boolean
+  corresponding_author boolean
   publication_status string
 }
 
@@ -95,4 +104,3 @@ Table class_manage{
   processScore numeric
   finalScore numeric
 }
-

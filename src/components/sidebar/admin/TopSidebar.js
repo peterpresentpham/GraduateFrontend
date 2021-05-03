@@ -20,7 +20,7 @@ const TopSidebar = () => {
         setPage(page);
         SetItem(PAGE, page, 'local');
         if(page == HOME) navigate('/admin/dashboard');
-        else if(page == ADMIN_PUBLICATION) navigate('/admin/teacher/publication');
+        else if(page == TEACHER) navigate('/admin/teacher/list');
     }
 
     const handleLogout = () => {

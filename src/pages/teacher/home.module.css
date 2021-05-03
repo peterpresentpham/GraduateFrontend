@@ -17,7 +17,7 @@
     @apply p-4 hover:bg-gray-50 cursor-pointer
 }
 .element{
-    @apply text-gray-700
+    @apply text-gray-700 
 }
 .elementContainer{
     @apply grid md:grid-cols-2 text-sm

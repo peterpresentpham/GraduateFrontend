@@ -13,14 +13,7 @@ const PublicationProvider = ({ children }) => {
             let index;
             switch (type) {
                 case PublicationEvent.INIT_PUBLICATION:
-                    newState = payload.map((element, index) => {
-                        element['detail'] = false
-                        return element;
-                    })
-                    return newState;
-                case PublicationEvent.SET_DETAIL:
-                    newState = clone(state);
-                    newState[payload.index]['detail'] = payload.detail;
+                    newState = payload;
                     return newState;
                 case PublicationEvent.ON_CREATE_PUBLICATION:
                     newState = clone(state);
@@ -36,6 +29,9 @@ const PublicationProvider = ({ children }) => {
                     index = findIndex(state, ['id', payload.id]);
                     newState.splice(index, 1);
                     return newState
+                case PublicationEvent.INIT_ADMIN_PUBLICATION:
+                    newState = payload;
+                    return newState;
                 default:
                     throw new Error();
             }

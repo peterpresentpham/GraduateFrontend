@@ -17,14 +17,14 @@ export const AccuracyEvent = {
 }
 
 export const ClassEvent = {
-    INIT_CLASS: 'init_class',
-    SET_DETAIL: 'set_detail'
+    INIT_CLASS: 'init_class'
 }
 
 export const PublicationEvent = {
     INIT_PUBLICATION: 'init_publication',
-    SET_DETAIL: 'set_detail',
     ON_CREATE_PUBLICATION: 'on_create_publication',
     ON_EDIT_PUBLICATION: 'on_edit_publication',
     ON_DELETE_PUBLICATION: 'on_delete_publication',
+
+    INIT_ADMIN_PUBLICATION: 'init_admin_publication'
 }

@@ -63,16 +63,16 @@ const CoursesChartModal = () => {
             onDestroy={onDestroy}
             state={[open, setOpen]}
             title={`${t('modal.course.title')}: ${data ? data.name : null}`}
-            style={{ width: '50%', maxHeight: '650px' }}
+            style={{ width: '50%', maxHeight: '500px' }}
             cancelTitle={t('button.close')}
         >
             <div style={{ width: '100%', height: '300px' }}>
-                {/* <CustomPie
+                <CustomPie
                     dataSource={studentStatistic}
                     title={t('user.teacher.course.text')}
                     argumentField='course'
                     valueField='value'
-                /> */}
+                />
                 <CustomBar
                     dataSource={answerStatistic}
                     text={'123'}

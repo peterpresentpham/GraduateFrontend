@@ -188,7 +188,10 @@
     "modal": {
         "publication": {
             "title": "Công bố",
-            "check": "Kiểm tra"
+            "check": "Kiểm tra",
+            "coAuthor": "Đồng tác giả",
+            "correspondingAuthor": "Tác giả liên hệ",
+            "otherAuthor": "Tác giả khác"
         },
         "course": {
             "title": "Học phần",

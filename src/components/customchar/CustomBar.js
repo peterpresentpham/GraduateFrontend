@@ -1,12 +1,8 @@
 import React, { memo } from 'react';
-import { Chart, SeriesTemplate, CommonSeriesSettings, Legend, Title, Tooltip } from 'devextreme-react/chart';
+import { Chart, SeriesTemplate, CommonSeriesSettings, Legend, Title } from 'devextreme-react/chart';
 
 const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, subtitle }) => {
-    const sortLegendItems = (items) => {
-        return items.map((element, index) => {
-            return element;
-        })
-    }
+    console.log(dataSource);
 
     return (
         <Chart
@@ -18,11 +14,7 @@ const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, sub
                 itemTextPosition="right"
                 horizontalAlignment="center"
                 verticalAlignment="bottom"
-                columnCount={1}
-                customizeItems={sortLegendItems}
-            />
-            <Tooltip
-                enabled={true}
+                columnCount={5}
             />
             <CommonSeriesSettings
                 argumentField={argumentField}

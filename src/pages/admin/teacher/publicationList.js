@@ -43,7 +43,7 @@ const publicationList = () => {
     }
 
     const urlDisplay = (dataCell) => {
-        return <a href={dataCell}>{t('shared.link')}</a>
+        return <a href={dataCell.value} target="_blank">{t('shared.link')}</a>
     }
 
     const authorDisplay = (dataCell) => {
@@ -67,7 +67,6 @@ const publicationList = () => {
                     paddingTopBottom={2}
                     zIndex={5}
                     customizeTooltip={(data) => {
-                        console.log(data);
                         return {
                             'text': `${t('form.knc')}: ${parseInt(data.value) / 1000}`
                         }

@@ -216,7 +216,10 @@
                 "oneTwo": "Từ một đến hai điểm",
                 "twoThree": "Từ hai đến ba điểm",
                 "threeFour": "Từ ba đến bốn điểm",
-                "fourFive": "Từ bốn đến năm điểm"
+                "fourFive": "Từ bốn đến năm điểm",
+                "student": "Thống kê theo từng sinh viên",
+                "answer": "Thống kê theo từng câu hỏi",
+                "feedback": "Phản hồi"
             }
         }
     },

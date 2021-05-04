@@ -8,7 +8,7 @@ import { useClassDispatch, useClassSelector } from '../../contexts/ClassContext'
 import ModalContext from '../../contexts/ModalContext';
 import SearchInput from '../../components/shared/input/SearchInput';
 import cx from 'classnames';
-import * as styles from './courses.module.css';
+import * as styles from './student.module.css';
 import { GetItem } from '../../Storages/ClientStorage';
 import { JWT } from '../../constants/Common';
 import { GetClassForStudent } from '../../api/classApi';
@@ -47,7 +47,7 @@ const Courses = () => {
 
     return (
         <StudentLayout>
-            <div className="box col-span-5 grid grid-rows-6 gap-4">
+            <div className="box col-span-5 grid grid-rows-6 gap-4" style={{display: 'block'}}>
                 <div className="box-wrapper row-span-1">
                     <SearchInput options={searchOptions} />
                 </div>

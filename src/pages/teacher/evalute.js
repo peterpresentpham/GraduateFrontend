@@ -4,7 +4,9 @@ import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 const Evalute = () =>{
     return(
         <TeacherLayout>
+            <div className="box col-span-5 grid grid-rows-6 gap-4" style={{display: 'block'}}>
 
+            </div>
         </TeacherLayout>
     )
 }

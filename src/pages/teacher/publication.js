@@ -1,6 +1,6 @@
 import cx from 'classnames'
 import { isArray } from 'lodash'
-import * as styles from './publication.module.css'
+import * as styles from './teacher.module.css'
 import React, { memo, useContext, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { navigate } from "gatsby-link"

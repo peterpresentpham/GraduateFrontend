@@ -1,5 +1,5 @@
 import React, { memo, useEffect } from "react"
-import * as styles from './home.module.css';
+import * as styles from './teacher.module.css';
 import { useTranslation } from "react-i18next";
 import DetailElement from "../../components/shared/DetailElement";
 import { ClassEvent, PublicationEvent, UserEvent } from "../../constants/ContextEvent";

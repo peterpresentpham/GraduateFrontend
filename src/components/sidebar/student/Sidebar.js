@@ -20,6 +20,8 @@ const Sidebar = () => {
         SetItem(PAGE, agr, 'local');
         if (agr == HOME) navigate('/student/home');
         else if (agr == COURSES) navigate('/student/courses');
+        else if (arg == EVALUATE) navigate('/student/evalute');
+        else if (arg == SETTING) navigate('/student/setting');
     }
 
     const handleLogout = () => {

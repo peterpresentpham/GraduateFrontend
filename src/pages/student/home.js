@@ -2,7 +2,7 @@ import React, { memo, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { EducationSvg, UserSvg, CoursesSvg } from "../../components/Svg"
 import DetailElement from "../../components/shared/DetailElement"
-import * as styles from './home.module.css'
+import * as styles from './student.module.css'
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
 import { GetItem } from "../../Storages/ClientStorage"
 import { JWT } from "../../constants/Common"

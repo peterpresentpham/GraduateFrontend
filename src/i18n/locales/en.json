@@ -216,7 +216,10 @@
                 "oneTwo": "From one to two",
                 "twoThree": "From two to three",
                 "threeFour": "From three to four",
-                "fourFive": "From four to five"
+                "fourFive": "From four to five",
+                "student": "Statistic to student",
+                "answer": "Statistic to answer",
+                "feedback": "Feedback"
             }
         }
     },

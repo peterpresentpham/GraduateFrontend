@@ -43,3 +43,31 @@
     border-style: solid;
     border-color: #555 transparent transparent transparent;
 }
+.section{
+    @apply bg-white p-3 shadow-sm rounded-sm
+}
+.heading{
+    @apply flex items-center space-x-2 font-semibold text-gray-900 leading-8
+}
+.mainSection{
+    @apply w-full md:w-full mx-2
+}
+.mainSectionContainer{
+    @apply grid md:grid-cols-2 text-sm
+}
+.uList{
+    @apply divide-y divide-gray-300
+}
+.elementList{
+    @apply p-4 hover:bg-gray-50 cursor-pointer
+}
+.element{
+    @apply text-gray-700 
+}
+.elementContainer{
+    @apply grid md:grid-cols-2 text-sm
+}
+.textHeader{
+    @apply tracking-wide text-red-500
+}
+

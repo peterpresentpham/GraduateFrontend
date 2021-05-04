@@ -60,7 +60,6 @@ const Home = () => {
     const DisplayPublication = (element) => {
         return (
             <li className={styles.elementList}>
-                {element.title}
                 <div className={styles.element}>
                     <DetailElement title={t('shared.title')} text={element.title} />
                     <DetailElement title={t('user.teacher.publication.mainAuthor')} text={element.mainAuthor} />
@@ -82,7 +81,6 @@ const Home = () => {
     const DisplayCourses = (element) => {
         return (
             <li class={styles.elementList}>
-                {element.name}
                 <div class={styles.element}>
                     <DetailElement title={t('shared.name')} text={element.name} />
                     <DetailElement title={t('user.teacher.course.courseId')} text={element.courseId} />

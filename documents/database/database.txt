@@ -45,6 +45,13 @@ Table publication_status{
   publication_status string
 }
 
+Table semester{
+  _id ObjectId [pk]
+  title string
+  startDate string
+  endDate string
+}
+
 Table courses{
   _id ObjectId [pk]
   name string
@@ -52,10 +59,21 @@ Table courses{
   program string
 }
 
+Table evaluate_teacher{
+  _id ObjectId [pk]
+  teacher_id string [ref: - users._id]
+  semester_id string [ref: - semester._id]
+  conscientious numeric
+  compliance numeric
+  cooperate numeric
+  serve numeric
+  course numeric
+}
+
 Table class{
   _id ObjectId [pk]
   classId string
-  semester string
+  semester_id string [ref: - semester._id]
   teacherId string [ref: - users._id]
   courseId string [ref: > courses._id]
 }
@@ -88,6 +106,7 @@ Table student_answers_manage{
   _id ObjectId [pk]
   answers_id array [ref: - answers._id]
   class_manage_id string [ref: - class_manage._id]
+  update_at string
   feedback string
 }
 

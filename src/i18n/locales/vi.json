@@ -34,7 +34,8 @@
         "permit": "Xác nhận",
         "link": "Link",
         "true": "Đúng",
-        "false": "Sai"
+        "false": "Sai",
+        "total": "Tổng"
     },
     "button": {
         "cancel": "Hủy",
@@ -227,7 +228,7 @@
         "formErrors": "Bạn có thể cần điền vào tất cả các phần bắt buộc trước khi gửi biểu mẫu này.",
         "addPublicationError": "Lỗi khi thêm công bố khoa học",
         "deletePublication": "Bạn có chắc muốn xóa công bố không học này không?, bấm {{submit}} để tiếp tục hoặc {{cancel}} để hủy",
-        "courseEvalute": "Trả lời đầy đủ các câu hỏi rồi gửi lại",
+        "courseEvaluate": "Trả lời đầy đủ các câu hỏi rồi gửi lại",
         "returnPublication": "Bạn có chắc muốn quay lại phiên bản xác thực?, bấm {{submit}} để tiếp tuc hoặc {{cancel}} để hủy",
         "editSuccess": "Chỉnh sửa thành công",
         "addSuccess": "Thêm thành công",

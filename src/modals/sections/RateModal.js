@@ -88,7 +88,7 @@ const RateModal = () => {
             let length = check.length;
             for (var i = 0; i < length; i++) {
                 if (!check[i]) {
-                    return ToastError(t('toasts.courseEvalute'));
+                    return ToastError(t('toasts.courseEvaluate'));
                 }
             }
         }

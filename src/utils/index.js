@@ -1,5 +1,11 @@
+import { exportDataGrid as exportDataGridToPdf } from 'devextreme/pdf_exporter';
+import { exportDataGrid as exportDataGridToExcel } from 'devextreme/excel_exporter';
 import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common";
 import { get, isArray } from 'lodash';
+import { jsPDF } from 'jspdf';
+import ExcelJS from 'exceljs';
+import saveAs from 'file-saver';
+import 'jspdf-autotable';
 import dayjs from 'dayjs';
 
 export const getModalText = (isEditMode, type, t) =>
@@ -12,9 +18,9 @@ export const handleKeyUp = (event, action) => {
 };
 
 export const formatDate = ({ date, language = 'vi', includeDay = false }) => {
-	const template = includeDay ? 'DD MMMM YYYY' : 'MMMM YYYY';
+    const template = includeDay ? 'DD MMMM YYYY' : 'MMMM YYYY';
 
-	return dayjs(date).locale(language.substr(0, 2)).format(template);
+    return dayjs(date).locale(language.substr(0, 2)).format(template);
 };
 
 export const ConvertStatus = (status) => {
@@ -55,3 +61,29 @@ export const getFieldProps = (formik, schema, name) => {
         ...formik.getFieldProps(name),
     }
 };
+
+export const exportPDF = (conponent, fileName) => {
+    const doc = new jsPDF();
+    exportDataGridToPdf({
+        jsPDFDocument: doc,
+        component: conponent
+    }).then(() => {
+        doc.save(`${fileName}.pdf`);
+    });
+}
+
+export const exportExcel = (e) => {
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet('Main sheet');
+
+    exportDataGridToExcel({
+        component: e.component,
+        worksheet: worksheet,
+        autoFilterEnabled: true
+    }).then(() => {
+        workbook.xlsx.writeBuffer().then((buffer) => {
+            saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'myproject.xlsx');
+        });
+    });
+    e.cancel = true;
+}

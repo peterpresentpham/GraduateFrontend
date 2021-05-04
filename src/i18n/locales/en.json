@@ -34,7 +34,8 @@
         "permit": "Permit",
         "link": "Link",
         "true": "True",
-        "false": "False"
+        "false": "False",
+        "total": "Total"
     },
     "button": {
         "cancel": "Cancel",
@@ -227,7 +228,7 @@
         "formErrors": "You might need to fill up all the required fields before submitting this form.",
         "addPublicationError": "Add publication fail",
         "deletePublication": "Are you sure delete this publication, click {{submit}} for continue or {{cancel}} for cancel",
-        "courseEvalute": "",
+        "courseEvaluate": "",
         "returnPublication": "Are you sure return accuracy version, click {{submit}} for continue or {{cancel}} for cancel",
         "editSuccess": "Edit success",
         "addSuccess": "Add success",

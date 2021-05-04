@@ -1,16 +1,20 @@
-import React, { memo, useEffect, useState } from "react"
+import { JWT } from "../../../constants/Common";
+import Button from 'devextreme-react/button';
+import { useTranslation } from "react-i18next";
+import React, { memo, useEffect, useRef, useState } from "react"
+import { GetItem } from "../../../Storages/ClientStorage";
 import { GetPublicationByAdmin } from "../../../api/publication";
+import { PublicationEvent } from "../../../constants/ContextEvent";
 import Layout from "../../../components/shared/layout/Layout";
+import Bullet, { Font, Margin, Size, Tooltip } from 'devextreme-react/bullet';
 import TeacherLeftSidebar from "../../../components/sidebar/admin/TeacherLeftSidebar";
 import TopSidebar from "../../../components/sidebar/admin/TopSidebar";
-import { JWT } from "../../../constants/Common";
-import { PublicationEvent } from "../../../constants/ContextEvent";
 import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext";
-import { GetItem } from "../../../Storages/ClientStorage";
-import DataGrid, { Column, Grouping, GroupPanel, Pager, Paging, SearchPanel } from 'devextreme-react/data-grid';
-import Bullet, { Font, Margin, Size, Tooltip } from 'devextreme-react/bullet';
-import { useTranslation } from "react-i18next";
-import { CSVLink, CSVDownload } from "react-csv";
+import DataGrid, {
+    Column, Grouping, GroupItem, GroupPanel, Pager, Export,
+    Paging, SearchPanel, Summary
+} from 'devextreme-react/data-grid';
+import { exportPDF, exportExcel } from '../../../utils';
 
 const pageSizes = [10, 20, 50, 100];
 
@@ -19,6 +23,7 @@ const publicationList = () => {
     const publicationDispatch = usePublicationDispatch();
     const publicationState = usePublicationSelector();
     const [collapsed, setCollapsed] = useState(false);
+    const dataGridRef = useRef(null);
 
     useEffect(() => {
         (async () => {
@@ -84,16 +89,24 @@ const publicationList = () => {
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <TeacherLeftSidebar />
                 <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
-                    {publicationState && <CSVLink data={publicationState}>Download me</CSVLink>}
+                    <Button
+                        id='exportButton'
+                        icon='exportpdf'
+                        text='Export to PDF'
+                        onClick={() => exportPDF(dataGridRef.current.instance, 'publication')}
+                    />
                     <DataGrid
+                        ref={dataGridRef}
                         dataSource={publicationState}
                         allowColumnReordering={true}
+                        allowColumnResizing={true}
                         showBorders={true}
                         onContentReady={onContentReady}
+                        onExporting={exportExcel}
                     >
                         <GroupPanel visible={true} />
                         <SearchPanel visible={true} />
-                        <Grouping autoExpandAll={false} />
+                        <Grouping autoExpandAll={true} />
                         <Paging defaultPageSize={10} />
 
                         <Column dataField="teacher" caption={t('shared.teacher')} groupIndex={0} />
@@ -131,9 +144,18 @@ const publicationList = () => {
                             dataType="number"
                             cellRender={kncDisplay}
                         />
-
+                        <Summary>
+                            <GroupItem
+                                column="knc"
+                                summaryType="sum"
+                                // valueFormat="currency"
+                                displayFormat={`${t('shared.total')}: {0}`}
+                                showInGroupFooter={true}
+                            />
+                        </Summary>
                         <Pager allowedPageSizes={pageSizes} showPageSizeSelector={true} />
                         <Paging defaultPageSize={10} />
+                        <Export enabled={true} allowExportSelectedData={true} />
                     </DataGrid>
                 </div>
             </div>

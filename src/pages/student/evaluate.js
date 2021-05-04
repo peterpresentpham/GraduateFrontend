@@ -2,7 +2,7 @@ import React, { memo } from "react"
 import StudentLayout from "../../components/shared/layout/StudentLayout"
 import * as styles from './student.module.css'
 
-const Evalute = () => {
+const Evaluate = () => {
     return (
         <StudentLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
@@ -12,4 +12,4 @@ const Evalute = () => {
     )
 }
 
-export default memo(Evalute)
+export default memo(Evaluate)

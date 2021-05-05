@@ -24,6 +24,13 @@ export const STUDENT_LIST = 'student_list';
 export const PUBLICATION_LIST = 'publication_list';
 export const ADMIN_PUBLICATION = 'admin_publication';
 
+export const RESEARCH = 'research';
+export const SERVE = 'serve';
+export const CONSCIENTIOUS = 'conscientious';
+export const COMLIANCE = 'comliance';
+export const COOPERATE = 'cooperate';
+export const COURSE = 'course';
+
 export const NEW_PUBLICATION = 'new_publication';
 export const EXIST_PUBLICATION = 'exist_publication';
 export const EDIT_PUBLICATION = 'edit_publication';
@@ -37,7 +44,6 @@ export const SUCCESS_ACCURACY = 'success_accuracy';
 export const FAIL_ACCURACY = 'fail_accuracy';
 export const COMPLETE_ACCURACY = 'complete_accuracy';
 export const RE_ACCURACY = 're_accuracy';
-
 
 export const BACKEND_ROOT_URL = "http://localhost:8080/v1";
 export const FRONTEND_ROOT_URL = "http://localhost:8000";

@@ -138,6 +138,15 @@
                 "courseId": "Course id",
                 "classId": "Class id",
                 "program": "Program"
+            },
+            "evalute": {
+                "standard": "Standard",
+                "workResult": "Work result",
+                "serve": "Serve",
+                "conscientious": "Conscientious",
+                "compliance": "Compliance",
+                "cooperate": "Cooperate",
+                "attitude": "Attitude"
             }
         },
         "admin": {

@@ -148,7 +148,6 @@ const publicationList = () => {
                             <GroupItem
                                 column="knc"
                                 summaryType="sum"
-                                // valueFormat="currency"
                                 displayFormat={`${t('shared.total')}: {0}`}
                                 showInGroupFooter={true}
                             />

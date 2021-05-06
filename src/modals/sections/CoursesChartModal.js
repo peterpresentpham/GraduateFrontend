@@ -122,7 +122,7 @@ const CoursesChartModal = () => {
             style={{ width: '50%' }}
             cancelTitle={t('button.close')}
         >
-            <div style={{ width: '100%' }}>
+            <div style={{ width: '100%', minHeight: '400px' }}>
                 <TabPanel
                     items={[{
                         'count': 1,

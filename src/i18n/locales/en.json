@@ -138,6 +138,19 @@
                 "courseId": "Course id",
                 "classId": "Class id",
                 "program": "Program"
+            },
+            "evaluate": {
+                "standard": "Standard",
+                "workResult": "Work result",
+                "serve": "Serve",
+                "conscientious": "Conscientious",
+                "compliance": "Compliance",
+                "cooperate": "Cooperate",
+                "attitude": "Attitude",
+                "course": {
+                    "noChart": "No data for chart",
+                    "total": "Total of evaluate: {{total}}"
+                }
             }
         },
         "admin": {

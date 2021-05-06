@@ -17,7 +17,7 @@ const SelectedInput = ({ name, label, error, value, onBlur, touched, options, on
     return (
         <div className={className}>
             <label htmlFor={uuid}>
-                <span>{label}</span>
+                {label && <span>{label}</span>}
                 {
                     <div className="relative grid items-center text-justify">
                         <input

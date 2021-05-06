@@ -71,3 +71,9 @@
     @apply tracking-wide text-red-500
 }
 
+/* evaluate */
+.container{
+    border: solid 1px gray;
+
+    @apply p-5 mt-2
+}

@@ -19,8 +19,9 @@ const TopSidebar = () => {
     const handleSwitch = (page) => {
         setPage(page);
         SetItem(PAGE, page, 'local');
-        if(page == HOME) navigate('/admin/dashboard');
-        else if(page == TEACHER) navigate('/admin/teacher/list');
+        if (page === HOME) navigate('/admin/dashboard');
+        else if (page === TEACHER) navigate('/admin/teacher/list');
+        else if (page === STUDENT) navigate('/admin/student/list');
     }
 
     const handleLogout = () => {

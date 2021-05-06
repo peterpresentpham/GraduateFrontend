@@ -147,6 +147,8 @@
                 "compliance": "Compliance",
                 "cooperate": "Cooperate",
                 "attitude": "Attitude",
+                "startSemester": "Start semester",
+                "endSemester": "End semester",
                 "course": {
                     "noChart": "No data for chart",
                     "total": "Total of evaluate: {{total}}"

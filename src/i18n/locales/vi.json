@@ -147,6 +147,8 @@
                 "compliance": "Tuân thủ",
                 "cooperate": "Hợp tác",
                 "attitude": "Thái độ",
+                "startSemester": "Kỳ bắt đầu",
+                "endSemester": "Kỳ kết thúc",
                 "course": {
                     "noChart": "Không có dữ liệu",
                     "total": "Số lượng đánh giá: {{total}}"

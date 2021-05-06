@@ -139,14 +139,18 @@
                 "classId": "Mã lớp",
                 "program": "Chương trình"
             },
-            "evalute": {
+            "evaluate": {
                 "standard": "Tiêu chí",
                 "workResult": "Kết quả làm việc",
                 "serve": "Phục vụ",
                 "conscientious": "Tận tâm",
                 "compliance": "Tuân thủ",
                 "cooperate": "Hợp tác",
-                "attitude": "Thái độ"
+                "attitude": "Thái độ",
+                "course": {
+                    "noChart": "Không có dữ liệu",
+                    "total": "Số lượng đánh giá: {{total}}"
+                }
             }
         },
         "admin": {

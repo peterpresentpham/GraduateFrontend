@@ -6,18 +6,20 @@ import { GetEvaluateTeacherBySemester } from "../../api/evaluate";
 import { GetAllSemesters } from '../../api/semester';
 import { ToastError } from "../../components/shared/CustomToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
-import { COMLIANCE, CONSCIENTIOUS, COURSE, JWT, RESEARCH, SERVE } from "../../constants/Common";
+import { COURSE, JWT, RESEARCH } from "../../constants/Common";
 import { GetItem } from "../../Storages/ClientStorage";
 import { BiDetail } from 'react-icons/bi';
 import { Tooltip } from "@material-ui/core";
 import { SelectBox } from "devextreme-react";
 import CourseEvaluate from "../../components/user/teacher/CourseEvaluate";
+import PublicationEvaluate from "../../components/user/teacher/PublicationEvaluate";
 
 const Evaluate = () => {
     const { t } = useTranslation();
     const [evaluate, setEvaluate] = useState(null);
     const [semesters, setSemesters] = useState([]);
     const [currentSemester, setCurrent] = useState(null);
+    const [detail, setDetail] = useState(null);
 
     useEffect(() => {
         (async () => {
@@ -38,12 +40,8 @@ const Evaluate = () => {
     }, []);
 
     const handleDetail = (name) => {
-        if (name === COURSE) { }
-        else if (name === RESEARCH) { }
-        else if (name === SERVE) { }
-        else if (name === CONSCIENTIOUS) { }
-        else if (name === COMLIANCE) { }
-        else { }
+        if (detail === name) setDetail(null);
+        else setDetail(name);
     }
 
     const columnDisplay = (dataCell) => {
@@ -65,13 +63,12 @@ const Evaluate = () => {
     }
 
     const onValueChanged = async (data) => {
-        console.log(data);
-        // const res = await GetEvaluateTeacherBySemester(data.value, GetItem(JWT, 'local'));
-        // if (res.status) {
-        //     setEvaluate([res.data]);
-        //     setCurrent(data.value)
-        // }
-        // else ToastError(t('toasts.fail'));
+        const res = await GetEvaluateTeacherBySemester(data.value, GetItem(JWT, 'local'));
+        if (res.status) {
+            setEvaluate([res.data]);
+            setCurrent(data.value)
+        }
+        else ToastError(t('toasts.fail'));
     }
 
     return (
@@ -79,14 +76,14 @@ const Evaluate = () => {
             <div className="box col-span-5 grid grid-rows-6 gap-4 mt-5 mx-5" style={{ display: 'block' }}>
                 {semesters.length > 0 &&
                     <div className="absolute z-50">
-                        {currentSemester && 
-                        <SelectBox
-                            dataSource={semesters}
-                            onValueChanged={onValueChanged}
-                            displayExpr="title"
-                            valueExpr="title"
-                            defaultValue={currentSemester['title']}
-                        />}
+                        {currentSemester &&
+                            <SelectBox
+                                dataSource={semesters}
+                                onValueChanged={onValueChanged}
+                                displayExpr="title"
+                                valueExpr="title"
+                                defaultValue={currentSemester['title']}
+                            />}
                     </div>
                 }
                 <DataGrid
@@ -103,8 +100,8 @@ const Evaluate = () => {
                         format="string"
                         alignment="center"
                     />
-                    <Column caption={t('user.teacher.evalute.standard')} alignment="center">
-                        <Column caption={t('user.teacher.evalute.workResult')} alignment="center">
+                    <Column caption={t('user.teacher.evaluate.standard')} alignment="center">
+                        <Column caption={t('user.teacher.evaluate.workResult')} alignment="center">
                             <Column
                                 dataField="course"
                                 caption={t('shared.courses')}
@@ -121,30 +118,30 @@ const Evaluate = () => {
                             />
                             <Column
                                 dataField="serve"
-                                caption={t('user.teacher.evalute.serve')}
+                                caption={t('user.teacher.evaluate.serve')}
                                 format="decimal"
                                 alignment="center"
                                 cellRender={columnDisplay}
                             />
                         </Column>
-                        <Column caption={t('user.teacher.evalute.attitude')} alignment="center">
+                        <Column caption={t('user.teacher.evaluate.attitude')} alignment="center">
                             <Column
                                 dataField="conscientious"
-                                caption={t('user.teacher.evalute.conscientious')}
+                                caption={t('user.teacher.evaluate.conscientious')}
                                 format="decimal"
                                 alignment="center"
                                 cellRender={columnDisplay}
                             />
                             <Column
                                 dataField="compliance"
-                                caption={t('user.teacher.evalute.compliance')}
+                                caption={t('user.teacher.evaluate.compliance')}
                                 format="decimal"
                                 alignment="center"
                                 cellRender={columnDisplay}
                             />
                             <Column
                                 dataField="cooperate"
-                                caption={t('user.teacher.evalute.cooperate')}
+                                caption={t('user.teacher.evaluate.cooperate')}
                                 format="decimal"
                                 alignment="center"
                                 cellRender={columnDisplay}
@@ -152,8 +149,9 @@ const Evaluate = () => {
                         </Column>
                     </Column>
                 </DataGrid>
-                <div>
-                    <CourseEvaluate semester={currentSemester} />
+                <div className="mt-5">
+                    {detail === COURSE && <CourseEvaluate semester={currentSemester} />}
+                    {detail === RESEARCH && <PublicationEvaluate />}
                 </div>
             </div>
         </TeacherLayout>

@@ -139,14 +139,18 @@
                 "classId": "Class id",
                 "program": "Program"
             },
-            "evalute": {
+            "evaluate": {
                 "standard": "Standard",
                 "workResult": "Work result",
                 "serve": "Serve",
                 "conscientious": "Conscientious",
                 "compliance": "Compliance",
                 "cooperate": "Cooperate",
-                "attitude": "Attitude"
+                "attitude": "Attitude",
+                "course": {
+                    "noChart": "No data for chart",
+                    "total": "Total of evaluate: {{total}}"
+                }
             }
         },
         "admin": {

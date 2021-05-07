@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MdAddCircle } from 'react-icons/md';
 import { v4 as uuidv4 } from 'uuid';
 import { isFunction } from 'lodash';
+import * as styles from './Input.module.css';
 
 const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, className, isRequired, placeholder }) => {
     const { t } = useTranslation();
@@ -30,6 +31,7 @@ const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, 
                             onBlur={onBlur}
                             onChange={onChange}
                             placeholder={placeholder}
+                            className={styles.inputBorder}
                         />
                         <MdAddCircle
                             color="#1584e6"

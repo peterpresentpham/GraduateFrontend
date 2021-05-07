@@ -3,7 +3,7 @@ import Layout from "../../../components/shared/layout/Layout"
 import StudentLeftSidebar from "../../../components/sidebar/admin/StudentLeftSidebar"
 import TopSidebar from "../../../components/sidebar/admin/TopSidebar"
 
-const List = () => {
+const ListStudent = () => {
     return (
         <Layout isAdmin={true}>
             <TopSidebar />
@@ -14,4 +14,4 @@ const List = () => {
     )
 }
 
-export default memo(List);
+export default memo(ListStudent);

@@ -214,7 +214,7 @@
         "publication": {
             "title": "Publication",
             "check": "Check exsist publication",
-            "coAuthor": "Co-author",
+            "firstAuthor": "First author",
             "correspondingAuthor": "Corresponding author",
             "otherAuthor": "Other author"
         },

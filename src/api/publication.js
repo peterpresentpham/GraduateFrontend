@@ -54,3 +54,8 @@ export const PermitAccuracyPublication = async (publicationId, auth) => {
     const res = await PUT(`permit/publication/${publicationId}`, {}, auth);
     return res;
 }
+
+export const GetAllWeightTitles = async (auth) => {
+    const res = await GET('weight/all-title', auth);
+    return res;
+}

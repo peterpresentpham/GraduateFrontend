@@ -1,7 +1,6 @@
 import React, { memo, useEffect, useState } from "react"
 import cx from 'classnames'
 
-
 const DetailElement = ({ title, text, div = null }) => {
     const [div1, setDiv1] = useState('col-span-2');
     const [div2, setDiv2] = useState('col-span-10');

@@ -214,7 +214,7 @@
         "publication": {
             "title": "Công bố",
             "check": "Kiểm tra",
-            "coAuthor": "Đồng tác giả",
+            "firstAuthor": "Tác giả đầu tiên",
             "correspondingAuthor": "Tác giả liên hệ",
             "otherAuthor": "Tác giả khác"
         },

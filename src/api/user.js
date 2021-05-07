@@ -17,12 +17,17 @@ export const Register = async (username, password, email) => {
     return res;
 }
 
-export const GetUserProfile = async(auth) =>{
+export const GetUserProfile = async (auth) => {
     const res = await GET('user/profile', auth);
     return res;
 }
 
 export const ReAuth = async (auth) => {
     const res = await GET('re-auth', auth);
+    return res;
+}
+
+export const GetAllTeacherName = async (auth) => {
+    const res = await GET('user/all-teacher-name', auth);
     return res;
 }

@@ -1,3 +1,5 @@
+import { v4 as uuidv4 } from 'uuid';
+import { isArray } from "lodash"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import ModalContext from "../../contexts/ModalContext"
@@ -6,15 +8,15 @@ import ModalEvents from "../../constants/ModalEvents"
 import { JWT } from "../../constants/Common"
 import { GetQuestionByCourse } from '../../api/question'
 import { GetItem } from "../../Storages/ClientStorage"
-import { v4 as uuidv4 } from 'uuid';
-import { isArray } from "lodash"
 import { ToastError, ToastSuccess } from '../../components/shared/CustomToast';
 import { UpdateAnswerByStudent, GetAnswerByStudent } from "../../api/answer"
 import TextareaInput from '../../components/shared/input/TextareaInput'
+import * as styles from '../BaseModal.module.css'
 
 const RateModal = () => {
     const modalRef = useRef(null)
     const { t } = useTranslation()
+
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
     const [question, setQuestion] = useState([])
@@ -22,6 +24,7 @@ const RateModal = () => {
     const [check, setCheck] = useState([])
     const [edit, setEdit] = useState(false)
     const [loading, setLoading] = useState(false)
+    const [level, setLevel] = useState([styles.low, styles.normal, styles.urgent, styles.high, styles.veryhigh])
 
     const { emitter } = useContext(ModalContext)
 
@@ -98,12 +101,12 @@ const RateModal = () => {
             'feedback': feedback
         }, GetItem(JWT, 'local'));
         if (res.status) {
-            ToastSuccess('toasts.success');
+            ToastSuccess(t('toasts.success'));
             setLoading(false)
             modalRef.current.handleClose()
         }
         else {
-            ToastError('toasts.fail');
+            ToastError(t('toasts.fail'));
             setLoading(false)
         }
     }
@@ -144,15 +147,27 @@ const RateModal = () => {
                                 if (edit && answer.selected == true) {
                                     return (
                                         <div className="flex items-center">
-                                            <input defaultChecked id={`${index}-${i}`} type="radio" name={element.title} value={answer.title} onClick={() => handleClick(answer.id, index)} />
-                                            <label className="ml-2" htmlFor={i}>{answer.title}</label><br />
+                                            <input id={`${index}-${i}`} type="radio" defaultChecked
+                                                className={level[i]}
+                                                style={{ width: '20px', height: '20px' }}
+                                                name={element.title}
+                                                value={answer.title}
+                                                onClick={() => handleClick(answer.id, index)}
+                                            />
+                                            <label className="ml-4" htmlFor={i}>{answer.title}</label><br />
                                         </div>
                                     )
                                 }
                                 else return (
                                     <div className="flex items-center">
-                                        <input id={`${index}-${i}`} type="radio" name={element.title} value={answer.title} onClick={() => handleClick(answer.id, index)} />
-                                        <label className="ml-2" htmlFor={i}>{answer.title}</label><br />
+                                        <input id={`${index}-${i}`} type="radio"
+                                            className={level[i]}
+                                            style={{ width: '20px', height: '20px' }}
+                                            name={element.title}
+                                            value={answer.title}
+                                            onClick={() => handleClick(answer.id, index)}
+                                        />
+                                        <label className="ml-4" htmlFor={i}>{answer.title}</label><br />
                                     </div>
                                 )
                             })}

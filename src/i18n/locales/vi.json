@@ -35,7 +35,9 @@
         "link": "Link",
         "true": "Đúng",
         "false": "Sai",
-        "total": "Tổng"
+        "total": "Tổng",
+        "noData": "Không có dữ liệu",
+        "filter": "Lọc"
     },
     "button": {
         "cancel": "Hủy",
@@ -137,7 +139,8 @@
                 "text": "Học phần",
                 "courseId": "Mã học phần",
                 "classId": "Mã lớp",
-                "program": "Chương trình"
+                "program": "Chương trình",
+                "typeChart": "Loại biểu đồ"
             },
             "evaluate": {
                 "standard": "Tiêu chí",

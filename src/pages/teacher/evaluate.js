@@ -172,14 +172,20 @@ const Evaluate = () => {
                         <div className={open ? style[1] : style[0]}>
                             <div className="row-span-1">
                                 <Button
-                                    text="123"
+                                    type="success"
+                                    stylingMode="contained"
+                                    text={t('shared.filter')}
                                     onClick={onSwitchClick}
+                                    className="mr-5"
                                 />
                                 <Button
+                                    type="danger"
                                     text="OK"
                                     onClick={onOkClick}
+                                    className="mr-2"
                                 />
                                 <Button
+                                    type="normal"
                                     text={t('button.cancel')}
                                     onClick={onCancelClick}
                                 />

@@ -14,7 +14,7 @@ import DataGrid, {
     Column, Grouping, GroupItem, GroupPanel, Pager, Export,
     Paging, SearchPanel, Summary
 } from 'devextreme-react/data-grid';
-import { exportPDF, exportExcel } from '../../../utils';
+import { exportExcel } from '../../../utils';
 
 const pageSizes = [10, 20, 50, 100];
 
@@ -93,7 +93,7 @@ const publicationList = () => {
                         id='exportButton'
                         icon='exportpdf'
                         text='Export to PDF'
-                        onClick={() => exportPDF(dataGridRef.current.instance, 'publication')}
+                        // onClick={() => exportPDF(dataGridRef.current.instance, 'publication')}
                     />
                     <DataGrid
                         ref={dataGridRef}

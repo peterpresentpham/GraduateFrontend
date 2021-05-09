@@ -78,7 +78,6 @@ const PublicationModal = () => {
         newData['first_author'] = firstAuthor;
         newData['corresponding_author'] = correspondingAuthor;
         if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
-        // else if (newData.status == NEW_PUBLICATION) ToastInfo(t('user.teacher.publication.message.new'))
         else if (newData.status == EXIST_PUBLICATION) ToastInfo(t('user.teacher.publication.message.exist'))
         else {
             const id = newData['id']

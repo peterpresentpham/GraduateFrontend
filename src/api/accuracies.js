@@ -1,6 +1,6 @@
 import { GET, PUT } from "../utils/agent"
 
-export const GetListAccuracies = async (auth) => {
+export const GetListAccuraciesByAdmin = async (auth) => {
     const res = await GET(`accuracies`, auth);
     return res;
 }

@@ -15,6 +15,7 @@ import { GetAllSemesters } from "../../api/semester"
 import { GetDetailByTeacherSemester } from "../../api/answer"
 import { CheckBox, SelectBox } from "devextreme-react"
 import CustomPie from "../../components/customchar/CustomPie"
+import CustomBar from "../../components/customchar/CustomBar"
 
 const Courses = () => {
     const { t } = useTranslation();
@@ -24,16 +25,40 @@ const Courses = () => {
     const [total, setTotal] = useState(0);
     const [visible, setVisible] = useState([]);
     const [statistic, setStatistic] = useState([]);
+    const [answerStatistic, setAnswerStatistic] = useState([]);
     const [data, setData] = useState([]);
+
+    const [isPieChart, setChart] = useState(true);
 
     const { emitter } = useContext(ModalContext);
 
     const ChangedStatisticByVisible = () => {
         var len = visible.length;
+
+        // calculate answer statistic
+        let answerTemp = null
+        var countVisible = 0;
+        for (var i = 0; i < len; i++) {
+            if (!!visible[i]) {
+                countVisible++;
+                if (answerTemp == null) answerTemp = data[i]['answer_statistic'];
+                else data[i]['answer_statistic'].forEach((element, index) => {
+                    answerTemp[index]['score'] += element['score'];
+                })
+            }
+        }
+        answerTemp = answerTemp == null ? [] : answerTemp.map(element => {
+            element['score'] = element['score'] / countVisible;
+            return element;
+        })
+        setAnswerStatistic(answerTemp);
+
+        // calculate student statistic
         let temp = []
         for (var i = 0; i < len; i++) {
-            if (!!visible[i]) temp = temp.concat(data[i]['statistic']);
+            if (!!visible[i]) temp = temp.concat(data[i]['student_statistic']);
         }
+
         setTotal(temp.length);
         let temp_result = new Array(4).fill(0);
         temp.forEach(element => {
@@ -126,7 +151,7 @@ const Courses = () => {
         ChangedStatisticByVisible();
     }
 
-    const onValueChanged = async (data) => {
+    const onSemesterChanged = async (data) => {
         const res = await GetDetailByTeacherSemester(data.value, GetItem(JWT, 'local'));
         if (res.status) {
             setCurrent(data.value);
@@ -137,45 +162,85 @@ const Courses = () => {
         else ToastError(t('toasts.fail'));
     }
 
+    const onTypeChartChanged = () => {
+        setChart(!isPieChart);
+    }
+
     return (
         <TeacherLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
                 <div className="box-wrapper row-span-1">
                     <div className="grid grid-cols-3 gap-2">
-                        <div className="col-span-1">
-                            <div>{t('user.teacher.evaluate.course.total', { total: total })}</div>
-                            <div>Options</div>
+                        <div className="col-span-1 items-center mt-5">
+                            <div className="mb-3">
+                                {t('user.teacher.evaluate.course.total', { total: total })}
+                            </div>
                             <div className="flex flex-col">
-                                {semesters.length > 0 && currentSemester &&
-                                    <SelectBox
-                                        dataSource={semesters}
-                                        onValueChanged={onValueChanged}
-                                        displayExpr="title"
-                                        valueExpr="title"
-                                        defaultValue={currentSemester['title']}
-                                    />}
-                                {data?.map((element, index) => {
-                                    return (
-                                        <CheckBox
-                                            defaultValue={true}
-                                            text={element.class_info.name}
-                                            onValueChanged={(e) => onCheckboxChanged(e, index)}
+                                <div className="grid grid-rows-2 gap2 border-gray-200 p-2 rounded-md border-2">
+                                    {semesters.length > 0 && currentSemester &&
+                                        <div className="row-span-1 mx-4">
+                                            <div className="mb-2">{t('modal.course.semester')}</div>
+                                            <SelectBox
+                                                dataSource={semesters}
+                                                onValueChanged={onSemesterChanged}
+                                                displayExpr="title"
+                                                valueExpr="title"
+                                                defaultValue={currentSemester['title']}
+                                            />
+                                        </div>
+                                    }
+                                    <div className="row-span-1 mx-4 mt-2">
+                                        <div className="mb-2">{t('user.teacher.course.typeChart')}</div>
+                                        <SelectBox
+                                            items={[t('modal.course.chart.student'), t('modal.course.chart.answer')]}
+                                            onValueChanged={onTypeChartChanged}
+                                            value={isPieChart ? t('modal.course.chart.student') : t('modal.course.chart.answer')}
                                         />
-                                    )
-                                })}
+                                    </div>
+                                </div>
+                                <div className="mt-5 p-2 border-gray-200 rounded-md border-2">
+                                    <p>{t('modal.course.title')}</p>
+                                    <hr className="w-1 text-gray-200" />
+                                    {data?.map((element, index) => {
+                                        return (
+                                            <CheckBox
+                                                className="mt-1"
+                                                defaultValue={true}
+                                                text={element.class_info.name}
+                                                onValueChanged={(e) => onCheckboxChanged(e, index)}
+                                            />
+                                        )
+                                    })}
+                                </div>
 
                             </div>
                         </div>
                         <div className="col-span-2">
-                            {total > 0 ?
-                                <CustomPie
-                                    dataSource={statistic}
-                                    verticalAlignment="top"
-                                    title={t('modal.course.chart.student')}
-                                    argumentField='course'
-                                    valueField='value'
-                                /> :
-                                <div>{t('user.teacher.evaluate.course.noChart')}</div>}
+                            {isPieChart ?
+                                <>
+                                    {total > 0 ?
+                                        <CustomPie
+                                            dataSource={statistic}
+                                            verticalAlignment="top"
+                                            title={t('modal.course.chart.student')}
+                                            argumentField='course'
+                                            valueField='value'
+                                        /> :
+                                        <div>{t('user.teacher.evaluate.course.noChart')}</div>}
+                                </>
+                                :
+                                <>
+                                    {answerStatistic == null || answerStatistic.length == 0 ?
+                                        <div>{t('user.teacher.evaluate.course.noChart')}</div> :
+                                        <CustomBar
+                                            dataSource={answerStatistic}
+                                            text={t('modal.course.chart.answer')}
+                                            argumentField='count'
+                                            valueField='score'
+                                            nameField='count'
+                                        />}
+                                </>
+                            }
                         </div>
                     </div>
 
@@ -183,19 +248,23 @@ const Courses = () => {
 
                 <div className="row-span-5">
                     <ul className={styles.uList}>
-                        {data?.map((element, index) => (
-                            <li className={styles.elementList}>
-                                <div className="w-full text-grey-darkest">{`${index + 1}) ${element.class_info.name}`}</div>
-                                <Tooltip title={t('shared.detail')} placement='top' arrow>
-                                    <button className={cx(styles.button, styles.greenButton)}
-                                        onClick={() => handleDetail(element.class_info)}><BiDetail /></button>
-                                </Tooltip>
-                                <Tooltip title={t('shared.evaluate')} placement='top' arrow>
-                                    <button className={cx(styles.button, styles.greenButton)}
-                                        onClick={() => handleChartDisplay(element.class_info)}><AiOutlineAreaChart /></button>
-                                </Tooltip>
-                            </li>
-                        ))}
+                        {data != undefined && data.length > 0 ?
+                            data.map((element, index) => (
+                                <li className={styles.elementList}>
+                                    <div className="w-full text-grey-darkest">{`${index + 1}) ${element.class_info.name}`}</div>
+                                    <Tooltip title={t('shared.detail')} placement='top' arrow>
+                                        <button className={cx(styles.button, styles.greenButton)}
+                                            onClick={() => handleDetail(element.class_info)}><BiDetail /></button>
+                                    </Tooltip>
+                                    <Tooltip title={t('shared.evaluate')} placement='top' arrow>
+                                        <button className={cx(styles.button, styles.greenButton)}
+                                            onClick={() => handleChartDisplay(element.class_info)}><AiOutlineAreaChart /></button>
+                                    </Tooltip>
+                                </li>
+                            )) :
+                            <div>
+                                {t('shared.noData')}
+                            </div>}
                     </ul>
                 </div>
             </div>

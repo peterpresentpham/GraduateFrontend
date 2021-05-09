@@ -13,7 +13,7 @@ import Layout from "../../../components/shared/layout/Layout";
 import TeacherLeftSidebar from '../../../components/sidebar/admin/TeacherLeftSidebar';
 import { GetItem } from "../../../Storages/ClientStorage";
 import { JWT } from "../../../constants/Common";
-import { GetListAccuracies } from "../../../api/accuracies";
+import { GetListAccuraciesByAdmin } from "../../../api/accuracies";
 import { AccuracyEvent } from "../../../constants/ContextEvent";
 import TopSidebar from '../../../components/sidebar/admin/TopSidebar';
 
@@ -30,7 +30,7 @@ const publication = () => {
         (async () => {
             const jwt = GetItem(JWT, 'local');
             if (jwt != undefined) {
-                const accuracies = await GetListAccuracies(jwt);
+                const accuracies = await GetListAccuraciesByAdmin(jwt);
                 if (accuracies.status) {
                     accuracyDispatch({
                         'type': AccuracyEvent.INIT_ACCURACY,

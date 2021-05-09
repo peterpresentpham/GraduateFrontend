@@ -35,7 +35,9 @@
         "link": "Link",
         "true": "True",
         "false": "False",
-        "total": "Total"
+        "total": "Total",
+        "noData": "No data",
+        "filter": "Filter"
     },
     "button": {
         "cancel": "Cancel",
@@ -137,7 +139,8 @@
                 "text": "Course",
                 "courseId": "Course id",
                 "classId": "Class id",
-                "program": "Program"
+                "program": "Program",
+                "typeChart": "Type chart"
             },
             "evaluate": {
                 "standard": "Standard",

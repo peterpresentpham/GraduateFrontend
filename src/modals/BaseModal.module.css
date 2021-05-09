@@ -72,3 +72,65 @@
 
   @apply bg-green-400;
 }
+
+/* rate modal */
+.low:checked:after{
+  width: 15px;
+  height: 15px;
+  border-radius: 15px;
+  left: 2px;
+  position: relative;
+  content: '';
+  display: inline-block;
+  visibility: visible;
+  border: 2px solid white;
+  background-color: gray;
+}
+.normal:checked:after{
+  width: 15px;
+  height: 15px;
+  border-radius: 15px;
+  left: 2px;
+  position: relative;
+  content: '';
+  display: inline-block;
+  visibility: visible;
+  border: 2px solid white;
+  background-color: green;
+}
+.urgent:checked:after{
+  width: 15px;
+  height: 15px;
+  border-radius: 15px;
+  left: 2px;
+  position: relative;
+  content: '';
+  display: inline-block;
+  visibility: visible;
+  border: 2px solid white;
+  background-color: orange;
+}
+.high:checked:after{
+  width: 15px;
+  height: 15px;
+  border-radius: 15px;
+  left: 2px;
+  position: relative;
+  content: '';
+  display: inline-block;
+  visibility: visible;
+  border: 2px solid white;
+  background-color: rgb(82, 45, 216);
+}
+.veryhigh:checked:after{
+  width: 15px;
+  height: 15px;
+  border-radius: 15px;
+  left: 2px;
+  position: relative;
+  content: '';
+  display: inline-block;
+  visibility: visible;
+  border: 2px solid white;
+  background-color: red;
+}

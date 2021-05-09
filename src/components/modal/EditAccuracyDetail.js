@@ -11,8 +11,8 @@ const CompareElement = ({ title, text, compareText }) => {
         <div className="grid grid-cols-12">
             <div className="col-span-2 px-4 pt-0.5 font-semibold">{title}</div>
             <div className="col-span-10 px-4 pt-0.5">
-                <div className="bg-green-500">{text}</div>
-                <div className="bg-red-500">{compareText}</div>
+                <div className="bg-red-500">{text}</div>
+                <div className="bg-green-500">{compareText}</div>
             </div>
         </div>
     )
@@ -22,8 +22,12 @@ const EditAccuracyDetail = ({ originData, editData }) => {
     const { t } = useTranslation();
 
     return (
-        <div className="col-span-4 grid gap-4 py-1 px-1" style={{border: 'solid 1px gray'}}>
-            <CompareElement title={t('shared.title')} text={originData?.title} compareText={editData?.title} />
+        <div className="col-span-4 grid gap-4 py-1 px-1" style={{ border: 'solid 1px gray' }}>
+            <CompareElement
+                title={t('shared.title')}
+                text={originData?.title}
+                compareText={editData?.title}
+            />
             <CompareElement
                 title={t('user.teacher.publication.mainAuthor')}
                 text={originData?.mainAuthor}

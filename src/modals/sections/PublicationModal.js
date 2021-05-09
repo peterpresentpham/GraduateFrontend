@@ -78,7 +78,7 @@ const PublicationModal = () => {
         newData['first_author'] = firstAuthor;
         newData['corresponding_author'] = correspondingAuthor;
         if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
-        else if (newData.status == NEW_PUBLICATION) ToastInfo(t('user.teacher.publication.message.new'))
+        // else if (newData.status == NEW_PUBLICATION) ToastInfo(t('user.teacher.publication.message.new'))
         else if (newData.status == EXIST_PUBLICATION) ToastInfo(t('user.teacher.publication.message.exist'))
         else {
             const id = newData['id']
@@ -108,34 +108,41 @@ const PublicationModal = () => {
     }
 
     const onCreateExtend = async (newData, data) => {
-        newData['authors'] = authors ? authors : data['authors']
+        if (data != null) newData['authors'] = authors ? authors : data['authors']
         const res = await CheckExistPublication(newData, GetItem(JWT, 'local'));
         if (res.status) {
-            if (res.data) emitter.emit(ModalEvents.MESSAGE_MODAL, {
+            if (!res.data.isOwner) emitter.emit(ModalEvents.MESSAGE_MODAL, {
                 'submit': onSubmitExsistPublication,
                 'title': t('shared.message'),
                 'param': newData,
                 'subtitle': t('toasts.addExistPublication', { submit: t('button.add'), cancel: t("button.cancel") }),
                 'submitButton': t('button.add')
             });
+            else alert('bạn đã có công bố này');
         }
         else alert('khong ton tai')
     }
 
     const onCreate = async (newData, data) => {
+        newData['authors'] = authors ? authors : data['authors']
+        newData['first_author'] = firstAuthor;
+        newData['corresponding_author'] = correspondingAuthor;
         const res = await AddNewPublication(newData, GetItem(JWT, 'local'));
         if (res.status) {
-            if (res.data.status == false) emitter.emit(ModalEvents.MESSAGE_MODAL, {
-                'submit': onSubmitExsistPublication,
-                'title': t('shared.message'),
-                'param': res.data.publication,
-                'subtitle': t('toasts.addExistPublication', { submit: t('button.add'), cancel: t("button.cancel") }),
-                'submitButton': t('button.add')
-            });
+            if (res.data.status == false && res.data.isOwner == false)
+                emitter.emit(ModalEvents.MESSAGE_MODAL, {
+                    'submit': onSubmitExsistPublication,
+                    'title': t('shared.message'),
+                    'param': res.data.publication,
+                    'subtitle': t('toasts.addExistPublication', { submit: t('button.add'), cancel: t("button.cancel") }),
+                    'submitButton': t('button.add')
+                });
+            else if (res.data.status == false && res.data.isOwner == true)
+                ToastInfo("Bạn đã có công bố này");
             else {
                 publicationDispatch({
                     'type': PublicationEvent.ON_CREATE_PUBLICATION,
-                    'payload': res.data
+                    'payload': res.data.publication
                 })
                 ToastSuccess(t('toasts.addSuccess'))
             }

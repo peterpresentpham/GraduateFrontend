@@ -7,9 +7,9 @@ import ReadonlyInput from '../../components/shared/input/ReadonlyInput'
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import {
     SUCCESS_ACCURACY, EDIT_PUBLICATION, FAIL_ACCURACY,
-    JWT, NEW_ACCURACY, EXIST_PUBLICATION
+    JWT, NEW_ACCURACY, EXIST_PUBLICATION, NEW_PUBLICATION
 } from "../../constants/Common"
-import { AccuracyAdminEdit } from "../../api/accuracies"
+import { AccuracyAdminPublication } from "../../api/accuracies"
 import { GetItem } from "../../Storages/ClientStorage"
 import { useAccuracyDispatch } from "../../contexts/AccuracyContext"
 import { AccuracyEvent } from "../../constants/ContextEvent"
@@ -34,10 +34,9 @@ const DetailAccuracyModal = () => {
         return () => unbind()
     }, [emitter])
 
-    const onSubmit = async (data, accuracyId, status) => {
+    const onSubmit = async (data, accuracyId) => {
         setLoading(true)
-        let res = ''
-        if (status == EDIT_PUBLICATION) res = await AccuracyAdminEdit(data, accuracyId, GetItem(JWT, 'local'));
+        let res = await AccuracyAdminPublication(data, accuracyId, GetItem(JWT, 'local'));
         if (res.status) {
             accuracyDispatch({
                 'type': AccuracyEvent.ON_EDIT_ACCURACY,
@@ -50,12 +49,12 @@ const DetailAccuracyModal = () => {
 
     const submitAction = (
         <>
-            {data?.type == NEW_ACCURACY ? <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-green-700 border-green-700 text-white"
-                type="submit" onClick={() => onSubmit(SUCCESS_ACCURACY, data['id'], data['type'])}>
+            {data?.status == NEW_ACCURACY ? <button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-green-700 border-green-700 text-white"
+                type="submit" onClick={() => onSubmit(SUCCESS_ACCURACY, data['id'])}>
                 {loading ? t("button.loading") : t('shared.accuracy')}
             </button> : null}
-            {data?.type == NEW_ACCURACY ? <button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
-                type="submit" onClick={() => onSubmit(FAIL_ACCURACY, data['id'], data['type'])}>
+            {data?.status == NEW_ACCURACY ? <button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+                type="submit" onClick={() => onSubmit(FAIL_ACCURACY, data['id'])}>
                 {loading ? t("button.loading") : t('shared.inaccuracy')}
             </button> : null}
         </>
@@ -94,10 +93,10 @@ const DetailAccuracyModal = () => {
                             originData={data.publication}
                             editData={data.edit_publication}
                         />}
-                    {data.type == NEW_ACCURACY &&
-                        <AccuracyDetail />}
+                    {data.type == NEW_PUBLICATION &&
+                        <AccuracyDetail data={data.publication} />}
                     {data.type == EXIST_PUBLICATION &&
-                        <AccuracyDetail />}
+                        <AccuracyDetail data={data.publication} />}
                 </div> : null}
         </BaseModal>
     )

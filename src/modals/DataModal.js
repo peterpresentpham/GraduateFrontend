@@ -57,7 +57,7 @@ const DataModal = ({ name, event, title, onEdit, onCreate, onEditExtend, onCreat
 		}
 	}
 
-	const onRealCreateExtend = async (newData,data) => {
+	const onRealCreateExtend = async (newData) => {
 		const errors = await validateForm()
 		delete errors['authors']
 		if (isEmpty(errors)) {
@@ -66,7 +66,7 @@ const DataModal = ({ name, event, title, onEdit, onCreate, onEditExtend, onCreat
 		else ToastError(t("toasts.formErrors"))
 	}
 
-	const onRealEditExtend = async (newData, data) => {
+	const onRealEditExtend = async (newData) => {
 		const errors = await validateForm()
 		if (isEmpty(errors)) {
 			isFunction(onEditExtend) ? onEditExtend(newData, data) : defaultEditExtend(newData, data);
@@ -78,21 +78,21 @@ const DataModal = ({ name, event, title, onEdit, onCreate, onEditExtend, onCreat
 		: isEditMode ? title.edit : title.create
 
 	const submitAction = (
-		<button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+		<button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
 			type="submit" onClick={() => onSubmit(values)}>
 			{loading ? t("button.loading") : getTitle}
 		</button>
 	)
 
 	const createExtendSubmit = (
-		<button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+		<button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
 			type="submit" onClick={() => onRealCreateExtend(values)}>
 			{loading ? t("button.loading") : t("modal.publication.check")}
 		</button>
 	)
 
 	const editExtendSubmit = (
-		<button className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+		<button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
 			type="submit" onClick={() => onRealEditExtend(values)}>
 			{loading ? t("button.loading") : t("modal.publication.check")}
 		</button>

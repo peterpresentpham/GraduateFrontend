@@ -35,11 +35,30 @@ Table publications{
   benefit Object
 }
 
+Table edit_publication{
+  _id ObjectId [pk]
+  publication_weight_id string [ref: > publication_weight._id]
+  publication_status_id string [ref: > publication_status._id]
+  first_author boolean
+  corresponding_author boolean
+  title string
+  mainAuthor string
+  authors string
+  conference string
+  issuedDate string
+  url string
+  numberOfPage numeric
+  status string
+  certification Object
+  book Object
+  benefit Object
+}
+
 Table publication_status{
   _id ObjectId [pk]
   teacher_id string [ref: - users._id]
   publication_id string [ref: - publications._id]
-  edit_id string [ref: - publications._id]
+  edit_id string [ref: - edit_publication._id]
   first_author boolean
   corresponding_author boolean
   publication_status string
@@ -59,7 +78,7 @@ Table courses{
   program string
 }
 
-Table evaluate_teacher{
+Table evalute_teacher{
   _id ObjectId [pk]
   teacher_id string [ref: - users._id]
   semester_id string [ref: - semester._id]
@@ -123,3 +142,4 @@ Table class_manage{
   processScore numeric
   finalScore numeric
 }
+

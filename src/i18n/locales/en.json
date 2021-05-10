@@ -59,6 +59,8 @@
         "enterMainAuthor": "Enter main author",
         "authors": "Authors",
         "enterAuthors": "Enter authors",
+        "otherAuthor": "Other authors",
+        "enterOtherAuthor": "Enter other authors",
         "conference": "Conference",
         "enterConference": "Enter conference",
         "issuedDate": "Issued date",

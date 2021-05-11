@@ -49,14 +49,16 @@ const DetailAccuracyModal = () => {
 
     const submitAction = (
         <>
-            {data?.status == NEW_ACCURACY ? <button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-green-700 border-green-700 text-white"
-                type="submit" onClick={() => onSubmit(SUCCESS_ACCURACY, data['id'])}>
-                {loading ? t("button.loading") : t('shared.accuracy')}
-            </button> : null}
-            {data?.status == NEW_ACCURACY ? <button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
-                type="submit" onClick={() => onSubmit(FAIL_ACCURACY, data['id'])}>
-                {loading ? t("button.loading") : t('shared.inaccuracy')}
-            </button> : null}
+            {data?.status == NEW_ACCURACY ?
+                <button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-green-700 border-green-700 text-white"
+                    type="submit" onClick={() => onSubmit(SUCCESS_ACCURACY, data['id'])}>
+                    {loading ? t("button.loading") : t('shared.accuracy')}
+                </button> : null}
+            {data?.status == NEW_ACCURACY ?
+                <button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
+                    type="submit" onClick={() => onSubmit(FAIL_ACCURACY, data['id'])}>
+                    {loading ? t("button.loading") : t('shared.inaccuracy')}
+                </button> : null}
         </>
     )
 

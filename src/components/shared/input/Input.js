@@ -1,10 +1,9 @@
+import { formatMessage } from 'devextreme/localization';
 import React, { memo, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
 import * as styles from './Input.module.css'
 
 const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, isText = true }) => {
-    const { t } = useTranslation();
     const [uuid, setUuid] = useState(null);
 
     useEffect(() => {
@@ -34,7 +33,7 @@ const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, clas
                 {error && touched && <p>{error}</p>}
                 {isRequired && (
                     <p className="opacity-75 font-normal lowercase" style={{ color: 'red' }}>
-                        {t('shared.forms.required')}
+                        {formatMessage('required')}
                     </p>)}
             </label>
         </div>

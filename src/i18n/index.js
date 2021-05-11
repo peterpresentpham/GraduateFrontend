@@ -1,24 +1,38 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
 import resources from './locales';
+// import Globalize from 'globalize';
+
+// import 'devextreme/localization/globalize/number';
+// import 'devextreme/localization/globalize/date';
+// import 'devextreme/localization/globalize/currency';
+// import 'devextreme/localization/globalize/message';
+
+// import deMessages from 'npm:devextreme/localization/messages/de.json!json';
+// import ruMessages from 'npm:devextreme/localization/messages/ru.json!json';
+
+// import deCldrData from 'npm:devextreme-cldr-data/de.json!json';
+// import ruCldrData from 'npm:devextreme-cldr-data/ru.json!json';
+// import supplementalCldrData from 'npm:devextreme-cldr-data/supplemental.json!json';
 
 const languages = [
 	{
-		code: 'vi',
-		name: 'Vietnamese(Việt Nam)'
+		Value: 'vi',
+		Name: 'Vietnamese(Việt Nam)'
 	},
 	{
-		code: 'en',
-		name: 'English (US)',
+		Value: 'en',
+		Name: 'English (US)',
 	}
 ];
 
-i18n.use(initReactI18next).init({
-	resources,
-	lng: 'vi',
-	fallbackLng: 'vi',
-});
+// Globalize.load(
+// 	deCldrData,
+// 	ruCldrData,
+// 	supplementalCldrData
+// );
+// Globalize.loadMessages(deMessages);
+// Globalize.loadMessages(ruMessages);
+// Globalize.loadMessages(resources);
 
-export { languages };
+// export { languages };
 
-export default i18n;
+// export default Globalize;

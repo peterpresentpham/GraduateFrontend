@@ -1,21 +1,13 @@
-import { isFunction } from 'lodash';
+import { formatMessage } from 'devextreme/localization';
 import React, { memo, useEffect, useState } from 'react';
-import { useUserDispatch, useUserSelector } from '../../../contexts/UserContext';
-import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
-import { UserEvent } from '../../../constants/ContextEvent';
 
-const DateInput = ({ name, path, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder }) => {
-    const { t } = useTranslation();
+const DateInput = ({ name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder }) => {
     const [uuid, setUuid] = useState(null);
-    // const userDispatch = useUserDispatch();
-    // const stateValue = useUserSelector(path, '');
 
     useEffect(() => {
         setUuid(uuidv4());
     }, []);
-
-    // value = path ? stateValue : value;
 
     return (
         <div className={className}>
@@ -41,7 +33,7 @@ const DateInput = ({ name, path, label, error, value, onBlur, touched, onChange,
                 {error && touched && <p>{error}</p>}
                 {isRequired && (
                     <p className="opacity-75 font-normal lowercase" style={{ color: 'red' }}>
-                        {t('shared.forms.required')}
+                        {formatMessage('required')}
                     </p>)}
             </label>
         </div>

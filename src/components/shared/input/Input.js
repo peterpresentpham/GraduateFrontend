@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
 import * as styles from './Input.module.css'
 
-const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder }) => {
+const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, isText = true }) => {
     const { t } = useTranslation();
     const [uuid, setUuid] = useState(null);
 
@@ -21,7 +21,7 @@ const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, clas
                             ref={ref}
                             id={uuid}
                             name={name}
-                            type={'text'}
+                            type={isText ? 'text' : 'number'}
                             value={value}
                             onBlur={onBlur}
                             onChange={onChange}

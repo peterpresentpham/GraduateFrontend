@@ -21,16 +21,21 @@ export const GET = async (url, auth) => {
         }
     }
     catch (error) {
-        const response = error.response;
-        if (response) {
-            const result = JSON.parse(response);
+        if (error.response) {
+            const data = JSON.parse(error.response.data).data.message;
             return {
-                'data': result.data,
-                'status': ConvertStatus(result.status)
+                'data': data,
+                'status': false
+            }
+        }
+        if (error.request) {
+            return {
+                'data': 'kiểm tra lại kết nối mạng',
+                'status': false
             }
         }
         return {
-            'data': 'network failed',
+            'data': error.message,
             'status': false
         }
     }
@@ -54,16 +59,21 @@ export const POST = async (url, data, auth) => {
         }
     }
     catch (error) {
-        const response = error.response;
-        if (response) {
-            const result = JSON.parse(response);
+        if (error.response) {
+            const data = JSON.parse(error.response.data).data.message;
             return {
-                'data': result.data,
-                'status': ConvertStatus(result.status)
+                'data': data,
+                'status': false
+            }
+        }
+        if (error.request) {
+            return {
+                'data': 'kiểm tra lại kết nối mạng',
+                'status': false
             }
         }
         return {
-            'data': 'network failed',
+            'data': error.message,
             'status': false
         }
     }
@@ -87,16 +97,21 @@ export const PUT = async (url, data, auth) => {
         }
     }
     catch (error) {
-        const response = error.response;
-        if (response) {
-            const result = JSON.parse(response);
+        if (error.response) {
+            const data = JSON.parse(error.response.data).data.message;
             return {
-                'data': result.data,
-                'status': ConvertStatus(result.status)
+                'data': data,
+                'status': false
+            }
+        }
+        if (error.request) {
+            return {
+                'data': 'kiểm tra lại kết nối mạng',
+                'status': false
             }
         }
         return {
-            'data': 'network failed',
+            'data': error.message,
             'status': false
         }
     }
@@ -120,16 +135,21 @@ export const DELETE = async (url, auth) => {
         }
     }
     catch (error) {
-        const response = error.response;
-        if (response) {
-            const result = JSON.parse(response);
+        if (error.response) {
+            const data = JSON.parse(error.response.data).data.message;
             return {
-                'data': result.data,
-                'status': ConvertStatus(result.status)
+                'data': data,
+                'status': false
+            }
+        }
+        if (error.request) {
+            return {
+                'data': 'kiểm tra lại kết nối mạng',
+                'status': false
             }
         }
         return {
-            'data': 'network failed',
+            'data': error.message,
             'status': false
         }
     }

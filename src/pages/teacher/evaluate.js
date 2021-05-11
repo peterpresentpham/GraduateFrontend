@@ -149,7 +149,6 @@ const Evaluate = () => {
         }
         startSelect.current.setValue(data[0])
         endSelect.current.setValue(data[1])
-        console.log(startSelect);
         setOpen(false);
     }
 

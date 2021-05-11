@@ -1,13 +1,13 @@
 import React, { memo, useState } from "react"
 import { useTranslation } from "react-i18next";
-import { ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, PublicationSvg, SettingSvg } from "../../Svg";
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
 import { useUserDispatch } from "../../../contexts/UserContext";
 import { UserEvent } from "../../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
-import { COURSES, EVALUATE, HOME, PAGE, PUBLICATION, SETTING } from "../../../constants/Common";
 import { GetItem, SetItem } from "../../../Storages/ClientStorage";
+import { ANNOUNCEMENT, COURSES, EVALUATE, HOME, PAGE, PUBLICATION, SETTING } from "../../../constants/Common";
+import { AnnouncementSvg, ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, PublicationSvg, SettingSvg } from "../../Svg";
 
 const Sidebar = () => {
     const { t } = useTranslation();
@@ -20,6 +20,7 @@ const Sidebar = () => {
         SetItem(PAGE, agr, 'local');
         if (agr == HOME) navigate('/teacher/home');
         else if (agr == PUBLICATION) navigate('/teacher/publication');
+        else if(agr == ANNOUNCEMENT) navigate('/teacher/announcements');
         else if (agr == COURSES) navigate('/teacher/courses');
         else if (agr == EVALUATE) navigate('/teacher/evaluate');
         else if (agr == SETTING) navigate('/teacher/setting');
@@ -46,6 +47,12 @@ const Sidebar = () => {
                     <button onClick={() => handleSwitchPage(PUBLICATION)} className={page == PUBLICATION ? style[0] : style[1]}>
                         <PublicationSvg color={page == PUBLICATION ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
                         <span className={page == PUBLICATION ? "text-white" : ""}>{t('shared.publication')}</span>
+                    </button>
+                </li>
+                <li>
+                    <button onClick={() => handleSwitchPage(ANNOUNCEMENT)} className={page == ANNOUNCEMENT ? style[0] : style[1]}>
+                        <AnnouncementSvg color={page == ANNOUNCEMENT ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
+                        <span className={page == ANNOUNCEMENT ? "text-white" : ""}>{t('shared.announcements')}</span>
                     </button>
                 </li>
                 <li>

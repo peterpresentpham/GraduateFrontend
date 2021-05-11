@@ -29,6 +29,7 @@ const Publication = () => {
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
     const [statistic, setStatistic] = useState([0, 0, 0, 0, 0, 0]);
+    const [isShow, setShow] = useState(true);
 
     useEffect(() => {
         (async () => {
@@ -58,6 +59,8 @@ const Publication = () => {
                 else if (element.status == PENDING_PUBLICATION) temp[5] += 1;
                 else temp[6] += 1;
             })
+            if (temp[0] + temp[1] + temp[2] + temp[3] + temp[4] + temp[5] + temp[6] === 0) setShow(false);
+            else setShow(true);
             setStatistic([{
                 publication: t('user.teacher.publication.status.ok'),
                 value: temp[0]
@@ -172,12 +175,15 @@ const Publication = () => {
             <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
                 <div className="box-wrapper row-span-1">
                     <SearchInput options={searchOptions} />
-                    <CustomPie
-                        dataSource={statistic}
-                        title={t('user.teacher.publication.title')}
-                        argumentField='publication'
-                        valueField='value'
-                    />
+                    {isShow > 0 ?
+                        <CustomPie
+                            dataSource={statistic}
+                            title={t('user.teacher.publication.title')}
+                            argumentField='publication'
+                            valueField='value'
+                        /> :
+                        <div>khong co</div>}
+
                 </div>
                 <div className="row-span-5">
                     <button className={cx(styles.button, styles.greenButton, 'mt-4')}

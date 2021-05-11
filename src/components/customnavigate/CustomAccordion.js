@@ -2,7 +2,6 @@ import React, { memo, useEffect, useState } from "react"
 import Accordion from 'devextreme-react/accordion';
 
 const CustomAccordion = ({ dataSource, collapsible = false, multiple = false, animationDuration = 300, CustomTitle, CustomItem }) => {
-    console.log(dataSource);
     const [selectedItems, setSelectedItems] = useState(null);
 
     useEffect(() => {

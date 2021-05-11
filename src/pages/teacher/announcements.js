@@ -1,14 +1,14 @@
 import { List } from "devextreme-react";
-import ArrayStore from 'devextreme/data/array_store';
-import React, { memo, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next";
-import { GetAllNewNotification, GetDetailNotification } from "../../api/notifications";
-import { ToastError } from "../../components/shared/CustomToast";
+import * as styles from './teacher.module.css';
+import ArrayStore from 'devextreme/data/array_store';
+import { GetItem } from "../../Storages/ClientStorage";
+import React, { memo, useEffect, useState } from "react"
+import { ToastError, ToastSuccess } from "../../components/shared/CustomToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import DetailPublicationDisplay from "../../components/user/publications/DetailPublicationDisplay";
-import { JWT, NEW_PUBLICATION } from "../../constants/Common";
-import { GetItem } from "../../Storages/ClientStorage";
-import * as styles from './teacher.module.css';
+import { FAIL_NOTIFICATION, JWT, NEW_PUBLICATION, SUCCESS_NOTIFICATION } from "../../constants/Common";
+import { GetAllNewNotification, GetDetailNotification, ProcessNotification } from "../../api/notifications";
 
 const Announcements = () => {
     const { t } = useTranslation();
@@ -31,12 +31,25 @@ const Announcements = () => {
                     group: 'username',
                     searchExpr: ['username', 'status', 'type']
                 })
-                setCurrentNotification(res.data[0]);
-                setSelectedItemKeys([res.data[0]['id']])
+                if (res.data.length > 0) {
+                    setCurrentNotification(res.data[0]);
+                    setSelectedItemKeys([res.data[0]['id']]);
+                }
             }
             else ToastError('wrong');
         })();
     }, []);
+
+    useEffect(() => {
+        setDatasource({
+            store: new ArrayStore({
+                data: notifications,
+                key: 'id'
+            }),
+            group: 'username',
+            searchExpr: ['username', 'status', 'type']
+        })
+    }, [notifications])
 
     const handleListSelectionChange = (e) => {
         const current = e.addedItems[0];
@@ -71,12 +84,17 @@ const Announcements = () => {
         else ToastError(res.data);
     }
 
-    const handleAccuracy = async (id) => {
-
-    }
-
-    const handleInaccuracy = async (id) => {
-
+    const handleAccuracy = async (id, status) => {
+        const res = await ProcessNotification(id, status, GetItem(JWT, 'local'));
+        if (res.status) {
+            let temp = [];
+            notifications.forEach(element => {
+                if (element.id === id) element.status = status;
+                temp.push(element);
+            });
+            setNotification(temp);
+            ToastSuccess("Gửi xác thực thành công");
+        }
     }
 
     return (
@@ -95,29 +113,29 @@ const Announcements = () => {
                     elementAttr={{ class: 'list' }}
                 />
             </div>
-            <div className="h-5/6 overflow-auto grid grid-rows-6 gap-2 col-span-4 my-5 mr-1 border-2 bg-gray-100 border-gray-100 rounded-md">
-                <div className="row-span-1 p-3 border-b-2 border-gray-900">
-                    <div>{currentNotification?.username}</div>
-                    <div>{currentNotification?.create_at}</div>
-                    <div className="px-5 py-2 bg-green-300 font-bold cursor-point inline-block rounded-md"
-                        onClick={() => detailDisplay(currentNotification?.id)}>
-                        {t('shared.detail')}
+            {currentNotification &&
+                <div className="h-5/6 overflow-auto grid grid-rows-6 gap-2 col-span-4 my-5 mr-1 border-2 bg-gray-100 border-gray-100 rounded-md">
+                    <div className="row-span-1 p-3 border-b-2 border-gray-900">
+                        <div>{currentNotification?.username}</div>
+                        <div>{currentNotification?.create_at}</div>
+                        <div className="px-5 py-2 bg-green-300 font-bold cursor-pointer inline-block rounded-md"
+                            onClick={() => detailDisplay(currentNotification?.id)}>
+                            {t('shared.detail')}
+                        </div>
+                        <button onClick={() => handleAccuracy(currentNotification?.id, SUCCESS_NOTIFICATION)}
+                            className={styles.greenButton}>
+                            {t('shared.accuracy')}
+                        </button>
+                        <button onClick={() => handleInaccuracy(currentNotification?.id, FAIL_NOTIFICATION)}
+                            className={styles.redButton}>
+                            {t('shared.inaccuracy')}
+                        </button>
                     </div>
-                    <button onClick={() => handleAccuracy(currentNotification?.id)}
-                        className={styles.greenButton}>
-                        {t('shared.accuracy')}
-                    </button>
-                    <button onClick={() => handleInaccuracy(currentNotification?.id)}
-                        className={styles.redButton}>
-                        {t('shared.inaccuracy')}
-                    </button>
-                </div>
-                {detail &&
-                    <div className="row-span-5">
-                        {currentNotification.type == NEW_PUBLICATION && <DetailPublicationDisplay data={detail} />}
-                    </div>}
-
-            </div>
+                    {detail &&
+                        <div className="row-span-5">
+                            {currentNotification.type == NEW_PUBLICATION && <DetailPublicationDisplay data={detail} />}
+                        </div>}
+                </div>}
         </TeacherLayout>
     )
 }

@@ -39,11 +39,11 @@ export const LOADING_PUBLICATION = 'loading_publication';
 export const INACCURACY_PUBLICATION = 'inaccuracy_publication';
 export const PENDING_PUBLICATION = 'pending_publication';
 
-export const NEW_ACCURACY = 'new_accuracy';
-export const SUCCESS_ACCURACY = 'success_accuracy';
-export const FAIL_ACCURACY = 'fail_accuracy';
-export const COMPLETE_ACCURACY = 'complete_accuracy';
-export const RE_ACCURACY = 're_accuracy';
+export const NEW_NOTIFICATION = 'new_notification'
+export const PENDING_NOTIFICATION = 'pending_notification'
+export const FAIL_NOTIFICATION = 'fail_notification'
+export const SUCCESS_NOTIFICATION = 'success_notification'
+export const COMPLETE_NOTIFICATION = 'complete_notification'
 
 export const BACKEND_ROOT_URL = "http://localhost:8080/v1";
 export const FRONTEND_ROOT_URL = "http://localhost:8000";

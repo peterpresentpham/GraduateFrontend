@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { AiOutlineCheckCircle, AiOutlineCloseCircle, AiFillEdit, AiOutlineHistory } from 'react-icons/ai';
 import { MdFiberNew, MdVisibility } from 'react-icons/md';
 import { BsFillSkipEndFill } from 'react-icons/bs';
-import { GrStatusGood } from 'react-icons/gr';
-import { COMPLETE_ACCURACY, EDIT_PUBLICATION, EXIST_PUBLICATION, FAIL_ACCURACY, INACCURACY_PUBLICATION, LOADING_PUBLICATION, NEW_ACCURACY, NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION, RE_ACCURACY, SUCCESS_ACCURACY } from '../../../constants/Common';
+import {
+    EDIT_PUBLICATION, EXIST_PUBLICATION, INACCURACY_PUBLICATION, LOADING_PUBLICATION,
+    NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
+} from '../../../constants/Common';
 
 const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
     const { t } = useTranslation();
@@ -20,11 +22,6 @@ const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
         else if (status == LOADING_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.loading'), 'status': 'loading' })
         else if (status == INACCURACY_PUBLICATION) setDisplay({ 'color': 'red', 'title': t('user.teacher.publication.status.inaccuracy'), 'status': 'inaccuracy' })
         else if (status == PENDING_PUBLICATION) setDisplay({ 'color': '#34eb37', 'title': t('user.teacher.publication.status.pending'), 'status': 'pending' })
-        else if (status == NEW_ACCURACY) setDisplay({ 'color': 'green', 'title': t('user.admin.accuracy.status.new'), 'status': 'new_accuracy' })
-        else if (status == SUCCESS_ACCURACY) setDisplay({ 'color': '#5ca832', 'title': t('user.admin.accuracy.status.success'), 'status': 'success_accuracy' })
-        else if (status == FAIL_ACCURACY) setDisplay({ 'color': 'red', 'title': t('user.admin.accuracy.status.fail'), 'status': 'fail_accuracy' })
-        else if (status == COMPLETE_ACCURACY) setDisplay({ 'color': 'green', 'title': t('user.admin.accuracy.status.complete'), 'status': 'complete_accuracy' })
-        else if (status == RE_ACCURACY) setDisplay({ 'color': 'red', 'title': t('user.admin.accuracy.status.reaccuracy'), 'status': 're_accuracy' })
     }, [status])
     return (
         <Tooltip
@@ -40,11 +37,6 @@ const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
                 {display['status'] == 'loading' && <AiOutlineHistory size="30px" />}
                 {display['status'] == 'inaccuracy' && <AiOutlineCloseCircle size="30px" />}
                 {display['status'] == 'pending' && <BsFillSkipEndFill size="30px" />}
-                {display['status'] == 'new_accuracy' && <MdFiberNew size="30px" />}
-                {display['status'] == 'success_accuracy' && <GrStatusGood size="30px" />}
-                {display['status'] == 'fail_accuracy' && <AiOutlineCloseCircle size="30px" />}
-                {display['status'] == 'complete_accuracy' && <GrStatusGood size="30px" />}
-                {display['status'] == 're_accuracy' && <AiOutlineHistory size="30px" />}
             </div>
         </Tooltip>
     )

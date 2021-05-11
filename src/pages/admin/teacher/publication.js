@@ -1,89 +1,148 @@
-import React, { memo, useContext, useEffect } from "react";
-import cx from 'classnames';
-import SearchInput from "../../../components/shared/input/SearchInput";
-import { useAccuracyDispatch, useAccuracySelector } from '../../../contexts/AccuracyContext';
+import React, { memo, useEffect, useState } from "react";
 import * as styles from './publication.module.css';
 import { useTranslation } from "react-i18next";
-import AccuracyPoint from "../../../components/shared/tooltip/AccuracyPoint";
-import { Tooltip } from "@material-ui/core";
-import { BiDetail } from "react-icons/bi";
-import ModalEvents from "../../../constants/ModalEvents";
-import ModalContext from "../../../contexts/ModalContext";
 import Layout from "../../../components/shared/layout/Layout";
 import TeacherLeftSidebar from '../../../components/sidebar/admin/TeacherLeftSidebar';
-import { GetItem } from "../../../Storages/ClientStorage";
-import { JWT } from "../../../constants/Common";
-import { GetListAccuraciesByAdmin } from "../../../api/accuracies";
-import { AccuracyEvent } from "../../../constants/ContextEvent";
 import TopSidebar from '../../../components/sidebar/admin/TopSidebar';
+import {
+    AdminProcessNotification, GetAllNewNotification, GetDetailNotification
+} from "../../../api/notifications";
+import { GetItem } from "../../../Storages/ClientStorage";
+import { FAIL_NOTIFICATION, JWT, NEW_PUBLICATION, SUCCESS_NOTIFICATION } from "../../../constants/Common";
+import { ToastError, ToastSuccess } from "../../../components/shared/CustomToast";
+import ArrayStore from "devextreme/data/array_store";
+import { List } from "devextreme-react";
+import DetailPublicationDisplay from "../../../components/user/publications/DetailPublicationDisplay";
 
 const publication = () => {
     const { t } = useTranslation();
-    const accuracyState = useAccuracySelector();
-    const accuracyDispatch = useAccuracyDispatch();
-    const { emitter } = useContext(ModalContext);
-    const searchOptions = [
-        t('shared.all'), t('user.teacher.publication.mainAuthor'), t('user.teacher.publication.authors')
-    ]
+    const [notifications, setNotification] = useState();
+    const [datasource, setDatasource] = useState();
+    const [currentNotification, setCurrentNotification] = useState();
+    const [selectedItemKeys, setSelectedItemKeys] = useState([]);
+    const [detail, setDetail] = useState(null);
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt != undefined) {
-                const accuracies = await GetListAccuraciesByAdmin(jwt);
-                if (accuracies.status) {
-                    accuracyDispatch({
-                        'type': AccuracyEvent.INIT_ACCURACY,
-                        'payload': accuracies.data
-                    })
+            const res = await GetAllNewNotification(GetItem(JWT, 'local'));
+            if (res.status) {
+                setNotification(res.data);
+                setDatasource({
+                    store: new ArrayStore({
+                        data: res.data,
+                        key: 'id'
+                    }),
+                    group: 'username',
+                    searchExpr: ['username', 'status', 'type']
+                })
+                if (res.data.length > 0) {
+                    setCurrentNotification(res.data[0]);
+                    setSelectedItemKeys([res.data[0]['id']]);
                 }
             }
+            else ToastError('wrong');
         })();
     }, []);
 
-    const handleDetail = (data) => emitter.emit(ModalEvents.ADMIN_DETAIL_PUBLICATION, data);
+    useEffect(() => {
+        setDatasource({
+            store: new ArrayStore({
+                data: notifications,
+                key: 'id'
+            }),
+            group: 'username',
+            searchExpr: ['username', 'status', 'type']
+        })
+    }, [notifications])
+
+    const handleListSelectionChange = (e) => {
+        const current = e.addedItems[0];
+        setCurrentNotification(current);
+        setSelectedItemKeys([current.id]);
+    }
+
+    const renderListItem = (item) => {
+        return (
+            <div className="grid grid-cols-6 gap-2">
+                <div className="col-span-1">
+                    <img src={item.avatar_url} />
+                </div>
+                <div className="col-span-5 flex flex-col px-5">
+                    <div className="text-center">{item.username}</div>
+                    <div className="flex relative px-5">
+                        <div className="text-left">123</div>
+                        <div className="absolute right-0">{item.create_at}</div>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
+    const renderListGroup = (group) => {
+        return <div>{group.key}</div>;
+    }
+
+    const detailDisplay = async (id) => {
+        const res = await GetDetailNotification(id, GetItem(JWT, 'local'));
+        if (res.status) setDetail(res.data);
+        else ToastError(res.data);
+    }
+
+    const handleAccuracy = async (id, status) => {
+        const res = await AdminProcessNotification(id, status, GetItem(JWT, 'local'));
+        if (res.status) {
+            let temp = [];
+            notifications.forEach(element => {
+                if (element.id === id) element.status = status;
+                temp.push(element);
+            });
+            setNotification(temp);
+            ToastSuccess("Gửi xác thực thành công");
+        }
+    }
 
     return (
         <Layout isAdmin={true}>
             <TopSidebar />
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <TeacherLeftSidebar />
-                <div className="box col-span-5 grid grid-rows-6 gap-4">
-                    <div className="box-wrapper row-span-1">
-                        <SearchInput options={searchOptions} />
-                    </div>
-                    <div className="row-span-5">
-                        <ul className={styles.uList}>
-                            {accuracyState?.map((element, index) => {
-                                return (
-                                    <li className={styles.elementList}>
-                                        <div className="grid grid-rows-3 gap-4 w-full">
-                                            <div className="row-span-1 flex">
-                                                <div className="text-grey-darkest w-full">{`${index + 1}) ${element.publication?.title}`}</div>
-                                                <AccuracyPoint className={'text-right inline-block'} status={element.status} />
-                                            </div>
-                                            <div className="row-span-1 grid grid-cols-2 gap-4">
-                                                <div className="col-span-1 flex">
-                                                    <label className="pr-3 font-semibold">{t('user.admin.accuracy.user')}</label>
-                                                    <div className="text-grey-darkest">{element.user.username}</div>
-                                                </div>
-                                                <div className="col-span-1 flex">
-                                                    <label className="pr-3 font-semibold">{t('user.admin.accuracy.time')}</label>
-                                                    <div className="text-grey-darkest">{element['create_at']}</div>
-                                                </div>
-                                            </div>
-                                            <div className="row-span-1">
-                                                <Tooltip title={t('shared.detail')} placement='top' arrow>
-                                                    <button className={cx(styles.button, styles.greenButton)}
-                                                        onClick={() => handleDetail(element)}><BiDetail /></button>
-                                                </Tooltip>
-                                            </div>
-                                        </div>
-                                    </li>)
-                            })}
-                        </ul>
-                    </div>
+                <div className="col-span-1 my-5 ml-1 bg-gray-100 h-5/6 overflow-auto">
+                    <List
+                        className="p-2"
+                        selectionMode="single"
+                        dataSource={datasource}
+                        grouped={true}
+                        searchEnabled={true}
+                        selectedItemKeys={selectedItemKeys}
+                        onSelectionChanged={handleListSelectionChange}
+                        itemRender={renderListItem}
+                        groupRender={renderListGroup}
+                        elementAttr={{ class: 'list' }}
+                    />
                 </div>
+                {currentNotification &&
+                    <div className="h-5/6 overflow-auto grid grid-rows-6 gap-2 col-span-4 my-5 mr-1 border-2 bg-gray-100 border-gray-100 rounded-md">
+                        <div className="row-span-1 p-3 border-b-2 border-gray-900">
+                            <div>{currentNotification?.username}</div>
+                            <div>{currentNotification?.create_at}</div>
+                            <div className="px-5 py-2 bg-green-300 font-bold cursor-pointer inline-block rounded-md"
+                                onClick={() => detailDisplay(currentNotification?.id)}>
+                                {t('shared.detail')}
+                            </div>
+                            <button onClick={() => handleAccuracy(currentNotification?.id, SUCCESS_NOTIFICATION)}
+                                className={styles.greenButton}>
+                                {t('shared.accuracy')}
+                            </button>
+                            <button onClick={() => handleInaccuracy(currentNotification?.id, FAIL_NOTIFICATION)}
+                                className={styles.redButton}>
+                                {t('shared.inaccuracy')}
+                            </button>
+                        </div>
+                        {detail &&
+                            <div className="row-span-5">
+                                {currentNotification.type == NEW_PUBLICATION && <DetailPublicationDisplay data={detail} />}
+                            </div>}
+                    </div>}
             </div>
         </Layout>
     )

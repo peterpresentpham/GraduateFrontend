@@ -58,12 +58,16 @@ const Home = () => {
     }, []);
 
     const DisplayPublication = (element) => {
+        let authors = ''
+        let authorsCount = element.authors.length;
+        for (var i = 0; i < authorsCount - 1; i++) authors += `${element.authors[i].name}, `;
+        authors += element.authors[authorsCount - 1].name;
+
         return (
             <li className={styles.elementList}>
                 <div className={styles.element}>
                     <DetailElement title={t('shared.title')} text={element.title} />
-                    <DetailElement title={t('user.teacher.publication.mainAuthor')} text={element.mainAuthor} />
-                    <DetailElement title={t('user.teacher.publication.authors')} text={element.authors} />
+                    <DetailElement title={t('user.teacher.publication.authors')} text={authors} />
                     <DetailElement title={t('user.teacher.publication.conference')} text={element.conference} />
                     <DetailElement title={t('shared.date')} text={element.issuedDate} />
                     <div class="grid grid-cols-12">
@@ -159,7 +163,7 @@ const Home = () => {
                                     <CustomAccordion
                                         dataSource={classList}
                                         CustomItem={DisplayCourses}
-                                        CustomTitle={(data) =>{
+                                        CustomTitle={(data) => {
                                             return `${data.name}`
                                         }}
                                     />}

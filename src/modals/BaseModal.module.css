@@ -134,3 +134,15 @@
   border: 2px solid white;
   background-color: red;
 }
+
+/* add modal */
+.buttonAdd{
+  @apply border-2 rounded flex-shrink-0 hover:text-white focus:outline-none text-green-500 border-green-500 hover:bg-green-500
+}
+
+/* common */
+.inputBorder{
+  border: solid 2px;
+
+  @apply focus:ring-indigo-500 focus:border-indigo-500 block border-gray-300 rounded-md
+}

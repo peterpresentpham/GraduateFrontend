@@ -23,15 +23,31 @@ Table publications{
   _id ObjectId [pk]
   publication_weight_id string [ref: > publication_weight._id]
   title string
-  mainAuthor string
-  authors string
+  otherAuthors array
   conference string
   issuedDate string
   url string
   numberOfPage numeric
   status string
-  certification Object
-  book Object
+  benefit Object
+  create_at string
+  update_at string
+}
+
+Table edit_publication{
+  _id ObjectId [pk]
+  title string
+  publication_weight_id string [ref: > publication_weight._id]
+  first_author boolean
+  corresponding_author boolean
+  mainAuthor string
+  authors array
+  otherAuthors array
+  conference string
+  issuedDate string
+  url string
+  numberOfPage numeric
+  status string
   benefit Object
 }
 
@@ -39,10 +55,29 @@ Table publication_status{
   _id ObjectId [pk]
   teacher_id string [ref: - users._id]
   publication_id string [ref: - publications._id]
-  edit_id string [ref: - publications._id]
+  main_author string
   first_author boolean
   corresponding_author boolean
   publication_status string
+}
+
+Table notification_objects_publication{
+  _id ObjectId [pk]
+  type string
+  status string
+  publication_status_id string [ref: > publication_status._id]
+  edit_id string [ref: - edit_publication._id]
+  create_at string
+  update_at string
+}
+
+Table notifications{
+  _id ObjectId [pk]
+  receiver_id string [ref: - users._id]
+  notification_objects_id string [ref: > notification_objects_publication._id]
+  status string
+  create_at string
+  update_at string
 }
 
 Table semester{
@@ -59,7 +94,7 @@ Table courses{
   program string
 }
 
-Table evaluate_teacher{
+Table evalute_teacher{
   _id ObjectId [pk]
   teacher_id string [ref: - users._id]
   semester_id string [ref: - semester._id]
@@ -76,17 +111,6 @@ Table class{
   semester_id string [ref: - semester._id]
   teacherId string [ref: - users._id]
   courseId string [ref: > courses._id]
-}
-
-Table accuracy{
-  _id ObjectId [pk]
-  user_id string
-  admin_id string [ref: - users._id]
-  publication_status_id string [ref: - publication_status._id]
-  type string
-  status string
-  create_at string
-  submit_at string
 }
 
 Table answers{
@@ -123,3 +147,4 @@ Table class_manage{
   processScore numeric
   finalScore numeric
 }
+

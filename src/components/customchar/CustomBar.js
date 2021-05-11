@@ -2,7 +2,6 @@ import React, { memo } from 'react';
 import { Chart, SeriesTemplate, CommonSeriesSettings, Legend, Title } from 'devextreme-react/chart';
 
 const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, subtitle }) => {
-    console.log(dataSource);
 
     return (
         <Chart

@@ -59,6 +59,8 @@
         "enterMainAuthor": "Nhập tác giả chính",
         "authors": "Các tác giả",
         "enterAuthors": "Nhập tác giả",
+        "otherAuthor": "Tác giả khác",
+        "enterOtherAuthor": "Nhập các tác giả khác",
         "conference": "Hội nghị/tạp chí",
         "enterConference": "Nhập hội nghị/tạp chí",
         "issuedDate": "Ngày ban hành",

@@ -11,22 +11,23 @@ import { PublicationEvent } from "../../constants/ContextEvent"
 import { GetItem } from "../../Storages/ClientStorage"
 import DateInput from "../../components/shared/input/DateInput"
 import { usePublicationDispatch } from "../../contexts/PublicationContext"
-import SelectedInput from "../../components/shared/input/SelectedInput"
 import ButtonInput from "../../components/shared/input/ButtonInput"
 import ModalContext from "../../contexts/ModalContext";
-import { CheckBox } from "devextreme-react"
-import { EXIST_PUBLICATION, JWT, LOADING_PUBLICATION, NEW_PUBLICATION } from "../../constants/Common"
+import { CheckBox, SelectBox, TagBox } from "devextreme-react"
+import { EXIST_PUBLICATION, JWT, LOADING_PUBLICATION } from "../../constants/Common"
 import { ToastError, ToastInfo, ToastSuccess } from "../../components/shared/CustomToast"
 import {
     AddExistPublication, AddNewPublication, CheckExistPublication,
     EditPublication, GetAllWeightTitles
 } from "../../api/publication"
 import { GetAllTeacherName } from "../../api/user"
-
+import { isArray } from 'lodash';
+import * as styles from '../BaseModal.module.css'
+// import { useUserSelector } from "../../contexts/UserContext"
 
 const initialValues = {
     title: "",
-    mainAuthor: "",
+    otherAuthors: "",
     authors: "",
     conference: "",
     issuedDate: "",
@@ -40,23 +41,32 @@ const PublicationModal = () => {
     const { t } = useTranslation();
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
-    const [authors, setAuthors] = useState(null);
+    // const userState = useUserSelector('id');
+    const [otherAuthors, setOtherAuthors] = useState([]);
     const [allName, setAllName] = useState([]);
     const [allType, setAllType] = useState([]);
+
+    const [mainAuthor, setMainAuthor] = useState(undefined);
     const [firstAuthor, setFirstAuthor] = useState(undefined);
     const [correspondingAuthor, setCorrespondingAuthor] = useState(undefined);
+
+    const [authors, setAuthors] = useState([]);
+    const [weight, setWeight] = useState('');
+
     const [lock, setLock] = useState(0);
+    const [authorLock, setAuthorLock] = useState(0);
+    const [weightLock, setWeightLock] = useState(0);
 
     const schema = Yup.object().shape({
         title: Yup.string().required(t("form.validation.required")),
-        mainAuthor: Yup.string().required(t("form.validation.required")),
+        otherAuthors: Yup.array(),
         authors: Yup.string().required(t("form.validation.required")),
         conference: Yup.string().required(t("form.validation.required")),
         issuedDate: Yup.date().max(new Date()),
-        url: Yup.string().url(t('form.validation.url')),
-        numberOfPage: Yup.string(),
+        url: Yup.string(),
+        numberOfPage: Yup.number(),
         typePublish: Yup.string(),
-        benefit: Yup.string()
+        benefit: Yup.number()
     })
 
     useEffect(() => {
@@ -74,7 +84,8 @@ const PublicationModal = () => {
     }, [])
 
     const onEdit = async (newData, data) => {
-        newData['authors'] = authors ? authors : data['authors']
+        newData['otherAuthors'] = otherAuthors ? otherAuthors : data['otherAuthors']
+        newData['main_author'] = mainAuthor;
         newData['first_author'] = firstAuthor;
         newData['corresponding_author'] = correspondingAuthor;
         if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
@@ -123,9 +134,13 @@ const PublicationModal = () => {
     }
 
     const onCreate = async (newData, data) => {
-        newData['authors'] = authors ? authors : data['authors']
-        newData['first_author'] = firstAuthor;
-        newData['corresponding_author'] = correspondingAuthor;
+        newData['otherAuthors'] = otherAuthors ? otherAuthors : (data && data['otherAuthors'] ? data['otherAuthors'] : [])
+        newData['main_author'] = mainAuthor == undefined ? false : mainAuthor;
+        newData['first_author'] = firstAuthor == undefined ? false : firstAuthor;
+        newData['corresponding_author'] = correspondingAuthor == undefined ? false : correspondingAuthor;
+        newData['authors'] = authors;
+        newData['publication_weight_id'] = weight;
+        delete newData['typePublish'];
         const res = await AddNewPublication(newData, GetItem(JWT, 'local'));
         if (res.status) {
             if (res.data.status == false && res.data.isOwner == false)
@@ -146,25 +161,28 @@ const PublicationModal = () => {
                 ToastSuccess(t('toasts.addSuccess'))
             }
         }
-        else ToastError(res.data.message);
+        else ToastError(res.data);
     }
 
     const onDestroy = () => {
-        setAuthors(null);
+        setOtherAuthors(null);
+        setAuthors([]);
         setLock(0);
+        setAuthorLock(0);
+        setWeightLock(0);
     }
 
     const onButtonInputClick = (formik) => emitter.emit(ModalEvents.ADD_MODAL,
         {
-            'options': allName,
-            'data': formik.getFieldProps('authors')['value'],
+            'data': formik.getFieldProps('otherAuthors')['value'],
             'submit': (value) => {
-                setAuthors(value);
+                setOtherAuthors(value);
             }
         })
 
     const onValueChanged = (args, flag) => {
         if (flag === 'first') setFirstAuthor(args.value);
+        else if (flag === 'main') setMainAuthor(args.value);
         else if (flag === 'corres') setCorrespondingAuthor(args.value);
     }
 
@@ -172,6 +190,7 @@ const PublicationModal = () => {
         const check = formik.getFieldProps('first_author')['value']
         if (check !== undefined && lock === 0) setLock(1);
         if (lock === 1) {
+            setMainAuthor(formik.getFieldProps('main_author')['value'])
             setFirstAuthor(formik.getFieldProps('first_author')['value'])
             setCorrespondingAuthor(formik.getFieldProps('corresponding_author')['value'])
             setLock(2);
@@ -179,7 +198,16 @@ const PublicationModal = () => {
 
         return (
             <>
-                <div className="col-span-4 flex">
+                <div className="col-span-3 flex">
+                    <div className="flex-initial">
+                        <CheckBox
+                            value={mainAuthor}
+                            onValueChanged={args => onValueChanged(args, 'main')}
+                        />
+                    </div>
+                    <div className="flex-initial">{t('form.mainAuthor')}</div>
+                </div>
+                <div className="col-span-3 flex">
                     <div className="flex-initial">
                         <CheckBox
                             value={firstAuthor}
@@ -188,7 +216,7 @@ const PublicationModal = () => {
                     </div>
                     <div className="flex-initial">{t('modal.publication.firstAuthor')}</div>
                 </div>
-                <div className="col-span-4 flex">
+                <div className="col-span-3 flex">
                     <div className="flex-initial">
                         <CheckBox
                             value={correspondingAuthor}
@@ -197,7 +225,7 @@ const PublicationModal = () => {
                     </div>
                     <div className="flex-initial">{t('modal.publication.correspondingAuthor')}</div>
                 </div>
-                <div className="col-span-4 flex">
+                <div className="col-span-3 flex">
                     <div className="flex-initial">
                         <CheckBox
                             disabled={true}
@@ -208,6 +236,67 @@ const PublicationModal = () => {
                 </div>
             </>
         )
+    }
+
+    const onTagBoxvalueChanged = (data) => {
+        setAuthors(data.value)
+    }
+
+    const displayTagBox = (formik) => {
+        const arrayCheck = formik.getFieldProps('authors')['value'];
+        if (isArray(arrayCheck) && authorLock === 0) setAuthorLock(1);
+        if (authorLock === 1) {
+            setAuthors(formik.getFieldProps('authors')['value']);
+            setAuthorLock(2);
+        }
+
+        return (
+            <div className="col-span-6">
+                <span>{t('form.authors')}</span>
+                <TagBox
+                    className={styles.inputBorder}
+                    dataSource={allName}
+                    value={authors}
+                    displayExpr="name"
+                    searchEnabled={true}
+                    acceptCustomValue={true}
+                    onValueChanged={onTagBoxvalueChanged}
+                />
+            </div>
+        )
+    }
+
+    const onSelectBoxValueChanged = (data) =>{
+        setWeight(data.value);
+    }
+
+    const displayWeight = (formik) => {
+        const arrayCheck = formik.getFieldProps('publication_weight_id')['value'];
+        if (arrayCheck != undefined && weightLock === 0) setWeightLock(1);
+        if (weightLock === 1) {
+            setWeight(formik.getFieldProps('publication_weight_id')['value']);
+            setWeightLock(2);
+        }
+        return (
+            <SelectBox
+                className="col-span-12"
+                dataSource={allType}
+                displayExpr="title"
+                valueExpr="id"
+                value={weight}
+                onValueChanged={onSelectBoxValueChanged}
+            />
+        )
+    }
+
+    const displayOtherAuthor = (otherAuthor) => {
+        let temp = '';
+        const len = otherAuthor.length;
+        if (len == 0) return temp;
+        for (var i = 0; i < len - 1; i++)
+            temp += otherAuthor[i] + ', ';
+        temp += otherAuthor[len - 1];
+        return temp;
     }
 
     return (
@@ -241,20 +330,15 @@ const PublicationModal = () => {
                                     className='inline-block absolute right-1.5 bottom-2.5'
                                     status={formik.getFieldProps('status')['value']} />}
                         </div>
-                        <SelectedInput
-                            label={t("form.mainAuthor")}
-                            className="col-span-6"
-                            placeholder={t('form.enterMainAuthor')}
-                            options={allName}
-                            {...getFieldProps(formik, schema, "mainAuthor")}
-                        />
+                        {displayTagBox(formik)}
                         <ButtonInput
                             onClick={() => onButtonInputClick(formik)}
-                            label={t("form.authors")}
+                            label={t("form.otherAuthor")}
                             className="col-span-6"
-                            placeholder={t('form.enterAuthors')}
+                            placeholder={t('form.enterOtherAuthor')}
                             options={allName}
-                            value={authors ? authors : formik.getFieldProps('authors')['value']}
+                            value={otherAuthors ? displayOtherAuthor(otherAuthors) :
+                                displayOtherAuthor(formik.getFieldProps('otherAuthors')['value'])}
                         />
                         {displayAuthor(formik)}
                         <Input
@@ -269,25 +353,21 @@ const PublicationModal = () => {
                             placeholder={t('form.enterUrl')}
                             {...getFieldProps(formik, schema, "url")}
                         />
-                        <SelectedInput
-                            label={t("form.typePublish")}
-                            className="col-span-12"
-                            placeholder={t('form.enterTypePublish')}
-                            options={allType}
-                            {...getFieldProps(formik, schema, "typePublish")}
-                        />
+                        {displayWeight(formik)}
                         <DateInput
                             label={t("form.issuedDate")}
                             className="col-span-4"
                             {...getFieldProps(formik, schema, "issuedDate")}
                         />
                         <Input
+                            isText={false}
                             label={t("form.benefit")}
                             className="col-span-4"
                             placeholder={t('form.enterBenefit')}
                             {...getFieldProps(formik, schema, "benefit")}
                         />
                         <Input
+                            isText={false}
                             label={t("form.numberOfPage")}
                             className="col-span-4"
                             placeholder={t('form.enterNumberOfPage')}

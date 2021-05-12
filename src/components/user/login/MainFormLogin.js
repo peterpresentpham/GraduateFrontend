@@ -34,7 +34,7 @@ const MainFormLogin = () => {
                     navigate(`/admin/dashboard`);
                 }
             }
-            else ToastError(res.data.message);
+            else ToastError(res.data);
         })
         event.preventDefault();
     }
@@ -70,7 +70,7 @@ const MainFormLogin = () => {
                         <div className="text-right mt-2">
                             <a href="#" className="text-sm font-semibold text-gray-700 hover:text-blue-700 focus:text-blue-700">{formatMessage('forgotPassword')}</a>
                         </div>
-                        <button type="submit" className={styles.loginBut}>
+                        <button type="submit" className={cx("focus:outline-none", styles.loginBut)}>
                             {formatMessage('login')}
                         </button>
                     </form>

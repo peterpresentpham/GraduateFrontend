@@ -21,6 +21,8 @@ const PublicationProvider = ({ children }) => {
                     newState = [...state, payload]
                     return newState;
                 case PublicationEvent.ON_EDIT_PUBLICATION:
+                    console.log(payload);
+                    debugger
                     index = findIndex(state, ['id', payload.id]);
                     newState = setWith(clone(state), `[${index}]`, payload, clone);
                     return newState;

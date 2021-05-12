@@ -103,6 +103,7 @@
     "nameCourse": "Tên học phần",
     "courseId": "Mã học phần",
     "classId": "Mã lớp",
+    "teacherInfo": "Thông tin giảng viên",
     "teacherName": "Tên giảng viên",
     "yourFeedback": "Phản hồi của bạn",
     "edit": "Chỉnh sửa",

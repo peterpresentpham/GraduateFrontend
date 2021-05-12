@@ -1,6 +1,6 @@
-import React, { memo, useContext, useEffect, useState } from "react"
 import { Formik } from "formik"
 import * as Yup from "yup"
+import React, { memo, useContext, useEffect, useState } from "react"
 import { getFieldProps } from "../../utils"
 import ModalEvents from "../../constants/ModalEvents"
 import DataModal from '../DataModal';
@@ -23,6 +23,7 @@ import { GetAllTeacherName } from "../../api/user"
 import { isArray } from 'lodash';
 import * as styles from '../BaseModal.module.css'
 import { formatMessage } from "devextreme/localization"
+import cx from 'classnames'
 
 const initialValues = {
     title: "",
@@ -81,10 +82,13 @@ const PublicationModal = () => {
     }, [])
 
     const onEdit = async (newData, data) => {
-        newData['otherAuthors'] = otherAuthors ? otherAuthors : data['otherAuthors']
-        newData['main_author'] = mainAuthor;
-        newData['first_author'] = firstAuthor;
-        newData['corresponding_author'] = correspondingAuthor;
+        newData['otherAuthors'] = otherAuthors ? otherAuthors : (data && data['otherAuthors'] ? data['otherAuthors'] : [])
+        newData['main_author'] = mainAuthor == undefined ? false : mainAuthor;
+        newData['first_author'] = firstAuthor == undefined ? false : firstAuthor;
+        newData['corresponding_author'] = correspondingAuthor == undefined ? false : correspondingAuthor;
+        newData['authors'] = authors;
+        newData['publication_weight_id'] = weight;
+        delete newData['typePublish'];
         if (newData.status == LOADING_PUBLICATION) ToastInfo(formatMessage('loadingMessage'))
         else if (newData.status == EXIST_PUBLICATION) ToastInfo(formatMessage('existMessage'))
         else {
@@ -98,7 +102,7 @@ const PublicationModal = () => {
                 })
                 ToastSuccess(formatMessage('editSuccess'));
             }
-            else ToastError(res.data.message);
+            else ToastError(res.data);
         }
     }
 
@@ -130,7 +134,7 @@ const PublicationModal = () => {
             });
             else alert('bạn đã có công bố này');
         }
-        else alert('khong ton tai')
+        else alert('công bố khoa học không tồn tại');
     }
 
     const onCreate = async (newData, data) => {
@@ -256,16 +260,17 @@ const PublicationModal = () => {
         return (
             <div className="col-span-6">
                 <span>{formatMessage('authors')}</span>
-                <TagBox
-                    style={{ border: 'solid 2px' }}
-                    dataSource={allName}
-                    value={authors}
-                    displayExpr="name"
-                    searchEnabled={true}
-                    acceptCustomValue={true}
-                    onValueChanged={onTagBoxvalueChanged}
-                />
-
+                <div className={cx('py-1', styles.inputBorder)}>
+                    <TagBox
+                        style={{ border: 'none' }}
+                        dataSource={allName}
+                        value={authors}
+                        displayExpr="name"
+                        searchEnabled={true}
+                        acceptCustomValue={true}
+                        onValueChanged={onTagBoxvalueChanged}
+                    />
+                </div>
             </div>
         )
     }

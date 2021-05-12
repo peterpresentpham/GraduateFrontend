@@ -25,7 +25,7 @@ const TeacherLeftSidebar = () => {
                 <li>
                     <button className={page == TEACHER_LIST ? style[0] : style[1]} onClick={() => handleSwitchPage(TEACHER_LIST)}>
                         <ListSvg color={page == TEACHER_LIST ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == TEACHER_LIST ? "text-white" : ""}>{formatMessage('user.teacher.info')}</span>
+                        <span className={page == TEACHER_LIST ? "text-white" : ""}>{formatMessage('teacherInfo')}</span>
                     </button>
                 </li>
                 <li>

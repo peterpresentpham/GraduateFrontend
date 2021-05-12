@@ -35,11 +35,6 @@ export const EditPublication = async (publicationId, data, auth) => {
     return res;
 }
 
-export const ProcessAccuracyPublication = async (publicationId, auth) => {
-    const res = await PUT(`process/publication/${publicationId}`, { 'process': 'process' }, auth);
-    return res;
-}
-
 export const DeletePublication = async (publicationId, auth) => {
     const res = await DELETE(`publication/${publicationId}`, auth);
     return res;

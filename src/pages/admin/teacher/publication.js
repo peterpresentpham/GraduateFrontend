@@ -7,12 +7,16 @@ import {
     AdminProcessNotification, GetAllNewNotification, GetDetailNotification
 } from "../../../api/notifications";
 import { GetItem } from "../../../Storages/ClientStorage";
-import { FAIL_NOTIFICATION, JWT, NEW_PUBLICATION, SUCCESS_NOTIFICATION } from "../../../constants/Common";
+import {
+    EDIT_PUBLICATION, FAIL_NOTIFICATION, JWT,
+    NEW_PUBLICATION, SUCCESS_NOTIFICATION
+} from "../../../constants/Common";
 import { ToastError, ToastSuccess } from "../../../components/shared/CustomToast";
 import ArrayStore from "devextreme/data/array_store";
 import { List } from "devextreme-react";
 import DetailPublicationDisplay from "../../../components/user/publications/DetailPublicationDisplay";
 import { formatMessage } from "devextreme/localization";
+import EditPublicationDisplay from "../../../components/user/publications/EditPublicationDisplay";
 
 const publication = () => {
     const [notifications, setNotification] = useState();
@@ -132,7 +136,7 @@ const publication = () => {
                                 className={styles.greenButton}>
                                 {formatMessage('accuracy')}
                             </button>
-                            <button onClick={() => handleInaccuracy(currentNotification?.id, FAIL_NOTIFICATION)}
+                            <button onClick={() => handleAccuracy(currentNotification?.id, FAIL_NOTIFICATION)}
                                 className={styles.redButton}>
                                 {formatMessage('inaccuracy')}
                             </button>
@@ -140,6 +144,11 @@ const publication = () => {
                         {detail &&
                             <div className="row-span-5">
                                 {currentNotification.type == NEW_PUBLICATION && <DetailPublicationDisplay data={detail} />}
+                                {currentNotification.type == EDIT_PUBLICATION &&
+                                    <EditPublicationDisplay
+                                        originData={detail['origin']}
+                                        editData={detail['edit']}
+                                    />}
                             </div>}
                     </div>}
             </div>

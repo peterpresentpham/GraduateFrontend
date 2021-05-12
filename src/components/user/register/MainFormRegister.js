@@ -5,6 +5,7 @@ import { Register } from '../../../api/user';
 import { SUCCESS } from '../../../constants/Common';
 import * as styles from './MainFormRegister.module.css';
 import cx from 'classnames'
+import { ToastError } from '../../shared/CustomToast';
 
 const MainForm = () => {
     const [email, setEmail] = useState('');
@@ -16,6 +17,7 @@ const MainForm = () => {
         if (password == confirm) {
             Register(username, password, email).then(res => {
                 if (res.status == SUCCESS) navigate('/app/login');
+                else ToastError(res.data);
             })
         }
         event.preventDefault();
@@ -56,7 +58,8 @@ const MainForm = () => {
                                 onChange={(e) => setConfirm(e.target.value)}
                                 className={cx(styles.inputBorder, styles.inputFocus)} required />
                         </div>
-                        <button type="submit" className="w-full block bg-indigo-500 hover:bg-indigo-400 focus:bg-indigo-400 text-white font-semibold rounded-lg px-4 py-3 mt-6">
+                        <button type="submit"
+                            className="w-full block bg-indigo-500 hover:bg-indigo-400 focus:outline-none focus:bg-indigo-400 text-white font-semibold rounded-lg px-4 py-3 mt-6">
                             {formatMessage('register')}
                         </button>
                     </form>

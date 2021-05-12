@@ -36,15 +36,15 @@ const CoursesModal = () => {
             {data ?
                 <div className="grid grid-cols-4 gap-8">
                     <ReadonlyInput
-                        label={("nameCourse")}
-                        className="col-span-2"
+                        label={formatMessage("nameCourse")}
+                        className="col-span-4"
                         value={data.name}
                     />
-                    <ReadonlyInput
+                    {/* <ReadonlyInput
                         label={formatMessage('teacherName')}
                         className="col-span-2"
                         value={data.teacherName}
-                    />
+                    /> */}
                     <ReadonlyInput
                         label={formatMessage("courseId")}
                         className="col-span-2"

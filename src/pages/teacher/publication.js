@@ -10,7 +10,7 @@ import { GetItem } from "../../Storages/ClientStorage"
 import { PublicationEvent } from "../../constants/ContextEvent"
 import { ToastError, ToastInfo } from "../../components/shared/CustomToast"
 import { BiDetail } from 'react-icons/bi'
-import { AiOutlineCheckCircle, AiFillDelete } from 'react-icons/ai'
+import { AiFillDelete } from 'react-icons/ai'
 import { BsArrowReturnLeft } from 'react-icons/bs'
 import { FcApproval } from 'react-icons/fc'
 import { Tooltip } from "@material-ui/core"
@@ -21,7 +21,7 @@ import {
 } from "../../constants/Common"
 import {
     DeletePublication, GetPublicationByTeacher, PermitAccuracyPublication,
-    ProcessAccuracyPublication, ReturnAccuracyPublication
+    ReturnAccuracyPublication
 } from "../../api/publication"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
@@ -98,18 +98,6 @@ const Publication = () => {
     const handleEdit = (data) => emitter.emit(ModalEvents.PUBLICATION_MODAL, data)
 
     const handleAdd = () => emitter.emit(ModalEvents.PUBLICATION_MODAL);
-
-    // Execute accuracy publication process, it send message to admin to accuracy change
-    const handleAccuracy = async (publicationId) => {
-        const res = await ProcessAccuracyPublication(publicationId, GetItem(JWT, 'local'));
-        if (res.status) {
-            publicationDispatch({
-                'type': PublicationEvent.ON_EDIT_PUBLICATION,
-                'payload': res.data
-            })
-        }
-        else ToastError(res.data.message);
-    }
 
     // Execute delete publication
     const onDeleteSubmit = (publicationId) => {
@@ -192,8 +180,7 @@ const Publication = () => {
                             title={formatMessage('publication')}
                             argumentField='publication'
                             valueField='value'
-                        /> :
-                        <div>{formatMessage('noData')}</div>}
+                        /> : null}
 
                 </div>
                 <div className="row-span-5">
@@ -215,12 +202,6 @@ const Publication = () => {
                                                 <button className={cx(styles.button, styles.greenButton)}
                                                     onClick={() => handleEdit(element)}><BiDetail /></button>
                                             </Tooltip>
-                                            {element.status == OK_PUBLICATION || element.status == LOADING_PUBLICATION ? null : <>
-                                                <Tooltip title={formatMessage('accuracy')} placement='top' arrow>
-                                                    <button className={cx(styles.button, styles.redButton)}
-                                                        onClick={() => handleAccuracy(element.id)}><AiOutlineCheckCircle /></button>
-                                                </Tooltip>
-                                            </>}
                                             {element.status == EDIT_PUBLICATION ? <>
                                                 <Tooltip title={formatMessage('returnAccuracy')} placement='top' arrow>
                                                     <button className={cx(styles.button, styles.yellowButton)}

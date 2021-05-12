@@ -1,12 +1,11 @@
 import React, { memo, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { MdAddCircle } from 'react-icons/md';
 import { v4 as uuidv4 } from 'uuid';
 import { isFunction } from 'lodash';
 import * as styles from './Input.module.css';
+import { formatMessage } from 'devextreme/localization';
 
 const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, className, isRequired, placeholder }) => {
-    const { t } = useTranslation();
     const [uuid, setUuid] = useState(null);
     const [data, setData] = useState(null);
 
@@ -45,7 +44,7 @@ const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, 
                 {error && touched && <p>{error}</p>}
                 {isRequired && (
                     <p className="opacity-75 font-normal lowercase" style={{ color: 'red' }}>
-                        {t('shared.forms.required')}
+                        {formatMessage('required')}
                     </p>)}
             </label>
         </div>

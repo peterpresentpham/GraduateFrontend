@@ -1,7 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import { isArray } from "lodash"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
-import { useTranslation } from "react-i18next"
 import ModalContext from "../../contexts/ModalContext"
 import BaseModal from "../BaseModal"
 import ModalEvents from "../../constants/ModalEvents"
@@ -12,10 +11,10 @@ import { ToastError, ToastSuccess } from '../../components/shared/CustomToast';
 import { UpdateAnswerByStudent, GetAnswerByStudent } from "../../api/answer"
 import TextareaInput from '../../components/shared/input/TextareaInput'
 import * as styles from '../BaseModal.module.css'
+import { formatMessage } from 'devextreme/localization';
 
 const RateModal = () => {
     const modalRef = useRef(null)
-    const { t } = useTranslation()
 
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
@@ -91,7 +90,7 @@ const RateModal = () => {
             let length = check.length;
             for (var i = 0; i < length; i++) {
                 if (!check[i]) {
-                    return ToastError(t('toasts.courseEvaluate'));
+                    return ToastError(formatMessage('courseEvaluate'));
                 }
             }
         }
@@ -101,12 +100,12 @@ const RateModal = () => {
             'feedback': feedback
         }, GetItem(JWT, 'local'));
         if (res.status) {
-            ToastSuccess(t('toasts.success'));
+            ToastSuccess(formatMessage('success'));
             setLoading(false)
             modalRef.current.handleClose()
         }
         else {
-            ToastError(t('toasts.fail'));
+            ToastError(formatMessage('fail'));
             setLoading(false)
         }
     }
@@ -115,7 +114,7 @@ const RateModal = () => {
         <>
             <button className="p-2 border-2 text-white rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 focus:outline-none"
                 type="submit" onClick={() => onSubmit()}>
-                {loading ? t("button.loading") : !!edit ? t('button.edit') : t('shared.send')}
+                {loading ? formatMessage("loading") : !!edit ? formatMessage('edit') : formatMessage('send')}
             </button>
         </>
     )
@@ -132,14 +131,14 @@ const RateModal = () => {
             action={submitAction}
             onDestroy={onDestroy}
             state={[open, setOpen]}
-            title={`${t('modal.course.title')}: ${data ? data.name : null} / ${t('modal.course.teacherName')}: ${data ? data.teacherName : null}`}
+            title={`${formatMessage('course')}: ${data ? data.name : null} / ${formatMessage('teacherName')}: ${data ? data.teacherName : null}`}
             style={{ width: '90%', maxHeight: '650px' }}
         >
             {question?.map((element, index) => {
                 return (
                     <div id={uuidv4()}>
                         <p className="font-bold text-justify">
-                            {`${t('shared.question')} ${index + 1}: `}
+                            {`${formatMessage('question')} ${index + 1}: `}
                             <span className="text-black">{`${element.title}?`}</span>
                         </p>
                         <p className="text-justify">
@@ -176,8 +175,8 @@ const RateModal = () => {
                 )
             })}
             <p className="font-bold text-justify">
-                {`${t('shared.question')} ${question.length + 1}: `}
-                <span className="text-black">{`${t('modal.course.yourFeedback')}?`}</span>
+                {`${formatMessage('question')} ${question.length + 1}: `}
+                <span className="text-black">{`${formatMessage('yourFeedback')}?`}</span>
             </p>
             <TextareaInput
                 rows={4}

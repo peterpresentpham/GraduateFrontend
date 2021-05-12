@@ -1,5 +1,4 @@
 import React, { memo, useContext, useEffect, useState } from "react"
-import { useTranslation } from "react-i18next"
 import cx from 'classnames'
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
@@ -16,10 +15,9 @@ import { GetDetailByTeacherSemester } from "../../api/answer"
 import { CheckBox, SelectBox } from "devextreme-react"
 import CustomPie from "../../components/customchar/CustomPie"
 import CustomBar from "../../components/customchar/CustomBar"
+import { formatMessage } from "devextreme/localization"
 
 const Courses = () => {
-    const { t } = useTranslation();
-
     const [semesters, setSemesters] = useState([]);
     const [currentSemester, setCurrent] = useState(null);
     const [total, setTotal] = useState(0);
@@ -68,16 +66,16 @@ const Courses = () => {
             else temp_result[3] += 1;
         })
         setStatistic([{
-            'course': t('modal.course.chart.oneTwo'),
+            'course': formatMessage('oneTwo'),
             'value': temp_result[0]
         }, {
-            'course': t('modal.course.chart.twoThree'),
+            'course': formatMessage('twoThree'),
             'value': temp_result[1]
         }, {
-            'course': t('modal.course.chart.threeFour'),
+            'course': formatMessage('threeFour'),
             'value': temp_result[2]
         }, {
-            'course': t('modal.course.chart.fourFive'),
+            'course': formatMessage('fourFive'),
             'value': temp_result[3]
         }]);
     }
@@ -103,16 +101,16 @@ const Courses = () => {
             else temp_result[3] += 1;
         })
         setStatistic([{
-            'course': t('modal.course.chart.oneTwo'),
+            'course': formatMessage('oneTwo'),
             'value': temp_result[0]
         }, {
-            'course': t('modal.course.chart.twoThree'),
+            'course': formatMessage('twoThree'),
             'value': temp_result[1]
         }, {
-            'course': t('modal.course.chart.threeFour'),
+            'course': formatMessage('threeFour'),
             'value': temp_result[2]
         }, {
-            'course': t('modal.course.chart.fourFive'),
+            'course': formatMessage('fourFive'),
             'value': temp_result[3]
         }]);
     }
@@ -130,7 +128,7 @@ const Courses = () => {
                         setVisible(new Array(class_list.data.length).fill(true));
                         setData(class_list.data);
                     }
-                    else ToastError(t('toasts.fail'));
+                    else ToastError(formatMessage('fail'));
                 }
             }
             else navigate('/login');
@@ -159,7 +157,7 @@ const Courses = () => {
             setData(res.data);
             ChangedStatisticBySemester(res.data);
         }
-        else ToastError(t('toasts.fail'));
+        else ToastError(formatMessage('fail'));
     }
 
     const onTypeChartChanged = () => {
@@ -173,13 +171,13 @@ const Courses = () => {
                     <div className="grid grid-cols-3 gap-2">
                         <div className="col-span-1 items-center mt-5">
                             <div className="mb-3">
-                                {t('user.teacher.evaluate.course.total', { total: total })}
+                                {formatMessage('total', { total: total })}
                             </div>
                             <div className="flex flex-col">
                                 <div className="grid grid-rows-2 gap2 border-gray-200 p-2 rounded-md border-2">
                                     {semesters.length > 0 && currentSemester &&
                                         <div className="row-span-1 mx-4">
-                                            <div className="mb-2">{t('modal.course.semester')}</div>
+                                            <div className="mb-2">{formatMessage('semester')}</div>
                                             <SelectBox
                                                 dataSource={semesters}
                                                 onValueChanged={onSemesterChanged}
@@ -190,16 +188,16 @@ const Courses = () => {
                                         </div>
                                     }
                                     <div className="row-span-1 mx-4 mt-2">
-                                        <div className="mb-2">{t('user.teacher.course.typeChart')}</div>
+                                        <div className="mb-2">{formatMessage('typeChart')}</div>
                                         <SelectBox
-                                            items={[t('modal.course.chart.student'), t('modal.course.chart.answer')]}
+                                            items={[formatMessage('studentCategory'), formatMessage('answerCategory')]}
                                             onValueChanged={onTypeChartChanged}
-                                            value={isPieChart ? t('modal.course.chart.student') : t('modal.course.chart.answer')}
+                                            value={isPieChart ? formatMessage('studentCategory') : formatMessage('answerCategory')}
                                         />
                                     </div>
                                 </div>
                                 <div className="mt-5 p-2 border-gray-200 rounded-md border-2">
-                                    <p>{t('modal.course.title')}</p>
+                                    <p>{formatMessage('course')}</p>
                                     <hr className="w-1 text-gray-200" />
                                     {data?.map((element, index) => {
                                         return (
@@ -222,19 +220,19 @@ const Courses = () => {
                                         <CustomPie
                                             dataSource={statistic}
                                             verticalAlignment="top"
-                                            title={t('modal.course.chart.student')}
+                                            title={formatMessage('studentcategory')}
                                             argumentField='course'
                                             valueField='value'
                                         /> :
-                                        <div>{t('user.teacher.evaluate.course.noChart')}</div>}
+                                        <div>{formatMessage('noData')}</div>}
                                 </>
                                 :
                                 <>
                                     {answerStatistic == null || answerStatistic.length == 0 ?
-                                        <div>{t('user.teacher.evaluate.course.noChart')}</div> :
+                                        <div>{formatMessage('noData')}</div> :
                                         <CustomBar
                                             dataSource={answerStatistic}
-                                            text={t('modal.course.chart.answer')}
+                                            text={formatMessage('answerCategory')}
                                             argumentField='count'
                                             valueField='score'
                                             nameField='count'
@@ -252,18 +250,18 @@ const Courses = () => {
                             data.map((element, index) => (
                                 <li className={styles.elementList}>
                                     <div className="w-full text-grey-darkest">{`${index + 1}) ${element.class_info.name}`}</div>
-                                    <Tooltip title={t('shared.detail')} placement='top' arrow>
+                                    <Tooltip title={formatMessage('detail')} placement='top' arrow>
                                         <button className={cx(styles.button, styles.greenButton)}
                                             onClick={() => handleDetail(element.class_info)}><BiDetail /></button>
                                     </Tooltip>
-                                    <Tooltip title={t('shared.evaluate')} placement='top' arrow>
+                                    <Tooltip title={formatMessage('evaluate')} placement='top' arrow>
                                         <button className={cx(styles.button, styles.greenButton)}
                                             onClick={() => handleChartDisplay(element.class_info)}><AiOutlineAreaChart /></button>
                                     </Tooltip>
                                 </li>
                             )) :
                             <div>
-                                {t('shared.noData')}
+                                {formatMessage('noData')}
                             </div>}
                     </ul>
                 </div>

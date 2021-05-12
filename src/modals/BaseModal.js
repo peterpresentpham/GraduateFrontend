@@ -1,14 +1,13 @@
 import { Backdrop, Fade, Modal } from "@material-ui/core"
+import { formatMessage } from "devextreme/localization"
 import { isFunction } from "lodash"
 import React, { forwardRef, memo, useImperativeHandle } from "react"
-import { useTranslation } from "react-i18next"
 import { MdClose } from "react-icons/md"
 import { handleKeyUp } from "../utils"
 import * as styles from "./BaseModal.module.css"
 
 const BaseModal = forwardRef(({ title, cancelTitle, state, children, extendAction, action, hideActions = false, onDestroy, style }, ref) => {
 	const [open, setOpen] = state
-	const { t } = useTranslation()
 
 	const handleClose = () => {
 		setOpen(false)
@@ -45,7 +44,7 @@ const BaseModal = forwardRef(({ title, cancelTitle, state, children, extendActio
 						<div className={styles.actions}>
 							<button outline className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300 border-gray-300 focus:outline-none"
 								onClick={() => handleClose()}>
-								{cancelTitle ? cancelTitle : t("button.cancel")}
+								{cancelTitle ? cancelTitle : formatMessage("cancel")}
 							</button>
 							{extendAction}
 							{action}

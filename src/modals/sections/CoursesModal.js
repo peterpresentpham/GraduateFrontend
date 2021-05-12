@@ -1,13 +1,12 @@
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
-import { useTranslation } from "react-i18next"
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import BaseModal from "../BaseModal"
 import ReadonlyInput from '../../components/shared/input/ReadonlyInput'
+import { formatMessage } from "devextreme/localization"
 
 const CoursesModal = () => {
     const modalRef = useRef(null)
-    const { t } = useTranslation()
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
 
@@ -30,39 +29,39 @@ const CoursesModal = () => {
             ref={modalRef}
             onDestroy={onDestroy}
             state={[open, setOpen]}
-            title={`${t('modal.course.title')}: ${data ? data.name : null}`}
+            title={`${formatMessage('course')}: ${data ? data.name : null}`}
             style={{ width: '90%' }}
-            cancelTitle={t('button.close')}
+            cancelTitle={formatMessage('close')}
         >
             {data ?
                 <div className="grid grid-cols-4 gap-8">
                     <ReadonlyInput
-                        label={t("modal.course.name")}
+                        label={("nameCourse")}
                         className="col-span-2"
                         value={data.name}
                     />
                     <ReadonlyInput
-                        label={t('modal.course.teacherName')}
+                        label={formatMessage('teacherName')}
                         className="col-span-2"
                         value={data.teacherName}
                     />
                     <ReadonlyInput
-                        label={t("modal.course.courseId")}
+                        label={formatMessage("courseId")}
                         className="col-span-2"
                         value={data.courseId}
                     />
                     <ReadonlyInput
-                        label={t("modal.course.classId")}
+                        label={formatMessage("classId")}
                         className="col-span-2"
                         value={data.classId}
                     />
                     <ReadonlyInput
-                        label={t("modal.course.semester")}
+                        label={formatMessage("semester")}
                         className="col-span-2"
                         value={data.semester}
                     />
                     <ReadonlyInput
-                        label={t("modal.course.program")}
+                        label={formatMessage("program")}
                         className="col-span-2"
                         value={data.program}
                     />

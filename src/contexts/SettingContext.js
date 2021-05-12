@@ -1,7 +1,10 @@
-import i18next from 'i18next';
 import React, { createContext, memo, useEffect, useState } from 'react';
 import { LANGUAGE } from '../constants/Common';
 import { GetItem, SetItem } from '../Storages/ClientStorage';
+
+import viMessages from 'devextreme/localization/messages/vi.json';
+import { locale, loadMessages } from 'devextreme/localization';
+import dictionary from '../locale/index';
 
 const defaultState = {
     language: 'vi',
@@ -15,12 +18,15 @@ const SettingsProvider = ({ children }) => {
 
     useEffect(() => {
         const prefLanguage = GetItem(LANGUAGE, 'local') || defaultState.language;
+        locale(prefLanguage);
+        loadMessages(viMessages);
+        loadMessages(dictionary);
         setLanguage(prefLanguage);
     }, []);
 
     useEffect(() => {
         SetItem(LANGUAGE, language, 'local');
-        i18next.changeLanguage(language);
+        locale(language);
     }, [language]);
 
     return (

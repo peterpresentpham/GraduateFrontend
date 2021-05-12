@@ -1,5 +1,4 @@
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
-import { useTranslation } from "react-i18next"
 import { GetFeedbackByTeacherClass, GetStatisticByTeacherClass } from "../../api/answer"
 import { ToastError } from "../../components/shared/CustomToast"
 import { JWT } from "../../constants/Common"
@@ -11,10 +10,10 @@ import CustomPie from "../../components/customchar/CustomPie";
 import CustomBar from "../../components/customchar/CustomBar";
 import { TabPanel } from 'devextreme-react/tab-panel';
 import List from 'devextreme-react/list';
+import { formatMessage } from "devextreme/localization"
 
 const CoursesChartModal = () => {
     const modalRef = useRef(null)
-    const { t } = useTranslation()
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
     const [studentStatistic, setStudentStatistic] = useState([])
@@ -37,16 +36,16 @@ const CoursesChartModal = () => {
                 const result = await GetStatisticByTeacherClass(data['classMongoId'], GetItem(JWT, 'local'));
                 if (result.status) {
                     setStudentStatistic([{
-                        'course': t('modal.course.chart.oneTwo'),
+                        'course': formatMessage('oneTwo'),
                         'value': result.data.student[0]
                     }, {
-                        'course': t('modal.course.chart.twoThree'),
+                        'course': formatMessage('twoThree'),
                         'value': result.data.student[1]
                     }, {
-                        'course': t('modal.course.chart.threeFour'),
+                        'course': formatMessage('threeFour'),
                         'value': result.data.student[2]
                     }, {
-                        'course': t('modal.course.chart.fourFive'),
+                        'course': formatMessage('fourFive'),
                         'value': result.data.student[3]
                     }])
                     setAnswerStatistic(result.data.answer)
@@ -85,7 +84,7 @@ const CoursesChartModal = () => {
             return (
                 <CustomPie
                     dataSource={content.data}
-                    title={t('modal.course.chart.student')}
+                    title={formatMessage('studentCategory')}
                     argumentField='course'
                     valueField='value'
                 />
@@ -95,7 +94,7 @@ const CoursesChartModal = () => {
             return (
                 <CustomBar
                     dataSource={content.data}
-                    text={t('modal.course.chart.answer')}
+                    text={formatMessage('answerCategory')}
                     argumentField='count'
                     valueField='score'
                     nameField='count'
@@ -118,23 +117,23 @@ const CoursesChartModal = () => {
             ref={modalRef}
             onDestroy={onDestroy}
             state={[open, setOpen]}
-            title={`${t('modal.course.title')}: ${data ? data.name : null}`}
+            title={`${formatMessage('course')}: ${data ? data.name : null}`}
             style={{ width: '50%' }}
-            cancelTitle={t('button.close')}
+            cancelTitle={formatMessage('close')}
         >
             <div style={{ width: '100%', minHeight: '400px' }}>
                 <TabPanel
                     items={[{
                         'count': 1,
-                        'title': t('modal.course.chart.student'),
+                        'title': formatMessage('studentCategory'),
                         'data': studentStatistic
                     }, {
                         'count': 2,
-                        'title': t('modal.course.chart.answer'),
+                        'title': formatMessage('answerCategory'),
                         'data': answerStatistic
                     }, {
                         'count': 3,
-                        'title': t('modal.course.chart.feedback'),
+                        'title': formatMessage('feedback'),
                         'data': feedback
                     }]}
                     itemTitleRender={renderTitle}

@@ -2,7 +2,6 @@ import DataGrid, { Column } from "devextreme-react/data-grid"
 import { Button } from 'devextreme-react/button';
 import { navigate } from "gatsby-link";
 import React, { memo, useEffect, useRef, useState } from "react"
-import { useTranslation } from "react-i18next";
 import { GetEvaluateTeacherBySemester } from "../../api/evaluate";
 import { GetAllSemesters } from '../../api/semester';
 import { ToastError } from "../../components/shared/CustomToast";
@@ -15,6 +14,7 @@ import { SelectBox } from "devextreme-react";
 import cx from 'classnames'
 import * as styles from './teacher.module.css'
 import CustomLine from "../../components/customchar/CustomLine";
+import { formatMessage } from "devextreme/localization";
 
 const series = [
     { value: 'conscientious', name: 'conscientious' },
@@ -58,7 +58,6 @@ const abc = [
 ]
 
 const Evaluate = () => {
-    const { t } = useTranslation();
     const startSelect = useRef(null);
     const endSelect = useRef(null);
 
@@ -82,9 +81,9 @@ const Evaluate = () => {
                     setData([semester_list.data[0], undefined]);
                     const res = await GetEvaluateTeacherBySemester(semester_list.data[0]['title'], jwt);
                     if (res.status) setEvaluate([res.data]);
-                    else ToastError(t('toasts.fail'));
+                    else ToastError(formatMessage('fail'));
                 }
-                else ToastError('toasts.fail');
+                else ToastError(formatMessage('fail'));
             }
             else navigate('/login');
         })();
@@ -101,7 +100,7 @@ const Evaluate = () => {
                 <div className="flex-initial">{dataCell.value}</div>
                 <Tooltip
                     className="text-right inline-block"
-                    title={t('shared.detail')}
+                    title={formatMessage('detail')}
                     placement={'top'}
                     arrow
                 >
@@ -173,7 +172,7 @@ const Evaluate = () => {
                                 <Button
                                     type="success"
                                     stylingMode="contained"
-                                    text={t('shared.filter')}
+                                    text={formatMessage('filter')}
                                     onClick={onSwitchClick}
                                     className="mr-5"
                                 />
@@ -185,13 +184,13 @@ const Evaluate = () => {
                                 />
                                 <Button
                                     type="normal"
-                                    text={t('button.cancel')}
+                                    text={formatMessage('cancel')}
                                     onClick={onCancelClick}
                                 />
                             </div>
                             <div className="row-span-1 flex">
                                 <div className="flex-initial">
-                                    <label>{isSingle ? t('modal.course.semester') : t('user.teacher.evaluate.startSemester')}</label>
+                                    <label>{isSingle ? formatMessage('semester') : formatMessage('startSemester')}</label>
                                     <SelectBox
                                         ref={startSelect}
                                         dataSource={semesters}
@@ -202,7 +201,7 @@ const Evaluate = () => {
                                     />
                                 </div>
                                 <div className="flex-initial ml-5" style={isSingle || !open ? { visibility: 'hidden' } : { visibility: 'visible' }}>
-                                    <label>{t('user.teacher.evaluate.endSemester')}</label>
+                                    <label>{formatMessage('endSemester')}</label>
                                     <SelectBox
                                         ref={endSelect}
                                         dataSource={semesters}
@@ -232,52 +231,52 @@ const Evaluate = () => {
                     >
                         <Column
                             dataField="semester"
-                            caption={t('user.semester')}
+                            caption={formatMessage('semester')}
                             format="string"
                             alignment="center"
                         />
-                        <Column caption={t('user.teacher.evaluate.standard')} alignment="center">
-                            <Column caption={t('user.teacher.evaluate.workResult')} alignment="center">
+                        <Column caption={formatMessage('standard')} alignment="center">
+                            <Column caption={formatMessage('workResult')} alignment="center">
                                 <Column
                                     dataField="course"
-                                    caption={t('shared.courses')}
+                                    caption={formatMessage('courses')}
                                     format="decimal"
                                     alignment="center"
                                     cellRender={columnDisplay}
                                 />
                                 <Column
                                     dataField="research"
-                                    caption={t('user.teacher.research')}
+                                    caption={formatMessage('research')}
                                     format="fixedPoint"
                                     alignment="center"
                                     cellRender={columnDisplay}
                                 />
                                 <Column
                                     dataField="serve"
-                                    caption={t('user.teacher.evaluate.serve')}
+                                    caption={formatMessage('serve')}
                                     format="decimal"
                                     alignment="center"
                                     cellRender={columnDisplay}
                                 />
                             </Column>
-                            <Column caption={t('user.teacher.evaluate.attitude')} alignment="center">
+                            <Column caption={formatMessage('attitude')} alignment="center">
                                 <Column
                                     dataField="conscientious"
-                                    caption={t('user.teacher.evaluate.conscientious')}
+                                    caption={formatMessage('conscientious')}
                                     format="decimal"
                                     alignment="center"
                                     cellRender={columnDisplay}
                                 />
                                 <Column
                                     dataField="compliance"
-                                    caption={t('user.teacher.evaluate.compliance')}
+                                    caption={formatMessage('compliance')}
                                     format="decimal"
                                     alignment="center"
                                     cellRender={columnDisplay}
                                 />
                                 <Column
                                     dataField="cooperate"
-                                    caption={t('user.teacher.evaluate.cooperate')}
+                                    caption={formatMessage('cooperate')}
                                     format="decimal"
                                     alignment="center"
                                     cellRender={columnDisplay}

@@ -1,16 +1,15 @@
 import { useFormikContext } from "formik"
 import { isEmpty, isFunction } from "lodash"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
-import { useTranslation } from "react-i18next"
 import ModalContext from "../contexts/ModalContext"
 import { getModalText } from "../utils"
 import BaseModal from "./BaseModal"
 import { ToastError } from "../components/shared/CustomToast"
+import { formatMessage } from "devextreme/localization"
 
 const DataModal = ({ name, event, title, onEdit, onCreate, onEditExtend, onCreateExtend,
 	isCreateExtend = false, isEditExtend = false, rootDestroy, children, style }) => {
 	const modalRef = useRef(null)
-	const { t } = useTranslation()
 
 	const [data, setData] = useState(null)
 	const [open, setOpen] = useState(false)
@@ -52,7 +51,7 @@ const DataModal = ({ name, event, title, onEdit, onCreate, onEditExtend, onCreat
 			modalRef.current.handleClose()
 		}
 		else {
-			ToastError(t("toasts.formErrors"))
+			ToastError(formatMessage("formErrors"))
 			setLoading(false)
 		}
 	}
@@ -63,7 +62,7 @@ const DataModal = ({ name, event, title, onEdit, onCreate, onEditExtend, onCreat
 		if (isEmpty(errors)) {
 			isFunction(onCreateExtend) ? onCreateExtend(newData, data) : defaultCreateExtend(newData, data);
 		}
-		else ToastError(t("toasts.formErrors"))
+		else ToastError(formatMessage("formErrors"))
 	}
 
 	const onRealEditExtend = async (newData) => {
@@ -71,30 +70,30 @@ const DataModal = ({ name, event, title, onEdit, onCreate, onEditExtend, onCreat
 		if (isEmpty(errors)) {
 			isFunction(onEditExtend) ? onEditExtend(newData, data) : defaultEditExtend(newData, data);
 		}
-		else ToastError(t("toasts.formErrors"))
+		else ToastError(formatMessage("formErrors"))
 	}
 
-	const getTitle = isEmpty(title) ? getModalText(isEditMode, name, t)
+	const getTitle = isEmpty(title) ? getModalText(isEditMode, name, formatMessage)
 		: isEditMode ? title.edit : title.create
 
 	const submitAction = (
 		<button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
 			type="submit" onClick={() => onSubmit(values)}>
-			{loading ? t("button.loading") : getTitle}
+			{loading ? formatMessage("loading") : getTitle}
 		</button>
 	)
 
 	const createExtendSubmit = (
 		<button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
 			type="submit" onClick={() => onRealCreateExtend(values)}>
-			{loading ? t("button.loading") : t("modal.publication.check")}
+			{loading ? formatMessage("loading") : formatMessage("check")}
 		</button>
 	)
 
 	const editExtendSubmit = (
 		<button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
 			type="submit" onClick={() => onRealEditExtend(values)}>
-			{loading ? t("button.loading") : t("modal.publication.check")}
+			{loading ? formatMessage("loading") : formatMessage("check")}
 		</button>
 	)
 

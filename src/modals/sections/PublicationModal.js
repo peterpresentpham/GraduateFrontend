@@ -1,6 +1,5 @@
 import React, { memo, useContext, useEffect, useState } from "react"
 import { Formik } from "formik"
-import { useTranslation } from "react-i18next"
 import * as Yup from "yup"
 import { getFieldProps } from "../../utils"
 import ModalEvents from "../../constants/ModalEvents"
@@ -23,7 +22,7 @@ import {
 import { GetAllTeacherName } from "../../api/user"
 import { isArray } from 'lodash';
 import * as styles from '../BaseModal.module.css'
-// import { useUserSelector } from "../../contexts/UserContext"
+import { formatMessage } from "devextreme/localization"
 
 const initialValues = {
     title: "",
@@ -38,10 +37,8 @@ const initialValues = {
 }
 
 const PublicationModal = () => {
-    const { t } = useTranslation();
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
-    // const userState = useUserSelector('id');
     const [otherAuthors, setOtherAuthors] = useState([]);
     const [allName, setAllName] = useState([]);
     const [allType, setAllType] = useState([]);
@@ -58,10 +55,10 @@ const PublicationModal = () => {
     const [weightLock, setWeightLock] = useState(0);
 
     const schema = Yup.object().shape({
-        title: Yup.string().required(t("form.validation.required")),
+        title: Yup.string().required(formatMessage("required")),
         otherAuthors: Yup.array(),
-        authors: Yup.string().required(t("form.validation.required")),
-        conference: Yup.string().required(t("form.validation.required")),
+        authors: Yup.string().required(formatMessage("required")),
+        conference: Yup.string().required(formatMessage("required")),
         issuedDate: Yup.date().max(new Date()),
         url: Yup.string(),
         numberOfPage: Yup.number(),
@@ -88,8 +85,8 @@ const PublicationModal = () => {
         newData['main_author'] = mainAuthor;
         newData['first_author'] = firstAuthor;
         newData['corresponding_author'] = correspondingAuthor;
-        if (newData.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
-        else if (newData.status == EXIST_PUBLICATION) ToastInfo(t('user.teacher.publication.message.exist'))
+        if (newData.status == LOADING_PUBLICATION) ToastInfo(formatMessage('loadingMessage'))
+        else if (newData.status == EXIST_PUBLICATION) ToastInfo(formatMessage('existMessage'))
         else {
             const id = newData['id']
             delete newData['id'];
@@ -99,7 +96,7 @@ const PublicationModal = () => {
                     'type': PublicationEvent.ON_EDIT_PUBLICATION,
                     'payload': res.data
                 })
-                ToastSuccess(t('toasts.editSuccess'));
+                ToastSuccess(formatMessage('editSuccess'));
             }
             else ToastError(res.data.message);
         }
@@ -112,9 +109,9 @@ const PublicationModal = () => {
                 'type': PublicationEvent.ON_CREATE_PUBLICATION,
                 'payload': res.data
             })
-            ToastSuccess(t('toasts.addSuccess'))
+            ToastSuccess(formatMessage('addSuccess'))
         }
-        else ToastError(t('toasts.addPublicationError'))
+        else ToastError(formatMessage('addPublicationError'))
     }
 
     const onCreateExtend = async (newData, data) => {
@@ -123,10 +120,13 @@ const PublicationModal = () => {
         if (res.status) {
             if (!res.data.isOwner) emitter.emit(ModalEvents.MESSAGE_MODAL, {
                 'submit': onSubmitExsistPublication,
-                'title': t('shared.message'),
+                'title': formatMessage('message'),
                 'param': newData,
-                'subtitle': t('toasts.addExistPublication', { submit: t('button.add'), cancel: t("button.cancel") }),
-                'submitButton': t('button.add')
+                'subtitle': formatMessage('addExistPublication', {
+                    submit: formatMessage('add'),
+                    cancel: formatMessage("cancel")
+                }),
+                'submitButton': formatMessage('add')
             });
             else alert('bạn đã có công bố này');
         }
@@ -146,10 +146,13 @@ const PublicationModal = () => {
             if (res.data.status == false && res.data.isOwner == false)
                 emitter.emit(ModalEvents.MESSAGE_MODAL, {
                     'submit': onSubmitExsistPublication,
-                    'title': t('shared.message'),
+                    'title': formatMessage('message'),
                     'param': res.data.publication,
-                    'subtitle': t('toasts.addExistPublication', { submit: t('button.add'), cancel: t("button.cancel") }),
-                    'submitButton': t('button.add')
+                    'subtitle': formatMessage('addExistPublication', {
+                        submit: formatMessage('add'),
+                        cancel: formatMessage("cancel")
+                    }),
+                    'submitButton': formatMessage('add')
                 });
             else if (res.data.status == false && res.data.isOwner == true)
                 ToastInfo("Bạn đã có công bố này");
@@ -158,7 +161,7 @@ const PublicationModal = () => {
                     'type': PublicationEvent.ON_CREATE_PUBLICATION,
                     'payload': res.data.publication
                 })
-                ToastSuccess(t('toasts.addSuccess'))
+                ToastSuccess(formatMessage('addSuccess'))
             }
         }
         else ToastError(res.data);
@@ -205,7 +208,7 @@ const PublicationModal = () => {
                             onValueChanged={args => onValueChanged(args, 'main')}
                         />
                     </div>
-                    <div className="flex-initial">{t('form.mainAuthor')}</div>
+                    <div className="flex-initial">{formatMessage('mainAuthor')}</div>
                 </div>
                 <div className="col-span-3 flex">
                     <div className="flex-initial">
@@ -214,7 +217,7 @@ const PublicationModal = () => {
                             onValueChanged={args => onValueChanged(args, 'first')}
                         />
                     </div>
-                    <div className="flex-initial">{t('modal.publication.firstAuthor')}</div>
+                    <div className="flex-initial">{formatMessage('firstAuthor')}</div>
                 </div>
                 <div className="col-span-3 flex">
                     <div className="flex-initial">
@@ -223,7 +226,7 @@ const PublicationModal = () => {
                             onValueChanged={(args) => onValueChanged(args, 'corres')}
                         />
                     </div>
-                    <div className="flex-initial">{t('modal.publication.correspondingAuthor')}</div>
+                    <div className="flex-initial">{formatMessage('correspondingAuthor')}</div>
                 </div>
                 <div className="col-span-3 flex">
                     <div className="flex-initial">
@@ -232,7 +235,7 @@ const PublicationModal = () => {
                             value={!firstAuthor && !correspondingAuthor}
                         />
                     </div>
-                    <div className="flex-initial">{t('modal.publication.otherAuthor')}</div>
+                    <div className="flex-initial">{formatMessage('otherAuthor')}</div>
                 </div>
             </>
         )
@@ -252,9 +255,9 @@ const PublicationModal = () => {
 
         return (
             <div className="col-span-6">
-                <span>{t('form.authors')}</span>
+                <span>{formatMessage('authors')}</span>
                 <TagBox
-                    className={styles.inputBorder}
+                    style={{ border: 'solid 2px' }}
                     dataSource={allName}
                     value={authors}
                     displayExpr="name"
@@ -262,11 +265,12 @@ const PublicationModal = () => {
                     acceptCustomValue={true}
                     onValueChanged={onTagBoxvalueChanged}
                 />
+
             </div>
         )
     }
 
-    const onSelectBoxValueChanged = (data) =>{
+    const onSelectBoxValueChanged = (data) => {
         setWeight(data.value);
     }
 
@@ -307,7 +311,7 @@ const PublicationModal = () => {
         >
             {(formik) => (
                 <DataModal
-                    name={t('shared.publication')}
+                    name={formatMessage('publication')}
                     path="publication"
                     event={ModalEvents.PUBLICATION_MODAL}
                     onEdit={onEdit}
@@ -320,9 +324,9 @@ const PublicationModal = () => {
                     <div className="grid grid-cols-12 gap-8">
                         <div className="col-span-12 relative">
                             <Input
-                                label={t("form.title")}
+                                label={formatMessage("title")}
                                 className="w-full"
-                                placeholder={t('form.enterTitle')}
+                                placeholder={formatMessage('enterTitle')}
                                 {...getFieldProps(formik, schema, "title")}
                             />
                             {formik.getFieldProps('status')['value'] &&
@@ -333,44 +337,44 @@ const PublicationModal = () => {
                         {displayTagBox(formik)}
                         <ButtonInput
                             onClick={() => onButtonInputClick(formik)}
-                            label={t("form.otherAuthor")}
+                            label={formatMessage("otherAuthor")}
                             className="col-span-6"
-                            placeholder={t('form.enterOtherAuthor')}
+                            placeholder={formatMessage('enterOtherAuthor')}
                             options={allName}
                             value={otherAuthors ? displayOtherAuthor(otherAuthors) :
                                 displayOtherAuthor(formik.getFieldProps('otherAuthors')['value'])}
                         />
                         {displayAuthor(formik)}
                         <Input
-                            label={t("form.conference")}
+                            label={formatMessage("conference")}
                             className="col-span-6"
-                            placeholder={t('form.enterConference')}
+                            placeholder={formatMessage('enterConference')}
                             {...getFieldProps(formik, schema, "conference")}
                         />
                         <Input
-                            label={t("form.url")}
+                            label="Link"
                             className="col-span-6"
-                            placeholder={t('form.enterUrl')}
+                            placeholder={formatMessage('enterUrl')}
                             {...getFieldProps(formik, schema, "url")}
                         />
                         {displayWeight(formik)}
                         <DateInput
-                            label={t("form.issuedDate")}
+                            label={formatMessage("issuedDate")}
                             className="col-span-4"
                             {...getFieldProps(formik, schema, "issuedDate")}
                         />
                         <Input
                             isText={false}
-                            label={t("form.benefit")}
+                            label={formatMessage("benefit")}
                             className="col-span-4"
-                            placeholder={t('form.enterBenefit')}
+                            placeholder={formatMessage('enterBenefit')}
                             {...getFieldProps(formik, schema, "benefit")}
                         />
                         <Input
                             isText={false}
-                            label={t("form.numberOfPage")}
+                            label={formatMessage("numberOfPage")}
                             className="col-span-4"
-                            placeholder={t('form.enterNumberOfPage')}
+                            placeholder={formatMessage('enterNumberOfPage')}
                             {...getFieldProps(formik, schema, "numberOfPage")}
                         />
                     </div>

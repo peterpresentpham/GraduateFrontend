@@ -1,16 +1,15 @@
 import React, { memo, useState } from "react"
 import { AccountSvg, DashboardSvg, LogoutSvg, SettingSvg, TeacherSvg, StudentSvg } from "../../Svg"
 import cx from 'classnames'
-import { useTranslation } from "react-i18next"
 import { useUserDispatch } from "../../../contexts/UserContext"
 import { UserEvent } from "../../../constants/ContextEvent"
 import { navigate } from "gatsby-link"
-import { ACCOUNT, HOME, SETTING, TEACHER, STUDENT, PAGE, ADMIN_PUBLICATION } from "../../../constants/Common"
+import { ACCOUNT, HOME, SETTING, TEACHER, STUDENT, PAGE } from "../../../constants/Common"
 import * as styles from './TopSidebar.module.css'
 import { GetItem, SetItem } from "../../../Storages/ClientStorage"
+import { formatMessage } from "devextreme/localization"
 
 const TopSidebar = () => {
-    const { t } = useTranslation();
     const userDispatch = useUserDispatch();
     const [style, setStyle] = useState([cx("md:text-red-700", styles.active), cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-red-700 md:hover:text-red-700", styles.item)])
     const [color, setColor] = useState(['rgba(185, 28, 28, var(--tw-text-opacity))', 'rgba(17, 24, 39, var(--tw-text-opacity))'])
@@ -39,31 +38,31 @@ const TopSidebar = () => {
                     <div className="flex -mb-px mr-8">
                         <button onClick={() => handleSwitch(HOME)} className={page == HOME ? style[0] : style[1]}>
                             <DashboardSvg color={page == HOME ? color[0] : color[1]} />
-                            {t('shared.home')}
+                            {formatMessage('home')}
                         </button>
                     </div>
                     <div className="flex -mb-px mr-8">
                         <button onClick={() => handleSwitch(TEACHER)} className={page == TEACHER ? style[0] : style[1]}>
                             <TeacherSvg color={page == TEACHER ? color[0] : color[1]} />
-                            {t('shared.teacher')}
+                            {formatMessage('teacher')}
                         </button>
                     </div>
                     <div className="flex -mb-px mr-8">
                         <button onClick={() => handleSwitch(STUDENT)} className={page == STUDENT ? style[0] : style[1]}>
                             <StudentSvg color={page == STUDENT ? color[0] : color[1]} />
-                            {t('shared.student')}
+                            {formatMessage('student')}
                         </button>
                     </div>
                     <div className="flex -mb-px mr-8">
                         <button onClick={() => handleSwitch(ACCOUNT)} className={page == ACCOUNT ? style[0] : style[1]}>
                             <AccountSvg color={page == ACCOUNT ? color[0] : color[1]} />
-                            {t('shared.account')}
+                            {formatMessage('account')}
                         </button>
                     </div>
                     <div className="flex -mb-px mr-8">
                         <button onClick={() => handleSwitch(SETTING)} className={page == SETTING ? style[0] : style[1]}>
                             <SettingSvg color={page == SETTING ? color[0] : color[1]} />
-                            {t('shared.setting')}
+                            {formatMessage('setting')}
                         </button>
                     </div>
                     <div className="flex -mb-px">
@@ -71,7 +70,7 @@ const TopSidebar = () => {
                             <LogoutSvg
                                 color={'rgba(17, 24, 39, var(--tw-text-opacity))'}
                                 className="h-6 w-6 mr-2" />
-                            {t('shared.logout')}
+                            {formatMessage('logout')}
                         </button>
                     </div>
                 </div>

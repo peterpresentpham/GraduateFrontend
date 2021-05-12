@@ -1,6 +1,5 @@
 import React, { memo, useEffect, useState } from "react";
 import * as styles from './publication.module.css';
-import { useTranslation } from "react-i18next";
 import Layout from "../../../components/shared/layout/Layout";
 import TeacherLeftSidebar from '../../../components/sidebar/admin/TeacherLeftSidebar';
 import TopSidebar from '../../../components/sidebar/admin/TopSidebar';
@@ -13,9 +12,9 @@ import { ToastError, ToastSuccess } from "../../../components/shared/CustomToast
 import ArrayStore from "devextreme/data/array_store";
 import { List } from "devextreme-react";
 import DetailPublicationDisplay from "../../../components/user/publications/DetailPublicationDisplay";
+import { formatMessage } from "devextreme/localization";
 
 const publication = () => {
-    const { t } = useTranslation();
     const [notifications, setNotification] = useState();
     const [datasource, setDatasource] = useState();
     const [currentNotification, setCurrentNotification] = useState();
@@ -127,15 +126,15 @@ const publication = () => {
                             <div>{currentNotification?.create_at}</div>
                             <div className="px-5 py-2 bg-green-300 font-bold cursor-pointer inline-block rounded-md"
                                 onClick={() => detailDisplay(currentNotification?.id)}>
-                                {t('shared.detail')}
+                                {formatMessage('detail')}
                             </div>
                             <button onClick={() => handleAccuracy(currentNotification?.id, SUCCESS_NOTIFICATION)}
                                 className={styles.greenButton}>
-                                {t('shared.accuracy')}
+                                {formatMessage('accuracy')}
                             </button>
                             <button onClick={() => handleInaccuracy(currentNotification?.id, FAIL_NOTIFICATION)}
                                 className={styles.redButton}>
-                                {t('shared.inaccuracy')}
+                                {formatMessage('inaccuracy')}
                             </button>
                         </div>
                         {detail &&

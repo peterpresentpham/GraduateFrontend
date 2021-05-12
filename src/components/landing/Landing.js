@@ -1,6 +1,6 @@
+import { formatMessage } from "devextreme/localization";
 import { navigate } from "gatsby-link";
 import React, { memo } from "react"
-import { useTranslation } from "react-i18next";
 import { ADMIN, STUDENT, TEACHER } from "../../constants/Common";
 import { UserEvent } from "../../constants/ContextEvent";
 import { useUserDispatch } from "../../contexts/UserContext";
@@ -8,7 +8,6 @@ import Header from "../header/Header";
 import * as styles from './Landing.module.css';
 
 const Landing = () => {
-    const { t } = useTranslation();
     const userDispatch = useUserDispatch();
 
     const handleLogin = (role) => {
@@ -39,15 +38,15 @@ const Landing = () => {
                     <div className="bg-grey-lighter min-h-screen flex flex-col">
                         <div className="container max-w-sm mx-auto flex-1 flex flex-col items-center justify-center px-1">
                             <div className="bg-blue-100 px-6 py-8 rounded shadow-md text-black w-full">
-                                <h1 className="mb-8 text-3xl text-center">{t('login.text')}</h1>
+                                <h1 className="mb-8 text-3xl text-center">{formatMessage('login')}</h1>
                                 <button className={styles.roleButton} onClick={() => handleLogin(STUDENT)}>
-                                    {t('login.role.student')}
+                                    {formatMessage('studentRole')}
                                 </button>
                                 <button className={styles.roleButton} onClick={() => handleLogin(TEACHER)}>
-                                    {t('login.role.teacher')}
+                                    {formatMessage('teacherRole')}
                                 </button>
                                 <button className={styles.roleButton} onClick={() => handleLogin(ADMIN)}>
-                                    {t('login.role.admin')}
+                                    {formatMessage('adminRole')}
                                 </button>
                             </div>
                         </div>

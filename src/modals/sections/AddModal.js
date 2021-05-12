@@ -1,5 +1,4 @@
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
-import { useTranslation } from "react-i18next"
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import BaseModal from "../BaseModal"
@@ -9,10 +8,10 @@ import cx from 'classnames'
 import Input from "../../components/shared/input/Input"
 import { isArray } from 'lodash';
 import * as styles from '../BaseModal.module.css'
+import { formatMessage } from "devextreme/localization"
 
 const AddModal = () => {
     const modalRef = useRef(null)
-    const { t } = useTranslation()
     const [open, setOpen] = useState(false)
     const [data, setData] = useState([])
     const [loading, setLoading] = useState(false)
@@ -71,7 +70,7 @@ const AddModal = () => {
     const submitAction = (
         <button className="focus:outline-none p-2 border-2 rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 text-white"
             type="submit" onClick={() => onSubmit()}>
-            {loading ? t("button.loading") : t('button.add')}
+            {loading ? formatMessage("loading") : formatMessage('add')}
         </button>
     )
 
@@ -81,9 +80,9 @@ const AddModal = () => {
             action={submitAction}
             onDestroy={onDestroy}
             state={[open, setOpen]}
-            title={`${t('form.authors')}`}
+            title={`${formatMessage('authors')}`}
             style={{ width: '900px' }}
-            cancelTitle={t('button.close')}
+            cancelTitle={formatMessage('close')}
         >
             {data ?
                 <div className="grid grid-rows-3 gap-8">
@@ -95,12 +94,12 @@ const AddModal = () => {
                         />
                         <button className={cx(styles.buttonAdd, 'my-1 col-span-1 h-full')}
                             onClick={() => handleAdd()}>
-                            {t('button.add')}
+                            {formatMessage('add')}
                         </button>
                     </div>
                     <div className="row-span-2">
                         <label htmlFor={uuid}>
-                            <span>{t('form.authors')}</span>
+                            <span>{formatMessage('authors')}</span>
                             <div className="flex flex-col text-justify">
                                 <ul className="flex flex-wrap gap-2 my-4 border-solid border-2 p-1 rounded-lg">
                                     {value.map((element, index) => {

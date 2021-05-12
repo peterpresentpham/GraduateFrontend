@@ -1,6 +1,5 @@
 import { Tooltip } from '@material-ui/core';
 import React, { memo, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { AiOutlineCheckCircle, AiOutlineCloseCircle, AiFillEdit, AiOutlineHistory } from 'react-icons/ai';
 import { MdFiberNew, MdVisibility } from 'react-icons/md';
 import { BsFillSkipEndFill } from 'react-icons/bs';
@@ -8,20 +7,19 @@ import {
     EDIT_PUBLICATION, EXIST_PUBLICATION, INACCURACY_PUBLICATION, LOADING_PUBLICATION,
     NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
 } from '../../../constants/Common';
+import { formatMessage } from 'devextreme/localization';
 
 const AccuracyPoint = ({ placement, className, status = OK_PUBLICATION }) => {
-    const { t } = useTranslation();
-
-    const [display, setDisplay] = useState({ 'color': 'green', 'title': t('user.teacher.publication.status.ok'), 'icon': <AiOutlineCheckCircle /> })
+    const [display, setDisplay] = useState({ 'color': 'green', 'title': formatMessage('okPublication'), 'icon': <AiOutlineCheckCircle /> })
 
     useEffect(() => {
-        if (status == OK_PUBLICATION) setDisplay({ 'color': 'green', 'title': t('user.teacher.publication.status.ok'), 'status': 'ok' })
-        else if (status == NEW_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.new'), 'status': 'new' })
-        else if (status == EDIT_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.edit'), 'status': 'edit' })
-        else if (status == EXIST_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.exist'), 'status': 'exist' })
-        else if (status == LOADING_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': t('user.teacher.publication.status.loading'), 'status': 'loading' })
-        else if (status == INACCURACY_PUBLICATION) setDisplay({ 'color': 'red', 'title': t('user.teacher.publication.status.inaccuracy'), 'status': 'inaccuracy' })
-        else if (status == PENDING_PUBLICATION) setDisplay({ 'color': '#34eb37', 'title': t('user.teacher.publication.status.pending'), 'status': 'pending' })
+        if (status == OK_PUBLICATION) setDisplay({ 'color': 'green', 'title': formatMessage('okPublication'), 'status': 'ok' })
+        else if (status == NEW_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': formatMessage('newPublication'), 'status': 'new' })
+        else if (status == EDIT_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': formatMessage('editPublication'), 'status': 'edit' })
+        else if (status == EXIST_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': formatMessage('existPublication'), 'status': 'exist' })
+        else if (status == LOADING_PUBLICATION) setDisplay({ 'color': '#03befc', 'title': formatMessage('loadingPublication'), 'status': 'loading' })
+        else if (status == INACCURACY_PUBLICATION) setDisplay({ 'color': 'red', 'title': formatMessage('inaccuracyPublication'), 'status': 'inaccuracy' })
+        else if (status == PENDING_PUBLICATION) setDisplay({ 'color': '#34eb37', 'title': formatMessage('pendingPublication'), 'status': 'pending' })
     }, [status])
     return (
         <Tooltip

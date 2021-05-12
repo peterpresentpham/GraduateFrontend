@@ -1,6 +1,5 @@
 import { Tooltip } from '@material-ui/core';
 import React, { memo, useContext, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
 import { BiDetail } from 'react-icons/bi';
 import { SiOpslevel } from 'react-icons/si';
 import ModalEvents from '../../constants/ModalEvents';
@@ -15,14 +14,14 @@ import { GetClassForStudent } from '../../api/classApi';
 import { ClassEvent } from '../../constants/ContextEvent';
 import { navigate } from "gatsby-link"
 import StudentLayout from '../../components/shared/layout/StudentLayout';
+import { formatMessage } from 'devextreme/localization';
 
 const Courses = () => {
-    const { t } = useTranslation();
     const courses = useClassSelector();
     const { emitter } = useContext(ModalContext)
     const classDispatch = useClassDispatch();
     const searchOptions = [
-        t('shared.all'), t('user.teacher.publication.mainAuthor'), t('user.teacher.publication.authors')
+        formatMessage('all'), formatMessage('mainAuthor'), formatMessage('authors')
     ]
 
     useEffect(() => {
@@ -56,11 +55,11 @@ const Courses = () => {
                         {courses?.map((element, index) => (
                             <li className={styles.elementList}>
                                 <div className="w-full text-grey-darkest">{`${index + 1}) ${element.name}`}</div>
-                                <Tooltip title={t('shared.detail')} placement='top' arrow>
+                                <Tooltip title={formatMessage('detail')} placement='top' arrow>
                                     <button className={cx(styles.button, styles.greenButton)}
                                         onClick={() => handleEdit(element)}><BiDetail /></button>
                                 </Tooltip>
-                                <Tooltip title={t('shared.rate')} placement='top' arrow>
+                                <Tooltip title={formatMessage('rate')} placement='top' arrow>
                                     <button className={cx(styles.button, styles.greenButton)}
                                         onClick={() => handleRate(element)}><SiOpslevel /></button>
                                 </Tooltip>

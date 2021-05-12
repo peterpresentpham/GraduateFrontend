@@ -8,10 +8,10 @@ import saveAs from 'file-saver';
 // import 'jspdf-autotable';
 import dayjs from 'dayjs';
 
-export const getModalText = (isEditMode, type, t) =>
+export const getModalText = (isEditMode, type, formatMessage) =>
     isEditMode
-        ? `${t('button.edit')} ${type}`
-        : `${t('button.add')} ${type}`;
+        ? `${formatMessage('edit')} ${type}`
+        : `${formatMessage('add')} ${type}`;
 
 export const handleKeyUp = (event, action) => {
     (event.which === 13 || event.which === 32) && action();

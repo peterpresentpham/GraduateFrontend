@@ -1,10 +1,8 @@
+import { formatMessage } from "devextreme/localization";
 import React, { memo } from "react";
-import { useTranslation } from "react-i18next";
 import DetailElement from "../../shared/DetailElement";
 
 const DetailPublicationDisplay = ({ data }) => {
-    const { t } = useTranslation();
-
     const displayAuthors = (authors) => {
         let result = ''
         var len = authors.length;
@@ -16,39 +14,39 @@ const DetailPublicationDisplay = ({ data }) => {
     return (
         <div className="col-span-4 grid gap-4 py-1 px-1">
             <DetailElement
-                title={t('shared.title')}
+                title={formatMessage('title')}
                 text={data?.title}
             />
             <DetailElement
-                title={t('user.teacher.publication.authors')}
+                title={formatMessage('authors')}
                 text={displayAuthors(data?.authors)}
             />
             <DetailElement
-                title={t('form.otherAuthor')}
+                title={formatMessage('otherAuthor')}
                 text={data?.otherAuthors.toString()}
             />
             <DetailElement
-                title={t('user.teacher.publication.conference')}
+                title={formatMessage('conference')}
                 text={data?.conference}
             />
             <DetailElement
-                title={t('shared.date')}
+                title={formatMessage('issuedDate')}
                 text={data?.issuedDate}
             />
             <div class="grid grid-cols-12">
-                <div className="col-span-2 px-4 pt-0.5 font-semibold">{t('shared.url')}</div>
+                <div className="col-span-2 px-4 pt-0.5 font-semibold">Link</div>
                 <a href={data?.url} target="_blank" className="col-span-10 px-4 pt-0.5">{data?.url}</a>
             </div>
             <DetailElement
-                title={t('shared.numberOfPage')}
+                title={formatMessage('numberOfPage')}
                 text={data?.numberOfPage}
             />
             <DetailElement
-                title={t('shared.typePublish')}
+                title={formatMessage('typePublish')}
                 text={data?.typePublish}
             />
             <DetailElement
-                title={t('shared.benefit')}
+                title={formatMessage('benefit')}
                 text={data?.benefit}
             />
         </div>

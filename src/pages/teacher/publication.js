@@ -2,7 +2,6 @@ import cx from 'classnames'
 import { isArray } from 'lodash'
 import * as styles from './teacher.module.css'
 import React, { memo, useContext, useEffect, useState } from "react"
-import { useTranslation } from "react-i18next"
 import { navigate } from "gatsby-link"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import ModalEvents from "../../constants/ModalEvents"
@@ -21,10 +20,10 @@ import { DeletePublication, GetPublicationByTeacher, PermitAccuracyPublication, 
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import CustomPie from '../../components/customchar/CustomPie'
+import { formatMessage } from 'devextreme/localization'
 
 
 const Publication = () => {
-    const { t } = useTranslation();
     const publications = usePublicationSelector();
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
@@ -62,32 +61,32 @@ const Publication = () => {
             if (temp[0] + temp[1] + temp[2] + temp[3] + temp[4] + temp[5] + temp[6] === 0) setShow(false);
             else setShow(true);
             setStatistic([{
-                publication: t('user.teacher.publication.status.ok'),
+                publication: formatMessage('okPublication'),
                 value: temp[0]
             }, {
-                publication: t('user.teacher.publication.status.loading'),
+                publication: formatMessage('loadingPublication'),
                 value: temp[1]
             }, {
-                publication: t('user.teacher.publication.status.edit'),
+                publication: formatMessage('editPublication'),
                 value: temp[2]
             }, {
-                publication: t('user.teacher.publication.status.inaccuracy'),
+                publication: formatMessage('inaccuracyPublication'),
                 value: temp[3]
             }, {
-                publication: t('user.teacher.publication.status.new'),
+                publication: formatMessage('newPublication'),
                 value: temp[4]
             }, {
-                publication: t('user.teacher.publication.status.pending'),
+                publication: formatMessage('pendingPublication'),
                 value: temp[5]
             }, {
-                publication: t('user.teacher.publication.status.exist'),
+                publication: formatMessage('existPublication'),
                 value: temp[6]
             }])
         }
     }, [publications])
 
     const searchOptions = [
-        t('shared.all'), t('user.teacher.publication.mainAuthor'), t('user.teacher.publication.authors')
+        formatMessage('all'), formatMessage('mainAuthor'), formatMessage('authors')
     ]
 
     const handleEdit = (data) => emitter.emit(ModalEvents.PUBLICATION_MODAL, data)
@@ -134,26 +133,32 @@ const Publication = () => {
 
     // Display message modal to user choose cancel or submit return accuracy publication
     const handleReturnAccuracy = (publication) => {
-        if (publication.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        if (publication.status == LOADING_PUBLICATION) ToastInfo(formatMessage('loadingMessage'))
         else {
             emitter.emit(ModalEvents.MESSAGE_MODAL, {
                 'submit': onReturnSubmit,
-                'title': t('shared.message'),
+                'title': formatMessage('message'),
                 'param': publication.id,
-                'subtitle': t('toasts.returnPublication', { submit: t('button.continue'), cancel: t("button.cancel") })
+                'subtitle': formatMessage('returnPublication', { 
+                    submit: formatMessage('continue'), 
+                    cancel: formatMessage("cancel") 
+                })
             });
         }
     }
 
     // Display message modal to user choose cancel or delete publication
     const handleDelete = (publication) => {
-        if (publication.status == LOADING_PUBLICATION) ToastInfo(t('user.teacher.publication.message.loading'))
+        if (publication.status == LOADING_PUBLICATION) ToastInfo(formatMessage('loadingMessage'))
         else {
             emitter.emit(ModalEvents.MESSAGE_MODAL, {
                 'submit': onDeleteSubmit,
                 'param': publication.id,
-                'title': t('shared.message'),
-                'subtitle': t('toasts.deletePublication', { submit: t('button.continue'), cancel: t("button.cancel") })
+                'title': formatMessage('message'),
+                'subtitle': formatMessage('deletePublication', { 
+                    submit: formatMessage('continue'), 
+                    cancel: formatMessage("cancel") 
+                })
             });
         }
     }
@@ -178,17 +183,17 @@ const Publication = () => {
                     {isShow > 0 ?
                         <CustomPie
                             dataSource={statistic}
-                            title={t('user.teacher.publication.title')}
+                            title={formatMessage('publication')}
                             argumentField='publication'
                             valueField='value'
                         /> :
-                        <div>khong co</div>}
+                        <div>{formatMessage('noData')}</div>}
 
                 </div>
                 <div className="row-span-5">
                     <button className={cx(styles.button, styles.greenButton, 'mt-4')}
                         onClick={() => handleAdd()}>
-                        {`${t('button.add')} ${t('modal.publication.title')}`}
+                        {`${formatMessage('add')} ${formatMessage('title')}`}
                     </button>
                     <ul className={styles.uList}>
                         {publications?.map((element, index) => {
@@ -196,28 +201,28 @@ const Publication = () => {
                                 <li className={styles.elementList}>
                                     <div className="w-full text-grey-darkest">{`${index + 1}) ${element.title}`}</div>
                                     {element.status == PENDING_PUBLICATION ?
-                                        <Tooltip title={t('shared.permit')}>
+                                        <Tooltip title={formatMessage('permit')}>
                                             <button className={cx(styles.button, styles.greenButton)}
                                                 onClick={() => handlePermit(element)}><FcApproval /></button>
                                         </Tooltip> : <>
-                                            <Tooltip title={t('shared.detail')} placement='top' arrow>
+                                            <Tooltip title={formatMessage('detail')} placement='top' arrow>
                                                 <button className={cx(styles.button, styles.greenButton)}
                                                     onClick={() => handleEdit(element)}><BiDetail /></button>
                                             </Tooltip>
                                             {element.status == OK_PUBLICATION || element.status == LOADING_PUBLICATION ? null : <>
-                                                <Tooltip title={t('shared.accuracy')} placement='top' arrow>
+                                                <Tooltip title={formatMessage('accuracy')} placement='top' arrow>
                                                     <button className={cx(styles.button, styles.redButton)}
                                                         onClick={() => handleAccuracy(element.id)}><AiOutlineCheckCircle /></button>
                                                 </Tooltip>
                                             </>}
                                             {element.status == EDIT_PUBLICATION ? <>
-                                                <Tooltip title={t('shared.returnAccuracy')} placement='top' arrow>
+                                                <Tooltip title={formatMessage('returnAccuracy')} placement='top' arrow>
                                                     <button className={cx(styles.button, styles.yellowButton)}
                                                         onClick={() => handleReturnAccuracy(element)}><BsArrowReturnLeft /></button>
                                                 </Tooltip>
                                             </> : null}
                                             {element.status != LOADING_PUBLICATION ?
-                                                <Tooltip title={t('shared.delete')} placement='top' arrow>
+                                                <Tooltip title={formatMessage('delete')} placement='top' arrow>
                                                     <button className={cx(styles.button, styles.yellowButton, styles.toolButton)}
                                                         onClick={() => handleDelete(element)}>
                                                         <AiFillDelete />

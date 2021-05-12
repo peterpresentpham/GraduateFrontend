@@ -1,5 +1,4 @@
 import { List } from "devextreme-react";
-import { useTranslation } from "react-i18next";
 import * as styles from './teacher.module.css';
 import ArrayStore from 'devextreme/data/array_store';
 import { GetItem } from "../../Storages/ClientStorage";
@@ -9,9 +8,9 @@ import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import DetailPublicationDisplay from "../../components/user/publications/DetailPublicationDisplay";
 import { FAIL_NOTIFICATION, JWT, NEW_PUBLICATION, SUCCESS_NOTIFICATION } from "../../constants/Common";
 import { GetAllNewNotification, GetDetailNotification, ProcessNotification } from "../../api/notifications";
+import { formatMessage } from "devextreme/localization";
 
 const Announcements = () => {
-    const { t } = useTranslation();
     const [notifications, setNotification] = useState();
     const [datasource, setDatasource] = useState();
     const [currentNotification, setCurrentNotification] = useState();
@@ -120,15 +119,15 @@ const Announcements = () => {
                         <div>{currentNotification?.create_at}</div>
                         <div className="px-5 py-2 bg-green-300 font-bold cursor-pointer inline-block rounded-md"
                             onClick={() => detailDisplay(currentNotification?.id)}>
-                            {t('shared.detail')}
+                            {formatMessage('detail')}
                         </div>
                         <button onClick={() => handleAccuracy(currentNotification?.id, SUCCESS_NOTIFICATION)}
                             className={styles.greenButton}>
-                            {t('shared.accuracy')}
+                            {formatMessage('accuracy')}
                         </button>
                         <button onClick={() => handleInaccuracy(currentNotification?.id, FAIL_NOTIFICATION)}
                             className={styles.redButton}>
-                            {t('shared.inaccuracy')}
+                            {formatMessage('inaccuracy')}
                         </button>
                     </div>
                     {detail &&

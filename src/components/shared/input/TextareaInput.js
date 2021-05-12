@@ -1,10 +1,9 @@
 import React, { memo, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
 import * as styles from './Input.module.css'
+import { formatMessage } from 'devextreme/localization';
 
 const TextareaInput = ({ name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, row = 4 }) => {
-	const { t } = useTranslation();
 	const [uuid, setUuid] = useState(null);
 
 	useEffect(() => {
@@ -17,7 +16,7 @@ const TextareaInput = ({ name, label, error, value, onBlur, touched, onChange, c
 				<span>
 					{label}{' '} {isRequired && (
 						<span className="opacity-75 font-normal lowercase">
-							({t('shared.forms.required')})
+							({formatMessage('required')})
 						</span>
 					)}
 				</span>

@@ -1,6 +1,5 @@
 import React, { memo, useEffect } from "react"
 import * as styles from './teacher.module.css';
-import { useTranslation } from "react-i18next";
 import DetailElement from "../../components/shared/DetailElement";
 import { ClassEvent, PublicationEvent, UserEvent } from "../../constants/ContextEvent";
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
@@ -15,9 +14,9 @@ import { GetBasicClassForTeacher } from '../../api/classApi';
 import { GetPublicationByTeacher } from '../../api/publication';
 import TeacherLayout from '../../components/shared/layout/TeacherLayout';
 import CustomAccordion from '../../components/customnavigate/CustomAccordion';
+import { formatMessage } from "devextreme/localization";
 
 const Home = () => {
-    const { t } = useTranslation();
     const user = useUserSelector();
     const userDispatch = useUserDispatch();
     const classList = useClassSelector();
@@ -66,17 +65,17 @@ const Home = () => {
         return (
             <li className={styles.elementList}>
                 <div className={styles.element}>
-                    <DetailElement title={t('shared.title')} text={element.title} />
-                    <DetailElement title={t('user.teacher.publication.authors')} text={authors} />
-                    <DetailElement title={t('user.teacher.publication.conference')} text={element.conference} />
-                    <DetailElement title={t('shared.date')} text={element.issuedDate} />
+                    <DetailElement title={formatMessage('title')} text={element.title} />
+                    <DetailElement title={formatMessage('authors')} text={authors} />
+                    <DetailElement title={formatMessage('conference')} text={element.conference} />
+                    <DetailElement title={formatMessage('issuedDate')} text={element.issuedDate} />
                     <div class="grid grid-cols-12">
-                        <div class="px-4 py-2 font-semibold col-span-2">{t('shared.url')}</div>
+                        <div class="px-4 py-2 font-semibold col-span-2">Link</div>
                         <a href={element.url} target="_blank" class="px-4 py-2 col-span-10">{element.url}</a>
                     </div>
-                    <DetailElement title={t('shared.numberOfPage')} text={element.numberOfPage} />
-                    <DetailElement title={t('shared.typePublish')} text={element.typePublish} />
-                    <DetailElement title={t('shared.benefit')} text={element.benefit} />
+                    <DetailElement title={formatMessage('numberOfPage')} text={element.numberOfPage} />
+                    <DetailElement title={formatMessage('typePublish')} text={element.typePublish} />
+                    <DetailElement title={formatMessage('benefit')} text={element.benefit} />
                 </div>
             </li>
         )
@@ -86,10 +85,10 @@ const Home = () => {
         return (
             <li class={styles.elementList}>
                 <div class={styles.element}>
-                    <DetailElement title={t('shared.name')} text={element.name} />
-                    <DetailElement title={t('user.teacher.course.courseId')} text={element.courseId} />
-                    <DetailElement title={t('user.teacher.course.classId')} text={element.classId} />
-                    <DetailElement title={t('user.teacher.course.program')} text={element.program} />
+                    <DetailElement title={formatMessage('nameCourse')} text={element.name} />
+                    <DetailElement title={formatMessage('courseId')} text={element.courseId} />
+                    <DetailElement title={formatMessage('classId')} text={element.classId} />
+                    <DetailElement title={formatMessage('program')} text={element.program} />
                 </div>
             </li>
         )
@@ -121,7 +120,7 @@ const Home = () => {
                                     <span clas="text-green-500">
                                         <SummarySvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
                                     </span>
-                                    <span className={styles.textHeader}>{t('user.teacher.summary')}</span>
+                                    <span className={styles.textHeader}>{formatMessage('summary')}</span>
                                 </div>
                                 {user.teacher_information && <div className={"text-gray-700 text-justify"}>
                                     {user.teacher_information.introduction}
@@ -136,7 +135,7 @@ const Home = () => {
                             <span clas="text-green-500">
                                 <PublicationSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
                             </span>
-                            <span className={styles.textHeader}>{t('user.teacher.publication.text')}</span>
+                            <span className={styles.textHeader}>{formatMessage('publication')}</span>
                         </div>
                         <div className={styles.mainSection}>
                             <ul>
@@ -155,7 +154,7 @@ const Home = () => {
                             <span clas="text-green-500">
                                 <CoursesSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
                             </span>
-                            <span class={styles.textHeader}>{t('user.teacher.course.text')}</span>
+                            <span class={styles.textHeader}>{formatMessage('course')}</span>
                         </div>
                         <div class={styles.mainSection}>
                             <ul>

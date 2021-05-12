@@ -13,7 +13,6 @@ import { ModalProvider } from './src/contexts/ModalContext';
 import { AccuracyProvider } from './src/contexts/AccuracyContext';
 import { ClassProvider } from './src/contexts/ClassContext';
 import { PublicationProvider } from './src/contexts/PublicationContext';
-import './src/i18n';
 import './src/utils/dayjs';
 import './src/styles/forms.css';
 import './src/styles/global.css';

@@ -1,6 +1,5 @@
 import { JWT } from "../../../constants/Common";
 import Button from 'devextreme-react/button';
-import { useTranslation } from "react-i18next";
 import React, { memo, useEffect, useRef, useState } from "react"
 import { GetItem } from "../../../Storages/ClientStorage";
 import { GetPublicationByAdmin } from "../../../api/publication";
@@ -15,11 +14,11 @@ import DataGrid, {
     Paging, SearchPanel, Summary
 } from 'devextreme-react/data-grid';
 import { exportExcel } from '../../../utils';
+import { formatMessage } from "devextreme/localization";
 
 const pageSizes = [10, 20, 50, 100];
 
 const publicationList = () => {
-    const { t } = useTranslation();
     const publicationDispatch = usePublicationDispatch();
     const publicationState = usePublicationSelector();
     const [collapsed, setCollapsed] = useState(false);
@@ -48,12 +47,12 @@ const publicationList = () => {
     }
 
     const urlDisplay = (dataCell) => {
-        return <a href={dataCell.value} target="_blank">{t('shared.link')}</a>
+        return <a href={dataCell.value} target="_blank">Link</a>
     }
 
     const authorDisplay = (dataCell) => {
-        if (dataCell.value == true) return t('shared.true');
-        else return t('shared.false');
+        if (dataCell.value == true) return formatMessage('true');
+        else return formatMessage('false');
     }
 
     const kncDisplay = (dataCell) => {
@@ -73,7 +72,7 @@ const publicationList = () => {
                     zIndex={5}
                     customizeTooltip={(data) => {
                         return {
-                            'text': `${t('form.knc')}: ${parseInt(data.value) / 1000}`
+                            'text': `${formatMessage('knc')}: ${parseInt(data.value) / 1000}`
                         }
                     }}
                 >
@@ -109,38 +108,38 @@ const publicationList = () => {
                         <Grouping autoExpandAll={true} />
                         <Paging defaultPageSize={10} />
 
-                        <Column dataField="teacher" caption={t('shared.teacher')} groupIndex={0} />
-                        <Column dataField="title" caption={t('form.title')} dataType="string" />
-                        <Column dataField="mainAuthor" caption={t('form.mainAuthor')} dataType="string" />
-                        <Column dataField="authors" caption={t('form.authors')} dataType="string" />
-                        <Column dataField="conference" caption={t('form.conference')} dataType="string" />
-                        <Column dataField="issuedDate" caption={t('form.issuedDate')} dataType="date" />
+                        <Column dataField="teacher" caption={formatMessage('teacher')} groupIndex={0} />
+                        <Column dataField="title" caption={formatMessage('title')} dataType="string" />
+                        <Column dataField="mainAuthor" caption={formatMessage('mainAuthor')} dataType="string" />
+                        <Column dataField="authors" caption={formatMessage('authors')} dataType="string" />
+                        <Column dataField="conference" caption={formatMessage('conference')} dataType="string" />
+                        <Column dataField="issuedDate" caption={formatMessage('issuedDate')} dataType="date" />
                         <Column
                             dataField="url"
-                            caption={t('form.url')}
+                            caption="Link"
                             dataType="string"
                             cellRender={urlDisplay}
                         />
-                        <Column dataField="numberOfPage" caption={t('form.numberOfPage')} dataType="string" />
-                        <Column dataField="benefit" caption={t('form.benefit')} dataType="string" />
+                        <Column dataField="numberOfPage" caption={formatMessage('numberOfPage')} dataType="string" />
+                        <Column dataField="benefit" caption={formatMessage('benefit')} dataType="string" />
                         <Column
                             dataField="first_author"
-                            caption={t('form.firstAuthor')}
+                            caption={formatMessage('firstAuthor')}
                             dataType="boolean"
                             cellRender={authorDisplay}
                         />
                         <Column
                             dataField="corresponding_author"
-                            caption={t('form.correspondingAuthor')}
+                            caption={formatMessage('correspondingAuthor')}
                             dataType="string"
                             cellRender={authorDisplay}
                         />
-                        <Column dataField="typePublish" caption={t('form.typePublish')} dataType="string" />
-                        <Column dataField="weight" caption={t('form.weight')} dataType="number" />
-                        <Column dataField="ability" caption={t('form.ability')} dataType="number" />
+                        <Column dataField="typePublish" caption={formatMessage('typePublish')} dataType="string" />
+                        <Column dataField="weight" caption={formatMessage('weight')} dataType="number" />
+                        <Column dataField="ability" caption={formatMessage('ability')} dataType="number" />
                         <Column
                             dataField="knc"
-                            caption={t('form.knc')}
+                            caption={formatMessage('knc')}
                             dataType="number"
                             cellRender={kncDisplay}
                         />
@@ -148,7 +147,7 @@ const publicationList = () => {
                             <GroupItem
                                 column="knc"
                                 summaryType="sum"
-                                displayFormat={`${t('shared.total')}: {0}`}
+                                displayFormat={`${formatMessage('total')}: {0}`}
                                 showInGroupFooter={true}
                             />
                         </Summary>

@@ -40,7 +40,7 @@ const initialValues = {
 const PublicationModal = () => {
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
-    const [otherAuthors, setOtherAuthors] = useState([]);
+    const [otherAuthors, setOtherAuthors] = useState(null);
     const [allName, setAllName] = useState([]);
     const [allType, setAllType] = useState([]);
 

@@ -4,7 +4,7 @@ import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import * as styles from './teacher.module.css';
 import { Tooltip } from "@material-ui/core"
-import { BiDetail } from "react-icons/bi"
+import { BiDetail, BiListOl } from "react-icons/bi"
 import { AiOutlineAreaChart } from 'react-icons/ai'
 import { GetItem } from "../../Storages/ClientStorage"
 import { navigate } from 'gatsby-link';
@@ -86,7 +86,7 @@ const Courses = () => {
         setVisible(_visible);
         let temp = []
         for (var i = 0; i < len; i++) {
-            if (!!_visible[i]) temp = temp.concat(data[i]['statistic']);
+            if (!!_visible[i]) temp = temp.concat(data[i]['student_statistic']);
         }
         setTotal(temp.length);
         if (temp.length == 0) {
@@ -139,6 +139,7 @@ const Courses = () => {
         if (data.length > 0) ChangedStatisticByVisible();
     }, [visible, data])
 
+    const handleStudentList = (data) => emitter.emit(ModalEvents.STUDENT_LIST_COURSE, data)
     const handleDetail = (data) => emitter.emit(ModalEvents.COURSES_MODAL, data)
     const handleChartDisplay = (data) => emitter.emit(ModalEvents.COURSES_CHART_MODAL, data)
 
@@ -171,7 +172,7 @@ const Courses = () => {
                     <div className="grid grid-cols-3 gap-2">
                         <div className="col-span-1 items-center mt-5">
                             <div className="mb-3">
-                                {formatMessage('total', { total: total })}
+                                {`${formatMessage('total')}: ${total}`}
                             </div>
                             <div className="flex flex-col">
                                 <div className="grid grid-rows-2 gap2 border-gray-200 p-2 rounded-md border-2">
@@ -250,6 +251,10 @@ const Courses = () => {
                             data.map((element, index) => (
                                 <li className={styles.elementList}>
                                     <div className="w-full text-grey-darkest">{`${index + 1}) ${element.class_info.name}`}</div>
+                                    <Tooltip title={formatMessage('studentList')} placement='top' arrow>
+                                        <button className={cx(styles.button, styles.greenButton)}
+                                            onClick={() => handleStudentList(element.class_info)}><BiListOl /></button>
+                                    </Tooltip>
                                     <Tooltip title={formatMessage('detail')} placement='top' arrow>
                                         <button className={cx(styles.button, styles.greenButton)}
                                             onClick={() => handleDetail(element.class_info)}><BiDetail /></button>

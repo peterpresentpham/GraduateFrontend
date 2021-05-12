@@ -110,7 +110,6 @@ const publicationList = () => {
 
                         <Column dataField="teacher" caption={formatMessage('teacher')} groupIndex={0} />
                         <Column dataField="title" caption={formatMessage('title')} dataType="string" />
-                        <Column dataField="mainAuthor" caption={formatMessage('mainAuthor')} dataType="string" />
                         <Column dataField="authors" caption={formatMessage('authors')} dataType="string" />
                         <Column dataField="conference" caption={formatMessage('conference')} dataType="string" />
                         <Column dataField="issuedDate" caption={formatMessage('issuedDate')} dataType="date" />

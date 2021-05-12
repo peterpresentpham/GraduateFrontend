@@ -117,7 +117,8 @@
     "knc": "Điểm khối lượng",
     "weight": "Hệ số khối lượng",
     "ability": "Hệ số năng lực",
-    "total": "Tổng",
+    "total": "Tổng lượt đánh giá",
+    "totalRate": "Tổng lượt đánh giá",
     "rate": "Đánh giá",
     "typeChart": "Loại biểu đồ",
     "noData": "Không có dữ liệu",
@@ -140,5 +141,8 @@
     "emailPlaceholder": "Nhập email",
     "confirm": "Xác nhận",
     "confirmPlaceholder": "Xác nhận mật khẩu",
-    "aldreadyAccount": "Đã có tài khoản"
+    "aldreadyAccount": "Đã có tài khoản",
+    "studentList": "Danh sách sinh viên",
+    "processScore": "Điểm quá trình",
+    "finalScore": "Điểm kết thúc"
 }

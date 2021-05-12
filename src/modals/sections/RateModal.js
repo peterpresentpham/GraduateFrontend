@@ -52,7 +52,6 @@ const RateModal = () => {
                         setEdit(false);
                     }
                 }
-
             }
         })();
     }, [open]);

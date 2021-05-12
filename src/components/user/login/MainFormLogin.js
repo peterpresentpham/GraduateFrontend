@@ -8,6 +8,7 @@ import * as styles from './MainFormLogin.module.css'
 import LogoHust from '../../../images/Logo_Hust.webp'
 import { Link } from 'gatsby'
 import { formatMessage } from 'devextreme/localization'
+import cx from 'classnames';
 
 const MainFormLogin = () => {
     const [password, setPassword] = useState('');
@@ -56,12 +57,14 @@ const MainFormLogin = () => {
                             <label className={styles.labelText}>{formatMessage('username')}</label>
                             <input type="text" placeholder={formatMessage('usernamePlaceholder')}
                                 onChange={(e) => setUsername(e.target.value)}
-                                className={styles.inputFocus} autofocus autocomplete required />
+                                className={cx(styles.inputFocus, styles.inputBorder)}
+                                autofocus autocomplete required />
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{formatMessage('password')}</label>
                             <input type="password" placeholder={formatMessage('passwordPlaceholder')}
-                                minlength="6" className={styles.inputFocus} onChange={(e) => setPassword(e.target.value)}
+                                minlength="6" className={cx(styles.inputFocus, styles.inputBorder)}
+                                onChange={(e) => setPassword(e.target.value)}
                                 required />
                         </div>
                         <div className="text-right mt-2">

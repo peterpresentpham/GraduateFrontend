@@ -3,7 +3,8 @@ import { navigate } from 'gatsby-link';
 import React, { memo, useState } from 'react'
 import { Register } from '../../../api/user';
 import { SUCCESS } from '../../../constants/Common';
-import * as styles from './MainFormRegister.module.css'
+import * as styles from './MainFormRegister.module.css';
+import cx from 'classnames'
 
 const MainForm = () => {
     const [email, setEmail] = useState('');
@@ -33,25 +34,27 @@ const MainForm = () => {
                             <label className={styles.labelText}>{formatMessage('email')}</label>
                             <input type="email" placeholder={formatMessage('emailPlaceholder')}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className={styles.inputFocus} autofocus autocomplete required />
+                                className={cx(styles.inputBorder, styles.inputFocus)}
+                                autofocus autocomplete required />
                         </div>
                         <div>
                             <label className={styles.labelText}>{formatMessage('username')}</label>
                             <input type="text" placeholder={formatMessage('usernamePlaceholder')}
                                 onChange={(e) => setUsername(e.target.value)}
-                                className={styles.inputFocus} autofocus autocomplete required />
+                                className={cx(styles.inputBorder, styles.inputFocus)}
+                                autofocus autocomplete required />
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{formatMessage('password')}</label>
                             <input type="password" placeholder={formatMessage('passowordPlaceholder')} minlength="6"
                                 onChange={(e) => setPassword(e.target.value)}
-                                className={styles.inputFocus} required />
+                                className={cx(styles.inputBorder, styles.inputFocus)} required />
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{formatMessage('confirm')}</label>
                             <input type="password" placeholder={formatMessage('confirmPlaceholder')} minlength="6"
                                 onChange={(e) => setConfirm(e.target.value)}
-                                className={styles.inputFocus} required />
+                                className={cx(styles.inputBorder, styles.inputFocus)} required />
                         </div>
                         <button type="submit" className="w-full block bg-indigo-500 hover:bg-indigo-400 focus:bg-indigo-400 text-white font-semibold rounded-lg px-4 py-3 mt-6">
                             {formatMessage('register')}

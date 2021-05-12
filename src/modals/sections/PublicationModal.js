@@ -23,7 +23,6 @@ import { GetAllTeacherName } from "../../api/user"
 import { isArray } from 'lodash';
 import * as styles from '../BaseModal.module.css'
 import { formatMessage } from "devextreme/localization"
-// import { useUserSelector } from "../../contexts/UserContext"
 
 const initialValues = {
     title: "",
@@ -40,7 +39,6 @@ const initialValues = {
 const PublicationModal = () => {
     const publicationDispatch = usePublicationDispatch();
     const { emitter } = useContext(ModalContext);
-    // const userState = useUserSelector('id');
     const [otherAuthors, setOtherAuthors] = useState([]);
     const [allName, setAllName] = useState([]);
     const [allType, setAllType] = useState([]);
@@ -124,9 +122,9 @@ const PublicationModal = () => {
                 'submit': onSubmitExsistPublication,
                 'title': formatMessage('message'),
                 'param': newData,
-                'subtitle': formatMessage('addExistPublication', { 
-                    submit: formatMessage('add'), 
-                    cancel: formatMessage("cancel") 
+                'subtitle': formatMessage('addExistPublication', {
+                    submit: formatMessage('add'),
+                    cancel: formatMessage("cancel")
                 }),
                 'submitButton': formatMessage('add')
             });
@@ -150,9 +148,9 @@ const PublicationModal = () => {
                     'submit': onSubmitExsistPublication,
                     'title': formatMessage('message'),
                     'param': res.data.publication,
-                    'subtitle': formatMessage('addExistPublication', { 
-                        submit: formatMessage('add'), 
-                        cancel: formatMessage("cancel") 
+                    'subtitle': formatMessage('addExistPublication', {
+                        submit: formatMessage('add'),
+                        cancel: formatMessage("cancel")
                     }),
                     'submitButton': formatMessage('add')
                 });
@@ -259,7 +257,7 @@ const PublicationModal = () => {
             <div className="col-span-6">
                 <span>{formatMessage('authors')}</span>
                 <TagBox
-                    className={styles.inputBorder}
+                    style={{ border: 'solid 2px' }}
                     dataSource={allName}
                     value={authors}
                     displayExpr="name"
@@ -267,11 +265,12 @@ const PublicationModal = () => {
                     acceptCustomValue={true}
                     onValueChanged={onTagBoxvalueChanged}
                 />
+
             </div>
         )
     }
 
-    const onSelectBoxValueChanged = (data) =>{
+    const onSelectBoxValueChanged = (data) => {
         setWeight(data.value);
     }
 

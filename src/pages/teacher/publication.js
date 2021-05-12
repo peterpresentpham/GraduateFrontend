@@ -15,8 +15,14 @@ import { BsArrowReturnLeft } from 'react-icons/bs'
 import { FcApproval } from 'react-icons/fc'
 import { Tooltip } from "@material-ui/core"
 import SearchInput from "../../components/shared/input/SearchInput"
-import { EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION, NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION } from "../../constants/Common"
-import { DeletePublication, GetPublicationByTeacher, PermitAccuracyPublication, ProcessAccuracyPublication, ReturnAccuracyPublication } from "../../api/publication"
+import {
+    EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION,
+    NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
+} from "../../constants/Common"
+import {
+    DeletePublication, GetPublicationByTeacher, PermitAccuracyPublication,
+    ProcessAccuracyPublication, ReturnAccuracyPublication
+} from "../../api/publication"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import CustomPie from '../../components/customchar/CustomPie'
@@ -139,9 +145,9 @@ const Publication = () => {
                 'submit': onReturnSubmit,
                 'title': formatMessage('message'),
                 'param': publication.id,
-                'subtitle': formatMessage('returnPublication', { 
-                    submit: formatMessage('continue'), 
-                    cancel: formatMessage("cancel") 
+                'subtitle': formatMessage('returnPublication', {
+                    submit: formatMessage('continue'),
+                    cancel: formatMessage("cancel")
                 })
             });
         }
@@ -155,9 +161,9 @@ const Publication = () => {
                 'submit': onDeleteSubmit,
                 'param': publication.id,
                 'title': formatMessage('message'),
-                'subtitle': formatMessage('deletePublication', { 
-                    submit: formatMessage('continue'), 
-                    cancel: formatMessage("cancel") 
+                'subtitle': formatMessage('deletePublication', {
+                    submit: formatMessage('continue'),
+                    cancel: formatMessage("cancel")
                 })
             });
         }
@@ -193,7 +199,7 @@ const Publication = () => {
                 <div className="row-span-5">
                     <button className={cx(styles.button, styles.greenButton, 'mt-4')}
                         onClick={() => handleAdd()}>
-                        {`${formatMessage('add')} ${formatMessage('title')}`}
+                        {`${formatMessage('add')} ${formatMessage('publication')}`}
                     </button>
                     <ul className={styles.uList}>
                         {publications?.map((element, index) => {

@@ -69,7 +69,6 @@ const StudentList = () => {
                     return fileData[index];
                 }
             })
-            console.log(temp);
             setDetail(temp);
             if (isEqual(temp, origin)) setHide(true);
             else setHide(false);

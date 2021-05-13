@@ -83,7 +83,6 @@ const Courses = () => {
     const ChangedStatisticBySemester = (data) => {
         let len = data.length;
         let _visible = new Array(len).fill(true);
-        setVisible(_visible);
         let temp = []
         for (var i = 0; i < len; i++) {
             if (!!_visible[i]) temp = temp.concat(data[i]['student_statistic']);
@@ -122,7 +121,6 @@ const Courses = () => {
                 let semester_list = await GetAllSemesters(jwt);
                 if (semester_list.status) {
                     setSemesters(semester_list.data);
-                    setCurrent(semester_list.data[0]);
                     const class_list = await GetDetailByTeacherSemester(semester_list.data[0]['title'], jwt);
                     if (class_list.status) {
                         setVisible(new Array(class_list.data.length).fill(true));
@@ -153,7 +151,6 @@ const Courses = () => {
     const onSemesterChanged = async (data) => {
         const res = await GetDetailByTeacherSemester(data.value, GetItem(JWT, 'local'));
         if (res.status) {
-            setCurrent(data.value);
             setVisible(new Array(res.data.length).fill(true));
             setData(res.data);
             ChangedStatisticBySemester(res.data);
@@ -176,15 +173,15 @@ const Courses = () => {
                             </div>
                             <div className="flex flex-col">
                                 <div className="grid grid-rows-2 gap2 border-gray-200 p-2 rounded-md border-2">
-                                    {semesters.length > 0 && currentSemester &&
+                                    {semesters.length > 0 &&
                                         <div className="row-span-1 mx-4">
                                             <div className="mb-2">{formatMessage('semester')}</div>
                                             <SelectBox
                                                 dataSource={semesters}
-                                                onValueChanged={onSemesterChanged}
+                                                onValueChanged={(e) => onSemesterChanged(e)}
                                                 displayExpr="title"
                                                 valueExpr="title"
-                                                defaultValue={currentSemester['title']}
+                                                defaultValue={semesters[0]['title']}
                                             />
                                         </div>
                                     }
@@ -192,7 +189,7 @@ const Courses = () => {
                                         <div className="mb-2">{formatMessage('typeChart')}</div>
                                         <SelectBox
                                             items={[formatMessage('studentCategory'), formatMessage('answerCategory')]}
-                                            onValueChanged={onTypeChartChanged}
+                                            onValueChanged={(e) => onTypeChartChanged(e)}
                                             value={isPieChart ? formatMessage('studentCategory') : formatMessage('answerCategory')}
                                         />
                                     </div>

@@ -1,5 +1,5 @@
-import { DataGrid } from "devextreme-react"
-import { Column, Editing, PatternRule, RequiredRule, SearchPanel } from "devextreme-react/data-grid"
+import { Button, DataGrid } from "devextreme-react"
+import { Column, Editing, Export, PatternRule, SearchPanel } from "devextreme-react/data-grid"
 import { formatMessage } from "devextreme/localization"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { GetDetailClassForTeacher, UpdateClassScoreByTeacher } from "../../api/classApi"
@@ -8,15 +8,17 @@ import { JWT } from "../../constants/Common"
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import { GetItem } from "../../Storages/ClientStorage"
-import { exportExcel, handleKeyUp } from "../../utils"
+import { exportExcel, exportPDF, handleKeyUp } from "../../utils"
+import { isEmpty, findIndex, isEqual, cloneDeep } from "lodash";
 import { Backdrop, Fade, Modal } from "@material-ui/core"
 import * as styles from '../BaseModal.module.css'
 import { MdClose } from "react-icons/md"
-import { isEqual, cloneDeep } from 'lodash'
+import ExcelJS from 'exceljs';
 
 const StudentList = () => {
     const dataGridRef = useRef(null)
     const modalRef = useRef(null)
+    const fileRef = useRef(null)
 
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
@@ -24,6 +26,8 @@ const StudentList = () => {
     const [origin, setOrigin] = useState([])
     const [hideActions, setHide] = useState(true)
     const [loading, setLoading] = useState(false);
+
+    const [fileData, setFileData] = useState(null);
 
     const { emitter } = useContext(ModalContext)
 
@@ -48,8 +52,33 @@ const StudentList = () => {
         })();
     }, [open]);
 
+    useEffect(() => {
+        if (!isEmpty(fileData)) {
+            const temp = detail.map((element, index) => {
+                index = findIndex(fileData, (item) => {
+                    const check1 = element['name'] == item['name'];
+                    const check2 = element['className'] == item['className'];
+                    const check3 = element['course'] == item['course'];
+                    const check4 = element['school'] == item['school'];
+                    const check5 = element['student_id'] == item['student_id']
+                    return check1 && check2 && check3 && check4 && check5;
+                });
+                if (index == -1) return element;
+                else {
+                    fileData[index]['id'] = element['id'];
+                    return fileData[index];
+                }
+            })
+            console.log(temp);
+            setDetail(temp);
+            if (isEqual(temp, origin)) setHide(true);
+            else setHide(false);
+        }
+    }, [fileData])
+
     const onDestroy = () => {
         setData(null)
+        setHide(true)
     }
 
     const handleClose = () => {
@@ -76,6 +105,46 @@ const StudentList = () => {
         else setHide(false);
     }
 
+    const importFileChange = (event) => {
+        var input = event.target;
+        const workbook = new ExcelJS.Workbook();
+        const reader = new FileReader()
+        reader.readAsArrayBuffer(input.files[0])
+
+        reader.onload = () => {
+            const buffer = reader.result;
+            workbook.xlsx.load(buffer).then(wb => {
+                var count = 0
+                var elementArray = []
+                var result = []
+                wb.worksheets[0].eachRow((row, rowIndex) => {
+                    if (count == 0) {
+                        row.values.forEach((element, index) => {
+                            if (element == formatMessage('studentId')) elementArray.push('student_id')
+                            else if (element == formatMessage('name')) elementArray.push('name')
+                            else if (element == formatMessage('class')) elementArray.push('className')
+                            else if (element == formatMessage('course')) elementArray.push('course')
+                            else if (element == formatMessage('school')) elementArray.push('school')
+                            else if (element == formatMessage('processScore')) elementArray.push('processScore')
+                            else if (element == formatMessage('finalScore')) elementArray.push('finalScore')
+                        })
+                    }
+                    else {
+                        let resultElement = {}
+                        let count1 = 0;
+                        row.values.forEach((element, index) => {
+                            resultElement[elementArray[count1]] = element;
+                            count1++;
+                        })
+                        result.push(resultElement);
+                    }
+                    count++;
+                })
+                setFileData(result);
+            })
+        }
+    }
+
     return (
         <Modal
             ref={modalRef}
@@ -97,6 +166,23 @@ const StudentList = () => {
                         />
                     </div>
                     <div className={styles.body}>
+                        <div className="absolute z-10">
+                            <Button
+                                id='exportButton'
+                                icon='exportpdf'
+                                text={formatMessage('exportPdf')}
+                                onClick={() => exportPDF(dataGridRef.current.instance, 'course')}
+                            />
+                            <Button
+                                id='importButton'
+                                text={formatMessage('importExcel')}
+                                onClick={() => fileRef.current.click()}
+                            />
+                            <input ref={fileRef} type='file' id='file'
+                                onChange={importFileChange}
+                                className="hidden"
+                            />
+                        </div>
                         <DataGrid
                             ref={dataGridRef}
                             dataSource={detail}
@@ -159,6 +245,7 @@ const StudentList = () => {
                                     pattern={/^([0-9]|10)$/}
                                 />
                             </Column>
+                            <Export enabled={true} allowExportSelectedData={true} />
                         </DataGrid>
                     </div>
                     <div className={styles.actions}>

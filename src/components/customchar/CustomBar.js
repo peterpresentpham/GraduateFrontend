@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { Chart, SeriesTemplate, CommonSeriesSettings, Legend, Title } from 'devextreme-react/chart';
+import { Export } from 'devextreme-react/bar-gauge';
 
 const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, subtitle }) => {
 
@@ -26,6 +27,7 @@ const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, sub
                 text={text}
                 subtitle={subtitle}
             />
+            <Export enabled={true} />
         </Chart>
     )
 }

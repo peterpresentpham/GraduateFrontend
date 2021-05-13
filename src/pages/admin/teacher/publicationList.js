@@ -88,12 +88,12 @@ const publicationList = () => {
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <TeacherLeftSidebar />
                 <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
-                    <Button
+                    {/* <Button
                         id='exportButton'
                         icon='exportpdf'
                         text='Export to PDF'
-                        // onClick={() => exportPDF(dataGridRef.current.instance, 'publication')}
-                    />
+                        onClick={() => exportPDF(dataGridRef.current.instance, 'publication')}
+                    /> */}
                     <DataGrid
                         ref={dataGridRef}
                         dataSource={publicationState}

@@ -41,7 +41,6 @@ const Courses = () => {
     }, []);
 
     const handleEdit = (data) => emitter.emit(ModalEvents.COURSES_MODAL, data);
-
     const handleRate = (data) => emitter.emit(ModalEvents.RATE_MODAL, data);
 
     return (

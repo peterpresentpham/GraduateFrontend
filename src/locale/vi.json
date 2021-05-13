@@ -145,5 +145,7 @@
     "studentList": "Danh sách sinh viên",
     "processScore": "Điểm quá trình",
     "finalScore": "Điểm kết thúc",
-    "studentId": "Mã số sinh viên"
+    "studentId": "Mã số sinh viên",
+    "exportPdf": "Xuất file pdf",
+    "importExcel": "Thêm file excel"
 }

@@ -144,5 +144,6 @@
     "aldreadyAccount": "Đã có tài khoản",
     "studentList": "Danh sách sinh viên",
     "processScore": "Điểm quá trình",
-    "finalScore": "Điểm kết thúc"
+    "finalScore": "Điểm kết thúc",
+    "studentId": "Mã số sinh viên"
 }

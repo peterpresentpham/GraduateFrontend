@@ -1,4 +1,4 @@
-import { GET } from '../utils/agent';
+import { GET, PUT } from '../utils/agent';
 
 export const GetBasicClassForTeacher = async (auth) => {
     const res = GET(`class/teacher/basic`, auth);
@@ -12,5 +12,10 @@ export const GetClassForStudent = async (auth) => {
 
 export const GetDetailClassForTeacher = async (classId, auth) => {
     const res = GET(`class/teacher/detail?class_id=${classId}`, auth);
+    return res;
+}
+
+export const UpdateClassScoreByTeacher = async (classId, studentScoreList, auth) =>{
+    const res = PUT(`class/teacher/score?class_id=${classId}`, studentScoreList, auth);
     return res;
 }

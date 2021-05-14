@@ -12,10 +12,12 @@ import { JWT } from "../../constants/Common"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import { GetAllSemesters } from "../../api/semester"
 import { GetDetailByTeacherSemester } from "../../api/answer"
-import { CheckBox, SelectBox } from "devextreme-react"
+import { CheckBox, DataGrid, SelectBox } from "devextreme-react"
 import CustomPie from "../../components/customchar/CustomPie"
 import CustomBar from "../../components/customchar/CustomBar"
 import { formatMessage } from "devextreme/localization"
+import { Column, Paging, SearchPanel } from "devextreme-react/data-grid";
+import { findIndex } from 'lodash';
 
 const Courses = () => {
     const [semesters, setSemesters] = useState([]);
@@ -25,6 +27,7 @@ const Courses = () => {
     const [statistic, setStatistic] = useState([]);
     const [answerStatistic, setAnswerStatistic] = useState([]);
     const [data, setData] = useState([]);
+    const [selectItem, setSelectItem] = useState(null);
 
     const [isPieChart, setChart] = useState(true);
 
@@ -81,6 +84,7 @@ const Courses = () => {
     }
 
     const ChangedStatisticBySemester = (data) => {
+        setSelectItem(null);
         let len = data.length;
         let _visible = new Array(len).fill(true);
         let temp = []
@@ -138,7 +142,6 @@ const Courses = () => {
     }, [visible, data])
 
     const handleStudentList = (data) => emitter.emit(ModalEvents.STUDENT_LIST_COURSE, data)
-    const handleDetail = (data) => emitter.emit(ModalEvents.COURSES_MODAL, data)
     const handleChartDisplay = (data) => emitter.emit(ModalEvents.COURSES_CHART_MODAL, data)
 
     const onCheckboxChanged = (e, index) => {
@@ -162,10 +165,23 @@ const Courses = () => {
         setChart(!isPieChart);
     }
 
+    const detailDisplay = (dataCell) => {
+        const index = findIndex(data, ['manage_id', dataCell.value]);
+
+        return (
+            <Tooltip title={formatMessage('detail')} placement='top' arrow>
+                <button className={cx(styles.button, styles.greenButton)}
+                    onClick={() => setSelectItem(data[index])}>
+                    <BiDetail />
+                </button>
+            </Tooltip>
+        )
+    }
+
     return (
         <TeacherLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
-                <div className="box-wrapper row-span-1">
+                <div className="box-wrapper row-span-1 mr-5">
                     <div className="grid grid-cols-3 gap-2">
                         <div className="col-span-1 items-center mt-5">
                             <div className="mb-3">
@@ -242,30 +258,65 @@ const Courses = () => {
 
                 </div>
 
-                <div className="row-span-5">
-                    <ul className={styles.uList}>
-                        {data != undefined && data.length > 0 ?
-                            data.map((element, index) => (
-                                <li className={styles.elementList}>
-                                    <div className="w-full text-grey-darkest">{`${index + 1}) ${element.class_info.name}`}</div>
-                                    <Tooltip title={formatMessage('studentList')} placement='top' arrow>
-                                        <button className={cx(styles.button, styles.greenButton)}
-                                            onClick={() => handleStudentList(element.class_info)}><BiListOl /></button>
-                                    </Tooltip>
-                                    <Tooltip title={formatMessage('detail')} placement='top' arrow>
-                                        <button className={cx(styles.button, styles.greenButton)}
-                                            onClick={() => handleDetail(element.class_info)}><BiDetail /></button>
-                                    </Tooltip>
-                                    <Tooltip title={formatMessage('evaluate')} placement='top' arrow>
-                                        <button className={cx(styles.button, styles.greenButton)}
-                                            onClick={() => handleChartDisplay(element.class_info)}><AiOutlineAreaChart /></button>
-                                    </Tooltip>
-                                </li>
-                            )) :
+                <div className="row-span-5 mr-5">
+                    <DataGrid
+                        dataSource={data.map((element, index) => {
+                            return element['class_info'];
+                        })}
+                        showBorders={true}
+                    >
+                        <Paging defaultPageSize={10} />
+                        <SearchPanel visible={true} />
+                        <Column
+                            dataField="semester"
+                            caption={formatMessage('semester')}
+                        />
+                        <Column
+                            dataField="name"
+                            caption={formatMessage('nameCourse')}
+                        />
+                        <Column
+                            dataField="courseId"
+                            caption={formatMessage('courseId')}
+                        />
+                        <Column
+                            dataField="classId"
+                            caption={formatMessage('classId')}
+                        />
+                        <Column
+                            dataField="tc"
+                            caption={formatMessage('tc')}
+                            dataType="number"
+                        />
+                        <Column
+                            dataField="manageId"
+                            caption={formatMessage('detail')}
+                            cellRender={detailDisplay}
+                        />
+                    </DataGrid>
+                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-5">
+                        {selectItem &&
                             <div>
-                                {formatMessage('noData')}
+                                <div>{selectItem['class_info']['name']}</div>
+                                <div>{selectItem['class_info']['program']}</div>
+                                <div>{selectItem['class_info']['classId']}</div>
+                                <div>{selectItem['class_info']['courseId']}</div>
+                                <div>{selectItem['class_info']['tc']}</div>
+                                <div>{selectItem['class_info']['weight']}</div>
+                                <Tooltip title={formatMessage('rate')} placement='top' arrow>
+                                    <button className={cx(styles.button, styles.greenButton)}
+                                        onClick={() => handleStudentList(selectItem['class_info'])}>
+                                        <BiListOl />
+                                    </button>
+                                </Tooltip>
+                                <Tooltip title={formatMessage('rate')} placement='top' arrow>
+                                    <button className={cx(styles.button, styles.greenButton)}
+                                        onClick={() => handleChartDisplay(selectItem['class_info'])}>
+                                        <AiOutlineAreaChart />
+                                    </button>
+                                </Tooltip>
                             </div>}
-                    </ul>
+                    </div>
                 </div>
             </div>
         </TeacherLayout>

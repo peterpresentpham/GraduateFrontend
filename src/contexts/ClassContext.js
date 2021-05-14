@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useReducer, memo } from "react";
-import { get, isUndefined, clone } from "lodash";
+import { get, isUndefined } from "lodash";
 import { ClassEvent } from "../constants/ContextEvent";
 
 const ClassContext = createContext({ 'current': '' });

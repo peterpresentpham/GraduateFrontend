@@ -17,6 +17,7 @@ import ArrayStore from 'devextreme/data/array_store';
 import { findIndex } from 'lodash';
 import { Tooltip } from '@material-ui/core';
 import { SiOpslevel } from 'react-icons/si';
+import StudentEducationChart from '../../components/user/StudentEducationChart';
 
 const Courses = () => {
     const courses = useClassSelector();
@@ -99,6 +100,9 @@ const Courses = () => {
     return (
         <StudentLayout>
             <div className="box m-5 col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
+                <div>
+                    <StudentEducationChart />
+                </div>
                 <DataGrid
                     dataSource={{
                         store: new ArrayStore({
@@ -144,11 +148,52 @@ const Courses = () => {
                         cellRender={courseScoreDisplay}
                     />
                 </DataGrid>
-                <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-5">
+                <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-2">
                     {selectItem &&
-                        <div>
-                            <div>{selectItem['name']}</div>
-                            {rateDisplay(selectItem['manageId'])}
+                        <div className="grid grid-cols-2 gap-2">
+                            <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2">
+                                <div>
+                                    {`${formatMessage('nameCourse')}: `}
+                                    <b className="text-red-800">{selectItem['name']}</b>
+                                </div>
+                                <div className="flex">
+                                    <div>
+                                        {`${formatMessage('courseId')}: `}
+                                        <b className="text-red-800">{selectItem['courseId']}</b>
+                                    </div>
+                                    <div className="ml-5">
+                                        {`${formatMessage('classId')}: `}
+                                        <b className="text-red-800">{selectItem['classId']}</b>
+                                    </div>
+                                </div>
+                                <div className="flex">
+                                    <div>
+                                        {`${formatMessage('tc')}: `}
+                                        <b className="text-red-800">{selectItem['tc']}</b>
+                                    </div>
+                                    <div className="ml-5">
+                                        {`${formatMessage('weight')}: `}
+                                        <b className="text-red-800">{selectItem['weight']}</b>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2 relative">
+                                <div>
+                                    {`${formatMessage('processScore')}: `}
+                                    <b className="text-red-800">{selectItem['processScore']}</b>
+                                </div>
+                                <div>
+                                    {`${formatMessage('finalScore')}: `}
+                                    <b className="text-red-800">{selectItem['finalScore']}</b>
+                                </div>
+                                <div>
+                                    {`${formatMessage('courseScore')}: `}
+                                    <b className="text-red-800">{selectItem['courseScore']}</b>
+                                </div>
+                                <div className="absolute top-0 right-0 p-2">
+                                    {rateDisplay(selectItem['manageId'])}
+                                </div>
+                            </div>
                         </div>}
                 </div>
             </div>

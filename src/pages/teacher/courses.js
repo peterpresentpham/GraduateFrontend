@@ -5,6 +5,7 @@ import ModalContext from "../../contexts/ModalContext"
 import * as styles from './teacher.module.css';
 import { Tooltip } from "@material-ui/core"
 import { BiDetail, BiListOl } from "react-icons/bi"
+import { AiOutlineAreaChart } from 'react-icons/ai'
 import { GetItem } from "../../Storages/ClientStorage"
 import { navigate } from 'gatsby-link';
 import { JWT } from "../../constants/Common"
@@ -83,6 +84,7 @@ const Courses = () => {
     }
 
     const ChangedStatisticBySemester = (data) => {
+        setSelectItem(null);
         let len = data.length;
         let _visible = new Array(len).fill(true);
         let temp = []
@@ -140,7 +142,6 @@ const Courses = () => {
     }, [visible, data])
 
     const handleStudentList = (data) => emitter.emit(ModalEvents.STUDENT_LIST_COURSE, data)
-    const handleDetail = (data) => emitter.emit(ModalEvents.COURSES_MODAL, data)
     const handleChartDisplay = (data) => emitter.emit(ModalEvents.COURSES_CHART_MODAL, data)
 
     const onCheckboxChanged = (e, index) => {
@@ -164,8 +165,8 @@ const Courses = () => {
         setChart(!isPieChart);
     }
 
-    const detailDisplay = (manageId) => {
-        const index = findIndex(data, ['manageId', manageId]);
+    const detailDisplay = (dataCell) => {
+        const index = findIndex(data, ['manage_id', dataCell.value]);
 
         return (
             <Tooltip title={formatMessage('detail')} placement='top' arrow>
@@ -180,7 +181,7 @@ const Courses = () => {
     return (
         <TeacherLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
-                <div className="box-wrapper row-span-1">
+                <div className="box-wrapper row-span-1 mr-5">
                     <div className="grid grid-cols-3 gap-2">
                         <div className="col-span-1 items-center mt-5">
                             <div className="mb-3">
@@ -293,14 +294,25 @@ const Courses = () => {
                             cellRender={detailDisplay}
                         />
                     </DataGrid>
-                    <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-5">
+                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-5">
                         {selectItem &&
                             <div>
                                 <div>{selectItem['class_info']['name']}</div>
+                                <div>{selectItem['class_info']['program']}</div>
+                                <div>{selectItem['class_info']['classId']}</div>
+                                <div>{selectItem['class_info']['courseId']}</div>
+                                <div>{selectItem['class_info']['tc']}</div>
+                                <div>{selectItem['class_info']['weight']}</div>
                                 <Tooltip title={formatMessage('rate')} placement='top' arrow>
                                     <button className={cx(styles.button, styles.greenButton)}
-                                        onClick={() => handleRate(selectItem['class_info'])}>
+                                        onClick={() => handleStudentList(selectItem['class_info'])}>
                                         <BiListOl />
+                                    </button>
+                                </Tooltip>
+                                <Tooltip title={formatMessage('rate')} placement='top' arrow>
+                                    <button className={cx(styles.button, styles.greenButton)}
+                                        onClick={() => handleChartDisplay(selectItem['class_info'])}>
+                                        <AiOutlineAreaChart />
                                     </button>
                                 </Tooltip>
                             </div>}

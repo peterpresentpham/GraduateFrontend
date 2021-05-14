@@ -101,7 +101,7 @@ const Courses = () => {
         <StudentLayout>
             <div className="box m-5 col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
                 <div>
-                    <StudentEducationChart />
+                    <StudentEducationChart data={courses} />
                 </div>
                 <DataGrid
                     dataSource={{

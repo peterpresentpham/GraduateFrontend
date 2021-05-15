@@ -1,47 +1,36 @@
-import cx from 'classnames'
 import { isArray } from 'lodash'
-import * as styles from './teacher.module.css'
-import React, { memo, useContext, useEffect, useRef, useState } from "react"
+import React, { memo, useEffect, useState } from "react"
 import { navigate } from "gatsby-link"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
-import ModalEvents from "../../constants/ModalEvents"
-import ModalContext from "../../contexts/ModalContext"
 import { GetItem } from "../../Storages/ClientStorage"
 import { PublicationEvent } from "../../constants/ContextEvent"
-import { ToastError, ToastInfo } from "../../components/shared/CustomToast"
 import {
     EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION,
     NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
 } from "../../constants/Common"
-import {
-    DeletePublication, GetPublicationByTeacher, PermitAccuracyPublication,
-    ReturnAccuracyPublication
-} from "../../api/publication"
+import { GetAllWeightTitles, GetPublicationByTeacher } from "../../api/publication"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import CustomPie from '../../components/customchar/CustomPie'
 import { formatMessage } from 'devextreme/localization'
 import { DataGrid } from 'devextreme-react'
-import ArrayStore from 'devextreme/data/array_store'
-import { Column, HeaderFilter, Paging, SearchPanel } from 'devextreme-react/data-grid'
+import {
+    Column, Editing, HeaderFilter, Paging, SearchPanel,
+    Form, Lookup, PatternRule, RequiredRule
+} from 'devextreme-react/data-grid'
 import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
+import { Item } from 'devextreme-react/form'
+import { GetAllTeacherName } from '../../api/user'
 
 
 const Publication = () => {
-    const select = ['title', 'otherAuthors', 'authors', 'conference', 'issuedDate', 'url', 'numberOfPage', 'benefit',
-        'publication_weight_id', 'status', 'typePublish', 'id', 'main_author', 'first_author', 'corresponding_author', 'weight', 'ability']
-
     const publications = usePublicationSelector();
     const publicationDispatch = usePublicationDispatch();
-    const { emitter } = useContext(ModalContext);
     const [statistic, setStatistic] = useState([0, 0, 0, 0, 0, 0]);
     const [isShow, setShow] = useState(true);
-    const dataRef = useRef(null);
-
-    const [focusedRowKey, setFocusedRowKey] = useState(117);
-    const [autoNavigateToFocusedRow, setNavidate] = useState(true);
-    const [selectItem, setSelectItem] = useState(null);
+    const [allName, setAllName] = useState([]);
+    const [allType, setAllType] = useState([]);
 
     useEffect(() => {
         (async () => {
@@ -58,6 +47,20 @@ const Publication = () => {
             else navigate('/login');
         })();
     }, []);
+
+    useEffect(() => {
+        (async () => {
+            const res = await GetAllTeacherName(GetItem(JWT, 'local'));
+            if (res.status) {
+                setAllName(res.data);
+            }
+
+            const res1 = await GetAllWeightTitles(GetItem(JWT, 'local'));
+            if (res1.status) {
+                setAllType(res1.data);
+            }
+        })()
+    }, [])
 
     useEffect(() => {
         if (isArray(publications)) {
@@ -98,109 +101,10 @@ const Publication = () => {
         }
     }, [publications])
 
-    const handleEdit = (data) => emitter.emit(ModalEvents.PUBLICATION_MODAL, data)
-
-    const handleAdd = () => emitter.emit(ModalEvents.PUBLICATION_MODAL);
-
-    const onFocusedRowChanging = (e) => {
-        var rowsCount = e.component.getVisibleRows().length,
-            pageCount = e.component.pageCount(),
-            pageIndex = e.component.pageIndex(),
-            key = e.event && e.event.key;
-
-        if (key && e.prevRowIndex === e.newRowIndex) {
-            if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
-                e.component.pageIndex(pageIndex + 1).done(function () {
-                    e.component.option('focusedRowIndex', 0);
-                });
-            } else if (e.newRowIndex === 0 && pageIndex > 0) {
-                e.component.pageIndex(pageIndex - 1).done(function () {
-                    e.component.option('focusedRowIndex', rowsCount - 1);
-                });
-            }
-        }
-    }
-
-    const onFocusedRowChanged = (e) => {
-        const dataRow = e.row && e.row.data;
-        setSelectItem(dataRow);
-        setFocusedRowKey(e.component.option('focusedRowKey'))
-    }
-
     const statusDisplay = (dataCell) => {
         return (
             <AccuracyPoint className={'text-right inline-block'} status={dataCell.value} />
         )
-    }
-
-    // Execute delete publication
-    const onDeleteSubmit = (publicationId) => {
-        DeletePublication(publicationId, GetItem(JWT, 'local')).then(res => {
-            if (res.status) {
-                publicationDispatch({
-                    'type': PublicationEvent.ON_DELETE_PUBLICATION,
-                    'payload': {
-                        'id': publicationId
-                    }
-                })
-            }
-        }).catch(error => ToastError(error));
-    }
-
-    // Execute return the accuracy publication
-    const onReturnSubmit = async (publicationId) => {
-        ReturnAccuracyPublication(publicationId, GetItem(JWT, 'local')).then(res => {
-            if (res.status) {
-                publicationDispatch({
-                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
-                    'payload': res.data
-                })
-            }
-        }).catch(error => ToastError(error))
-    }
-
-    // Display message modal to user choose cancel or submit return accuracy publication
-    const handleReturnAccuracy = (publication) => {
-        if (publication.status == LOADING_PUBLICATION) ToastInfo(formatMessage('loadingMessage'))
-        else {
-            emitter.emit(ModalEvents.MESSAGE_MODAL, {
-                'submit': onReturnSubmit,
-                'title': formatMessage('message'),
-                'param': publication.id,
-                'subtitle': formatMessage('returnPublication', {
-                    submit: formatMessage('continue'),
-                    cancel: formatMessage("cancel")
-                })
-            });
-        }
-    }
-
-    // Display message modal to user choose cancel or delete publication
-    const handleDelete = (publication) => {
-        if (publication.status == LOADING_PUBLICATION) ToastInfo(formatMessage('loadingMessage'))
-        else {
-            emitter.emit(ModalEvents.MESSAGE_MODAL, {
-                'submit': onDeleteSubmit,
-                'param': publication.id,
-                'title': formatMessage('message'),
-                'subtitle': formatMessage('deletePublication', {
-                    submit: formatMessage('continue'),
-                    cancel: formatMessage("cancel")
-                })
-            });
-        }
-    }
-
-    // Permit accuracy publication which admin accuracy
-    const handlePermit = async (publication) => {
-        const res = await PermitAccuracyPublication(publication.id, GetItem(JWT, 'local'))
-        if (res.status) {
-            publicationDispatch({
-                'type': PublicationEvent.ON_EDIT_PUBLICATION,
-                'payload': res.data
-            })
-        }
-        else ToastError(res.data.message);
     }
 
     const authorDisplay = (dataCell) => {
@@ -243,6 +147,14 @@ const Publication = () => {
         e.component.endUpdate();
     }
 
+    const onSaving = (e) => {
+        console.log(e);
+    }
+
+    const onSaved = (e) => {
+
+    }
+
     return (
         <TeacherLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
@@ -257,38 +169,55 @@ const Publication = () => {
 
                 </div>
                 <div className="row-span-5 mr-5">
-                    <button className={cx(styles.button, styles.greenButton, 'mt-4')}
-                        onClick={() => handleAdd()}>
-                        {`${formatMessage('add')} ${formatMessage('publication')}`}
-                    </button>
                     <DataGrid
-                        dataSource={{
-                            store: new ArrayStore({
-                                data: publications,
-                                key: 'id'
-                            }),
-                            select: select
-                        }}
-                        ref={dataRef}
+                        dataSource={publications}
                         showBorders={true}
                         onExporting={onExporting}
                         onExported={onExported}
-                        focusedRowEnabled={true}
-                        focusedRowKey={focusedRowKey}
-                        autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                        onFocusedRowChanging={onFocusedRowChanging}
-                        onFocusedRowChanged={onFocusedRowChanged}
+                        onSaving={onSaving}
+                        onSaved={onSaved}
                     >
+                        <Editing
+                            mode="form"
+                            allowUpdating={true}
+                            allowAdding={true}
+                            allowDeleting={true}
+                        >
+                            <Form>
+                                <Item colSpan={2} itemType="group" caption="Thông tin của công bố khoa học">
+                                    <Item dataField="title" />
+                                    <Item dataField="url" />
+                                    <Item dataField="conference" />
+                                    <Item dataField="issuedDate" />
+                                    <Item dataField="typePublish" />
+                                </Item>
+                                <Item itemType="group" caption="Thông tin tác giả">
+                                    <Item dataField="otherAuthors" />
+                                    <Item dataField="authors" editorType="dxTagBox" />
+                                    <Item dataField="first_author" />
+                                    <Item dataField="main_author" />
+                                    <Item dataField="corresponding_author" />
+                                </Item>
+                                <Item itemType="group" caption="Thông tin khác">
+                                    <Item dataField="numberOfPage" />
+                                    <Item dataField="benefit" />
+                                    <Item dataField="weight" />
+                                    <Item dataField="ability" />
+                                </Item>
+                            </Form>
+                        </Editing>
                         <Paging defaultPageSize={5} />
                         <SearchPanel visible={true} />
                         <HeaderFilter visible={true} allowSearch={true} />
                         <Column
                             dataField="title"
                             caption={formatMessage('title')}
-                        />
+                        >
+                            <RequiredRule />
+                        </Column>
                         <Column
                             dataField="otherAuthors"
-                            caption={formatMessage('otherAuthors')}
+                            caption={formatMessage('otherAuthor')}
                             dataType="string"
                             visible={false}
                             cellRender={dataCell => { return dataCell.value.toString() }}
@@ -299,7 +228,9 @@ const Publication = () => {
                             dataType="string"
                             visible={false}
                             cellRender={authorArrayDisplay}
-                        />
+                        >
+                            <Lookup dataSource={allName} valueExpr="id" displayExpr="name" />
+                        </Column>
                         <Column
                             dataField="conference"
                             caption={formatMessage('conference')}
@@ -309,6 +240,7 @@ const Publication = () => {
                         <Column
                             dataField="issuedDate"
                             caption={formatMessage('issuedDate')}
+                            dataType="date"
                             width='10%'
                         />
                         <Column
@@ -316,16 +248,28 @@ const Publication = () => {
                             caption="Link"
                             dataType="string"
                             visible={false}
-                        />
+                        >
+                            <PatternRule
+                                message="Nhập đúng định dạng đường link"
+                                pattern={/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/}
+                            />
+                        </Column>
                         <Column
                             dataField="numberOfPage"
                             caption={formatMessage("numberOfPage")}
-                            width='10%'
+                            width='7%'
                         />
                         <Column
                             dataField="benefit"
                             caption={formatMessage("benefit")}
-                            width='10%'
+                            width='7%'
+                        />
+                        <Column
+                            dataField="main_author"
+                            caption={formatMessage('mainAuthor')}
+                            cellRender={authorDisplay}
+                            dataType="boolean"
+                            visible={false}
                         />
                         <Column
                             dataField="first_author"
@@ -337,60 +281,40 @@ const Publication = () => {
                         <Column
                             dataField="corresponding_author"
                             caption={formatMessage('correspondingAuthor')}
-                            dataType="string"
+                            dataType="boolean"
                             cellRender={authorDisplay}
                             visible={false}
                         />
                         <Column
                             dataField="typePublish"
                             caption={formatMessage('typePublish')}
-                            dataType="string"
-                        />
+                        >
+                            <RequiredRule />
+                            <Lookup dataSource={allType} valueExpr="id" displayExpr="title" />
+                        </Column>
                         <Column
                             dataField="weight"
                             caption={formatMessage('weight')}
                             dataType="number"
                             visible={false}
+                            allowEditing={false}
                         />
                         <Column
                             dataField="ability"
                             caption={formatMessage('ability')}
                             dataType="number"
+                            allowEditing={false}
                             visible={false}
                         />
                         <Column
                             dataField="status"
                             caption={formatMessage('status')}
                             cellRender={statusDisplay}
+                            allowEditing={false}
                             width='10%'
                         />
                         <Export enabled={true} allowExportSelectedData={true} />
                     </DataGrid>
-                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '50px' }}>
-                        {selectItem &&
-                            <div className="grid grid-cols-12 gap-2">
-                                {selectItem.status == PENDING_PUBLICATION ?
-                                    <button className={cx(styles.button, styles.greenButton)}
-                                        onClick={() => handlePermit(selectItem)}>
-                                        {formatMessage('permit')}
-                                    </button> :
-                                    <>
-                                        <button className={cx(styles.button, styles.greenButton)}
-                                            onClick={() => handleEdit(selectItem)}>{formatMessage('detail')}
-                                        </button>
-                                        {selectItem.status == EDIT_PUBLICATION ?
-                                            <button className={cx(styles.button, styles.yellowButton)}
-                                                onClick={() => handleReturnAccuracy(selectItem)}>
-                                                {formatMessage('returnAccuracy')}
-                                            </button> : null}
-                                        {selectItem.status != LOADING_PUBLICATION ?
-                                            <button className={cx(styles.button, styles.yellowButton, styles.toolButton)}
-                                                onClick={() => handleDelete(selectItem)}>
-                                                {formatMessage('delete')}
-                                            </button> : null}
-                                    </>}
-                            </div>}
-                    </div>
                 </div>
             </div>
         </TeacherLayout>

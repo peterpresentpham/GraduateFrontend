@@ -1,5 +1,5 @@
 import { isArray } from 'lodash'
-import React, { memo, useEffect, useState } from "react"
+import React, { memo, useEffect, useRef, useState } from "react"
 import { navigate } from "gatsby-link"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import { GetItem } from "../../Storages/ClientStorage"
@@ -8,21 +8,60 @@ import {
     EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION,
     NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
 } from "../../constants/Common"
-import { GetAllWeightTitles, GetPublicationByTeacher } from "../../api/publication"
+import { AddNewPublication, EditPublication, GetAllWeightTitles, GetPublicationByTeacher } from "../../api/publication"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import CustomPie from '../../components/customchar/CustomPie'
 import { formatMessage } from 'devextreme/localization'
-import { DataGrid } from 'devextreme-react'
+import { DataGrid, DropDownBox, SelectBox, TagBox } from 'devextreme-react'
 import {
     Column, Editing, HeaderFilter, Paging, SearchPanel,
-    Form, Lookup, PatternRule, RequiredRule
+    Form, Lookup, PatternRule, RequiredRule, Scrolling, Selection
 } from 'devextreme-react/data-grid'
 import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
 import { GetAllTeacherName } from '../../api/user'
+import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
 
+const TagBoxComponent = ({ data }) => {
+    const onValueChanged = (e) => {
+        data.setValue(e.value);
+    }
+
+    const onSelectionChanged = () => {
+        data.component.updateDimensions();
+    }
+
+    return (
+        <TagBox
+            dataSource={data.column.lookup.dataSource}
+            defaultValue={data.value}
+            valueExpr={["id", "name"]}
+            displayExpr="name"
+            applyValueMode="useButtons"
+            searchEnabled={true}
+            onValueChanged={onValueChanged}
+            onSelectionChanged={onSelectionChanged}
+        />
+    )
+}
+
+const TypePublishComponent = ({ data }) => {
+    const onValueChanged = (e) => {
+        data.setValue(e.value);
+    }
+
+    return (
+        <SelectBox
+            dataSource={data.column.lookup.dataSource}
+            defaultValue={data.value}
+            displayExpr="title"
+            // value="id"
+            onValueChanged={onValueChanged}
+        />
+    )
+}
 
 const Publication = () => {
     const publications = usePublicationSelector();
@@ -101,6 +140,16 @@ const Publication = () => {
         }
     }, [publications])
 
+    const authorArrayDisplay = (dataCell) => {
+        var len = dataCell.value.length;
+        let result = '';
+        for (var i = 0; i < len - 1; i++) {
+            result += dataCell.value[i]['name'] + ', ';
+        }
+        result += dataCell.value[len - 1]['name'];
+        return result;
+    }
+
     const statusDisplay = (dataCell) => {
         return (
             <AccuracyPoint className={'text-right inline-block'} status={dataCell.value} />
@@ -110,16 +159,6 @@ const Publication = () => {
     const authorDisplay = (dataCell) => {
         if (dataCell.value == true) return formatMessage('true');
         else return formatMessage('false');
-    }
-
-    const authorArrayDisplay = (dataCell) => {
-        var len = dataCell.length;
-        let result = '';
-        for (var i = 0; i < len - 1; i++) {
-            result += dataCell.value[i] + ', ';
-        }
-        result += dataCell.value[len - 1];
-        return result;
     }
 
     const onExporting = (e) => {
@@ -147,8 +186,31 @@ const Publication = () => {
         e.component.endUpdate();
     }
 
-    const onSaving = (e) => {
-        console.log(e);
+    const onSaving = async (e) => {
+        if (e.changes[0].type == 'insert') {
+            const res = await AddNewPublication(e.changes[0].data, GetItem(JWT, 'local'));
+            if (res.status) {
+                publicationDispatch({
+                    'type': PublicationEvent.ON_CREATE_PUBLICATION,
+                    'payload': res.data
+                })
+                e.changes[0].data.status = NEW_PUBLICATION;
+                ToastSuccess('Tạo công bố thành công');
+            }
+            else ToastError('Tạo công bố  thất bại');
+        }
+        else if (e.changes[0].type == 'update') {
+            const id = e.changes[0].data.id;
+            const res = await EditPublication(id, e.changes[0].data, GetItem(JWT, 'local'));
+            if (res.status) {
+                publicationDispatch({
+                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
+                    'payload': res.data
+                })
+                ToastSuccess('Chỉnh sửa thành công');
+            }
+            else ToastError('Chỉnh sửa không thành công');
+        }
     }
 
     const onSaved = (e) => {
@@ -193,7 +255,7 @@ const Publication = () => {
                                 </Item>
                                 <Item itemType="group" caption="Thông tin tác giả">
                                     <Item dataField="otherAuthors" />
-                                    <Item dataField="authors" editorType="dxTagBox" />
+                                    <Item dataField="authors" />
                                     <Item dataField="first_author" />
                                     <Item dataField="main_author" />
                                     <Item dataField="corresponding_author" />
@@ -226,10 +288,15 @@ const Publication = () => {
                             dataField="authors"
                             caption={formatMessage('authors')}
                             dataType="string"
-                            visible={false}
                             cellRender={authorArrayDisplay}
+                            editCellComponent={TagBoxComponent}
+                            visible={false}
                         >
-                            <Lookup dataSource={allName} valueExpr="id" displayExpr="name" />
+                            <Lookup
+                                dataSource={allName}
+                                valueExpr="id"
+                                displayExpr="name"
+                            />
                         </Column>
                         <Column
                             dataField="conference"
@@ -288,9 +355,14 @@ const Publication = () => {
                         <Column
                             dataField="typePublish"
                             caption={formatMessage('typePublish')}
+                            editCellComponent={TypePublishComponent}
                         >
                             <RequiredRule />
-                            <Lookup dataSource={allType} valueExpr="id" displayExpr="title" />
+                            <Lookup
+                                dataSource={allType}
+                                valueExpr="id"
+                                displayExpr="title"
+                            />
                         </Column>
                         <Column
                             dataField="weight"

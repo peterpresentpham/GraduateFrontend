@@ -1,7 +1,7 @@
 import cx from 'classnames'
 import { isArray } from 'lodash'
 import * as styles from './teacher.module.css'
-import React, { memo, useContext, useEffect, useState } from "react"
+import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { navigate } from "gatsby-link"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import ModalEvents from "../../constants/ModalEvents"
@@ -24,6 +24,8 @@ import { formatMessage } from 'devextreme/localization'
 import { DataGrid } from 'devextreme-react'
 import ArrayStore from 'devextreme/data/array_store'
 import { Column, HeaderFilter, Paging, SearchPanel } from 'devextreme-react/data-grid'
+import { Export } from 'devextreme-react/chart'
+import { exportExcel } from '../../utils'
 
 
 const Publication = () => {
@@ -35,6 +37,7 @@ const Publication = () => {
     const { emitter } = useContext(ModalContext);
     const [statistic, setStatistic] = useState([0, 0, 0, 0, 0, 0]);
     const [isShow, setShow] = useState(true);
+    const dataRef = useRef(null);
 
     const [focusedRowKey, setFocusedRowKey] = useState(117);
     const [autoNavigateToFocusedRow, setNavidate] = useState(true);
@@ -200,6 +203,46 @@ const Publication = () => {
         else ToastError(res.data.message);
     }
 
+    const authorDisplay = (dataCell) => {
+        if (dataCell.value == true) return formatMessage('true');
+        else return formatMessage('false');
+    }
+
+    const authorArrayDisplay = (dataCell) => {
+        var len = dataCell.length;
+        let result = '';
+        for (var i = 0; i < len - 1; i++) {
+            result += dataCell.value[i] + ', ';
+        }
+        result += dataCell.value[len - 1];
+        return result;
+    }
+
+    const onExporting = (e) => {
+        e.component.beginUpdate();
+        e.component.columnOption("authors", "visible", true);
+        e.component.columnOption("otherAuthors", "visible", true);
+        e.component.columnOption("conference", "visible", true);
+        e.component.columnOption("url", "visible", true);
+        e.component.columnOption("first_author", "visible", true);
+        e.component.columnOption("corresponding_author", "visible", true);
+        e.component.columnOption("weight", "visible", true);
+        e.component.columnOption("ability", "visible", true);
+        exportExcel(e);
+    }
+
+    const onExported = (e) => {
+        e.component.columnOption("authors", "visible", false);
+        e.component.columnOption("otherAuthors", "visible", false);
+        e.component.columnOption("conference", "visible", false);
+        e.component.columnOption("url", "visible", false);
+        e.component.columnOption("first_author", "visible", false);
+        e.component.columnOption("corresponding_author", "visible", false);
+        e.component.columnOption("weight", "visible", false);
+        e.component.columnOption("ability", "visible", false);
+        e.component.endUpdate();
+    }
+
     return (
         <TeacherLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
@@ -226,7 +269,10 @@ const Publication = () => {
                             }),
                             select: select
                         }}
+                        ref={dataRef}
                         showBorders={true}
+                        onExporting={onExporting}
+                        onExported={onExported}
                         focusedRowEnabled={true}
                         focusedRowKey={focusedRowKey}
                         autoNavigateToFocusedRow={autoNavigateToFocusedRow}
@@ -241,8 +287,39 @@ const Publication = () => {
                             caption={formatMessage('title')}
                         />
                         <Column
+                            dataField="otherAuthors"
+                            caption={formatMessage('otherAuthors')}
+                            dataType="string"
+                            visible={false}
+                            cellRender={dataCell => { return dataCell.value.toString() }}
+                        />
+                        <Column
+                            dataField="authors"
+                            caption={formatMessage('authors')}
+                            dataType="string"
+                            visible={false}
+                            cellRender={authorArrayDisplay}
+                        />
+                        <Column
+                            dataField="conference"
+                            caption={formatMessage('conference')}
+                            dataType="string"
+                            visible={false}
+                        />
+                        <Column
                             dataField="issuedDate"
                             caption={formatMessage('issuedDate')}
+                            width='10%'
+                        />
+                        <Column
+                            dataField="url"
+                            caption="Link"
+                            dataType="string"
+                            visible={false}
+                        />
+                        <Column
+                            dataField="numberOfPage"
+                            caption={formatMessage("numberOfPage")}
                             width='10%'
                         />
                         <Column
@@ -251,9 +328,35 @@ const Publication = () => {
                             width='10%'
                         />
                         <Column
-                            dataField="numberOfPage"
-                            caption={formatMessage("numberOfPage")}
-                            width='10%'
+                            dataField="first_author"
+                            caption={formatMessage('firstAuthor')}
+                            dataType="boolean"
+                            cellRender={authorDisplay}
+                            visible={false}
+                        />
+                        <Column
+                            dataField="corresponding_author"
+                            caption={formatMessage('correspondingAuthor')}
+                            dataType="string"
+                            cellRender={authorDisplay}
+                            visible={false}
+                        />
+                        <Column
+                            dataField="typePublish"
+                            caption={formatMessage('typePublish')}
+                            dataType="string"
+                        />
+                        <Column
+                            dataField="weight"
+                            caption={formatMessage('weight')}
+                            dataType="number"
+                            visible={false}
+                        />
+                        <Column
+                            dataField="ability"
+                            caption={formatMessage('ability')}
+                            dataType="number"
+                            visible={false}
                         />
                         <Column
                             dataField="status"
@@ -261,8 +364,9 @@ const Publication = () => {
                             cellRender={statusDisplay}
                             width='10%'
                         />
+                        <Export enabled={true} allowExportSelectedData={true} />
                     </DataGrid>
-                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
+                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '50px' }}>
                         {selectItem &&
                             <div className="grid grid-cols-12 gap-2">
                                 {selectItem.status == PENDING_PUBLICATION ?

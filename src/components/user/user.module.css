@@ -9,3 +9,18 @@
   
     @apply focus:ring-indigo-500 focus:border-indigo-500 block border-gray-300 rounded-md
   }
+  .button{
+    @apply p-2 border-2 rounded flex-shrink-0 ml-2 hover:text-white focus:outline-none
+}
+.greenButton{
+    @apply text-green-500 border-green-500 hover:bg-green-500
+}
+.redButton{
+    @apply text-red-500 border-red-500 hover:bg-red-500
+}
+.greenBgButton{
+    @apply border-green-500 bg-green-500 hover:bg-green-500 hover:text-white font-bold
+}
+.yellowButton{
+    @apply text-yellow-500 border-yellow-500 hover:bg-yellow-500
+}

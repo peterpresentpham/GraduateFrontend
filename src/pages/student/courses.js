@@ -12,7 +12,7 @@ import { navigate } from "gatsby-link"
 import StudentLayout from '../../components/shared/layout/StudentLayout';
 import { formatMessage } from 'devextreme/localization';
 import { DataGrid } from 'devextreme-react';
-import { Column, Paging, SearchPanel } from 'devextreme-react/data-grid';
+import { Column, HeaderFilter, Paging, SearchPanel } from 'devextreme-react/data-grid';
 import ArrayStore from 'devextreme/data/array_store';
 import { findIndex } from 'lodash';
 import { Tooltip } from '@material-ui/core';
@@ -120,9 +120,11 @@ const Courses = () => {
                 >
                     <Paging defaultPageSize={10} />
                     <SearchPanel visible={true} />
+                    <HeaderFilter visible={true} allowSearch={true} />
                     <Column
                         dataField="semester"
                         caption={formatMessage('semester')}
+                        width="10%"
                     />
                     <Column
                         dataField="name"
@@ -131,24 +133,28 @@ const Courses = () => {
                     <Column
                         dataField="courseId"
                         caption={formatMessage('courseId')}
+                        width="15%"
                     />
                     <Column
                         dataField="classId"
                         caption={formatMessage('classId')}
+                        width="15%"
                     />
                     <Column
                         dataField="tc"
                         caption={formatMessage('tc')}
                         dataType="number"
+                        width="10%"
                     />
                     <Column
                         dataField="courseScore"
                         caption={formatMessage('courseScore')}
                         dataType="number"
                         cellRender={courseScoreDisplay}
+                        width="10%"
                     />
                 </DataGrid>
-                <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-2">
+                <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem &&
                         <div className="grid grid-cols-2 gap-2">
                             <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2">

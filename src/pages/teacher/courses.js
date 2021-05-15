@@ -16,7 +16,7 @@ import { CheckBox, DataGrid, SelectBox } from "devextreme-react"
 import CustomPie from "../../components/customchar/CustomPie"
 import CustomBar from "../../components/customchar/CustomBar"
 import { formatMessage } from "devextreme/localization"
-import { Column, Paging, SearchPanel } from "devextreme-react/data-grid";
+import { Column, HeaderFilter, Paging, SearchPanel } from "devextreme-react/data-grid";
 import { findIndex } from 'lodash';
 
 const Courses = () => {
@@ -255,9 +255,7 @@ const Courses = () => {
                             }
                         </div>
                     </div>
-
                 </div>
-
                 <div className="row-span-5 mr-5">
                     <DataGrid
                         dataSource={data.map((element, index) => {
@@ -267,9 +265,11 @@ const Courses = () => {
                     >
                         <Paging defaultPageSize={10} />
                         <SearchPanel visible={true} />
+                        <HeaderFilter visible={true} allowSearch={true} />
                         <Column
                             dataField="semester"
                             caption={formatMessage('semester')}
+                            width='10%'
                         />
                         <Column
                             dataField="name"
@@ -278,43 +278,69 @@ const Courses = () => {
                         <Column
                             dataField="courseId"
                             caption={formatMessage('courseId')}
+                            width='15%'
                         />
                         <Column
                             dataField="classId"
                             caption={formatMessage('classId')}
+                            width='15%'
                         />
                         <Column
                             dataField="tc"
                             caption={formatMessage('tc')}
                             dataType="number"
+                            width='10%'
                         />
                         <Column
                             dataField="manageId"
                             caption={formatMessage('detail')}
                             cellRender={detailDisplay}
+                            width='10%'
                         />
                     </DataGrid>
-                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-5">
+                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                         {selectItem &&
-                            <div>
-                                <div>{selectItem['class_info']['name']}</div>
-                                <div>{selectItem['class_info']['program']}</div>
-                                <div>{selectItem['class_info']['classId']}</div>
-                                <div>{selectItem['class_info']['courseId']}</div>
-                                <div>{selectItem['class_info']['tc']}</div>
-                                <div>{selectItem['class_info']['weight']}</div>
-                                <Tooltip title={formatMessage('rate')} placement='top' arrow>
-                                    <button className={cx(styles.button, styles.greenButton)}
-                                        onClick={() => handleStudentList(selectItem['class_info'])}>
-                                        <BiListOl />
-                                    </button>
-                                </Tooltip>
-                                <Tooltip title={formatMessage('rate')} placement='top' arrow>
-                                    <button className={cx(styles.button, styles.greenButton)}
-                                        onClick={() => handleChartDisplay(selectItem['class_info'])}>
-                                        <AiOutlineAreaChart />
-                                    </button>
-                                </Tooltip>
+                            <div className="grid bg-gray-100 border-2 border-gray-100 rouded-md p-2 flex">
+                                <div>
+                                    <div className="block">
+                                        {`${formatMessage('nameCourse')}: `}
+                                        <b className="text-red-800">{selectItem['class_info']['name']}</b>
+                                    </div>
+                                    <div className="flex">
+                                        <div>
+                                            {`${formatMessage('courseId')}: `}
+                                            <b className="text-red-800">{selectItem['class_info']['courseId']}</b>
+                                        </div>
+                                        <div className="ml-5">
+                                            {`${formatMessage('classId')}: `}
+                                            <b className="text-red-800">{selectItem['class_info']['classId']}</b>
+                                        </div>
+                                    </div>
+                                    <div className="flex">
+                                        <div>
+                                            {`${formatMessage('tc')}: `}
+                                            <b className="text-red-800">{selectItem['class_info']['tc']}</b>
+                                        </div>
+                                        <div className="ml-5">
+                                            {`${formatMessage('weight')}: `}
+                                            <b className="text-red-800">{selectItem['class_info']['weight']}</b>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <Tooltip title={formatMessage('studentList')} placement='top' arrow>
+                                        <button className={cx(styles.button, styles.greenButton)}
+                                            onClick={() => handleStudentList(selectItem['class_info'])}>
+                                            <BiListOl />
+                                        </button>
+                                    </Tooltip>
+                                    <Tooltip title={formatMessage('rate')} placement='top' arrow>
+                                        <button className={cx(styles.button, styles.greenButton)}
+                                            onClick={() => handleChartDisplay(selectItem['class_info'])}>
+                                            <AiOutlineAreaChart />
+                                        </button>
+                                    </Tooltip>
+                                </div>
                             </div>}
                     </div>
                 </div>

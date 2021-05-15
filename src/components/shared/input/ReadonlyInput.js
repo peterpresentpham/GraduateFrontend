@@ -2,7 +2,7 @@ import React, { memo, useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import * as styles from './Input.module.css';
 
-const Input = ({ name, label, value, className }) => {
+const ReadonlyInput = ({ name, label, value, className }) => {
     const [uuid, setUuid] = useState(null);
 
     useEffect(() => {
@@ -31,4 +31,4 @@ const Input = ({ name, label, value, className }) => {
     );
 };
 
-export default memo(Input);
+export default memo(ReadonlyInput);

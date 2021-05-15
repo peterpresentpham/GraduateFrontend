@@ -69,7 +69,6 @@ const StudentEducationChart = ({ data }) => {
                 }
                 chartDataTemp[i]['cpa'] = cpa;
             }
-            setChartData(chartDataTemp);
             for (var i = 0; i < len; i++) {
                 chartDataTemp[i]['gpa'] = Math.round(chartDataTemp[i]['gpa'] * 10) / 10;
                 chartDataTemp[i]['cpa'] = Math.round(chartDataTemp[i]['cpa'] * 10) / 10;
@@ -166,12 +165,8 @@ const StudentEducationChart = ({ data }) => {
                     name="gpa"
                 />
                 <ValueAxis name="tc">
-                    <Title text="Tín chỉ tích lũy">
-                        <Font color="#e91e63" />
-                    </Title>
-                    <Label>
-                        <Font color="#e91e63" />
-                    </Label>
+                    <Title text="Tín chỉ tích lũy"><Font color="#e91e63" /></Title>
+                    <Label><Font color="#e91e63" /></Label>
                 </ValueAxis>
                 <ValueAxis name="score" position="right">
                     <Title text="Điểm"><Font color="#03a9f4" /></Title>
@@ -196,7 +191,7 @@ const StudentEducationChart = ({ data }) => {
                     <CustomPie
                         dataSource={subData}
                         verticalAlignment="bottom"
-                        title={currentPoint ? currentPoint : 'có lỗi hiển th'}
+                        title={currentPoint ? currentPoint : 'có lỗi hiển thị'}
                         argumentField='filter'
                         valueField='count'
                     />

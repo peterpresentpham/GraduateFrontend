@@ -5,7 +5,7 @@ import { isFunction } from 'lodash';
 import * as styles from './Input.module.css';
 import { formatMessage } from 'devextreme/localization';
 
-const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, className, isRequired, placeholder }) => {
+const ButtonInput = ({ name, label, error, value, onBlur, touched, onChange, onClick, className, isRequired, placeholder }) => {
     const [uuid, setUuid] = useState(null);
     const [data, setData] = useState(null);
 
@@ -51,4 +51,4 @@ const Input = ({ name, label, error, value, onBlur, touched, onChange, onClick, 
     );
 };
 
-export default memo(Input);
+export default memo(ButtonInput);

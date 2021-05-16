@@ -5,7 +5,7 @@ import * as styles from './Sidebar.module.css';
 import { useUserDispatch } from "../../../contexts/UserContext";
 import { UserEvent } from "../../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
-import { COURSES, EVALUATE, HOME, SETTING, PAGE } from "../../../constants/Common";
+import { COURSES, EVALUATE, HOME, SETTING, PAGE, JWT } from "../../../constants/Common";
 import { GetItem, SetItem } from "../../../Storages/ClientStorage";
 import { formatMessage } from "devextreme/localization";
 
@@ -15,17 +15,17 @@ const Sidebar = () => {
     const style2 = cx("hover:text-red-900 hover:bg-gray-200", styles.itemList);
     const [page, setPage] = useState(null);
 
-    useEffect(() =>{
+    useEffect(() => {
         handleSwitchPage(GetItem(PAGE, 'local'));
-    })
+    }, [])
 
     const handleSwitchPage = (agr) => {
         setPage(agr);
         SetItem(PAGE, agr, 'local');
-        if (agr == HOME) navigate('/student/home');
-        else if (agr == COURSES) navigate('/student/courses');
-        else if (agr == EVALUATE) navigate('/student/evaluate');
-        else if (agr == SETTING) navigate('/student/setting');
+        if (agr == HOME) return navigate('/student/home');
+        else if (agr == COURSES) return navigate('/student/courses');
+        else if (agr == EVALUATE) return navigate('/student/evaluate');
+        else if (agr == SETTING) return navigate('/student/setting');
     }
 
     const handleLogout = () => {

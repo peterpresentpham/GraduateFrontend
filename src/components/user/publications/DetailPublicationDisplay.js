@@ -43,7 +43,7 @@ const DetailPublicationDisplay = ({ data }) => {
             />
             <DetailElement
                 title={formatMessage('typePublish')}
-                text={data?.typePublish}
+                text={data?.typePublish.title}
             />
             <DetailElement
                 title={formatMessage('benefit')}

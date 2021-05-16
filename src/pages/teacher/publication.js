@@ -27,7 +27,6 @@ import { TagBoxComponent, TypePublishComponent } from '../../components/user/Pub
 
 const Publication = () => {
     const publications = usePublicationSelector();
-    console.log(publications);
     const publicationDispatch = usePublicationDispatch();
     const [statistic, setStatistic] = useState([0, 0, 0, 0, 0, 0]);
     const [isShow, setShow] = useState(true);
@@ -46,6 +45,7 @@ const Publication = () => {
                         'payload': publications.data
                     })
                 }
+                else ToastError(publications.data);
             }
             else navigate('/login');
         })();
@@ -166,7 +166,7 @@ const Publication = () => {
             setLoading(false);
         }
         else if (changes.type == 'update') {
-            const id = changes.data.id;
+            const id = changes.key.id;
             setLoading(true);
             const res = await EditPublication(id, changes.data, GetItem(JWT, 'local'));
             if (res.status) {

@@ -254,6 +254,7 @@ const publicationList = () => {
                             dataField="typePublish"
                             caption={formatMessage('typePublish')}
                             dataType="string"
+                            cellRender={(dataCell) => { return dataCell.value.title; }}
                         />
                         <Column
                             dataField="weight"
@@ -311,7 +312,7 @@ const publicationList = () => {
                                         </div>
                                         <div>
                                             {`${formatMessage('typePublish')}: `}
-                                            <b className="text-red-800">{selectItem['typePublish']}</b>
+                                            <b className="text-red-800">{selectItem['typePublish']['title']}</b>
                                         </div>
                                     </div>
                                     <div className="col-span-1 border-2 border-gray-300 rounded-md p-5 mt-3">

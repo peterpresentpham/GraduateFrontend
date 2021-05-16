@@ -10,7 +10,7 @@ import ArrayStore from "devextreme/data/array_store";
 import { List } from "devextreme-react";
 import PublicationNotification from "../../../components/user/PublicationNotification";
 
-const publication = () => {
+const Publication = () => {
     const [notifications, setNotification] = useState();
     const [datasource, setDatasource] = useState();
     const [currentNotification, setCurrentNotification] = useState();
@@ -106,4 +106,4 @@ const publication = () => {
     )
 }
 
-export default memo(publication);
+export default memo(Publication);

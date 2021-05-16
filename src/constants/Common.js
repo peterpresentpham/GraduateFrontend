@@ -2,7 +2,7 @@ export const APP_NAME = "my web";
 export const LANGUAGE = "lang";
 export const JWT = 'jwt';
 export const PAGE = 'page';
-export const SUB_PAGE = 'sub_page';
+export const ROLE = 'role';
 
 export const USER = 'user';
 export const STUDENT = 'student';

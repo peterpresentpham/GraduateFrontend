@@ -22,7 +22,7 @@ const pageSizes = [10, 20, 50, 100];
 const select = ['title', 'otherAuthors', 'authors', 'conference', 'issuedDate', 'url', 'numberOfPage', 'benefit', 'knc', 'teacher',
     'publication_weight_id', 'status', 'typePublish', 'id', 'main_author', 'first_author', 'corresponding_author', 'weight', 'ability']
 
-const publicationList = () => {
+const PublicationList = () => {
     const publicationDispatch = usePublicationDispatch();
     const publicationState = usePublicationSelector();
     const [collapsed, setCollapsed] = useState(false);
@@ -384,4 +384,4 @@ const publicationList = () => {
     )
 }
 
-export default memo(publicationList);
+export default memo(PublicationList);

@@ -39,7 +39,7 @@ const Home = () => {
             }
             else navigate('/login')
 
-            const class_list = await GetBasicClassForTeacher(jwt);
+            const class_list = await GetBasicClassForTeacher('current', jwt);
             if (class_list.status) {
                 classDispatch({
                     'type': ClassEvent.INIT_CLASS,
@@ -57,6 +57,8 @@ const Home = () => {
     }, []);
 
     const DisplayPublication = (element) => {
+        debugger
+        console.log(element);
         let authors = ''
         let authorsCount = element.authors.length;
         for (var i = 0; i < authorsCount - 1; i++) authors += `${element.authors[i].name}, `;
@@ -74,7 +76,7 @@ const Home = () => {
                         <a href={element.url} target="_blank" class="px-4 py-2 col-span-10">{element.url}</a>
                     </div>
                     <DetailElement title={formatMessage('numberOfPage')} text={element.numberOfPage} />
-                    <DetailElement title={formatMessage('typePublish')} text={element.typePublish} />
+                    <DetailElement title={formatMessage('typePublish')} text={element.typePublish.title} />
                     <DetailElement title={formatMessage('benefit')} text={element.benefit} />
                 </div>
             </li>

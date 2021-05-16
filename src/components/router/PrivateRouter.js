@@ -3,13 +3,12 @@ import React, { memo } from 'react';
 import { JWT } from '../../constants/Common';
 import { GetItem } from '../../Storages/ClientStorage';
 
-const PrivateRoute = ({ component: Component, ...props }) => {
+const PrivateRoute = ({ component: Component, location, ...props }) => {
     if (!GetItem(JWT, 'local')) {
-        navigate('/');
-        return null;
+        return navigate('/login');
     }
 
-    return <Component user={user} {...props} />;
+    return <Component user={user} {...props} />
 };
 
 export default memo(PrivateRoute);

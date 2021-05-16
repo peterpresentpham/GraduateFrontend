@@ -16,7 +16,7 @@ export const AddExistPublication = async (data, auth) => {
 }
 
 export const GetPublicationByTeacher = async (auth) => {
-    const res = await GET(`publication-status`, auth);
+    const res = await GET(`publication/teacher`, auth);
     return res;
 }
 
@@ -26,7 +26,7 @@ export const GetDetailPublicationByTeacher = async (auth) => {
 }
 
 export const GetPublicationByAdmin = async (auth) => {
-    const res = await GET(`publication-admin-status`, auth)
+    const res = await GET(`publication/admin`, auth)
     return res;
 }
 

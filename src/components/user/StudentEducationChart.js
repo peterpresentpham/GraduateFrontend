@@ -1,4 +1,7 @@
-import Chart, { CommonSeriesSettings, Series, Tooltip, ValueAxis, Label, Title, Font, Legend } from 'devextreme-react/chart';
+import Chart, {
+    CommonSeriesSettings, Series, Tooltip, ValueAxis,
+    Label, Title, Font, Legend
+} from 'devextreme-react/chart';
 import React, { memo, useEffect, useRef, useState } from "react";
 import { isEmpty } from 'lodash';
 import CustomPie from '../customchar/CustomPie';
@@ -9,6 +12,9 @@ const StudentEducationChart = ({ data }) => {
     const [subData, setSubData] = useState([]);
     const [open, setOpen] = useState(false);
     const [currentPoint, setPoint] = useState(null);
+    const [tcVisible, setTcVisible] = useState(true);
+    const [cpaVisible, setCpaVisible] = useState(true);
+    const [gpaVisible, setGpaVisible] = useState(true);
     const chartRef = useRef(null);
 
     const calculateScore = (value) => {
@@ -127,14 +133,21 @@ const StudentEducationChart = ({ data }) => {
         chartRef.current.instance.render({ force: true });
     }
 
+    const onLegendClick = ({ target: series }) => {
+        if (series.name == 'tc') setTcVisible(!tcVisible);
+        else if (series.name == 'cpa') setCpaVisible(!cpaVisible);
+        else if (series.name == 'gpa') setGpaVisible(!gpaVisible);
+    }
+
     const displayMainChart = () => {
         return (
             <Chart
                 ref={chartRef}
                 dataSource={chartData}
                 onPointClick={onPointClick}
+                onLegendClick={onLegendClick}
             >
-                <CommonSeriesSettings argumentField="semester" />
+                <CommonSeriesSettings argumentField="semester" type="stackedBar" />
                 <Legend
                     orientation="horizontal"
                     itemTextPosition="top"
@@ -143,14 +156,25 @@ const StudentEducationChart = ({ data }) => {
                     columnCount={5}
                 />
                 <Series
+                    visible={tcVisible}
                     axis="tc"
                     color="#03a9f4"
                     type="bar"
                     barWidth="50"
                     valueField="tc"
-                    name="tc"
+                    name="Tín chỉ tích lũy"
                 />
+                {/* <Series
+                    visible={tcVisible}
+                    axis="tc"
+                    color="#03b9f4"
+                    type="bar"
+                    barWidth="50"
+                    valueField="debt"
+                    name="Tín chỉ nợ"
+                /> */}
                 <Series
+                    visible={cpaVisible}
                     axis="score"
                     color="#ffc0bb"
                     type="line"
@@ -158,17 +182,18 @@ const StudentEducationChart = ({ data }) => {
                     name="cpa"
                 />
                 <Series
+                    visible={gpaVisible}
                     axis="score"
                     color="#e91e63"
                     type="line"
                     valueField="gpa"
                     name="gpa"
                 />
-                <ValueAxis name="tc">
+                <ValueAxis name="tc" tick={50} showZero={true}>
                     <Title text="Tín chỉ tích lũy"><Font color="#e91e63" /></Title>
                     <Label><Font color="#e91e63" /></Label>
                 </ValueAxis>
-                <ValueAxis name="score" position="right">
+                <ValueAxis name="score" position="right" showZero={true} tick={0.5}>
                     <Title text="Điểm"><Font color="#03a9f4" /></Title>
                     <Label><Font color="#03a9f4" /></Label>
                 </ValueAxis>

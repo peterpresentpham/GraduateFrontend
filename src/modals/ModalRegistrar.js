@@ -1,18 +1,14 @@
 import React, { memo } from "react"
-import PublicationModal from './sections/PublicationModal'
 import RateModal from "./sections/RateModal"
 import MessageModal from "./sections/MessageModal"
 import CoursesChartModal from "./sections/CoursesChartModal"
-import AddModal from "./sections/AddModal"
 import StudentList from "./sections/StudentList"
 
 const ModalRegistrar = () => (
 	<>
-		<PublicationModal />
 		<RateModal />
 		<MessageModal />
 		<CoursesChartModal />
-		<AddModal />
 		<StudentList />
 	</>
 )

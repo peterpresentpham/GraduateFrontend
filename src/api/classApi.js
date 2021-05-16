@@ -1,7 +1,7 @@
 import { GET, PUT } from '../utils/agent';
 
-export const GetBasicClassForTeacher = async (auth) => {
-    const res = GET(`class/teacher/basic`, auth);
+export const GetBasicClassForTeacher = async (semesterTitle, auth) => {
+    const res = GET(`class/teacher/basic?semester_title=${semesterTitle}`, auth);
     return res;
 }
 

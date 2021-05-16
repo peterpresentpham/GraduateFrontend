@@ -15,28 +15,28 @@ const MainFormLogin = () => {
     const [username, setUsername] = useState('');
 
     const handleLogin = (event) => {
+        event.preventDefault();
         Login(username, password).then(res => {
             if (res.status) {
                 const role = res.data.user.role;
                 if (role.includes(STUDENT)) {
                     SetItem(JWT, res.data.token, 'local');
                     SetItem(PAGE, HOME);
-                    navigate(`/student/home`);
+                    return navigate(`/student/home`);
                 }
                 else if (role.includes(TEACHER)) {
                     SetItem(JWT, res.data.token, 'local');
                     SetItem(PAGE, HOME);
-                    navigate(`/teacher/home`);
+                    return navigate(`/teacher/home`);
                 }
                 else if (role.includes(ADMIN)) {
                     SetItem(JWT, res.data.token, 'local');
                     SetItem(PAGE, HOME);
-                    navigate(`/admin/dashboard`);
+                    return navigate(`/admin/dashboard`);
                 }
             }
             else ToastError(res.data);
         })
-        event.preventDefault();
     }
 
     return (
@@ -63,7 +63,7 @@ const MainFormLogin = () => {
                         <div className="mt-4">
                             <label className={styles.labelText}>{formatMessage('password')}</label>
                             <input type="password" placeholder={formatMessage('passwordPlaceholder')}
-                                minlength="6" className={cx(styles.inputFocus, styles.inputBorder)}
+                                minLength="6" className={cx(styles.inputFocus, styles.inputBorder)}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required />
                         </div>

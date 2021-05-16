@@ -35,7 +35,7 @@ const Sidebar = () => {
             'type': UserEvent.LOGOUT
         })
         SetItem(PAGE, HOME, 'local');
-        navigate('/login')
+        navigate('/login');
     }
 
     return (

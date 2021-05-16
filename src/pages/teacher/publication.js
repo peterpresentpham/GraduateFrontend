@@ -1,5 +1,5 @@
 import { isArray } from 'lodash'
-import React, { memo, useEffect, useState } from "react"
+import React, { memo, useCallback, useEffect, useState } from "react"
 import { navigate } from "gatsby-link"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import { GetItem } from "../../Storages/ClientStorage"
@@ -8,29 +8,32 @@ import {
     EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION,
     NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
 } from "../../constants/Common"
-import { GetAllWeightTitles, GetPublicationByTeacher } from "../../api/publication"
+import { AddNewPublication, EditPublication, GetAllWeightTitles, GetPublicationByTeacher } from "../../api/publication"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import CustomPie from '../../components/customchar/CustomPie'
 import { formatMessage } from 'devextreme/localization'
-import { DataGrid } from 'devextreme-react'
-import {
+import DataGrid, {
     Column, Editing, HeaderFilter, Paging, SearchPanel,
     Form, Lookup, PatternRule, RequiredRule
 } from 'devextreme-react/data-grid'
+import { LoadPanel } from 'devextreme-react/load-panel';
 import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
 import { GetAllTeacherName } from '../../api/user'
-
+import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
+import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
 
 const Publication = () => {
     const publications = usePublicationSelector();
+    console.log(publications);
     const publicationDispatch = usePublicationDispatch();
     const [statistic, setStatistic] = useState([0, 0, 0, 0, 0, 0]);
     const [isShow, setShow] = useState(true);
     const [allName, setAllName] = useState([]);
     const [allType, setAllType] = useState([]);
+    const [isLoading, setLoading] = useState(false);
 
     useEffect(() => {
         (async () => {
@@ -101,6 +104,16 @@ const Publication = () => {
         }
     }, [publications])
 
+    const authorArrayDisplay = (dataCell) => {
+        var len = dataCell.value.length;
+        let result = '';
+        for (var i = 0; i < len - 1; i++) {
+            result += dataCell.value[i]['name'] + ', ';
+        }
+        result += dataCell.value[len - 1]['name'];
+        return result;
+    }
+
     const statusDisplay = (dataCell) => {
         return (
             <AccuracyPoint className={'text-right inline-block'} status={dataCell.value} />
@@ -110,16 +123,6 @@ const Publication = () => {
     const authorDisplay = (dataCell) => {
         if (dataCell.value == true) return formatMessage('true');
         else return formatMessage('false');
-    }
-
-    const authorArrayDisplay = (dataCell) => {
-        var len = dataCell.length;
-        let result = '';
-        for (var i = 0; i < len - 1; i++) {
-            result += dataCell.value[i] + ', ';
-        }
-        result += dataCell.value[len - 1];
-        return result;
     }
 
     const onExporting = (e) => {
@@ -147,9 +150,42 @@ const Publication = () => {
         e.component.endUpdate();
     }
 
-    const onSaving = (e) => {
-        console.log(e);
+    const saveChanged = async (changes) => {
+        if (changes.type == 'insert') {
+            setLoading(true);
+            const res = await AddNewPublication(changes.data, GetItem(JWT, 'local'));
+            if (res.status) {
+                publicationDispatch({
+                    'type': PublicationEvent.ON_CREATE_PUBLICATION,
+                    'payload': res.data
+                })
+                changes.data = res.data;
+                ToastSuccess('Tạo công bố thành công');
+            }
+            else ToastError('Tạo công bố  thất bại');
+            setLoading(false);
+        }
+        else if (changes.type == 'update') {
+            const id = changes.data.id;
+            setLoading(true);
+            const res = await EditPublication(id, changes.data, GetItem(JWT, 'local'));
+            if (res.status) {
+                publicationDispatch({
+                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
+                    'payload': res.data
+                })
+                changes.data = res.data;
+                ToastSuccess('Chỉnh sửa thành công');
+            }
+            else ToastError('Chỉnh sửa không thành công');
+            setLoading(false);
+        }
     }
+
+    const onSaving = useCallback((e) => {
+        e.cancel = true;
+        e.promise = saveChanged(e.changes[0]);
+    }, []);
 
     const onSaved = (e) => {
 
@@ -168,8 +204,13 @@ const Publication = () => {
                         /> : null}
 
                 </div>
-                <div className="row-span-5 mr-5">
+                <div className="row-span-5 mr-5 mt-5">
+                    <LoadPanel
+                        position={{ of: '#gridContainer' }}
+                        visible={isLoading}
+                    />
                     <DataGrid
+                        id="gridContainer"
                         dataSource={publications}
                         showBorders={true}
                         onExporting={onExporting}
@@ -184,25 +225,25 @@ const Publication = () => {
                             allowDeleting={true}
                         >
                             <Form>
-                                <Item colSpan={2} itemType="group" caption="Thông tin của công bố khoa học">
-                                    <Item dataField="title" />
-                                    <Item dataField="url" />
-                                    <Item dataField="conference" />
-                                    <Item dataField="issuedDate" />
-                                    <Item dataField="typePublish" />
+                                <Item colSpan={2} colCount={2} itemType="group" caption="Thông tin của công bố khoa học">
+                                    <Item colSpan={2} dataField="title" />
+                                    <Item colSpan={2} dataField="url" />
+                                    <Item colSpan={2} dataField="conference" />
+                                    <Item colSpan={1} dataField="issuedDate" />
+                                    <Item colSpan={1} dataField="typePublish" />
                                 </Item>
-                                <Item itemType="group" caption="Thông tin tác giả">
-                                    <Item dataField="otherAuthors" />
-                                    <Item dataField="authors" editorType="dxTagBox" />
-                                    <Item dataField="first_author" />
-                                    <Item dataField="main_author" />
-                                    <Item dataField="corresponding_author" />
+                                <Item colCount={3} itemType="group" caption="Thông tin tác giả">
+                                    <Item colSpan={3} dataField="otherAuthors" />
+                                    <Item colSpan={3} dataField="authors" />
+                                    <Item colSpan={1} dataField="first_author" />
+                                    <Item colSpan={1} dataField="main_author" />
+                                    <Item colSpan={1} dataField="corresponding_author" />
                                 </Item>
-                                <Item itemType="group" caption="Thông tin khác">
-                                    <Item dataField="numberOfPage" />
-                                    <Item dataField="benefit" />
-                                    <Item dataField="weight" />
-                                    <Item dataField="ability" />
+                                <Item colCount={2} itemType="group" caption="Thông tin khác">
+                                    <Item colSpan={2} dataField="numberOfPage" editorType="dxNumberBox" />
+                                    <Item colSpan={2} dataField="benefit" editorType="dxNumberBox" />
+                                    <Item colSpan={1} dataField="weight" />
+                                    <Item colSpan={1} dataField="ability" />
                                 </Item>
                             </Form>
                         </Editing>
@@ -226,10 +267,15 @@ const Publication = () => {
                             dataField="authors"
                             caption={formatMessage('authors')}
                             dataType="string"
-                            visible={false}
                             cellRender={authorArrayDisplay}
+                            editCellComponent={TagBoxComponent}
+                            visible={false}
                         >
-                            <Lookup dataSource={allName} valueExpr="id" displayExpr="name" />
+                            <Lookup
+                                dataSource={allName}
+                                valueExpr="id"
+                                displayExpr="name"
+                            />
                         </Column>
                         <Column
                             dataField="conference"
@@ -288,9 +334,16 @@ const Publication = () => {
                         <Column
                             dataField="typePublish"
                             caption={formatMessage('typePublish')}
+                            dataType="string"
+                            cellRender={(dataCell) => { return dataCell.value?.title; }}
+                            editCellComponent={TypePublishComponent}
                         >
                             <RequiredRule />
-                            <Lookup dataSource={allType} valueExpr="id" displayExpr="title" />
+                            <Lookup
+                                dataSource={allType}
+                                valueExpr="id"
+                                displayExpr="title"
+                            />
                         </Column>
                         <Column
                             dataField="weight"

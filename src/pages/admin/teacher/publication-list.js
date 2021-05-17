@@ -68,7 +68,6 @@ const PublicationList = () => {
 
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;
-        console.log(dataRow);
         setSelectItem(dataRow);
         setFocusedRowKey(e.component.option('focusedRowKey'))
     }

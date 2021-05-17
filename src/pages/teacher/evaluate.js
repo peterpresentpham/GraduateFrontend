@@ -1,5 +1,6 @@
 import DataGrid, { Column, Export, Sorting } from "devextreme-react/data-grid"
 import { navigate } from "gatsby-link";
+import cx from 'classnames'
 import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateTeacherBySemester } from "../../api/evaluate";
 import { ToastError } from "../../components/shared/CustomToast";
@@ -9,17 +10,19 @@ import { GetItem } from "../../Storages/ClientStorage";
 import CustomLine from "../../components/customchar/CustomLine";
 import { formatMessage } from "devextreme/localization";
 import ArrayStore from "devextreme/data/array_store";
-import { exportExcel } from "../../utils";
+import { exportExcel, Round } from "../../utils";
+import * as styles from './teacher.module.css';
 
 const series = [
     { value: 'conscientious', name: formatMessage('conscientious') },
     { value: 'compliance', name: formatMessage('compliance') },
     { value: 'cooperate', name: formatMessage('cooperate') },
     { value: 'serve', name: formatMessage('serve') },
-    { value: 'course', name: formatMessage('course') }
+    { value: 'course', name: formatMessage('course') },
+    { value: 'research', name: formatMessage('research') }
 ];
 
-const select = ['conscientious', 'compliance', 'cooperate', 'serve', 'course', 'semester_id', 'semester_title']
+const select = ['conscientious', 'research', 'compliance', 'cooperate', 'serve', 'course', 'course_apartment', 'course_student', 'research_raw', 'semester_id', 'semester_title']
 
 const Evaluate = () => {
     const [evaluate, setEvaluate] = useState(null);
@@ -32,7 +35,20 @@ const Evaluate = () => {
             const jwt = GetItem(JWT, 'local');
             if (jwt !== undefined) {
                 const res = await GetEvaluateTeacherBySemester(jwt);
-                if (res.status) setEvaluate(res.data);
+                if (res.status) {
+                    const data = res.data;
+                    const tempArray = data.map((element, index) => {
+                        if (element['course_student'] == 0) element['course'] = Round(element['course_apartment'] / 2, 2);
+                        else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
+                        element['research'] = 0;
+                        element['research_raw'].forEach((element1, index1) => {
+                            element['research'] += element1['knc'];
+                        })
+                        element['research'] = element['research'] * 10;
+                        return element;
+                    })
+                    setEvaluate(tempArray);
+                }
                 else ToastError(formatMessage('fail'));
             }
             else navigate('/login');
@@ -74,7 +90,7 @@ const Evaluate = () => {
                         argumentField={'semester_title'}
                     />
                 </div>
-                <div className="mt-5">
+                <div className="my-5">
                     <DataGrid
                         dataSource={{
                             store: new ArrayStore({ data: evaluate, key: 'semester_id' }),
@@ -109,7 +125,7 @@ const Evaluate = () => {
                                 <Column
                                     dataField="research"
                                     caption={formatMessage('research')}
-                                    format="fixedPoint"
+                                    dataType="number"
                                     alignment="center"
                                 />
                                 <Column
@@ -142,6 +158,55 @@ const Evaluate = () => {
                         </Column>
                         <Export enabled={true} allowExportSelectedData={true} />
                     </DataGrid>
+                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
+                        {selectItem &&
+                            <div className="grid flex">
+                                <div className={cx('justify-center', styles.detailSection)}>
+                                    <div>
+                                        {`${formatMessage('conscientious')}: `}
+                                        <b className="text-red-800">{`${selectItem['conscientious']} / 10`}</b>
+                                    </div>
+                                    <div className="ml-8">
+                                        {`${formatMessage('compliance')}: `}
+                                        <b className="text-red-800">{`${selectItem['compliance']} / 10`}</b>
+                                    </div>
+                                    <div className="ml-8">
+                                        {`${formatMessage('cooperate')}: `}
+                                        <b className="text-red-800">{`${selectItem['cooperate']} / 10`}</b>
+                                    </div>
+                                    <div className="ml-8">
+                                        {`${formatMessage('serve')}: `}
+                                        <b className="text-red-800">{`${selectItem['serve']} / 10`}</b>
+                                    </div>
+                                </div>
+                                <div className={cx('justify-center', styles.detailSection)}>
+                                    <div>
+                                        {`${formatMessage('course_apartment')}: `}
+                                        <b className="text-red-800">{`${selectItem['course_apartment']} / 10`}</b>
+                                    </div>
+                                    <div className="ml-8">
+                                        {`${formatMessage('course_student')}: `}
+                                        <b className="text-red-800">{`${selectItem['course_student']} / 5`}</b>
+                                    </div>
+                                </div>
+                                <div className={styles.detailSection}>
+                                    <DataGrid
+                                        dataSource={selectItem['research_raw']}
+                                        showBorders={true}
+                                    >
+                                        <Column
+                                            dataField="title"
+                                            caption={formatMessage('title')}
+                                            width="80%"
+                                        />
+                                        <Column
+                                            dataField="knc"
+                                            caption={formatMessage('knc')}
+                                        />
+                                    </DataGrid>
+                                </div>
+                            </div>}
+                    </div>
                 </div>
             </div>
         </TeacherLayout >

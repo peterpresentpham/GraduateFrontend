@@ -27,6 +27,7 @@ const TopSidebar = () => {
         userDispatch({
             'type': UserEvent.LOGOUT
         })
+        SetItem(PAGE, HOME, 'local');
         navigate('/login');
     }
 

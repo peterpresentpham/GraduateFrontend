@@ -21,17 +21,14 @@ const MainFormLogin = () => {
                 const role = res.data.user.role;
                 if (role.includes(STUDENT)) {
                     SetItem(JWT, res.data.token, 'local');
-                    SetItem(PAGE, HOME);
                     return navigate(`/student/home`);
                 }
                 else if (role.includes(TEACHER)) {
                     SetItem(JWT, res.data.token, 'local');
-                    SetItem(PAGE, HOME);
                     return navigate(`/teacher/home`);
                 }
                 else if (role.includes(ADMIN)) {
                     SetItem(JWT, res.data.token, 'local');
-                    SetItem(PAGE, HOME);
                     return navigate(`/admin/dashboard`);
                 }
             }

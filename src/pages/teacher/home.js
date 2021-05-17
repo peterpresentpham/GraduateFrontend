@@ -57,8 +57,6 @@ const Home = () => {
     }, []);
 
     const DisplayPublication = (element) => {
-        debugger
-        console.log(element);
         let authors = ''
         let authorsCount = element.authors.length;
         for (var i = 0; i < authorsCount - 1; i++) authors += `${element.authors[i].name}, `;

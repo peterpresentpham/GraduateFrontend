@@ -88,6 +88,7 @@ export const exportExcel = (e) => {
     e.cancel = true;
 }
 
-// export const Round = (number, count) =>{
-
-// }
+export const Round = (number, count) => {
+    const temp = Math.pow(10, count);
+    return Math.round(number * temp) / temp;
+}

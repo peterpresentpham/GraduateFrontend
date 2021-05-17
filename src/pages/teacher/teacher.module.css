@@ -80,3 +80,6 @@
 
     @apply p-5 mt-2
 }
+.detailSection{
+    @apply flex bg-gray-100 border-2 border-gray-100 rounded-md p-5 my-1
+}

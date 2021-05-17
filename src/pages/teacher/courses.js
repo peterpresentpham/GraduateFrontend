@@ -300,7 +300,7 @@ const Courses = () => {
                     </DataGrid>
                     <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                         {selectItem &&
-                            <div className="grid bg-gray-100 border-2 border-gray-100 rouded-md p-2 flex">
+                            <div className="grid bg-gray-100 border-2 border-gray-100 rounded-md p-2 flex">
                                 <div>
                                     <div className="block">
                                         {`${formatMessage('nameCourse')}: `}

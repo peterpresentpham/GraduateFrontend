@@ -12,12 +12,13 @@ import { navigate } from "gatsby-link"
 import StudentLayout from '../../components/shared/layout/StudentLayout';
 import { formatMessage } from 'devextreme/localization';
 import { DataGrid } from 'devextreme-react';
-import { Column, HeaderFilter, Paging, SearchPanel } from 'devextreme-react/data-grid';
+import { Column, Export, HeaderFilter, Paging, SearchPanel } from 'devextreme-react/data-grid';
 import ArrayStore from 'devextreme/data/array_store';
 import { findIndex } from 'lodash';
 import { Tooltip } from '@material-ui/core';
 import { SiOpslevel } from 'react-icons/si';
 import StudentEducationChart from '../../components/user/StudentEducationChart';
+import { exportExcel } from '../../utils';
 
 const Courses = () => {
     const courses = useClassSelector();
@@ -117,6 +118,7 @@ const Courses = () => {
                     autoNavigateToFocusedRow={autoNavigateToFocusedRow}
                     onFocusedRowChanging={onFocusedRowChanging}
                     onFocusedRowChanged={onFocusedRowChanged}
+                    onExporting={exportExcel}
                 >
                     <Paging defaultPageSize={10} />
                     <SearchPanel visible={true} />
@@ -153,6 +155,7 @@ const Courses = () => {
                         cellRender={courseScoreDisplay}
                         width="10%"
                     />
+                    <Export enabled={true} allowExportSelectedData={true} />
                 </DataGrid>
                 <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem &&

@@ -35,18 +35,25 @@ const CoursesChartModal = () => {
             if (open) {
                 const result = await GetStatisticByTeacherClass(data['classMongoId'], GetItem(JWT, 'local'));
                 if (result.status) {
+                    let tempArray = [0, 0, 0, 0]
+                    result.data.student.forEach((element, index) => {
+                        if (element >= 1 && element < 2) tempArray[0] += 1;
+                        else if (element >= 2 && element < 3) tempArray[1] += 1;
+                        else if (element >= 3 && element < 4) tempArray[2] += 1;
+                        else tempArray[3] += 1;
+                    })
                     setStudentStatistic([{
                         'course': formatMessage('oneTwo'),
-                        'value': result.data.student[0]
+                        'value': tempArray[0]
                     }, {
                         'course': formatMessage('twoThree'),
-                        'value': result.data.student[1]
+                        'value': tempArray[1]
                     }, {
                         'course': formatMessage('threeFour'),
-                        'value': result.data.student[2]
+                        'value': tempArray[2]
                     }, {
                         'course': formatMessage('fourFive'),
-                        'value': result.data.student[3]
+                        'value': tempArray[3]
                     }])
                     setAnswerStatistic(result.data.answer)
                 }

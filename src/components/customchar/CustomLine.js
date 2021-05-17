@@ -20,10 +20,7 @@ const CustomLine = ({ dataSource, seriesSource, argumentField, title, subtitle }
                 })
             }
             <Margin bottom={20} />
-            <ArgumentAxis
-                valueMarginsEnabled={false}
-                discreteAxisDivisionMode="crossLabels"
-            >
+            <ArgumentAxis discreteAxisDivisionMode="crossLabels">
                 <Grid visible={true} />
             </ArgumentAxis>
             <Legend

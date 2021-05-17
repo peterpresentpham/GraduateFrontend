@@ -1,5 +1,5 @@
 import { Button, DataGrid } from "devextreme-react"
-import { Column, Editing, Export, PatternRule, SearchPanel } from "devextreme-react/data-grid"
+import { Column, Editing, Export, PatternRule, SearchPanel, Sorting } from "devextreme-react/data-grid"
 import { formatMessage } from "devextreme/localization"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { GetDetailClassForTeacher, UpdateClassScoreByTeacher } from "../../api/classApi"
@@ -191,6 +191,7 @@ const StudentList = () => {
                             repaintChangesOnly
                             onSaved={onSaved}
                         >
+                            <Sorting mode="multiple" />
                             <Editing
                                 mode="batch"
                                 allowUpdating
@@ -205,6 +206,7 @@ const StudentList = () => {
                                 dataField="name"
                                 caption={formatMessage('name')}
                                 allowEditing={false}
+                                defaultSortOrder="asc"
                             />
                             <Column
                                 dataField="className"

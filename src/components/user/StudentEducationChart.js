@@ -5,6 +5,7 @@ import Chart, {
 import React, { memo, useEffect, useRef, useState } from "react";
 import { isEmpty } from 'lodash';
 import CustomPie from '../customchar/CustomPie';
+import { Round } from '../../utils';
 
 const StudentEducationChart = ({ data }) => {
     const [chartData, setChartData] = useState([]);
@@ -64,6 +65,9 @@ const StudentEducationChart = ({ data }) => {
                     'debt': debt
                 })
             }
+            chartDataTemp = chartDataTemp.sort((element1, element2) => {
+                return element1['semester'] < element2['semester'];
+            })
             var len = chartDataTemp.length;
             for (var i = 0; i < len; i++) {
                 let cpa = 0;
@@ -76,8 +80,8 @@ const StudentEducationChart = ({ data }) => {
                 chartDataTemp[i]['cpa'] = cpa;
             }
             for (var i = 0; i < len; i++) {
-                chartDataTemp[i]['gpa'] = Math.round(chartDataTemp[i]['gpa'] * 10) / 10;
-                chartDataTemp[i]['cpa'] = Math.round(chartDataTemp[i]['cpa'] * 10) / 10;
+                chartDataTemp[i]['gpa'] = Round(chartDataTemp[i]['gpa'], 2);
+                chartDataTemp[i]['cpa'] = Round(chartDataTemp[i]['cpa'], 2);
             }
             setChartData(chartDataTemp);
         }
@@ -134,7 +138,7 @@ const StudentEducationChart = ({ data }) => {
     }
 
     const onLegendClick = ({ target: series }) => {
-        if (series.name == 'tc') setTcVisible(!tcVisible);
+        if (series.name == 'Tín chỉ tích lũy') setTcVisible(!tcVisible);
         else if (series.name == 'cpa') setCpaVisible(!cpaVisible);
         else if (series.name == 'gpa') setGpaVisible(!gpaVisible);
     }

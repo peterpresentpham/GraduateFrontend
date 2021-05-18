@@ -10,7 +10,7 @@ import TopSidebar from "../../../components/sidebar/admin/TopSidebar";
 import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext";
 import DataGrid, {
     Column, Grouping, GroupItem, GroupPanel, Pager, Export,
-    Paging, SearchPanel, Summary
+    Paging, SearchPanel, Summary, HeaderFilter
 } from 'devextreme-react/data-grid';
 import { exportExcel } from '../../../utils';
 import { formatMessage } from "devextreme/localization";
@@ -162,7 +162,7 @@ const PublicationList = () => {
             <TopSidebar />
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <TeacherLeftSidebar />
-                <div className="box col-span-5 grid mr-5" style={{ display: 'block' }}>
+                <div className="box col-span-5 grid mr-5 mt-5" style={{ display: 'block' }}>
                     <DataGrid
                         ref={dataGridRef}
                         dataSource={{
@@ -188,7 +188,9 @@ const PublicationList = () => {
                         <SearchPanel visible={true} />
                         <Grouping autoExpandAll={true} />
                         <Paging defaultPageSize={10} />
-
+                        <HeaderFilter visible={true} allowSearch={true} />
+                        <Pager allowedPageSizes={pageSizes} showPageSizeSelector={true} />
+                        <Export enabled={true} allowExportSelectedData={true} />
                         <Column
                             dataField="teacher"
                             caption={formatMessage('teacher')}
@@ -282,9 +284,6 @@ const PublicationList = () => {
                                 showInGroupFooter={true}
                             />
                         </Summary>
-                        <Pager allowedPageSizes={pageSizes} showPageSizeSelector={true} />
-                        <Paging defaultPageSize={10} />
-                        <Export enabled={true} allowExportSelectedData={true} />
                     </DataGrid>
                     <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                         {selectItem?.title &&

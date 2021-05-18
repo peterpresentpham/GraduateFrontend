@@ -1,8 +1,8 @@
-import DataGrid, { Column, Export, Sorting } from "devextreme-react/data-grid"
+import DataGrid, { Column, Export, Paging, Sorting } from "devextreme-react/data-grid"
 import { navigate } from "gatsby-link";
 import cx from 'classnames'
 import React, { memo, useEffect, useState } from "react"
-import { GetEvaluateTeacherBySemester } from "../../api/evaluate";
+import { GetEvaluateByTeacher } from "../../api/evaluate";
 import { ToastError } from "../../components/shared/CustomToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import { JWT } from "../../constants/Common";
@@ -34,7 +34,7 @@ const Evaluate = () => {
         (async () => {
             const jwt = GetItem(JWT, 'local');
             if (jwt !== undefined) {
-                const res = await GetEvaluateTeacherBySemester(jwt);
+                const res = await GetEvaluateByTeacher(jwt);
                 if (res.status) {
                     const data = res.data;
                     const tempArray = data.map((element, index) => {
@@ -194,6 +194,7 @@ const Evaluate = () => {
                                         dataSource={selectItem['research_raw']}
                                         showBorders={true}
                                     >
+                                        <Paging defaultPageSize={10} />
                                         <Column
                                             dataField="title"
                                             caption={formatMessage('title')}
@@ -202,6 +203,7 @@ const Evaluate = () => {
                                         <Column
                                             dataField="knc"
                                             caption={formatMessage('knc')}
+                                            alignment="center"
                                         />
                                     </DataGrid>
                                 </div>

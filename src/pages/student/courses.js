@@ -1,4 +1,4 @@
-import React, { memo, useContext, useEffect, useState } from 'react'
+import React, { memo, useContext, useEffect, useState } from 'react';
 import ModalEvents from '../../constants/ModalEvents';
 import { useClassDispatch, useClassSelector } from '../../contexts/ClassContext';
 import ModalContext from '../../contexts/ModalContext';
@@ -8,11 +8,11 @@ import { GetItem } from '../../Storages/ClientStorage';
 import { JWT } from '../../constants/Common';
 import { GetClassForStudent } from '../../api/classApi';
 import { ClassEvent } from '../../constants/ContextEvent';
-import { navigate } from "gatsby-link"
+import { navigate } from "gatsby-link";
 import StudentLayout from '../../components/shared/layout/StudentLayout';
 import { formatMessage } from 'devextreme/localization';
 import { DataGrid } from 'devextreme-react';
-import { Column, Export, HeaderFilter, Paging, SearchPanel } from 'devextreme-react/data-grid';
+import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from 'devextreme-react/data-grid';
 import ArrayStore from 'devextreme/data/array_store';
 import { findIndex } from 'lodash';
 import { Tooltip } from '@material-ui/core';
@@ -25,7 +25,7 @@ const Courses = () => {
     const { emitter } = useContext(ModalContext)
     const classDispatch = useClassDispatch();
     const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 'classId', 'teacherName', 'teacherId',
-        'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester']
+        'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']
 
     const [focusedRowKey, setFocusedRowKey] = useState(117);
     const [autoNavigateToFocusedRow, setNavidate] = useState(true);
@@ -90,6 +90,7 @@ const Courses = () => {
 
     const rateDisplay = (manageId) => {
         const index = findIndex(courses, ['manageId', manageId]);
+
         return (
             <Tooltip title={formatMessage('rate')} placement='top' arrow>
                 <button className={cx(styles.button, styles.greenButton)}
@@ -122,10 +123,12 @@ const Courses = () => {
                 >
                     <Paging defaultPageSize={10} />
                     <SearchPanel visible={true} />
+                    <Sorting mode="multiple" />
                     <HeaderFilter visible={true} allowSearch={true} />
                     <Column
                         dataField="semester"
                         caption={formatMessage('semester')}
+                        defaultSortOrder="des"
                         width="10%"
                     />
                     <Column
@@ -199,9 +202,10 @@ const Courses = () => {
                                     {`${formatMessage('courseScore')}: `}
                                     <b className="text-red-800">{selectItem['courseScore']}</b>
                                 </div>
-                                <div className="absolute top-0 right-0 p-2">
-                                    {rateDisplay(selectItem['manageId'])}
-                                </div>
+                                {selectItem['is_current'] && (selectItem['finalScore'] >= 4 || selectItem['finalScore'] == undefined)
+                                    && <div className="absolute top-0 right-0 p-2">
+                                        {rateDisplay(selectItem['manageId'])}
+                                    </div>}
                             </div>
                         </div>}
                 </div>

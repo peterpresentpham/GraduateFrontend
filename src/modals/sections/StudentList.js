@@ -76,8 +76,8 @@ const StudentList = () => {
     }, [fileData])
 
     const onDestroy = () => {
-        setData(null)
-        setHide(true)
+        setData(null);
+        setHide(true);
     }
 
     const handleClose = () => {
@@ -172,11 +172,12 @@ const StudentList = () => {
                                 text={formatMessage('exportPdf')}
                                 onClick={() => exportPDF(dataGridRef.current.instance, 'course')}
                             />
-                            <Button
-                                id='importButton'
-                                text={formatMessage('importExcel')}
-                                onClick={() => fileRef.current.click()}
-                            />
+                            {data?.is_current &&
+                                <Button
+                                    id='importButton'
+                                    text={formatMessage('importExcel')}
+                                    onClick={() => fileRef.current.click()}
+                                />}
                             <input ref={fileRef} type='file' id='file'
                                 onChange={importFileChange}
                                 className="hidden"
@@ -194,7 +195,7 @@ const StudentList = () => {
                             <Sorting mode="multiple" />
                             <Editing
                                 mode="batch"
-                                allowUpdating
+                                allowUpdating={data?.is_current ? data?.is_current : false}
                             />
                             <SearchPanel visible={true} />
                             <Column

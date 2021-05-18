@@ -8,10 +8,12 @@ import TeacherHome from './teacher/home'
 import TeacherPublication from "./teacher/publication"
 import TeacherCourses from "./teacher/courses"
 import TeacherEvaluate from './teacher/evaluate'
+
 import AdminDashboard from "./admin/dashboard";
 import AdminPublication from "./admin/teacher/publication";
 import AdminPublicationList from './admin/teacher/publication-list';
 import AdminTeacherList from './admin/teacher/list';
+import evaluate from "./admin/teacher/evaluate"
 
 import AdminCourse from './admin/student/course';
 import AdminStudentList from './admin/student/list';
@@ -34,8 +36,9 @@ const User = () => {
 
             <PrivateRouter path="/admin/dashboard" component={AdminDashboard} />
             <PrivateRouter path="/admin/teacher/publication" component={AdminPublication} />
-            <PrivateRouter path="/admin/teacher/publicationList" component={AdminPublicationList} />
+            <PrivateRouter path="/admin/teacher/publication-list" component={AdminPublicationList} />
             <PrivateRouter path="/admin/teacher/list" component={AdminTeacherList} />
+            <PrivateRouter path="/admin/teacher/evaluate" component={evaluate} />
 
             <PrivateRouter path="/admin/student/course" component={AdminCourse} />
             <PrivateRouter path="/admin/student/list" component={AdminStudentList} />

@@ -32,14 +32,13 @@ const TopSidebar = () => {
     }
 
     return (
-
         <div className="hidden bg-blue-100 md:block md:bg-gray-200 md:border-b">
             <div className="container mx-auto px-4">
                 <div className="md:flex">
                     <div className="flex -mb-px mr-8">
                         <button onClick={() => handleSwitch(HOME)} className={page == HOME ? style[0] : style[1]}>
                             <DashboardSvg color={page == HOME ? color[0] : color[1]} />
-                            {formatMessage('home')}
+                            {formatMessage('homepage')}
                         </button>
                     </div>
                     <div className="flex -mb-px mr-8">

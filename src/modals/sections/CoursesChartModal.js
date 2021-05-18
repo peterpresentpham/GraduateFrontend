@@ -74,7 +74,10 @@ const CoursesChartModal = () => {
 
     const renderListItem = (item) => {
         return (
-            <div>{item.feedback}</div>
+            <div className="grid grid-cols-4 gap-2">
+                <div className="col-span-3">{item.feedback}</div>
+                <div className="col-span-1 text-right">{item.update_at}</div>
+            </div>
         );
     }
 
@@ -128,7 +131,7 @@ const CoursesChartModal = () => {
             style={{ width: '50%' }}
             cancelTitle={formatMessage('close')}
         >
-            <div style={{ width: '100%', minHeight: '400px' }}>
+            <div style={{ height: '480px' }}>
                 <TabPanel
                     items={[{
                         'count': 1,

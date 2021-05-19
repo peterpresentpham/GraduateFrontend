@@ -1,16 +1,14 @@
 import React, { memo, useEffect, useState } from "react"
-import { ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, SettingSvg } from "../../Svg";
+import { ChartSvg, CoursesSvg, HomeSvg, SettingSvg } from "../../Svg";
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
-import { useUserDispatch } from "../../../contexts/UserContext";
-import { UserEvent } from "../../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
-import { COURSES, EVALUATE, HOME, SETTING, PAGE, JWT } from "../../../constants/Common";
+import { COURSES, EVALUATE, HOME, SETTING, PAGE } from "../../../constants/Common";
 import { GetItem, SetItem } from "../../../Storages/ClientStorage";
 import { formatMessage } from "devextreme/localization";
+import LogoutButton from "../../user/LogoutButton";
 
 const Sidebar = () => {
-    const userDispatch = useUserDispatch();
     const style1 = cx("bg-red-700 font-bold", styles.itemList);
     const style2 = cx("hover:text-red-900 hover:bg-gray-200", styles.itemList);
     const [page, setPage] = useState(null);
@@ -26,14 +24,6 @@ const Sidebar = () => {
         else if (agr == COURSES) return navigate('/student/courses');
         else if (agr == EVALUATE) return navigate('/student/evaluate');
         else if (agr == SETTING) return navigate('/student/setting');
-    }
-
-    const handleLogout = () => {
-        userDispatch({
-            'type': UserEvent.LOGOUT
-        })
-        SetItem(PAGE, HOME, 'local');
-        navigate('/login');
     }
 
     return (
@@ -64,10 +54,10 @@ const Sidebar = () => {
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleLogout()} className={style2}>
-                        <LogoutSvg />
-                        <span>{formatMessage('logout')}</span>
-                    </button>
+                    <LogoutButton
+                        text={formatMessage('logout')}
+                        className={style2}
+                    />
                 </li>
             </ul>
         </nav>

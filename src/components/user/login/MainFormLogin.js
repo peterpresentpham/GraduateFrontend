@@ -1,7 +1,7 @@
 import { navigate } from 'gatsby-link'
-import React, { memo, useState } from 'react'
-import { Login } from '../../../api/user'
-import { ADMIN, JWT, TEACHER, STUDENT, PAGE, HOME } from '../../../constants/Common'
+import React, { memo, useEffect, useState } from 'react'
+import { Login, MicrosoftLogin } from '../../../api/user'
+import { ADMIN, JWT, TEACHER, STUDENT } from '../../../constants/Common'
 import { SetItem } from '../../../Storages/ClientStorage'
 import { ToastError } from '../../shared/CustomToast'
 import * as styles from './MainFormLogin.module.css'
@@ -9,31 +9,72 @@ import LogoHust from '../../../images/Logo_Hust.webp'
 import { Link } from 'gatsby'
 import { formatMessage } from 'devextreme/localization'
 import cx from 'classnames';
+import { MicrosoftSvg } from '../../Svg'
+import { useMsal, useAccount } from '@azure/msal-react'
+import { InteractionRequiredAuthError } from "@azure/msal-browser";
+import { loginRequest, protectedResources } from "../../../../config/microsoftLoginConfig";
 
 const MainFormLogin = () => {
     const [password, setPassword] = useState('');
     const [username, setUsername] = useState('');
+    const { instance, accounts, inProgress } = useMsal();
+    const account = useAccount(accounts[0] || {});
+
+    const swidthPage = (response) => {
+        const role = response.data.user.role;
+
+        if (role.includes(STUDENT)) {
+            SetItem(JWT, response.data.token, 'local');
+            return navigate(`/student/home`);
+        }
+        else if (role.includes(TEACHER)) {
+            SetItem(JWT, response.data.token, 'local');
+            return navigate(`/teacher/home`);
+        }
+        else if (role.includes(ADMIN)) {
+            SetItem(JWT, response.data.token, 'local');
+            return navigate(`/admin/dashboard`);
+        }
+    }
+
+    useEffect(() => {
+        if (account && inProgress === "none") {
+            instance.acquireTokenSilent({
+                scopes: protectedResources.graphMe.scopes,
+                account: account
+            }).then((response) => {
+                MicrosoftLogin(response['account']).then(res => {
+                    if (res.status) swidthPage(res)
+                    else ToastError(res.data);
+                })
+            }).catch((error) => {
+                // in case if silent token acquisition fails, fallback to an interactive method
+                if (error instanceof InteractionRequiredAuthError) {
+                    if (account && inProgress === "none") {
+                        instance.acquireTokenPopup({
+                            scopes: protectedResources.graphMe.scopes,
+                        }).then((response) => {
+                            MicrosoftLogin(response['account']).then(res => {
+                                if (res.status) swidthPage(res)
+                                else ToastError(res.data);
+                            })
+                        }).catch(error => console.log(error));
+                    }
+                }
+            })
+        }
+    }, [account, inProgress, instance])
 
     const handleLogin = (event) => {
         event.preventDefault();
         Login(username, password).then(res => {
-            if (res.status) {
-                const role = res.data.user.role;
-                if (role.includes(STUDENT)) {
-                    SetItem(JWT, res.data.token, 'local');
-                    return navigate(`/student/home`);
-                }
-                else if (role.includes(TEACHER)) {
-                    SetItem(JWT, res.data.token, 'local');
-                    return navigate(`/teacher/home`);
-                }
-                else if (role.includes(ADMIN)) {
-                    SetItem(JWT, res.data.token, 'local');
-                    return navigate(`/admin/dashboard`);
-                }
-            }
+            if (res.status) swidthPage(res)
             else ToastError(res.data);
         })
+    }
+
+    const microsoftLogin = () => {
+        instance.loginRedirect(loginRequest);
     }
 
     return (
@@ -72,12 +113,13 @@ const MainFormLogin = () => {
                         </button>
                     </form>
                     <hr className="my-6 border-gray-300 w-full" />
-                    {/* <button type="button" className={styles.googleBut}>
+                    <button type="button" className={cx("focus:outline-none", styles.microsoftBut)}
+                        onClick={() => microsoftLogin()}>
                         <div className="flex items-center justify-center">
-                            <GoogleSvg />
-                            <span className="ml-4">{t('login.loginWith.google')}</span>
+                            <MicrosoftSvg />
+                            <span className="ml-4">{formatMessage('loginMicrosoft')}</span>
                         </div>
-                    </button> */}
+                    </button>
                     <p className="mt-8">{formatMessage('needAccount')}
                         <a href="/app/register" className="text-blue-500 hover:text-blue-700 font-semibold">{formatMessage('createAccount')}</a>
                     </p>

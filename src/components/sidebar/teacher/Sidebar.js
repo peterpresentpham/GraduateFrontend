@@ -1,21 +1,19 @@
 import React, { memo, useEffect, useState } from "react"
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
-import { useUserDispatch } from "../../../contexts/UserContext";
-import { UserEvent } from "../../../constants/ContextEvent";
 import { navigate } from "gatsby-link";
 import { formatMessage } from 'devextreme/localization';
 import { GetItem, SetItem } from "../../../Storages/ClientStorage";
 import { ANNOUNCEMENT, COURSES, EVALUATE, HOME, PAGE, PUBLICATION, SETTING } from "../../../constants/Common";
-import { AnnouncementSvg, ChartSvg, CoursesSvg, HomeSvg, LogoutSvg, PublicationSvg, SettingSvg } from "../../Svg";
+import { AnnouncementSvg, ChartSvg, CoursesSvg, HomeSvg, PublicationSvg, SettingSvg } from "../../Svg";
+import LogoutButton from "../../user/LogoutButton";
 
 const Sidebar = () => {
-    const userDispatch = useUserDispatch();
     const style1 = cx("bg-red-700 font-bold", styles.itemList);
     const style2 = cx("hover:text-red-900 hover:bg-gray-200", styles.itemList);
     const [page, setPage] = useState(null);
 
-    useEffect(() =>{
+    useEffect(() => {
         handleSwitchPage(GetItem(PAGE, 'local'));
     }, [])
 
@@ -28,14 +26,6 @@ const Sidebar = () => {
         else if (agr == COURSES) navigate('/teacher/courses');
         else if (agr == EVALUATE) navigate('/teacher/evaluate');
         else if (agr == SETTING) navigate('/teacher/setting');
-    }
-
-    const handleLogout = () => {
-        userDispatch({
-            'type': UserEvent.LOGOUT
-        })
-        SetItem(PAGE, HOME, 'local');
-        navigate('/login');
     }
 
     return (
@@ -78,10 +68,10 @@ const Sidebar = () => {
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleLogout()} className={style2}>
-                        <LogoutSvg />
-                        <span>{formatMessage('logout')}</span>
-                    </button>
+                    <LogoutButton
+                        text={formatMessage('logout')}
+                        className={style2}
+                    />
                 </li>
             </ul>
         </nav>

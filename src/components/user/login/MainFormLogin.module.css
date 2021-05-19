@@ -15,7 +15,7 @@
 .labelText{
     @apply block text-gray-700
 }
-.googleBut{
+.microsoftBut{
     @apply w-full block bg-white hover:bg-gray-100 focus:bg-gray-100 text-gray-900 font-semibold rounded-lg px-4 py-3 border border-gray-300
 }
 .loginBut{

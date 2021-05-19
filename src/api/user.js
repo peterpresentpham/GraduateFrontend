@@ -8,6 +8,13 @@ export const Login = async (username, password) => {
     return res;
 }
 
+export const MicrosoftLogin = async (account) =>{
+    const res = await POST('microsoft-login', {
+        'account': account
+    })
+    return res;
+}
+
 export const Register = async (username, password, email) => {
     const res = await POST('register', {
         'username': username,

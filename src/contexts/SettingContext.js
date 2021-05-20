@@ -5,6 +5,7 @@ import { GetItem, SetItem } from '../Storages/ClientStorage';
 import viMessages from 'devextreme/localization/messages/vi.json';
 import { locale, loadMessages } from 'devextreme/localization';
 import dictionary from '../locale/index';
+import i18next from 'i18next';
 
 const defaultState = {
     language: 'vi',
@@ -26,6 +27,7 @@ const SettingsProvider = ({ children }) => {
 
     useEffect(() => {
         SetItem(LANGUAGE, language, 'local');
+        i18next.changeLanguage(language);
         locale(language);
     }, [language]);
 

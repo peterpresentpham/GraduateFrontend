@@ -6,6 +6,8 @@
 
 // You can delete this file if you're not using it
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core';
+import { MsalProvider } from "@azure/msal-react";
+import { PublicClientApplication } from "@azure/msal-browser";
 import React from 'react';
 import { SettingsProvider } from './src/contexts/SettingContext';
 import { UserProvider } from './src/contexts/UserContext';
@@ -13,7 +15,11 @@ import { ModalProvider } from './src/contexts/ModalContext';
 import { AccuracyProvider } from './src/contexts/AccuracyContext';
 import { ClassProvider } from './src/contexts/ClassContext';
 import { PublicationProvider } from './src/contexts/PublicationContext';
+
+import { msalConfig } from './config/microsoftLoginConfig';
 import './src/utils/dayjs';
+import './src/locale/i18n';
+
 import './src/styles/forms.css';
 import './src/styles/global.css';
 import './src/styles/shadows.css';
@@ -28,20 +34,24 @@ const theme = createMuiTheme({
 	},
 });
 
+const msalInstance = new PublicClientApplication(msalConfig);
+
 export const wrapRootElement = ({ element }) => (
-	<SettingsProvider>
-		<MuiThemeProvider theme={theme}>
-			<AccuracyProvider>
-				<ModalProvider>
-					<PublicationProvider>
-						<ClassProvider>
-							<UserProvider>
-								{element}
-							</UserProvider>
-						</ClassProvider>
-					</PublicationProvider>
-				</ModalProvider>
-			</AccuracyProvider>
-		</MuiThemeProvider>
-	</SettingsProvider>
+	<MsalProvider instance={msalInstance}>
+		<SettingsProvider>
+			<MuiThemeProvider theme={theme}>
+				<AccuracyProvider>
+					<ModalProvider>
+						<PublicationProvider>
+							<ClassProvider>
+								<UserProvider>
+									{element}
+								</UserProvider>
+							</ClassProvider>
+						</PublicationProvider>
+					</ModalProvider>
+				</AccuracyProvider>
+			</MuiThemeProvider>
+		</SettingsProvider>
+	</MsalProvider>
 );

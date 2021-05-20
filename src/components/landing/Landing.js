@@ -1,4 +1,3 @@
-import { formatMessage } from "devextreme/localization";
 import { navigate } from "gatsby-link";
 import React, { memo } from "react"
 import { ADMIN, STUDENT, TEACHER } from "../../constants/Common";
@@ -38,15 +37,15 @@ const Landing = () => {
                     <div className="bg-grey-lighter min-h-screen flex flex-col">
                         <div className="container max-w-sm mx-auto flex-1 flex flex-col items-center justify-center px-1">
                             <div className="bg-blue-100 px-6 py-8 rounded shadow-md text-black w-full">
-                                <h1 className="mb-8 text-3xl text-center">{formatMessage('login')}</h1>
+                                <h1 className="mb-8 text-3xl text-center">{t('login')}</h1>
                                 <button className={styles.roleButton} onClick={() => handleLogin(STUDENT)}>
-                                    {formatMessage('studentRole')}
+                                    {t('studentRole')}
                                 </button>
                                 <button className={styles.roleButton} onClick={() => handleLogin(TEACHER)}>
-                                    {formatMessage('teacherRole')}
+                                    {t('teacherRole')}
                                 </button>
                                 <button className={styles.roleButton} onClick={() => handleLogin(ADMIN)}>
-                                    {formatMessage('adminRole')}
+                                    {t('adminRole')}
                                 </button>
                             </div>
                         </div>

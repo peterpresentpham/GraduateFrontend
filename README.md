@@ -20,6 +20,7 @@
 * Chạy chương trình: `npm run develop` or `gatsby develop`
 * Chạy test: `npm test`
 
+---
 ## Ghi chú
 - backend của chương trình có thể tìm ở [đây](https://github.com/phamhongphuc1999/GraduateBackend)
 - Chương trình tham khảo đăng nhập bằng tài khoản microsoft them mô hình client-server tại [đây](https://github.com/Azure-Samples/ms-identity-javascript-react-tutorial/tree/main/3-Authorization-II/1-call-api)

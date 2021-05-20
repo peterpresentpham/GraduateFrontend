@@ -18,6 +18,7 @@ import { PublicationProvider } from './src/contexts/PublicationContext';
 
 import { msalConfig } from './config/microsoftLoginConfig';
 import './src/utils/dayjs';
+import './src/locale/i18n';
 
 import './src/styles/forms.css';
 import './src/styles/global.css';

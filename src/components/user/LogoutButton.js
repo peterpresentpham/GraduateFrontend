@@ -13,12 +13,12 @@ const LogoutButton = ({ text, classNameIcon, colorIcon, className }) => {
     const { instance } = useMsal();
 
     const handleLogout = () => {
-        instance.logoutRedirect({ postLogoutRedirectUri: "/" })
+        instance.logoutRedirect({ postLogoutRedirectUri: "/login" });
         userDispatch({
             'type': UserEvent.LOGOUT
         })
         SetItem(PAGE, HOME, 'local');
-        navigate('/login');
+        // navigate('/login');
     }
 
     return (

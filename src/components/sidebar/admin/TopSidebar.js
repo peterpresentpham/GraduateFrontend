@@ -1,4 +1,4 @@
-import React, { memo, useState } from "react"
+import React, { memo, useEffect, useState } from "react"
 import { AccountSvg, DashboardSvg, SettingSvg, TeacherSvg, StudentSvg } from "../../Svg"
 import cx from 'classnames'
 import { navigate } from "gatsby-link"
@@ -6,11 +6,16 @@ import { ACCOUNT, HOME, SETTING, TEACHER, STUDENT, PAGE } from "../../../constan
 import * as styles from './TopSidebar.module.css'
 import { GetItem, SetItem } from "../../../Storages/ClientStorage"
 import { formatMessage } from "devextreme/localization"
+import LogoutButton from '../../user/LogoutButton'
 
 const TopSidebar = () => {
     const [style, setStyle] = useState([cx("md:text-red-700", styles.active), cx("md:text-gray-900 md:opacity-100 hover:opacity-100 md:hover:border-red-700 md:hover:text-red-700", styles.item)])
     const [color, setColor] = useState(['rgba(185, 28, 28, var(--tw-text-opacity))', 'rgba(17, 24, 39, var(--tw-text-opacity))'])
-    const [page, setPage] = useState(GetItem(PAGE, 'local'));
+    const [page, setPage] = useState(null);
+
+    useEffect(() =>{
+        setPage(GetItem(PAGE, 'local'));
+    }, [])
 
     const handleSwitch = (page) => {
         setPage(page);
@@ -59,7 +64,7 @@ const TopSidebar = () => {
                             colorIcon={'rgba(17, 24, 39, var(--tw-text-opacity))'}
                             classNameIcon="h-6 w-6 mr-2"
                             text={formatMessage('logout')}
-                            className={style2}
+                            className={style[1]}
                         />
                     </div>
                 </div>

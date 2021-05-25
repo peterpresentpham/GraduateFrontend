@@ -7,6 +7,6 @@ export const GetItem = (key, type) => {
 }
 
 export const SetItem = (key, value, type) => {
-    if (type == 'local') localStorage.setItem(key, value);
+    if (type == 'local') window.localStorage.setItem(key, value);
     else sessionStorage.setItem(key, value);
 }

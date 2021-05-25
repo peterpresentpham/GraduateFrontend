@@ -1,11 +1,8 @@
-import { exportDataGrid as exportDataGridToPdf } from 'devextreme/pdf_exporter';
 import { exportDataGrid as exportDataGridToExcel } from 'devextreme/excel_exporter';
 import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common";
 import { get, isArray } from 'lodash';
-import { jsPDF } from 'jspdf';
-import ExcelJS from 'exceljs';
+import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 import saveAs from 'file-saver';
-import 'jspdf-autotable';
 import dayjs from 'dayjs';
 
 export const getModalText = (isEditMode, type, formatMessage) =>
@@ -61,16 +58,6 @@ export const getFieldProps = (formik, schema, name) => {
         ...formik.getFieldProps(name),
     }
 };
-
-export const exportPDF = (conponent, fileName) => {
-    const doc = new jsPDF();
-    exportDataGridToPdf({
-        jsPDFDocument: doc,
-        component: conponent
-    }).then(() => {
-        doc.save(`${fileName}.pdf`);
-    });
-}
 
 export const exportExcel = (e) => {
     const workbook = new ExcelJS.Workbook();

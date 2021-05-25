@@ -19,6 +19,7 @@
 * Cài đặt thư viện: `npm install`
 * Chạy chương trình: `npm run develop` or `gatsby develop`
 * Chạy test: `npm test`
+* Đóng gói bằng docker: `docker build -t graduate_frontend .`
 
 ---
 ## Ghi chú

@@ -8,15 +8,14 @@ import { JWT } from "../../constants/Common"
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import { GetItem } from "../../Storages/ClientStorage"
-import { exportExcel, exportPDF, handleKeyUp } from "../../utils"
+import { exportExcel, handleKeyUp } from "../../utils"
 import { isEmpty, findIndex, isEqual, cloneDeep } from "lodash";
 import { Backdrop, Fade, Modal } from "@material-ui/core"
 import * as styles from '../BaseModal.module.css'
 import { MdClose } from "react-icons/md"
-import ExcelJS from 'exceljs';
+import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 
 const StudentList = () => {
-    const dataGridRef = useRef(null)
     const modalRef = useRef(null)
     const fileRef = useRef(null)
 
@@ -166,12 +165,6 @@ const StudentList = () => {
                     </div>
                     <div className={styles.body}>
                         <div className="absolute z-10">
-                            <Button
-                                id='exportButton'
-                                icon='exportpdf'
-                                text={formatMessage('exportPdf')}
-                                onClick={() => exportPDF(dataGridRef.current.instance, 'course')}
-                            />
                             {data?.is_current &&
                                 <Button
                                     id='importButton'
@@ -184,7 +177,6 @@ const StudentList = () => {
                             />
                         </div>
                         <DataGrid
-                            ref={dataGridRef}
                             dataSource={detail}
                             showBorders={true}
                             onExporting={exportExcel}

@@ -1,4 +1,4 @@
-import React, { memo, useState } from 'react'
+import React, { memo, useEffect, useState } from 'react'
 import cx from 'classnames'
 import { CoursesSvg, ListSvg } from '../../Svg';
 import * as styles from './TopSidebar.module.css';
@@ -9,7 +9,11 @@ import { formatMessage } from 'devextreme/localization';
 
 const StudentLeftSidebar = () => {
     const [style, setStyle] = useState([cx("bg-red-700 font-bold", styles.itemList), cx("hover:text-red-900 hover:bg-gray-200", styles.itemList)]);
-    const [page, setPage] = useState(GetItem(PAGE, 'local'));
+    const [page, setPage] = useState(null);
+
+    useEffect(() =>{
+        setPage(GetItem(PAGE, 'local'));
+    }, [])
 
     const handleSwitchPage = (page) => {
         setPage(page);

@@ -42,12 +42,6 @@ const Sidebar = () => {
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleSwitchPage(EVALUATE)} className={page == EVALUATE ? style1 : style2}>
-                        <ChartSvg color={page == EVALUATE ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == EVALUATE ? "text-white" : ""}>{formatMessage('evaluate')}</span>
-                    </button>
-                </li>
-                <li>
                     <button onClick={() => handleSwitchPage(SETTING)} className={page == SETTING ? style1 : style2}>
                         <SettingSvg color={page == SETTING ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
                         <span className={page == SETTING ? "text-white" : ""}>{formatMessage('setting')}</span>

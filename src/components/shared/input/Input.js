@@ -3,7 +3,7 @@ import React, { memo, useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import * as styles from './Input.module.css'
 
-const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, isText = true }) => {
+const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, type = 'text' }) => {
     const [uuid, setUuid] = useState(null);
 
     useEffect(() => {
@@ -20,7 +20,7 @@ const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, clas
                             ref={ref}
                             id={uuid}
                             name={name}
-                            type={isText ? 'text' : 'number'}
+                            type={type}
                             value={value}
                             onBlur={onBlur}
                             onChange={onChange}

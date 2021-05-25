@@ -21,6 +21,7 @@ import AdminStudentList from './admin/student/list';
 const User = () => {
     return (
         <Router>
+            <Redirect noThrow from="/" to="/login" />
             <Redirect noThrow from="/student" to="/student/home/" exact />
             <PrivateRouter path="/student/home/" component={StudentHome} />
             <PrivateRouter path="/student/courses/" component={StudentCourses} />

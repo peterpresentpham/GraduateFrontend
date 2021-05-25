@@ -13,6 +13,7 @@ import { useMsal, useAccount } from '@azure/msal-react'
 import { InteractionRequiredAuthError } from "@azure/msal-browser";
 import { loginRequest, protectedResources } from "../../../../config/microsoftLoginConfig";
 import { useTranslation } from 'react-i18next'
+import Input from '../../shared/input/Input'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
@@ -94,17 +95,17 @@ const MainFormLogin = () => {
                     <form className="mt-6" onSubmit={handleLogin} method="POST">
                         <div>
                             <label className={styles.labelText}>{t('username')}</label>
-                            <input type="text" placeholder={t('usernamePlaceholder')}
-                                onChange={(e) => setUsername(e.target.value)}
-                                className={cx(styles.inputFocus, styles.inputBorder)}
-                                autofocus autocomplete required />
+                            <Input onChange={e => setUsername(e.target.value)}
+                                placeholder={t('usernamePlaceholder')}
+                                value={username} isRequired={true}
+                            />
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{t('password')}</label>
-                            <input type="password" placeholder={t('passwordPlaceholder')}
-                                minLength="6" className={cx(styles.inputFocus, styles.inputBorder)}
-                                onChange={(e) => setPassword(e.target.value)}
-                                required />
+                                <Input onChange={(e) => setPassword(e.target.value)}
+                                placeholder={t('passwordPlaceholder')}
+                                value={password} isRequired={true} type={'password'}
+                                 />
                         </div>
                         <div className="text-right mt-2">
                             <a href="#" className="text-sm font-semibold text-gray-700 hover:text-blue-700 focus:text-blue-700">{t('forgotPassword')}</a>

@@ -1,12 +1,15 @@
 import React, { memo } from 'react'
+import { useTranslation } from 'react-i18next'
 import * as styles from './Footer.module.css'
 
-const Footer = () =>{
-    return(
+const Footer = () => {
+    const {t} = useTranslation();
+
+    return (
         <div className={styles.footer}>
             <div className={styles.text}>
-                <p>Đại học bách khoa Hà Nội</p>
-                <p className={styles.normal}>Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội</p>
+                <p>{t('HanoiUniversityScience')}</p>
+                <p className={styles.normal}>{t('universityAddress')}</p>
             </div>
         </div>
     )

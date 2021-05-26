@@ -3,8 +3,8 @@ import Layout from "../../../components/shared/layout/Layout"
 import StudentLeftSidebar from "../../../components/sidebar/admin/StudentLeftSidebar"
 import TopSidebar from "../../../components/sidebar/admin/TopSidebar"
 
-const Course = () =>{
-    return(
+const Course = () => {
+    return (
         <Layout isAdmin={true}>
             <TopSidebar />
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">

@@ -13,7 +13,7 @@ const TopSidebar = () => {
     const [color, setColor] = useState(['rgba(185, 28, 28, var(--tw-text-opacity))', 'rgba(17, 24, 39, var(--tw-text-opacity))'])
     const [page, setPage] = useState(null);
 
-    useEffect(() =>{
+    useEffect(() => {
         setPage(GetItem(PAGE, 'local'));
     }, [])
 

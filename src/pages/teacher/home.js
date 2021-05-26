@@ -105,10 +105,10 @@ const Home = () => {
                                     <img className="h-auto w-full mx-auto" src={user.avatar_url} alt="" />
                                 </div>
                                 <h1 className="text-gray-900 font-bold text-xl leading-8 my-1">{user.name}</h1>
-                                {user.teacher_information &&
+                                {user.profile &&
                                     <>
-                                        <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.teacher_information.degree}</h3>
-                                        <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.teacher_information.position}</h3>
+                                        <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.profile.teacher_information.degree}</h3>
+                                        <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.profile.teacher_information.position}</h3>
                                     </>}
                             </div>
                             <div className="my-4"></div>
@@ -122,8 +122,8 @@ const Home = () => {
                                     </span>
                                     <span className={styles.textHeader}>{formatMessage('summary')}</span>
                                 </div>
-                                {user.teacher_information && <div className={"text-gray-700 text-justify"}>
-                                    {user.teacher_information.introduction}
+                                {user.profile && <div className={"text-gray-700 text-justify"}>
+                                    {user.profile.teacher_information.introduction}
                                 </div>}
                             </div>
                         </div>

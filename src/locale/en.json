@@ -4,6 +4,9 @@
     "cancel": "Cancel",
     "add": "Add",
     "continue": "Continue",
+    "activeCode": "Active code",
+    "resendActiveCode": "Resend code",
+    "submit": "Submit",
     "close": "Close",
     "message": "Message",
     "publication": "Publication",
@@ -48,8 +51,8 @@
     "persionalInfo": "Personal information",
     "address": "Address",
     "newPublication": "New publication",
-    "existPublication": "Công bố khoa học đã tồn tại",
-    "editPublication": "Công bố khoa học đã chỉnh sửa",
+    "existPublication": "Exist publication",
+    "editPublication": "Edited publication",
     "okPublication": "Công bố khoa học được xác thực",
     "loadingPublication": "Đang trong quá trình chờ xác thực",
     "inaccuracyPublication": "công bố khoa học không xác thực",
@@ -147,6 +150,7 @@
     "delete": "Xóa",
     "email": "Email",
     "emailPlaceholder": "Nhập email",
+    "microsoftAccountPlaceholder": "Nhập tài khoản của trường",
     "confirm": "Xác nhận",
     "confirmPlaceholder": "Xác nhận mật khẩu",
     "aldreadyAccount": "Đã có tài khoản",
@@ -155,5 +159,8 @@
     "finalScore": "Điểm kết thúc",
     "studentId": "Mã số sinh viên",
     "exportPdf": "Xuất file pdf",
-    "importExcel": "Thêm file excel"
+    "importExcel": "Thêm file excel",
+    "HanoiUniversityScience": "Hanoi university of science and technology",
+    "universityAddress": "Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội",
+    "activeAccount": "Kích hoạt tài khoản"
 }

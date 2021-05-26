@@ -1,6 +1,6 @@
 import React, { createContext, memo, useContext, useCallback, useReducer } from "react"
 import { AccuracyEvent } from '../constants/ContextEvent';
-import { get, isUndefined, isArray, clone, findIndex, setWith } from "lodash"
+import { get, isUndefined, clone, findIndex, setWith } from "lodash"
 
 const AccuracyContext = createContext({});
 

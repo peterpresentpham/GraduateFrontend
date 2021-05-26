@@ -1,7 +1,7 @@
 import React, { memo } from "react"
 import PieChart, { Legend, Export, Series, Label, Font, Connector, Title } from 'devextreme-react/pie-chart'
 
-const CustomPie = ({ dataSource, title, argumentField, valueField, verticalAlignment='bottom' }) => {
+const CustomPie = ({ dataSource, title, argumentField, valueField, verticalAlignment = 'bottom' }) => {
     return (
         <PieChart
             palette="Bright"
@@ -28,7 +28,6 @@ const CustomPie = ({ dataSource, title, argumentField, valueField, verticalAlign
                 </Label>
             </Series>
         </PieChart>
-
     )
 }
 

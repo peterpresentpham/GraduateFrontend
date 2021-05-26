@@ -34,7 +34,7 @@ export const ToastUpdate = (text, toastId, autoClose = 2000) => {
     });
 }
 
-export const ToastConfig = () =>{
+export const ToastConfig = () => {
     toast.configure({
         position: "top-right",
         role: 'alert',

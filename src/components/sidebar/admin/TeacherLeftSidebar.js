@@ -11,7 +11,7 @@ const TeacherLeftSidebar = () => {
     const [style, setStyle] = useState([cx("bg-red-700 font-bold", styles.itemList), cx("hover:text-red-900 hover:bg-gray-200", styles.itemList)]);
     const [page, setPage] = useState(null);
 
-    useEffect(() =>{
+    useEffect(() => {
         setPage(GetItem(PAGE, 'local'));
     }, [])
 
@@ -19,7 +19,7 @@ const TeacherLeftSidebar = () => {
         setPage(page);
         SetItem(PAGE, page, 'local');
         if (page == TEACHER_LIST) navigate('/admin/teacher/list');
-        else if(page == EVALUATE) navigate('/admin/teacher/evaluate');
+        else if (page == EVALUATE) navigate('/admin/teacher/evaluate');
         else if (page == PUBLICATION_LIST) navigate('/admin/teacher/publication-list');
         else if (page == ADMIN_PUBLICATION) navigate('/admin/teacher/publication');
     }

@@ -10,7 +10,7 @@ const ListTeacher = () => {
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <TeacherLeftSidebar />
                 <div className="box col-span-5 grid mr-5 mt-5 relative" style={{ display: 'block' }}>
-                    
+
                 </div>
             </div>
         </Layout>

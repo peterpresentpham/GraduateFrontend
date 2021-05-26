@@ -4,6 +4,9 @@
     "cancel": "Hủy",
     "add": "Thêm",
     "continue": "Tiếp tục",
+    "activeCode": "Mã kích hoạt",
+    "resendActiveCode": "Gửi lại",
+    "submit": "Xác thực",
     "close": "Đóng",
     "message": "Thông báo",
     "publication": "Công bố khoa học",
@@ -78,7 +81,7 @@
     "usernamePlaceholder": "Nhập tên đăng nhập",
     "password": "Mật khẩu",
     "passwordPlaceholder": "Nhập mật khẩu",
-    "needAccount": "Cần tài khoanr?",
+    "needAccount": "Cần tài khoản?",
     "createAccount": "Tạo tài khoản",
     "forgotPassword": "Quên mật khẩu",
     "formErrors": "Bạn có thể cần điền vào tất cả các phần bắt buộc trước khi gửi biểu mẫu này.",
@@ -147,6 +150,7 @@
     "delete": "Xóa",
     "email": "Email",
     "emailPlaceholder": "Nhập email",
+    "microsoftAccountPlaceholder": "Nhập tài khoản của trường",
     "confirm": "Xác nhận",
     "confirmPlaceholder": "Xác nhận mật khẩu",
     "aldreadyAccount": "Đã có tài khoản",
@@ -155,5 +159,8 @@
     "finalScore": "Điểm kết thúc",
     "studentId": "Mã số sinh viên",
     "exportPdf": "Xuất file pdf",
-    "importExcel": "Thêm file excel"
+    "importExcel": "Thêm file excel",
+    "HanoiUniversityScience": "Đạo học Bách Khoa Hà Nội",
+    "universityAddress": "Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội",
+    "activeAccount": "Kích hoạt tài khoản"
 }

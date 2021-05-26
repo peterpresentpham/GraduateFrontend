@@ -23,22 +23,6 @@ const CustomAccordion = ({ dataSource, collapsible = false, multiple = false, an
         setSelectedItems(newItems)
     }
 
-    const selectedItemsChanged = (e) => {
-        setSelectedItems(e.value)
-    }
-
-    const multipleChanged = (e) => {
-        setMutiple(e.value);
-    }
-
-    const collapsibleChanged = (e) => {
-        setCollapsible(e.value)
-    }
-
-    const animationDurationChanged = (e) => {
-        setAnimation(e.value);
-    }
-
     return (
         <Accordion
             dataSource={dataSource}

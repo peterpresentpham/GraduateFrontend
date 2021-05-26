@@ -1,4 +1,4 @@
-import { GET, POST } from "../utils/agent"
+import { GET, POST, PUT } from "../utils/agent"
 
 export const Login = async (username, password) => {
     const res = await POST('login', {
@@ -8,7 +8,7 @@ export const Login = async (username, password) => {
     return res;
 }
 
-export const MicrosoftLogin = async (account) =>{
+export const MicrosoftLogin = async (account) => {
     const res = await POST('microsoft-login', {
         'account': account
     })
@@ -21,6 +21,16 @@ export const Register = async (username, password, email) => {
         'password': password,
         'email': email
     })
+    return res;
+}
+
+export const ActiveAccount = async (userId, code) => {
+    const res = await PUT(`active/submit/${userId}`, { 'code': code }, null);
+    return res;
+}
+
+export const ResendActiveCode = async (userId) => {
+    const res = await PUT(`active/resend/${userId}`, {}, null);
     return res;
 }
 

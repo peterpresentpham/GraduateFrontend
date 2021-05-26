@@ -2,14 +2,14 @@ import { navigate } from 'gatsby-link';
 import React, { memo, useState } from 'react'
 import { Register } from '../../../api/user';
 import { SUCCESS } from '../../../constants/Common';
-import * as styles from './MainFormRegister.module.css';
+import * as styles from './authentication.module.css';
 import { Link } from 'gatsby';
 import { ToastError } from '../../shared/CustomToast';
 import LogoHust from '../../../images/Logo_Hust.webp';
 import Input from '../../shared/input/Input';
 import { useTranslation } from 'react-i18next';
 
-const MainForm = () => {
+const MainFormRegister = () => {
     const { t } = useTranslation();
     const [email, setEmail] = useState('');
     const [username, setUsername] = useState('');
@@ -27,7 +27,7 @@ const MainForm = () => {
     }
 
     return (
-        <section className="flex flex-col md:flex-row h-screen items-center">
+        <section className={styles.commonSection}>
             <div className={styles.backImage}>
                 <div className="flex-none">
                     <Link to="/" className="cursor">
@@ -35,7 +35,7 @@ const MainForm = () => {
                     </Link>
                 </div>
             </div>
-            <div className="bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:mx-0 md:w-1/2 xl:w-1/3 h-screen px-6 lg:px-16 xl:px-12 flex items-center justify-center">
+            <div className={styles.mainSection}>
                 <div className="w-full h-100">
                     <h1 className="text-xl md:text-2xl font-bold leading-tight mt-12">{t('register')}</h1>
                     <form className="mt-6" onSubmit={handleRegister} method="POST">
@@ -76,4 +76,4 @@ const MainForm = () => {
     )
 }
 
-export default memo(MainForm);
+export default memo(MainFormRegister);

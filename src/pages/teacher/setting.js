@@ -5,7 +5,7 @@ const Setting = () =>{
     return(
         <TeacherLayout>
             <div className="box col-span-5 grid grid-rows-6 gap-4" style={{display: 'block'}}>
-
+                
             </div>
         </TeacherLayout>
     )

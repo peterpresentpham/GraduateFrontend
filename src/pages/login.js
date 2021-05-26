@@ -1,7 +1,7 @@
 import { formatMessage } from "devextreme/localization";
 import React, { memo } from "react"
 import CustomHelmet from "../components/shared/CustomHelmet";
-import MainFormLogin from "../components/user/login/MainFormLogin"
+import MainFormLogin from "../components/user/authentication/MainFormLogin"
 
 const Login = () => {
     return (

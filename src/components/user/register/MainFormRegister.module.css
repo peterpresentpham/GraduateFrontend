@@ -1,9 +1,0 @@
-.backImage {
-    background-image: url('../../../images/bk_login.jpg');
-    background-size: cover;
-
-    @apply bg-indigo-600 hidden lg:block w-full md:w-1/2 xl:w-2/3 h-screen
-}
-.labelText {
-    @apply block text-gray-700
-}

@@ -1,6 +1,57 @@
 import React from "react"
 import * as styles from './Svg.module.css'
 
+export const LightTheme = () => (
+    <svg width="228" height="120" viewBox="0 0 228 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0H228V120H0V0Z" fill="white" />
+        <rect x="29" y="54" width="144" height="53" rx="2" fill="#F6F8FA" />
+        <rect x="184" y="54" width="32" height="36" rx="2" fill="#F6F8FA" />
+        <rect opacity="0.3" x="29" y="59" width="144" height="12" fill="#34D058" />
+        <path opacity="0.6" d="M0 0H228V24H0V0Z" fill="#F6F8FA" />
+        <rect x="13" y="9" width="32" height="6" rx="3" fill="#D1D5DA" />
+        <rect x="29" y="36" width="48" height="6" rx="3" fill="#D1D5DA" />
+        <rect x="34" y="62" width="64" height="6" rx="3" fill="#34D058" />
+        <rect x="210" y="36" width="6" height="6" rx="1" fill="#D73A49" />
+        <rect x="202" y="36" width="6" height="6" rx="1" fill="#34D058" />
+        <rect x="53" y="9" width="32" height="6" rx="3" fill="#D1D5DA" />
+        <rect x="93" y="9" width="32" height="6" rx="3" fill="#D1D5DA" />
+    </svg>
+)
+
+export const DarkTheme = () => (
+    <svg width="228" height="120" viewBox="0 0 228 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0H228V120H0V0Z" fill="#161B22" />
+        <rect x="29" y="54" width="144" height="53" rx="2" fill="#30363D" />
+        <rect x="184" y="54" width="32" height="36" rx="2" fill="#30363D" />
+        <rect opacity="0.3" x="29" y="59" width="144" height="12" fill="#2EA043" />
+        <path opacity="0.6" d="M0 0H228V23H0V0Z" fill="#484F58" />
+        <rect x="13" y="9" width="32" height="6" rx="3" fill="#8B949E" />
+        <rect x="29" y="36" width="48" height="6" rx="3" fill="#6E7681" />
+        <rect x="34" y="62" width="64" height="6" rx="3" fill="#3FB950" />
+        <rect x="210" y="36" width="6" height="6" rx="1" fill="#DA3633" />
+        <rect x="202" y="36" width="6" height="6" rx="1" fill="#3FB950" />
+        <rect x="53" y="9" width="32" height="6" rx="3" fill="#8B949E" />
+        <rect x="93" y="9" width="32" height="6" rx="3" fill="#8B949E" />
+    </svg>
+)
+
+export const DarkDimmedTheme = () => (
+    <svg width="228" height="120" viewBox="0 0 228 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0H228V120H0V0Z" fill="#21262D" />
+        <rect opacity="0.8" x="29" y="54" width="144" height="53" rx="2" fill="#30363D" />
+        <rect opacity="0.8" x="184" y="54" width="32" height="36" rx="2" fill="#30363D" />
+        <rect opacity="0.3" x="29" y="59" width="144" height="12" fill="#2EA043" />
+        <path d="M0 0H228V23H0V0Z" fill="#30363D" />
+        <rect x="13" y="9" width="32" height="6" rx="3" fill="#484F58" />
+        <rect x="29" y="36" width="48" height="6" rx="3" fill="#30363D" />
+        <rect x="34" y="62" width="64" height="6" rx="3" fill="#3FB950" />
+        <rect x="210" y="36" width="6" height="6" rx="1" fill="#DA3633" />
+        <rect x="202" y="36" width="6" height="6" rx="1" fill="#3FB950" />
+        <rect x="53" y="9" width="32" height="6" rx="3" fill="#484F58" />
+        <rect x="93" y="9" width="32" height="6" rx="3" fill="#484F58" />
+    </svg>
+)
+
 export const UserSvg = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>

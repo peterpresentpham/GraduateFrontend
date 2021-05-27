@@ -24,6 +24,11 @@ export const STUDENT_LIST = 'student_list';
 export const PUBLICATION_LIST = 'publication_list';
 export const ADMIN_PUBLICATION = 'admin_publication';
 
+export const THEME = 'theme';
+export const LIGHT_THEME = 'light';
+export const DARK_THEME = 'dark';
+export const AMOLED_THEME = 'amoled';
+
 export const RESEARCH = 'research';
 export const SERVE = 'serve';
 export const CONSCIENTIOUS = 'conscientious';

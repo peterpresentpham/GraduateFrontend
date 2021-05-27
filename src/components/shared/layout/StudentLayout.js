@@ -4,10 +4,10 @@ import Layout from './Layout'
 
 const StudentLayout = ({ children }) => {
     return (
-        <Layout>
-            <Sidebar />
-            {children}
-        </Layout>
+            <Layout>
+                <Sidebar />
+                {children}
+            </Layout>
     )
 }
 

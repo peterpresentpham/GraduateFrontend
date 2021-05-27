@@ -50,13 +50,9 @@ export const initAdminState = (state) => {
     return state;
 }
 
-export const getFieldProps = (formik, schema, name) => {
-    return {
-        touched: get(formik, `touched.${name}`, false),
-        error: get(formik, `errors.${name}`, ''),
-        isRequired: get(schema, `fields.${name}._exclusive.required`),
-        ...formik.getFieldProps(name),
-    }
+export const isFileImage = (file) => {
+	const acceptedImageTypes = ['image/jpeg', 'image/png'];
+	return file && acceptedImageTypes.includes(file.type);
 };
 
 export const exportExcel = (e) => {

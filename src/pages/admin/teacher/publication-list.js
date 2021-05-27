@@ -3,10 +3,8 @@ import React, { memo, useEffect, useRef, useState } from "react"
 import { GetItem } from "../../../Storages/ClientStorage";
 import { GetPublicationByAdmin } from "../../../api/publication";
 import { PublicationEvent } from "../../../constants/ContextEvent";
-import Layout from "../../../components/shared/layout/Layout";
 import Bullet, { Font, Margin, Size, Tooltip } from 'devextreme-react/bullet';
 import TeacherLeftSidebar from "../../../components/sidebar/admin/TeacherLeftSidebar";
-import TopSidebar from "../../../components/sidebar/admin/TopSidebar";
 import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext";
 import DataGrid, {
     Column, Grouping, GroupItem, GroupPanel, Pager, Export,
@@ -17,6 +15,7 @@ import { formatMessage } from "devextreme/localization";
 import ArrayStore from "devextreme/data/array_store";
 import { Chart } from "devextreme-react";
 import { Legend, Series, Title } from "devextreme-react/chart";
+import AdminLayout from "../../../components/shared/layout/AdminLayout";
 
 const pageSizes = [10, 20, 50, 100];
 const select = ['title', 'otherAuthors', 'authors', 'conference', 'issuedDate', 'url', 'numberOfPage', 'benefit', 'knc', 'teacher',
@@ -158,8 +157,7 @@ const PublicationList = () => {
     }
 
     return (
-        <Layout isAdmin={true}>
-            <TopSidebar />
+        <AdminLayout>
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <TeacherLeftSidebar />
                 <div className="box col-span-5 grid mr-5 mt-5" style={{ display: 'block' }}>
@@ -378,7 +376,7 @@ const PublicationList = () => {
                     </div>
                 </div>
             </div>
-        </Layout>
+        </AdminLayout>
     )
 }
 

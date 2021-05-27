@@ -34,6 +34,11 @@ export const ResendActiveCode = async (userId) => {
     return res;
 }
 
+export const ForgetPassword = async (username) => {
+    const res = await PUT(`forget-password`, { 'username': username }, null);
+    return res;
+}
+
 export const GetUserProfile = async (auth) => {
     const res = await GET('user/profile', auth);
     return res;

@@ -8,9 +8,8 @@ import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByAdminWithSemester, GetEvaluateByAdminWithCurrentSemester } from "../../../api/evaluate"
 import { GetAllSemesters } from "../../../api/semester"
 import { ToastError } from "../../../components/shared/CustomToast"
-import Layout from "../../../components/shared/layout/Layout"
+import AdminLayout from "../../../components/shared/layout/AdminLayout"
 import TeacherLeftSidebar from "../../../components/sidebar/admin/TeacherLeftSidebar"
-import TopSidebar from "../../../components/sidebar/admin/TopSidebar"
 import { JWT } from "../../../constants/Common"
 import { GetItem } from "../../../Storages/ClientStorage";
 import { exportExcel, Round } from "../../../utils"
@@ -69,8 +68,7 @@ const Evaluate = () => {
     }
 
     return (
-        <Layout isAdmin={true}>
-            <TopSidebar />
+        <AdminLayout>
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <TeacherLeftSidebar />
                 <div className="box col-span-5 grid mr-5 mt-5 relative" style={{ display: 'block' }}>
@@ -156,7 +154,7 @@ const Evaluate = () => {
                     </DataGrid>
                 </div>
             </div>
-        </Layout>
+        </AdminLayout>
     )
 }
 

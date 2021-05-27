@@ -1,7 +1,5 @@
 import React, { memo, useEffect, useState } from "react";
-import Layout from "../../../components/shared/layout/Layout";
 import TeacherLeftSidebar from '../../../components/sidebar/admin/TeacherLeftSidebar';
-import TopSidebar from '../../../components/sidebar/admin/TopSidebar';
 import { GetAllNewNotification } from "../../../api/notifications";
 import { GetItem } from "../../../Storages/ClientStorage";
 import { JWT } from "../../../constants/Common";
@@ -9,6 +7,7 @@ import { ToastError } from "../../../components/shared/CustomToast";
 import ArrayStore from "devextreme/data/array_store";
 import { List } from "devextreme-react";
 import PublicationNotification from "../../../components/user/PublicationNotification";
+import AdminLayout from "../../../components/shared/layout/AdminLayout";
 
 const Publication = () => {
     const [notifications, setNotification] = useState();
@@ -77,8 +76,7 @@ const Publication = () => {
     }
 
     return (
-        <Layout isAdmin={true}>
-            <TopSidebar />
+        <AdminLayout>
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <TeacherLeftSidebar />
                 <div className="col-span-1 my-5 ml-1 bg-gray-100 h-5/6 overflow-auto">
@@ -102,7 +100,7 @@ const Publication = () => {
                         state={[notifications, setNotification]}
                     />}
             </div>
-        </Layout>
+        </AdminLayout>
     )
 }
 

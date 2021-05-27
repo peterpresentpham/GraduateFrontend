@@ -1,13 +1,15 @@
 import React, { createContext, memo, useEffect, useState } from 'react';
-import { LANGUAGE } from '../constants/Common';
+import { LANGUAGE, LIGHT_THEME, THEME } from '../constants/Common';
 import { GetItem, SetItem } from '../Storages/ClientStorage';
-
+import themeConfig from '../../config/themeConfig';
 import viMessages from 'devextreme/localization/messages/vi.json';
 import { locale, loadMessages } from 'devextreme/localization';
 import dictionary from '../locale/index';
 import i18next from 'i18next';
 
 const defaultState = {
+    theme: LIGHT_THEME,
+    setTheme: () => { },
     language: 'vi',
     setLanguage: () => { },
 };
@@ -15,6 +17,7 @@ const defaultState = {
 const SettingsContext = createContext(defaultState);
 
 const SettingsProvider = ({ children }) => {
+    const [theme, setTheme] = useState(defaultState.theme);
     const [language, setLanguage] = useState(defaultState.language);
 
     useEffect(() => {
@@ -26,6 +29,14 @@ const SettingsProvider = ({ children }) => {
     }, []);
 
     useEffect(() => {
+        SetItem(THEME, theme, 'local');
+        const colorConfig = themeConfig[theme];
+        for (const [key, value] of Object.entries(colorConfig)) {
+            document.documentElement.style.setProperty(key, value);
+        }
+    }, [theme])
+
+    useEffect(() => {
         SetItem(LANGUAGE, language, 'local');
         i18next.changeLanguage(language);
         locale(language);
@@ -34,6 +45,8 @@ const SettingsProvider = ({ children }) => {
     return (
         <SettingsContext.Provider
             value={{
+                theme,
+                setTheme,
                 language,
                 setLanguage,
             }}

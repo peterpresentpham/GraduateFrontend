@@ -101,7 +101,7 @@ const Courses = () => {
 
     return (
         <StudentLayout>
-            <div className="box m-5 col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
+            <div className="box m-5 col-span-5 grid grid-rows-6 gap-4 bg-primary-50" style={{ display: 'block' }}>
                 <div>
                     <StudentEducationChart data={courses} />
                 </div>

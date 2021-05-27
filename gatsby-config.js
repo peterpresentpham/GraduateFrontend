@@ -39,5 +39,19 @@ module.exports = {
 			},
 		},
 		`gatsby-plugin-gatsby-cloud`,
+		{
+			resolve: "gatsby-plugin-firebase",
+			options: {
+				credentials: {
+					apiKey: "AIzaSyCOZ6ThJNNO_D4BKK2QOW3yQeQcKBEpHGE",
+					authDomain: "graduate-4dd37.firebaseapp.com",
+					databaseURL: "https://graduate-4dd37-default-rtdb.firebaseio.com/",
+					projectId: "graduate-4dd37",
+					storageBucket: "graduate-4dd37.appspot.com",
+					messagingSenderId: "187744741407",
+					appId: "1:187744741407:web:f3728bfbd4e4425e158d2a"
+				}
+			}
+		}
 	],
 }

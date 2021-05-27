@@ -32,7 +32,7 @@ const MainForgetPasword = () => {
             <div className={styles.mainSection}>
                 <div className="w-full h-100">
                     <h1 className="text-xl md:text-2xl font-bold leading-tight mt-12">{t('forgotPassword')}</h1>
-                    <form className="mt-6" onSubmit={handleForgotPassword} method="POST">
+                    <form className="mt-6" onSubmit={handleForgotPassword} method="PUT">
                         <div>
                             <label className={styles.labelText}>{t('givePassword')}</label>
                             <Input onChange={e => setUsername(e.target.value)}

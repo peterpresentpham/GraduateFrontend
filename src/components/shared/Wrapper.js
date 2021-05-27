@@ -16,9 +16,6 @@ const Wrapper = ({ children }) => {
 				<title>{APP_NAME}</title>
 				<meta name="description" content="A free and open source resume builder that’s built to make the mundane tasks of creating, updating and sharing your resume as easy as 1, 2, 3." />
 				<link rel="canonical" href={`${FRONTEND_ROOT_URL}/home`} />
-				{/* <link rel="dx-theme" data-theme="generic.light" href="css/dx.light.css" data-active="false" /> */}
-            {/* <link rel="dx-theme" data-theme="generic.light.compact" href="css/dx.light.compact.css" data-active="false" /> */}
-            <link rel="dx-theme" data-theme="material.blue.light" href="css/dx.material.blue.light.css" data-active="false" />
 				<meta property="og:url" content={`${FRONTEND_ROOT_URL}/home`} />
 				<meta property="og:type" content="website" />
 				<meta property="og:description" content="A free and open source resume builder that’s built to make the mundane tasks of creating, updating and sharing your resume as easy as 1, 2, 3." />

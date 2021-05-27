@@ -6,6 +6,11 @@
 
 // You can delete this file if you're not using it
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core';
+import 'firebase/analytics';
+import 'firebase/auth';
+import 'firebase/database';
+import 'firebase/functions';
+import 'firebase/storage';
 import { MsalProvider } from "@azure/msal-react";
 import { PublicClientApplication } from "@azure/msal-browser";
 import React from 'react';
@@ -15,6 +20,7 @@ import { ModalProvider } from './src/contexts/ModalContext';
 import { AccuracyProvider } from './src/contexts/AccuracyContext';
 import { ClassProvider } from './src/contexts/ClassContext';
 import { PublicationProvider } from './src/contexts/PublicationContext';
+import { StorageProvider } from './src/contexts/StorageContext';
 
 import { msalConfig } from './config/microsoftLoginConfig';
 import './src/utils/dayjs';
@@ -42,13 +48,15 @@ export const wrapRootElement = ({ element }) => (
 			<MuiThemeProvider theme={theme}>
 				<AccuracyProvider>
 					<ModalProvider>
-						<PublicationProvider>
-							<ClassProvider>
-								<UserProvider>
-									{element}
-								</UserProvider>
-							</ClassProvider>
-						</PublicationProvider>
+						<StorageProvider>
+							<PublicationProvider>
+								<ClassProvider>
+									<UserProvider>
+										{element}
+									</UserProvider>
+								</ClassProvider>
+							</PublicationProvider>
+						</StorageProvider>
 					</ModalProvider>
 				</AccuracyProvider>
 			</MuiThemeProvider>

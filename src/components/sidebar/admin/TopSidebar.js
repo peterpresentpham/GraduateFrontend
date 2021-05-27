@@ -1,8 +1,8 @@
 import React, { memo, useEffect, useState } from "react"
-import { AccountSvg, DashboardSvg, SettingSvg, TeacherSvg, StudentSvg } from "../../Svg"
+import { DashboardSvg, SettingSvg, TeacherSvg, StudentSvg } from "../../Svg"
 import cx from 'classnames'
 import { navigate } from "gatsby-link"
-import { ACCOUNT, HOME, SETTING, TEACHER, STUDENT, PAGE } from "../../../constants/Common"
+import { HOME, SETTING, TEACHER, STUDENT, PAGE } from "../../../constants/Common"
 import * as styles from './TopSidebar.module.css'
 import { GetItem, SetItem } from "../../../Storages/ClientStorage"
 import { formatMessage } from "devextreme/localization"
@@ -23,6 +23,7 @@ const TopSidebar = () => {
         if (page === HOME) navigate('/admin/dashboard');
         else if (page === TEACHER) navigate('/admin/teacher/list');
         else if (page === STUDENT) navigate('/admin/student/list');
+        else if(page === SETTING) navigate('/admin/setting');
     }
 
     return (
@@ -45,12 +46,6 @@ const TopSidebar = () => {
                         <button onClick={() => handleSwitch(STUDENT)} className={page == STUDENT ? style[0] : style[1]}>
                             <StudentSvg color={page == STUDENT ? color[0] : color[1]} />
                             {formatMessage('student')}
-                        </button>
-                    </div>
-                    <div className="flex -mb-px mr-8">
-                        <button onClick={() => handleSwitch(ACCOUNT)} className={page == ACCOUNT ? style[0] : style[1]}>
-                            <AccountSvg color={page == ACCOUNT ? color[0] : color[1]} />
-                            {formatMessage('account')}
                         </button>
                     </div>
                     <div className="flex -mb-px mr-8">

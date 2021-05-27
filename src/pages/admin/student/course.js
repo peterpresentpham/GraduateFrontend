@@ -1,16 +1,14 @@
 import React, { memo } from "react"
-import Layout from "../../../components/shared/layout/Layout"
+import AdminLayout from "../../../components/shared/layout/AdminLayout"
 import StudentLeftSidebar from "../../../components/sidebar/admin/StudentLeftSidebar"
-import TopSidebar from "../../../components/sidebar/admin/TopSidebar"
 
 const Course = () => {
     return (
-        <Layout isAdmin={true}>
-            <TopSidebar />
+        <AdminLayout>
             <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
                 <StudentLeftSidebar />
             </div>
-        </Layout>
+        </AdminLayout>
     )
 }
 

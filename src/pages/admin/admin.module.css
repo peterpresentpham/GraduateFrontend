@@ -1,0 +1,25 @@
+.button{
+    @apply p-2 border-2 rounded flex-shrink-0 ml-2 hover:text-white focus:outline-none
+}
+.greenButton{
+    @apply text-green-500 border-green-500 hover:bg-green-500
+}
+/* setting */
+.lineSection{
+    @apply pb-5 border-b-2 border-gray-300
+}
+.settingHeading{
+    @apply text-xl
+}
+.sectiontheme{
+    @apply border-2 rounded-md border-gray-400 justify-center cursor-pointer
+}
+.sectionthemText{
+    @apply text-center py-3 font-bold border-t-2 border-gray-400 text-primary-900
+}
+.sectionThemeChoose{
+    @apply border-2 rounded-md border-blue-400 justify-center cursor-pointer
+}
+.sectionThemeTextChoose{
+    @apply text-center py-3 font-bold border-t-2 border-blue-400 text-blue-500
+}

@@ -1,4 +1,5 @@
 import React, { memo } from "react"
+import AdminLayout from "../../../components/shared/layout/AdminLayout"
 import StudentLeftSidebar from "../../../components/sidebar/admin/StudentLeftSidebar"
 
 const ListStudent = () => {

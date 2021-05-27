@@ -1,18 +1,41 @@
-import React, { memo, useContext } from "react"
+import React, { memo, useContext, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import Input from "../../components/shared/input/Input"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import { DarkDimmedTheme, DarkTheme, LightTheme } from "../../components/Svg"
-import { AMOLED_THEME, DARK_THEME, LIGHT_THEME } from "../../constants/Common"
+import { AMOLED_THEME, DARK_THEME, JWT, LIGHT_THEME } from "../../constants/Common"
 import cx from 'classnames'
 import * as styles from './teacher.module.css'
 import { SelectBox } from "devextreme-react"
 import { languages } from '../../locale/i18n'
 import SettingsContext from "../../contexts/SettingContext"
+import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
+import { GetUserProfile, UpdateUserProfile } from "../../api/user"
+import { GetItem } from "../../Storages/ClientStorage"
+import { UserEvent } from "../../constants/ContextEvent"
+import { ToastError, ToastSuccess } from "../../components/shared/CustomToast"
+import PhotoUpload from "../../components/shared/PhotoUpload"
 
 const Setting = () => {
     const { t } = useTranslation();
+    const user = useUserSelector();
+    const [changePassword, setChange] = useState(false);
+    const [newPassword, setNewPassword] = useState('');
+    const userDispatch = useUserDispatch();
     const { theme, setTheme, language, setLanguage } = useContext(SettingsContext);
+
+    useEffect(() => {
+        (async () => {
+            const result = await GetUserProfile(GetItem(JWT, 'local'));
+            if (result.status) {
+                userDispatch({
+                    'type': UserEvent.INIT_USER,
+                    'payload': result.data
+                })
+            }
+            else ToastError(result.data);
+        })();
+    }, []);
 
     const changeTheme = (theme) => {
         setTheme(theme);
@@ -28,6 +51,25 @@ const Setting = () => {
         setLanguage(e.value);
     }
 
+    const changeUsername = (username) => {
+        userDispatch({
+            'type': UserEvent.ON_INPUT,
+            'payload': { path: 'username', value: username }
+        })
+    }
+
+    const onSave = async () => {
+        delete user['role']
+        delete user['id']
+        const res = await UpdateUserProfile(user, GetItem(JWT, 'local'));
+        if (res.status) ToastSuccess(t('success'));
+        else ToastError(res.data);
+    }
+
+    const showChangePassword = () => {
+        setChange(!changePassword);
+    }
+
     return (
         <TeacherLayout>
             <div className="box col-span-5 grid bg-primary-50" style={{ display: 'block' }}>
@@ -41,23 +83,67 @@ const Setting = () => {
                                 <label className={styles.labelText}>{t('username')}</label>
                                 <Input
                                     placeholder={t('usernamePlaceholder')}
+                                    value={user?.username}
+                                    onChange={(e) => changeUsername(e.target.value)}
                                 />
-                            </div>
-                            <div className="mt-4">
-                                <button className={cx(styles.button, styles.greenButton)}>
-                                    {t('changePassword')}
-                                </button>
                             </div>
                         </div>
                         <div className="col-span-2">
-                            <div className="image overflow-hidden mt-4">
-                                <img className="w-60 h-60 rounded-full mx-auto" src={'https://avatars.githubusercontent.com/u/56115755?s=400&u=8b2b2cacef8a86211a47b1f6d5a59f499c23c428&v=4'} alt="" />
+                            <div className="justify-center relative">
+                                <div className="image overflow-hidden mt-4">
+                                    <img className="w-60 h-60 rounded-full mx-auto"
+                                        src={user?.avatar_url} alt="" />
+                                </div>
+                                <PhotoUpload className="absolute bottom-2 right-3" />
                             </div>
                         </div>
                         <div>
-                            <button className={cx(styles.button, styles.greenButton)}>
+                            <button className={cx(styles.button, styles.greenButton)}
+                                onClick={onSave}>
                                 {t('save')}
                             </button>
+                        </div>
+                    </div>
+                </div>
+                <div className="ml-5 mt-10 mr-10 mb-5">
+                    <div className={styles.lineSection}>
+                        <h2 className={styles.settingHeading}>{t('secure')}</h2>
+                    </div>
+                    <div className="p-5 pt-10 grid grid-cols-6 gap-2">
+                        <div className="col-span-2">
+                            <button className={cx(styles.button, styles.greenButton)} onClick={showChangePassword}>
+                                {!!changePassword ? t('cancel') : t('changePassword')}
+                            </button>
+                        </div>
+                        <div className="col-span-4">
+                            <div className={!!changePassword ? styles.changePasswordShow : styles.changePasswordHide}>
+                                <div className="mt-4">
+                                    <label className={styles.labelText}>{t('password')}</label>
+                                    <Input type="password"
+                                        placeholder={t('password')}
+                                        onChange={(e) => changeUsername(e.target.value)}
+                                    />
+                                </div>
+                                <div className="mt-4">
+                                    <label className={styles.labelText}>{t('newPassword')}</label>
+                                    <Input type="password"
+                                        placeholder={t('newPassword')}
+                                        onChange={(e) => changeUsername(e.target.value)}
+                                    />
+                                </div>
+                                <div className="mt-4">
+                                    <label className={styles.labelText}>{t('confirmPassword')}</label>
+                                    <Input type="password"
+                                        placeholder={t('confirmPassword')}
+                                        onChange={(e) => changeUsername(e.target.value)}
+                                    />
+                                </div>
+                                <div className="pt-5 justify-center">
+                                <button className={cx(styles.button, styles.greenButton, 'w-1/3')}>
+                                    {t('submit')}
+                                </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

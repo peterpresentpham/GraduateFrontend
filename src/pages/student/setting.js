@@ -1,4 +1,4 @@
-import React, { memo, useContext } from "react"
+import React, { memo, useContext, useEffect } from "react"
 import StudentLayout from "../../components/shared/layout/StudentLayout"
 import Input from '../../components/shared/input/Input';
 import * as styles from './student.module.css'
@@ -6,14 +6,34 @@ import { useTranslation } from "react-i18next";
 import cx from 'classnames'
 import { languages } from '../../locale/i18n'
 import { DarkDimmedTheme, DarkTheme, LightTheme } from "../../components/Svg";
-import { DARK_THEME, AMOLED_THEME, LIGHT_THEME } from "../../constants/Common";
+import { DARK_THEME, AMOLED_THEME, LIGHT_THEME, JWT } from "../../constants/Common";
 import SettingsContext from "../../contexts/SettingContext";
 import { SelectBox } from "devextreme-react";
 import PhotoUpload from "../../components/shared/PhotoUpload";
+import { GetUserProfile, UpdateUserProfile } from "../../api/user";
+import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
+import { GetItem } from "../../Storages/ClientStorage";
+import { UserEvent } from "../../constants/ContextEvent";
+import { ToastError, ToastSuccess } from "../../components/shared/CustomToast";
 
 const Setting = () => {
     const { t } = useTranslation();
+    const user = useUserSelector();
+    const userDispatch = useUserDispatch();
     const { theme, setTheme, language, setLanguage } = useContext(SettingsContext);
+
+    useEffect(() => {
+        (async () => {
+            const result = await GetUserProfile(GetItem(JWT, 'local'));
+            if (result.status) {
+                userDispatch({
+                    'type': UserEvent.INIT_USER,
+                    'payload': result.data
+                })
+            }
+            else ToastError(result.data);
+        })();
+    }, []);
 
     const changeTheme = (theme) => {
         setTheme(theme);
@@ -29,6 +49,21 @@ const Setting = () => {
         setLanguage(e.value);
     }
 
+    const changeUsername = (username) => {
+        userDispatch({
+            'type': UserEvent.ON_INPUT,
+            'payload': { path: 'username', value: username }
+        })
+    }
+
+    const onSave = async () => {
+        delete user['role']
+        delete user['id']
+        const res = await UpdateUserProfile(user, GetItem(JWT, 'local'));
+        if (res.status) ToastSuccess(t('success'));
+        else ToastError(res.data);
+    }
+
     return (
         <StudentLayout>
             <div className="box col-span-5 grid bg-primary-50" style={{ display: 'block' }}>
@@ -42,6 +77,8 @@ const Setting = () => {
                                 <label className={styles.labelText}>{t('username')}</label>
                                 <Input
                                     placeholder={t('usernamePlaceholder')}
+                                    value={user?.username}
+                                    onChange={(e) => changeUsername(e.target.value)}
                                 />
                             </div>
                         </div>
@@ -49,15 +86,15 @@ const Setting = () => {
                             <div className="justify-center relative">
                                 <div className="image overflow-hidden mt-4">
                                     <img className="w-60 h-60 rounded-full mx-auto"
-                                        src={'https://avatars.githubusercontent.com/u/56115755?s=400&u=8b2b2cacef8a86211a47b1f6d5a59f499c23c428&v=4'} alt="" />
+                                        src={user?.avatar_url} alt="" />
                                 </div>
                                 <PhotoUpload className="absolute bottom-2 right-3" />
                             </div>
-
                         </div>
                     </div>
                     <div>
-                        <button className={cx(styles.button, styles.greenButton)}>
+                        <button className={cx(styles.button, styles.greenButton)}
+                            onClick={onSave}>
                             {t('save')}
                         </button>
                     </div>

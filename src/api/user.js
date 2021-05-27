@@ -44,6 +44,11 @@ export const GetUserProfile = async (auth) => {
     return res;
 }
 
+export const UpdateUserProfile = async (profile, auth) => {
+    const res = await PUT('user', profile, auth);
+    return res;
+}
+
 export const ReAuth = async (auth) => {
     const res = await GET('re-auth', auth);
     return res;

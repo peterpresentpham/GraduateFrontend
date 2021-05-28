@@ -10,7 +10,7 @@ import { SelectBox } from "devextreme-react"
 import { languages } from '../../locale/i18n'
 import SettingsContext from "../../contexts/SettingContext"
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
-import { GetUserProfile, UpdateUserProfile } from "../../api/user"
+import { ChangePassword, GetUserProfile, UpdateUserProfile } from "../../api/user"
 import { GetItem } from "../../Storages/ClientStorage"
 import { UserEvent } from "../../constants/ContextEvent"
 import { ToastError, ToastSuccess } from "../../components/shared/CustomToast"
@@ -20,7 +20,9 @@ const Setting = () => {
     const { t } = useTranslation();
     const user = useUserSelector();
     const [changePassword, setChange] = useState(false);
+    const [oldPassword, setOldPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
+    const [comfirmPassword, setConfirmPassword] = useState('');
     const userDispatch = useUserDispatch();
     const { theme, setTheme, language, setLanguage } = useContext(SettingsContext);
 
@@ -68,6 +70,14 @@ const Setting = () => {
 
     const showChangePassword = () => {
         setChange(!changePassword);
+    }
+
+    const onChangePassword = async () => {
+        if (newPassword == comfirmPassword) {
+            const res = await ChangePassword(oldPassword, newPassword);
+            if (res.status) ToastSuccess(t('success'));
+            else ToastError(res.data);
+        }
     }
 
     return (
@@ -121,27 +131,28 @@ const Setting = () => {
                                     <label className={styles.labelText}>{t('password')}</label>
                                     <Input type="password"
                                         placeholder={t('password')}
-                                        onChange={(e) => changeUsername(e.target.value)}
+                                        onChange={(e) => setOldPassword(e.target.value)}
                                     />
                                 </div>
                                 <div className="mt-4">
                                     <label className={styles.labelText}>{t('newPassword')}</label>
                                     <Input type="password"
                                         placeholder={t('newPassword')}
-                                        onChange={(e) => changeUsername(e.target.value)}
+                                        onChange={(e) => setNewPassword(e.target.value)}
                                     />
                                 </div>
                                 <div className="mt-4">
                                     <label className={styles.labelText}>{t('confirmPassword')}</label>
                                     <Input type="password"
                                         placeholder={t('confirmPassword')}
-                                        onChange={(e) => changeUsername(e.target.value)}
+                                        onChange={(e) => setConfirmPassword(e.target.value)}
                                     />
                                 </div>
                                 <div className="pt-5 justify-center">
-                                <button className={cx(styles.button, styles.greenButton, 'w-1/3')}>
-                                    {t('submit')}
-                                </button>
+                                    <button className={cx(styles.button, styles.greenButton, 'w-1/3')}
+                                        onClick={onChangePassword}>
+                                        {t('submit')}
+                                    </button>
                                 </div>
                             </div>
                         </div>

@@ -1,4 +1,4 @@
-import React, { memo, useContext, useEffect } from "react"
+import React, { memo, useContext, useEffect, useState } from "react"
 import StudentLayout from "../../components/shared/layout/StudentLayout"
 import Input from '../../components/shared/input/Input';
 import * as styles from './student.module.css'
@@ -10,7 +10,7 @@ import { DARK_THEME, AMOLED_THEME, LIGHT_THEME, JWT } from "../../constants/Comm
 import SettingsContext from "../../contexts/SettingContext";
 import { SelectBox } from "devextreme-react";
 import PhotoUpload from "../../components/shared/PhotoUpload";
-import { GetUserProfile, UpdateUserProfile } from "../../api/user";
+import { ChangePassword, GetUserProfile, UpdateUserProfile } from "../../api/user";
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
 import { GetItem } from "../../Storages/ClientStorage";
 import { UserEvent } from "../../constants/ContextEvent";
@@ -19,6 +19,10 @@ import { ToastError, ToastSuccess } from "../../components/shared/CustomToast";
 const Setting = () => {
     const { t } = useTranslation();
     const user = useUserSelector();
+    const [changePassword, setChange] = useState(false);
+    const [oldPassword, setOldPassword] = useState('');
+    const [newPassword, setNewPassword] = useState('');
+    const [comfirmPassword, setConfirmPassword] = useState('');
     const userDispatch = useUserDispatch();
     const { theme, setTheme, language, setLanguage } = useContext(SettingsContext);
 
@@ -64,6 +68,18 @@ const Setting = () => {
         else ToastError(res.data);
     }
 
+    const showChangePassword = () => {
+        setChange(!changePassword);
+    }
+
+    const onChangePassword = async () => {
+        if (newPassword == comfirmPassword) {
+            const res = await ChangePassword(oldPassword, newPassword);
+            if (res.status) ToastSuccess(t('success'));
+            else ToastError(res.data);
+        }
+    }
+
     return (
         <StudentLayout>
             <div className="box col-span-5 grid bg-primary-50" style={{ display: 'block' }}>
@@ -103,10 +119,43 @@ const Setting = () => {
                     <div className={styles.lineSection}>
                         <h2 className={styles.settingHeading}>{t('secure')}</h2>
                     </div>
-                    <div className="p-5 pt-10">
-                        <button className={cx(styles.button, styles.greenButton)}>
-                            {t('changePassword')}
-                        </button>
+                    <div className="p-5 pt-10 grid grid-cols-6 gap-2">
+                        <div className="col-span-2">
+                            <button className={cx(styles.button, styles.greenButton)} onClick={showChangePassword}>
+                                {!!changePassword ? t('cancel') : t('changePassword')}
+                            </button>
+                        </div>
+                        <div className="col-span-4">
+                            <div className={!!changePassword ? styles.changePasswordShow : styles.changePasswordHide}>
+                                <div className="mt-4">
+                                    <label className={styles.labelText}>{t('password')}</label>
+                                    <Input type="password"
+                                        placeholder={t('password')}
+                                        onChange={(e) => setOldPassword(e.target.value)}
+                                    />
+                                </div>
+                                <div className="mt-4">
+                                    <label className={styles.labelText}>{t('newPassword')}</label>
+                                    <Input type="password"
+                                        placeholder={t('newPassword')}
+                                        onChange={(e) => setNewPassword(e.target.value)}
+                                    />
+                                </div>
+                                <div className="mt-4">
+                                    <label className={styles.labelText}>{t('confirmPassword')}</label>
+                                    <Input type="password"
+                                        placeholder={t('confirmPassword')}
+                                        onChange={(e) => setConfirmPassword(e.target.value)}
+                                    />
+                                </div>
+                                <div className="pt-5 justify-center">
+                                    <button className={cx(styles.button, styles.greenButton, 'w-1/3')}
+                                        onClick={onChangePassword}>
+                                        {t('submit')}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div className="ml-5 mt-10 mr-10 mb-5">

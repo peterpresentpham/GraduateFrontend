@@ -15,9 +15,14 @@ export const GET = async (url, auth) => {
         }
         const res = await axios.get(`${BACKEND_ROOT_URL}/${url}`, config)
         const realData = JSON.parse(res.data);
-        return {
+        const status = ConvertStatus(realData.status);
+        if (status) return {
             'data': realData.data,
-            'status': ConvertStatus(realData.status)
+            'status': status
+        }
+        return {
+            'data': realData.data.message,
+            'status': status
         }
     }
     catch (error) {
@@ -53,9 +58,14 @@ export const POST = async (url, data, auth) => {
         }
         const res = await axios.post(`${BACKEND_ROOT_URL}/${url}`, data, config)
         const realData = JSON.parse(res.data);
-        return {
+        const status = ConvertStatus(realData.status);
+        if (status) return {
             'data': realData.data,
-            'status': ConvertStatus(realData.status)
+            'status': status
+        }
+        return {
+            'data': realData.data.message,
+            'status': status
         }
     }
     catch (error) {
@@ -91,9 +101,14 @@ export const PUT = async (url, data, auth) => {
         }
         const res = await axios.put(`${BACKEND_ROOT_URL}/${url}`, data, config)
         const realData = JSON.parse(res.data);
-        return {
+        const status = ConvertStatus(realData.status);
+        if (status) return {
             'data': realData.data,
-            'status': ConvertStatus(realData.status)
+            'status': status
+        }
+        return {
+            'data': realData.data.message,
+            'status': status
         }
     }
     catch (error) {
@@ -129,9 +144,14 @@ export const DELETE = async (url, auth) => {
         }
         const res = await axios.delete(`${BACKEND_ROOT_URL}/${url}`, config)
         const realData = JSON.parse(res.data);
-        return {
+        const status = ConvertStatus(realData.status);
+        if (status) return {
             'data': realData.data,
-            'status': ConvertStatus(realData.status)
+            'status': status
+        }
+        return {
+            'data': realData.data.message,
+            'status': status
         }
     }
     catch (error) {

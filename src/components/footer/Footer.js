@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import * as styles from './Footer.module.css'
 
 const Footer = () => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     return (
         <div className={styles.footer}>

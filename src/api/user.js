@@ -39,8 +39,21 @@ export const ForgetPassword = async (username) => {
     return res;
 }
 
+export const ChangePassword = async (oldPassword, newPassword, auth) =>{
+    const res = await PUT('change-password', {
+        'oldPassword': oldPassword,
+        'newPassword': newPassword
+    }, auth)
+    return res;
+}
+
 export const GetUserProfile = async (auth) => {
     const res = await GET('user/profile', auth);
+    return res;
+}
+
+export const UpdateUserProfile = async (profile, auth) => {
+    const res = await PUT('user', profile, auth);
     return res;
 }
 

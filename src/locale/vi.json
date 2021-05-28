@@ -2,6 +2,8 @@
     "homepage": "Trang chủ",
     "account": "Tài khoản",
     "changePassword": "Thay đổi mật khẩu",
+    "newPassword": "Mật khẩu mới",
+    "confirmPassword": "Xác nhận mật khẩu",
     "save": "Lưu",
     "theme": "Chủ đề",
     "lightTheme": "Sáng",
@@ -171,5 +173,10 @@
     "importExcel": "Thêm file excel",
     "HanoiUniversityScience": "Đạo học Bách Khoa Hà Nội",
     "universityAddress": "Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội",
-    "activeAccount": "Kích hoạt tài khoản"
+    "activeAccount": "Kích hoạt tài khoản",
+    "notFilePhoto": "Chọn file ảnh và thử lại.",
+    "overSizeFilePhoto": "Ảnh của bạn lớn hơn 500 KB. Giảm dung lượng ảnh và thử  lại",
+    "firingUp": "Khởi động trình tải ảnh",
+    "uploading": "Đang tải....",
+    "uploadImageSuccess": "Tải ảnh thành công"
 }

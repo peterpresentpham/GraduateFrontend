@@ -48,15 +48,15 @@ export const wrapRootElement = ({ element }) => (
 			<MuiThemeProvider theme={theme}>
 				<AccuracyProvider>
 					<ModalProvider>
-						<StorageProvider>
-							<PublicationProvider>
-								<ClassProvider>
-									<UserProvider>
+						<PublicationProvider>
+							<ClassProvider>
+								<UserProvider>
+									<StorageProvider>
 										{element}
-									</UserProvider>
-								</ClassProvider>
-							</PublicationProvider>
-						</StorageProvider>
+									</StorageProvider>
+								</UserProvider>
+							</ClassProvider>
+						</PublicationProvider>
 					</ModalProvider>
 				</AccuracyProvider>
 			</MuiThemeProvider>

@@ -76,3 +76,9 @@
 .sectionThemeTextChoose{
     @apply text-center py-3 font-bold border-t-2 border-blue-400 text-blue-500
 }
+.changePasswordHide{
+    @apply flex flex-col hidden
+}
+.changePasswordShow{
+    @apply flex flex-col duration-100
+}

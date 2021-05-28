@@ -70,7 +70,7 @@ const MainFormLogin = () => {
     const handleLogin = (event) => {
         event.preventDefault();
         Login(username, password).then(res => {
-            if (res.status) swidthPage(res)
+            if (res.status) swidthPage(res);
             else ToastError(res.data);
         })
     }

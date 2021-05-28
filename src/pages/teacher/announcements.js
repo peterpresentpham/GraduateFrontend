@@ -72,25 +72,27 @@ const Announcements = () => {
 
     return (
         <TeacherLayout>
-            <div className="col-span-1 my-5 ml-1 bg-gray-100 h-5/6 overflow-auto">
-                <List
-                    className="p-2"
-                    selectionMode="single"
-                    dataSource={datasource}
-                    grouped={true}
-                    searchEnabled={true}
-                    selectedItemKeys={selectedItemKeys}
-                    onSelectionChanged={handleListSelectionChange}
-                    itemRender={renderListItem}
-                    groupRender={renderListGroup}
-                    elementAttr={{ class: 'list' }}
-                />
+            <div className="grid grid-cols-5 gap-2">
+                <div className="col-span-1 my-5 ml-1 bg-gray-100 h-5/6 overflow-auto">
+                    <List
+                        className="p-2"
+                        selectionMode="single"
+                        dataSource={datasource}
+                        grouped={true}
+                        searchEnabled={true}
+                        selectedItemKeys={selectedItemKeys}
+                        onSelectionChanged={handleListSelectionChange}
+                        itemRender={renderListItem}
+                        groupRender={renderListGroup}
+                        elementAttr={{ class: 'list' }}
+                    />
+                </div>
+                {currentNotification &&
+                    <PublicationNotification
+                        detailData={currentNotification}
+                        state={[notifications, setNotification]}
+                    />}
             </div>
-            {currentNotification &&
-                <PublicationNotification
-                    detailData={currentNotification}
-                    state={[notifications, setNotification]}
-                />}
         </TeacherLayout>
     )
 }

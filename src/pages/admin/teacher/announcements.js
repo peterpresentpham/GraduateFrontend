@@ -1,5 +1,4 @@
 import React, { memo, useEffect, useState } from "react";
-import TeacherLeftSidebar from '../../../components/sidebar/admin/TeacherLeftSidebar';
 import { GetAllNewNotification } from "../../../api/notifications";
 import { GetItem } from "../../../Storages/ClientStorage";
 import { JWT } from "../../../constants/Common";
@@ -9,7 +8,7 @@ import { List } from "devextreme-react";
 import PublicationNotification from "../../../components/user/PublicationNotification";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";
 
-const Publication = () => {
+const Announcements = () => {
     const [notifications, setNotification] = useState();
     const [datasource, setDatasource] = useState();
     const [currentNotification, setCurrentNotification] = useState();
@@ -76,10 +75,9 @@ const Publication = () => {
     }
 
     return (
-        <AdminLayout>
-            <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
-                <TeacherLeftSidebar />
-                <div className="col-span-1 my-5 ml-1 bg-gray-100 h-5/6 overflow-auto">
+        <AdminLayout className="h-5/6 overflow-auto">
+            <div className="grid grid-cols-5 gap-2 h-full bg-gray-200">
+                <div className="col-span-1">
                     <List
                         className="p-2"
                         selectionMode="single"
@@ -104,4 +102,4 @@ const Publication = () => {
     )
 }
 
-export default memo(Publication);
+export default memo(Announcements);

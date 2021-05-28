@@ -192,183 +192,181 @@ const Publication = () => {
     }
 
     return (
-        <TeacherLayout>
-            <div className="box col-span-5 grid grid-rows-6 gap-4" style={{ display: 'block' }}>
-                <div className="box-wrapper row-span-1">
-                    {isShow > 0 ?
-                        <CustomPie
-                            dataSource={statistic}
-                            title={formatMessage('publication')}
-                            argumentField='publication'
-                            valueField='value'
-                        /> : null}
+        <TeacherLayout className="box grid grid-rows-6 gap-4">
+            <div className="box-wrapper row-span-1">
+                {isShow > 0 ?
+                    <CustomPie
+                        dataSource={statistic}
+                        title={formatMessage('publication')}
+                        argumentField='publication'
+                        valueField='value'
+                    /> : null}
 
-                </div>
-                <div className="row-span-5 mr-5 mt-5">
-                    <LoadPanel
-                        position={{ of: '#gridContainer' }}
-                        visible={isLoading}
-                    />
-                    <DataGrid
-                        id="gridContainer"
-                        dataSource={publications}
-                        showBorders={true}
-                        onExporting={onExporting}
-                        onExported={onExported}
-                        onSaving={onSaving}
-                        onSaved={onSaved}
+            </div>
+            <div className="row-span-5 mr-5 mt-5">
+                <LoadPanel
+                    position={{ of: '#gridContainer' }}
+                    visible={isLoading}
+                />
+                <DataGrid
+                    id="gridContainer"
+                    dataSource={publications}
+                    showBorders={true}
+                    onExporting={onExporting}
+                    onExported={onExported}
+                    onSaving={onSaving}
+                    onSaved={onSaved}
+                >
+                    <Editing
+                        mode="form"
+                        allowUpdating={true}
+                        allowAdding={true}
+                        allowDeleting={true}
                     >
-                        <Editing
-                            mode="form"
-                            allowUpdating={true}
-                            allowAdding={true}
-                            allowDeleting={true}
-                        >
-                            <Form>
-                                <Item colSpan={2} colCount={2} itemType="group" caption="Thông tin của công bố khoa học">
-                                    <Item colSpan={2} dataField="title" />
-                                    <Item colSpan={2} dataField="url" />
-                                    <Item colSpan={2} dataField="conference" />
-                                    <Item colSpan={1} dataField="issuedDate" />
-                                    <Item colSpan={1} dataField="typePublish" />
-                                </Item>
-                                <Item colCount={3} itemType="group" caption="Thông tin tác giả">
-                                    <Item colSpan={3} dataField="otherAuthors" />
-                                    <Item colSpan={3} dataField="authors" />
-                                    <Item colSpan={1} dataField="first_author" />
-                                    <Item colSpan={1} dataField="main_author" />
-                                    <Item colSpan={1} dataField="corresponding_author" />
-                                </Item>
-                                <Item colCount={2} itemType="group" caption="Thông tin khác">
-                                    <Item colSpan={2} dataField="numberOfPage" editorType="dxNumberBox" />
-                                    <Item colSpan={2} dataField="benefit" editorType="dxNumberBox" />
-                                    <Item colSpan={1} dataField="weight" />
-                                    <Item colSpan={1} dataField="ability" />
-                                </Item>
-                            </Form>
-                        </Editing>
-                        <Paging defaultPageSize={5} />
-                        <SearchPanel visible={true} />
-                        <HeaderFilter visible={true} allowSearch={true} />
-                        <Column
-                            dataField="title"
-                            caption={formatMessage('title')}
-                        >
-                            <RequiredRule />
-                        </Column>
-                        <Column
-                            dataField="otherAuthors"
-                            caption={formatMessage('otherAuthor')}
-                            dataType="string"
-                            visible={false}
-                            cellRender={dataCell => { return dataCell.value.toString() }}
+                        <Form>
+                            <Item colSpan={2} colCount={2} itemType="group" caption="Thông tin của công bố khoa học">
+                                <Item colSpan={2} dataField="title" />
+                                <Item colSpan={2} dataField="url" />
+                                <Item colSpan={2} dataField="conference" />
+                                <Item colSpan={1} dataField="issuedDate" />
+                                <Item colSpan={1} dataField="typePublish" />
+                            </Item>
+                            <Item colCount={3} itemType="group" caption="Thông tin tác giả">
+                                <Item colSpan={3} dataField="otherAuthors" />
+                                <Item colSpan={3} dataField="authors" />
+                                <Item colSpan={1} dataField="first_author" />
+                                <Item colSpan={1} dataField="main_author" />
+                                <Item colSpan={1} dataField="corresponding_author" />
+                            </Item>
+                            <Item colCount={2} itemType="group" caption="Thông tin khác">
+                                <Item colSpan={2} dataField="numberOfPage" editorType="dxNumberBox" />
+                                <Item colSpan={2} dataField="benefit" editorType="dxNumberBox" />
+                                <Item colSpan={1} dataField="weight" />
+                                <Item colSpan={1} dataField="ability" />
+                            </Item>
+                        </Form>
+                    </Editing>
+                    <Paging defaultPageSize={5} />
+                    <SearchPanel visible={true} />
+                    <HeaderFilter visible={true} allowSearch={true} />
+                    <Column
+                        dataField="title"
+                        caption={formatMessage('title')}
+                    >
+                        <RequiredRule />
+                    </Column>
+                    <Column
+                        dataField="otherAuthors"
+                        caption={formatMessage('otherAuthor')}
+                        dataType="string"
+                        visible={false}
+                        cellRender={dataCell => { return dataCell.value.toString() }}
+                    />
+                    <Column
+                        dataField="authors"
+                        caption={formatMessage('authors')}
+                        dataType="string"
+                        cellRender={authorArrayDisplay}
+                        editCellComponent={TagBoxComponent}
+                        visible={false}
+                    >
+                        <Lookup
+                            dataSource={allName}
+                            valueExpr="id"
+                            displayExpr="name"
                         />
-                        <Column
-                            dataField="authors"
-                            caption={formatMessage('authors')}
-                            dataType="string"
-                            cellRender={authorArrayDisplay}
-                            editCellComponent={TagBoxComponent}
-                            visible={false}
-                        >
-                            <Lookup
-                                dataSource={allName}
-                                valueExpr="id"
-                                displayExpr="name"
-                            />
-                        </Column>
-                        <Column
-                            dataField="conference"
-                            caption={formatMessage('conference')}
-                            dataType="string"
-                            visible={false}
+                    </Column>
+                    <Column
+                        dataField="conference"
+                        caption={formatMessage('conference')}
+                        dataType="string"
+                        visible={false}
+                    />
+                    <Column
+                        dataField="issuedDate"
+                        caption={formatMessage('issuedDate')}
+                        dataType="date"
+                        width='10%'
+                    />
+                    <Column
+                        dataField="url"
+                        caption="Link"
+                        dataType="string"
+                        visible={false}
+                    >
+                        <PatternRule
+                            message="Nhập đúng định dạng đường link"
+                            pattern={/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/}
                         />
-                        <Column
-                            dataField="issuedDate"
-                            caption={formatMessage('issuedDate')}
-                            dataType="date"
-                            width='10%'
+                    </Column>
+                    <Column
+                        dataField="numberOfPage"
+                        caption={formatMessage("numberOfPage")}
+                        width='7%'
+                    />
+                    <Column
+                        dataField="benefit"
+                        caption={formatMessage("benefit")}
+                        width='7%'
+                    />
+                    <Column
+                        dataField="main_author"
+                        caption={formatMessage('mainAuthor')}
+                        cellRender={authorDisplay}
+                        dataType="boolean"
+                        visible={false}
+                    />
+                    <Column
+                        dataField="first_author"
+                        caption={formatMessage('firstAuthor')}
+                        dataType="boolean"
+                        cellRender={authorDisplay}
+                        visible={false}
+                    />
+                    <Column
+                        dataField="corresponding_author"
+                        caption={formatMessage('correspondingAuthor')}
+                        dataType="boolean"
+                        cellRender={authorDisplay}
+                        visible={false}
+                    />
+                    <Column
+                        dataField="typePublish"
+                        caption={formatMessage('typePublish')}
+                        dataType="string"
+                        cellRender={(dataCell) => { return dataCell.value?.title; }}
+                        editCellComponent={TypePublishComponent}
+                    >
+                        <RequiredRule />
+                        <Lookup
+                            dataSource={allType}
+                            valueExpr="id"
+                            displayExpr="title"
                         />
-                        <Column
-                            dataField="url"
-                            caption="Link"
-                            dataType="string"
-                            visible={false}
-                        >
-                            <PatternRule
-                                message="Nhập đúng định dạng đường link"
-                                pattern={/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/}
-                            />
-                        </Column>
-                        <Column
-                            dataField="numberOfPage"
-                            caption={formatMessage("numberOfPage")}
-                            width='7%'
-                        />
-                        <Column
-                            dataField="benefit"
-                            caption={formatMessage("benefit")}
-                            width='7%'
-                        />
-                        <Column
-                            dataField="main_author"
-                            caption={formatMessage('mainAuthor')}
-                            cellRender={authorDisplay}
-                            dataType="boolean"
-                            visible={false}
-                        />
-                        <Column
-                            dataField="first_author"
-                            caption={formatMessage('firstAuthor')}
-                            dataType="boolean"
-                            cellRender={authorDisplay}
-                            visible={false}
-                        />
-                        <Column
-                            dataField="corresponding_author"
-                            caption={formatMessage('correspondingAuthor')}
-                            dataType="boolean"
-                            cellRender={authorDisplay}
-                            visible={false}
-                        />
-                        <Column
-                            dataField="typePublish"
-                            caption={formatMessage('typePublish')}
-                            dataType="string"
-                            cellRender={(dataCell) => { return dataCell.value?.title; }}
-                            editCellComponent={TypePublishComponent}
-                        >
-                            <RequiredRule />
-                            <Lookup
-                                dataSource={allType}
-                                valueExpr="id"
-                                displayExpr="title"
-                            />
-                        </Column>
-                        <Column
-                            dataField="weight"
-                            caption={formatMessage('weight')}
-                            dataType="number"
-                            visible={false}
-                            allowEditing={false}
-                        />
-                        <Column
-                            dataField="ability"
-                            caption={formatMessage('ability')}
-                            dataType="number"
-                            allowEditing={false}
-                            visible={false}
-                        />
-                        <Column
-                            dataField="status"
-                            caption={formatMessage('status')}
-                            cellRender={statusDisplay}
-                            allowEditing={false}
-                            width='10%'
-                        />
-                        <Export enabled={true} allowExportSelectedData={true} />
-                    </DataGrid>
-                </div>
+                    </Column>
+                    <Column
+                        dataField="weight"
+                        caption={formatMessage('weight')}
+                        dataType="number"
+                        visible={false}
+                        allowEditing={false}
+                    />
+                    <Column
+                        dataField="ability"
+                        caption={formatMessage('ability')}
+                        dataType="number"
+                        allowEditing={false}
+                        visible={false}
+                    />
+                    <Column
+                        dataField="status"
+                        caption={formatMessage('status')}
+                        cellRender={statusDisplay}
+                        allowEditing={false}
+                        width='10%'
+                    />
+                    <Export enabled={true} allowExportSelectedData={true} />
+                </DataGrid>
             </div>
         </TeacherLayout>
     )

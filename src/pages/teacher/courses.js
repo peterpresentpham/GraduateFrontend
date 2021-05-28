@@ -178,176 +178,174 @@ const Courses = () => {
     }
 
     return (
-        <TeacherLayout>
-            <div className="box col-span-5 grid grid-rows-6 gap-4 mt-5" style={{ display: 'block' }}>
-                <div className="box-wrapper row-span-1 mr-5">
-                    <div className="grid grid-cols-3 gap-2">
-                        <div className="col-span-1 items-center mt-5">
-                            <div className="mb-3">
-                                {`${formatMessage('total')}: ${total}`}
-                            </div>
-                            <div className="flex flex-col">
-                                <div className="grid grid-rows-2 gap2 border-gray-200 p-2 rounded-md border-2">
-                                    {semesters.length > 0 &&
-                                        <div className="row-span-1 mx-4">
-                                            <div className="mb-2">{formatMessage('semester')}</div>
-                                            <SelectBox
-                                                dataSource={semesters}
-                                                onValueChanged={(e) => onSemesterChanged(e)}
-                                                displayExpr="title"
-                                                valueExpr="title"
-                                                defaultValue={semesters[0]['title']}
-                                            />
-                                        </div>
-                                    }
-                                    <div className="row-span-1 mx-4 mt-2">
-                                        <div className="mb-2">{formatMessage('typeChart')}</div>
+        <TeacherLayout className="box grid-rows-6 grid gap-2">
+            <div className="box-wrapper row-span-1 mr-5">
+                <div className="grid grid-cols-3 gap-2">
+                    <div className="col-span-1 items-center mt-5">
+                        <div className="mb-3">
+                            {`${formatMessage('total')}: ${total}`}
+                        </div>
+                        <div className="flex flex-col">
+                            <div className="grid grid-rows-2 gap2 border-gray-200 p-2 rounded-md border-2">
+                                {semesters.length > 0 &&
+                                    <div className="row-span-1 mx-4">
+                                        <div className="mb-2">{formatMessage('semester')}</div>
                                         <SelectBox
-                                            items={[formatMessage('studentCategory'), formatMessage('answerCategory')]}
-                                            onValueChanged={(e) => onTypeChartChanged(e)}
-                                            value={isPieChart ? formatMessage('studentCategory') : formatMessage('answerCategory')}
+                                            dataSource={semesters}
+                                            onValueChanged={(e) => onSemesterChanged(e)}
+                                            displayExpr="title"
+                                            valueExpr="title"
+                                            defaultValue={semesters[0]['title']}
                                         />
                                     </div>
+                                }
+                                <div className="row-span-1 mx-4 mt-2">
+                                    <div className="mb-2">{formatMessage('typeChart')}</div>
+                                    <SelectBox
+                                        items={[formatMessage('studentCategory'), formatMessage('answerCategory')]}
+                                        onValueChanged={(e) => onTypeChartChanged(e)}
+                                        value={isPieChart ? formatMessage('studentCategory') : formatMessage('answerCategory')}
+                                    />
                                 </div>
-                                <div className="mt-5 p-2 border-gray-200 rounded-md border-2">
-                                    <p>{formatMessage('course')}</p>
-                                    <hr className="w-1 text-gray-200" />
-                                    {data?.map((element, index) => {
-                                        return (
-                                            <CheckBox
-                                                className="mt-1"
-                                                defaultValue={true}
-                                                text={element.class_info.name}
-                                                onValueChanged={(e) => onCheckboxChanged(e, index)}
-                                            />
-                                        )
-                                    })}
-                                </div>
-
                             </div>
+                            <div className="mt-5 p-2 border-gray-200 rounded-md border-2">
+                                <p>{formatMessage('course')}</p>
+                                <hr className="w-1 text-gray-200" />
+                                {data?.map((element, index) => {
+                                    return (
+                                        <CheckBox
+                                            className="mt-1"
+                                            defaultValue={true}
+                                            text={element.class_info.name}
+                                            onValueChanged={(e) => onCheckboxChanged(e, index)}
+                                        />
+                                    )
+                                })}
+                            </div>
+
                         </div>
-                        <div className="col-span-2">
-                            {isPieChart ?
-                                <>
-                                    {total > 0 ?
-                                        <CustomPie
-                                            dataSource={statistic}
-                                            verticalAlignment="top"
-                                            title={formatMessage('studentcategory')}
-                                            argumentField='course'
-                                            valueField='value'
-                                        /> :
-                                        <div>{formatMessage('noData')}</div>}
-                                </>
-                                :
-                                <>
-                                    {answerStatistic == null || answerStatistic.length == 0 ?
-                                        <div>{formatMessage('noData')}</div> :
-                                        <CustomBar
-                                            dataSource={answerStatistic}
-                                            text={formatMessage('answerCategory')}
-                                            argumentField='count'
-                                            valueField='score'
-                                            nameField='count'
-                                        />}
-                                </>
-                            }
-                        </div>
+                    </div>
+                    <div className="col-span-2">
+                        {isPieChart ?
+                            <>
+                                {total > 0 ?
+                                    <CustomPie
+                                        dataSource={statistic}
+                                        verticalAlignment="top"
+                                        title={formatMessage('studentcategory')}
+                                        argumentField='course'
+                                        valueField='value'
+                                    /> :
+                                    <div>{formatMessage('noData')}</div>}
+                            </>
+                            :
+                            <>
+                                {answerStatistic == null || answerStatistic.length == 0 ?
+                                    <div>{formatMessage('noData')}</div> :
+                                    <CustomBar
+                                        dataSource={answerStatistic}
+                                        text={formatMessage('answerCategory')}
+                                        argumentField='count'
+                                        valueField='score'
+                                        nameField='count'
+                                    />}
+                            </>
+                        }
                     </div>
                 </div>
-                <div className="row-span-5 mr-5">
-                    <DataGrid
-                        dataSource={data.map((element, index) => {
-                            return element['class_info'];
-                        })}
-                        showBorders={true}
-                    >
-                        <Paging defaultPageSize={10} />
-                        <SearchPanel visible={true} />
-                        <Sorting mode="multiple" />
-                        <HeaderFilter visible={true} allowSearch={true} />
-                        <Column
-                            dataField="semester"
-                            caption={formatMessage('semester')}
-                            defaultSortOrder="des"
-                            width='10%'
-                        />
-                        <Column
-                            dataField="name"
-                            caption={formatMessage('nameCourse')}
-                        />
-                        <Column
-                            dataField="courseId"
-                            caption={formatMessage('courseId')}
-                            width='15%'
-                        />
-                        <Column
-                            dataField="classId"
-                            caption={formatMessage('classId')}
-                            width='15%'
-                        />
-                        <Column
-                            dataField="tc"
-                            caption={formatMessage('tc')}
-                            dataType="number"
-                            width='10%'
-                        />
-                        <Column
-                            dataField="manageId"
-                            caption={formatMessage('detail')}
-                            cellRender={detailDisplay}
-                            width='10%'
-                        />
-                    </DataGrid>
-                    <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
-                        {selectItem &&
-                            <div className="grid bg-gray-100 border-2 border-gray-100 rounded-md p-2 flex">
-                                <div className="ml-5">
-                                    <div>
-                                        <div className="flex my-2">
-                                            <div>
-                                                {`${formatMessage('nameCourse')}: `}
-                                                <b className="text-red-800">{selectItem['class_info']['name']}</b>
-                                            </div>
-                                            <div>
-                                                <Tooltip title={formatMessage('studentList')} placement='top' arrow>
-                                                    <button className={cx(styles.button, styles.greenButton)}
-                                                        onClick={() => handleStudentList(selectItem['class_info'])}>
-                                                        <BiListOl />
-                                                    </button>
-                                                </Tooltip>
-                                                <Tooltip title={formatMessage('rate')} placement='top' arrow>
-                                                    <button className={cx(styles.button, styles.greenButton)}
-                                                        onClick={() => handleChartDisplay(selectItem['class_info'])}>
-                                                        <AiOutlineAreaChart />
-                                                    </button>
-                                                </Tooltip>
-                                            </div>
-                                        </div>
-                                    </div>
+            </div>
+            <div className="row-span-5 mr-5">
+                <DataGrid
+                    dataSource={data.map((element, index) => {
+                        return element['class_info'];
+                    })}
+                    showBorders={true}
+                >
+                    <Paging defaultPageSize={10} />
+                    <SearchPanel visible={true} />
+                    <Sorting mode="multiple" />
+                    <HeaderFilter visible={true} allowSearch={true} />
+                    <Column
+                        dataField="semester"
+                        caption={formatMessage('semester')}
+                        defaultSortOrder="des"
+                        width='10%'
+                    />
+                    <Column
+                        dataField="name"
+                        caption={formatMessage('nameCourse')}
+                    />
+                    <Column
+                        dataField="courseId"
+                        caption={formatMessage('courseId')}
+                        width='15%'
+                    />
+                    <Column
+                        dataField="classId"
+                        caption={formatMessage('classId')}
+                        width='15%'
+                    />
+                    <Column
+                        dataField="tc"
+                        caption={formatMessage('tc')}
+                        dataType="number"
+                        width='10%'
+                    />
+                    <Column
+                        dataField="manageId"
+                        caption={formatMessage('detail')}
+                        cellRender={detailDisplay}
+                        width='10%'
+                    />
+                </DataGrid>
+                <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
+                    {selectItem &&
+                        <div className="grid bg-gray-100 border-2 border-gray-100 rounded-md p-2 flex">
+                            <div className="ml-5">
+                                <div>
                                     <div className="flex my-2">
                                         <div>
-                                            {`${formatMessage('courseId')}: `}
-                                            <b className="text-red-800">{selectItem['class_info']['courseId']}</b>
+                                            {`${formatMessage('nameCourse')}: `}
+                                            <b className="text-red-800">{selectItem['class_info']['name']}</b>
                                         </div>
-                                        <div className="ml-5">
-                                            {`${formatMessage('classId')}: `}
-                                            <b className="text-red-800">{selectItem['class_info']['classId']}</b>
-                                        </div>
-                                    </div>
-                                    <div className="flex my-2">
                                         <div>
-                                            {`${formatMessage('tc')}: `}
-                                            <b className="text-red-800">{selectItem['class_info']['tc']}</b>
-                                        </div>
-                                        <div className="ml-5">
-                                            {`${formatMessage('weight')}: `}
-                                            <b className="text-red-800">{selectItem['class_info']['weight']}</b>
+                                            <Tooltip title={formatMessage('studentList')} placement='top' arrow>
+                                                <button className={cx(styles.button, styles.greenButton)}
+                                                    onClick={() => handleStudentList(selectItem['class_info'])}>
+                                                    <BiListOl />
+                                                </button>
+                                            </Tooltip>
+                                            <Tooltip title={formatMessage('rate')} placement='top' arrow>
+                                                <button className={cx(styles.button, styles.greenButton)}
+                                                    onClick={() => handleChartDisplay(selectItem['class_info'])}>
+                                                    <AiOutlineAreaChart />
+                                                </button>
+                                            </Tooltip>
                                         </div>
                                     </div>
                                 </div>
-                            </div>}
-                    </div>
+                                <div className="flex my-2">
+                                    <div>
+                                        {`${formatMessage('courseId')}: `}
+                                        <b className="text-red-800">{selectItem['class_info']['courseId']}</b>
+                                    </div>
+                                    <div className="ml-5">
+                                        {`${formatMessage('classId')}: `}
+                                        <b className="text-red-800">{selectItem['class_info']['classId']}</b>
+                                    </div>
+                                </div>
+                                <div className="flex my-2">
+                                    <div>
+                                        {`${formatMessage('tc')}: `}
+                                        <b className="text-red-800">{selectItem['class_info']['tc']}</b>
+                                    </div>
+                                    <div className="ml-5">
+                                        {`${formatMessage('weight')}: `}
+                                        <b className="text-red-800">{selectItem['class_info']['weight']}</b>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>}
                 </div>
             </div>
         </TeacherLayout>

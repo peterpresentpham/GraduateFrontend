@@ -100,115 +100,113 @@ const Courses = () => {
     }
 
     return (
-        <StudentLayout>
-            <div className="box m-5 col-span-5 grid grid-rows-6 gap-4 bg-primary-50" style={{ display: 'block' }}>
-                <div>
-                    <StudentEducationChart data={courses} />
-                </div>
-                <DataGrid
-                    dataSource={{
-                        store: new ArrayStore({
-                            data: courses,
-                            key: 'manageId'
-                        }),
-                        select: select
-                    }}
-                    showBorders={true}
-                    focusedRowEnabled={true}
-                    focusedRowKey={focusedRowKey}
-                    autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                    onFocusedRowChanging={onFocusedRowChanging}
-                    onFocusedRowChanged={onFocusedRowChanged}
-                    onExporting={exportExcel}
-                >
-                    <Paging defaultPageSize={10} />
-                    <SearchPanel visible={true} />
-                    <Sorting mode="multiple" />
-                    <HeaderFilter visible={true} allowSearch={true} />
-                    <Column
-                        dataField="semester"
-                        caption={formatMessage('semester')}
-                        defaultSortOrder="des"
-                        width="10%"
-                    />
-                    <Column
-                        dataField="name"
-                        caption={formatMessage('nameCourse')}
-                    />
-                    <Column
-                        dataField="courseId"
-                        caption={formatMessage('courseId')}
-                        width="15%"
-                    />
-                    <Column
-                        dataField="classId"
-                        caption={formatMessage('classId')}
-                        width="15%"
-                    />
-                    <Column
-                        dataField="tc"
-                        caption={formatMessage('tc')}
-                        dataType="number"
-                        width="10%"
-                    />
-                    <Column
-                        dataField="courseScore"
-                        caption={formatMessage('courseScore')}
-                        dataType="number"
-                        cellRender={courseScoreDisplay}
-                        width="10%"
-                    />
-                    <Export enabled={true} allowExportSelectedData={true} />
-                </DataGrid>
-                <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
-                    {selectItem &&
-                        <div className="grid grid-cols-2 gap-2">
-                            <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2">
+        <StudentLayout className="box grid-rows-6 gap-4 bg-primary-50">
+            <div>
+                <StudentEducationChart data={courses} />
+            </div>
+            <DataGrid
+                dataSource={{
+                    store: new ArrayStore({
+                        data: courses,
+                        key: 'manageId'
+                    }),
+                    select: select
+                }}
+                showBorders={true}
+                focusedRowEnabled={true}
+                focusedRowKey={focusedRowKey}
+                autoNavigateToFocusedRow={autoNavigateToFocusedRow}
+                onFocusedRowChanging={onFocusedRowChanging}
+                onFocusedRowChanged={onFocusedRowChanged}
+                onExporting={exportExcel}
+            >
+                <Paging defaultPageSize={10} />
+                <SearchPanel visible={true} />
+                <Sorting mode="multiple" />
+                <HeaderFilter visible={true} allowSearch={true} />
+                <Column
+                    dataField="semester"
+                    caption={formatMessage('semester')}
+                    defaultSortOrder="des"
+                    width="10%"
+                />
+                <Column
+                    dataField="name"
+                    caption={formatMessage('nameCourse')}
+                />
+                <Column
+                    dataField="courseId"
+                    caption={formatMessage('courseId')}
+                    width="15%"
+                />
+                <Column
+                    dataField="classId"
+                    caption={formatMessage('classId')}
+                    width="15%"
+                />
+                <Column
+                    dataField="tc"
+                    caption={formatMessage('tc')}
+                    dataType="number"
+                    width="10%"
+                />
+                <Column
+                    dataField="courseScore"
+                    caption={formatMessage('courseScore')}
+                    dataType="number"
+                    cellRender={courseScoreDisplay}
+                    width="10%"
+                />
+                <Export enabled={true} allowExportSelectedData={true} />
+            </DataGrid>
+            <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
+                {selectItem &&
+                    <div className="grid grid-cols-2 gap-2">
+                        <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2">
+                            <div>
+                                {`${formatMessage('nameCourse')}: `}
+                                <b className="text-red-800">{selectItem['name']}</b>
+                            </div>
+                            <div className="flex">
                                 <div>
-                                    {`${formatMessage('nameCourse')}: `}
-                                    <b className="text-red-800">{selectItem['name']}</b>
+                                    {`${formatMessage('courseId')}: `}
+                                    <b className="text-red-800">{selectItem['courseId']}</b>
                                 </div>
-                                <div className="flex">
-                                    <div>
-                                        {`${formatMessage('courseId')}: `}
-                                        <b className="text-red-800">{selectItem['courseId']}</b>
-                                    </div>
-                                    <div className="ml-5">
-                                        {`${formatMessage('classId')}: `}
-                                        <b className="text-red-800">{selectItem['classId']}</b>
-                                    </div>
-                                </div>
-                                <div className="flex">
-                                    <div>
-                                        {`${formatMessage('tc')}: `}
-                                        <b className="text-red-800">{selectItem['tc']}</b>
-                                    </div>
-                                    <div className="ml-5">
-                                        {`${formatMessage('weight')}: `}
-                                        <b className="text-red-800">{selectItem['weight']}</b>
-                                    </div>
+                                <div className="ml-5">
+                                    {`${formatMessage('classId')}: `}
+                                    <b className="text-red-800">{selectItem['classId']}</b>
                                 </div>
                             </div>
-                            <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2 relative">
+                            <div className="flex">
                                 <div>
-                                    {`${formatMessage('processScore')}: `}
-                                    <b className="text-red-800">{selectItem['processScore']}</b>
+                                    {`${formatMessage('tc')}: `}
+                                    <b className="text-red-800">{selectItem['tc']}</b>
                                 </div>
-                                <div>
-                                    {`${formatMessage('finalScore')}: `}
-                                    <b className="text-red-800">{selectItem['finalScore']}</b>
+                                <div className="ml-5">
+                                    {`${formatMessage('weight')}: `}
+                                    <b className="text-red-800">{selectItem['weight']}</b>
                                 </div>
-                                <div>
-                                    {`${formatMessage('courseScore')}: `}
-                                    <b className="text-red-800">{selectItem['courseScore']}</b>
-                                </div>
-                                {selectItem['is_current'] && (selectItem['finalScore'] >= 4 || selectItem['finalScore'] == undefined)
-                                    && <div className="absolute top-0 right-0 p-2">
-                                        {rateDisplay(selectItem['manageId'])}
-                                    </div>}
                             </div>
-                        </div>}
-                </div>
+                        </div>
+                        <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2 relative">
+                            <div>
+                                {`${formatMessage('processScore')}: `}
+                                <b className="text-red-800">{selectItem['processScore']}</b>
+                            </div>
+                            <div>
+                                {`${formatMessage('finalScore')}: `}
+                                <b className="text-red-800">{selectItem['finalScore']}</b>
+                            </div>
+                            <div>
+                                {`${formatMessage('courseScore')}: `}
+                                <b className="text-red-800">{selectItem['courseScore']}</b>
+                            </div>
+                            {selectItem['is_current'] && (selectItem['finalScore'] >= 4 || selectItem['finalScore'] == undefined)
+                                && <div className="absolute top-0 right-0 p-2">
+                                    {rateDisplay(selectItem['manageId'])}
+                                </div>}
+                        </div>
+                    </div>}
             </div>
         </StudentLayout>
     )

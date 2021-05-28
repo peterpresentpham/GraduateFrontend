@@ -9,7 +9,6 @@ import { GetEvaluateByAdminWithSemester, GetEvaluateByAdminWithCurrentSemester }
 import { GetAllSemesters } from "../../../api/semester"
 import { ToastError } from "../../../components/shared/CustomToast"
 import AdminLayout from "../../../components/shared/layout/AdminLayout"
-import TeacherLeftSidebar from "../../../components/sidebar/admin/TeacherLeftSidebar"
 import { JWT } from "../../../constants/Common"
 import { GetItem } from "../../../Storages/ClientStorage";
 import { exportExcel, Round } from "../../../utils"
@@ -68,92 +67,87 @@ const Evaluate = () => {
     }
 
     return (
-        <AdminLayout>
-            <div class="min-h-screen bg-white grid grid-cols-6 gap-4">
-                <TeacherLeftSidebar />
-                <div className="box col-span-5 grid mr-5 mt-5 relative" style={{ display: 'block' }}>
-                    {semesters.length > 0 &&
-                        <div className="absolute z-50 flex items-center">
-                            <div className="mr-5">{formatMessage('semester')}</div>
-                            <SelectBox
-                                dataSource={semesters}
-                                onValueChanged={(e) => onSemesterChanged(e)}
-                                displayExpr="title"
-                                valueExpr="title"
-                                defaultValue={semesters[0]['title']}
-                            />
-                        </div>}
-                    <DataGrid
-                        dataSource={{
-                            store: new ArrayStore({ data: evaluate, key: 'teacher_id' }),
-                            select: select
-                        }}
-                        onExporting={exportExcel}
-                        showBorders={true}
-                    >
-                        <Sorting mode="multiple" />
-                        <SearchPanel visible={true} />
-                        <Grouping autoExpandAll={true} />
-                        <Paging defaultPageSize={10} />
-                        <HeaderFilter visible={true} allowSearch={true} />
+        <AdminLayout className="box relative">
+            {semesters.length > 0 &&
+                <div className="absolute z-50 flex items-center">
+                    <div className="mr-5">{formatMessage('semester')}</div>
+                    <SelectBox
+                        dataSource={semesters}
+                        onValueChanged={(e) => onSemesterChanged(e)}
+                        displayExpr="title"
+                        valueExpr="title"
+                        defaultValue={semesters[0]['title']}
+                    />
+                </div>}
+            <DataGrid
+                dataSource={{
+                    store: new ArrayStore({ data: evaluate, key: 'teacher_id' }),
+                    select: select
+                }}
+                onExporting={exportExcel}
+                showBorders={true}
+            >
+                <Sorting mode="multiple" />
+                <SearchPanel visible={true} />
+                <Grouping autoExpandAll={true} />
+                <Paging defaultPageSize={10} />
+                <HeaderFilter visible={true} allowSearch={true} />
+                <Column
+                    dataField="teacher_name"
+                    caption={formatMessage('teacher')}
+                    groupIndex={0}
+                />
+                <Column
+                    dataField="semester_title"
+                    caption={formatMessage('semester')}
+                    format="string"
+                    alignment="center"
+                    defaultSortOrder="des"
+                />
+                <Column caption={formatMessage('standard')} alignment="center">
+                    <Column caption={formatMessage('workResult')} alignment="center">
                         <Column
-                            dataField="teacher_name"
-                            caption={formatMessage('teacher')}
-                            groupIndex={0}
-                        />
-                        <Column
-                            dataField="semester_title"
-                            caption={formatMessage('semester')}
-                            format="string"
+                            dataField="course"
+                            caption={formatMessage('courses')}
+                            dataType="number"
                             alignment="center"
-                            defaultSortOrder="des"
                         />
-                        <Column caption={formatMessage('standard')} alignment="center">
-                            <Column caption={formatMessage('workResult')} alignment="center">
-                                <Column
-                                    dataField="course"
-                                    caption={formatMessage('courses')}
-                                    dataType="number"
-                                    alignment="center"
-                                />
-                                <Column
-                                    dataField="research"
-                                    caption={formatMessage('research')}
-                                    dataType="number"
-                                    alignment="center"
-                                />
-                                <Column
-                                    dataField="serve"
-                                    caption={formatMessage('serve')}
-                                    format="decimal"
-                                    alignment="center"
-                                />
-                            </Column>
-                            <Column caption={formatMessage('attitude')} alignment="center">
-                                <Column
-                                    dataField="conscientious"
-                                    caption={formatMessage('conscientious')}
-                                    format="decimal"
-                                    alignment="center"
-                                />
-                                <Column
-                                    dataField="compliance"
-                                    caption={formatMessage('compliance')}
-                                    format="decimal"
-                                    alignment="center"
-                                />
-                                <Column
-                                    dataField="cooperate"
-                                    caption={formatMessage('cooperate')}
-                                    format="decimal"
-                                    alignment="center"
-                                />
-                            </Column>
-                        </Column>
-                        <Export enabled={true} allowExportSelectedData={true} />
-                    </DataGrid>
-                </div>
-            </div>
+                        <Column
+                            dataField="research"
+                            caption={formatMessage('research')}
+                            dataType="number"
+                            alignment="center"
+                        />
+                        <Column
+                            dataField="serve"
+                            caption={formatMessage('serve')}
+                            format="decimal"
+                            alignment="center"
+                        />
+                    </Column>
+                    <Column caption={formatMessage('attitude')} alignment="center">
+                        <Column
+                            dataField="conscientious"
+                            caption={formatMessage('conscientious')}
+                            format="decimal"
+                            alignment="center"
+                        />
+                        <Column
+                            dataField="compliance"
+                            caption={formatMessage('compliance')}
+                            format="decimal"
+                            alignment="center"
+                        />
+                        <Column
+                            dataField="cooperate"
+                            caption={formatMessage('cooperate')}
+                            format="decimal"
+                            alignment="center"
+                        />
+                    </Column>
+                </Column>
+                <Export enabled={true} allowExportSelectedData={true} />
+            </DataGrid>
         </AdminLayout>
     )
 }

@@ -1,12 +1,16 @@
 import React, { memo } from 'react'
-import TopSidebar from '../../sidebar/admin/TopSidebar';
-import Layout from './Layout'
+import Sidebar from '../../sidebar/admin/Sidebar';
+import Layout from './Layout';
+import cx from 'classnames';
 
-const AdminLayout = ({ children }) => {
+const AdminLayout = ({ children, className }) => {
     return (
-        <Layout isAdmin={true}>
-            <TopSidebar />
-            {children}
+        <Layout>
+            <Sidebar />
+            <div className={cx('col-span-5 grid gap-2 mx-5 my-5', className)} style={{ display: 'block' }}>
+                {children}
+            </div>
+
         </Layout>
     )
 }

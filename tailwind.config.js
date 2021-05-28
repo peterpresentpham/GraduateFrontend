@@ -23,6 +23,8 @@ module.exports = {
 			},
 		},
 	},
-	variants: {},
+	variants: {
+		display: ['responsive', 'group-hover', 'group-focus'],
+	},
 	plugins: [],
 };

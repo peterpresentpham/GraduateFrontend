@@ -16,7 +16,7 @@ import TeacherSetting from './teacher/setting'
 import AdminDashboard from "./admin/dashboard";
 import AdminSetting from './admin/setting';
 
-import AdminPublication from "./admin/teacher/publication";
+import AdminAnnouncements from "./admin/teacher/announcements";
 import AdminPublicationList from './admin/teacher/publication-list';
 import AdminTeacherList from './admin/teacher/list';
 import evaluate from "./admin/teacher/evaluate";
@@ -47,7 +47,7 @@ const User = () => {
 
             <PrivateRouter path="/admin/dashboard" component={AdminDashboard} />
             <PrivateRouter path="/admin/setting" component={AdminSetting} />
-            <PrivateRouter path="/admin/teacher/publication" component={AdminPublication} />
+            <PrivateRouter path="/admin/teacher/announcements" component={AdminAnnouncements} />
             <PrivateRouter path="/admin/teacher/publication-list" component={AdminPublicationList} />
             <PrivateRouter path="/admin/teacher/list" component={AdminTeacherList} />
             <PrivateRouter path="/admin/teacher/evaluate" component={evaluate} />

@@ -95,79 +95,77 @@ const Home = () => {
     }
 
     return (
-        <TeacherLayout>
-            <div className="bg-gray-100 col-span-5">
-                <div className="container mx-auto my-5 p-5">
-                    {user && <div className="md:flex no-wrap md:-mx-2 ">
-                        <div className="w-full md:w-3/12 md:mx-2">
-                            <div className="bg-white p-3 border-t-4 border-red-400">
-                                <div className="image overflow-hidden">
-                                    <img className="h-auto w-full mx-auto" src={user.avatar_url} alt="" />
-                                </div>
-                                <h1 className="text-gray-900 font-bold text-xl leading-8 my-1">{user.name}</h1>
-                                {user.profile &&
-                                    <>
-                                        <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.profile.teacher_information.degree}</h3>
-                                        <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.profile.teacher_information.position}</h3>
-                                    </>}
+        <TeacherLayout className="bg-gray-100">
+            <div className="container mx-auto my-5 p-5">
+                {user && <div className="md:flex no-wrap md:-mx-2 ">
+                    <div className="w-full md:w-3/12 md:mx-2">
+                        <div className="bg-white p-3 border-t-4 border-red-400">
+                            <div className="image overflow-hidden">
+                                <img className="h-auto w-full mx-auto" src={user.avatar_url} alt="" />
                             </div>
-                            <div className="my-4"></div>
+                            <h1 className="text-gray-900 font-bold text-xl leading-8 my-1">{user.name}</h1>
+                            {user.profile &&
+                                <>
+                                    <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.profile.teacher_information.degree}</h3>
+                                    <h3 className="text-gray-600 font-lg text-semibold leading-6">{user.profile.teacher_information.position}</h3>
+                                </>}
                         </div>
+                        <div className="my-4"></div>
+                    </div>
 
-                        <div className="w-full md:w-9/12 mx-2 h-64">
-                            <div className={styles.section}>
-                                <div className={styles.heading}>
-                                    <span clas="text-green-500">
-                                        <SummarySvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
-                                    </span>
-                                    <span className={styles.textHeader}>{formatMessage('summary')}</span>
-                                </div>
-                                {user.profile && <div className={"text-gray-700 text-justify"}>
-                                    {user.profile.teacher_information.introduction}
-                                </div>}
+                    <div className="w-full md:w-9/12 mx-2 h-64">
+                        <div className={styles.section}>
+                            <div className={styles.heading}>
+                                <span clas="text-green-500">
+                                    <SummarySvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
+                                </span>
+                                <span className={styles.textHeader}>{formatMessage('summary')}</span>
                             </div>
+                            {user.profile && <div className={"text-gray-700 text-justify"}>
+                                {user.profile.teacher_information.introduction}
+                            </div>}
                         </div>
                     </div>
-                    }
+                </div>
+                }
 
+                <div className={styles.mainSection}>
+                    <div className={styles.heading}>
+                        <span clas="text-green-500">
+                            <PublicationSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
+                        </span>
+                        <span className={styles.textHeader}>{formatMessage('publication')}</span>
+                    </div>
                     <div className={styles.mainSection}>
-                        <div className={styles.heading}>
-                            <span clas="text-green-500">
-                                <PublicationSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
-                            </span>
-                            <span className={styles.textHeader}>{formatMessage('publication')}</span>
-                        </div>
-                        <div className={styles.mainSection}>
-                            <ul>
-                                {publications &&
-                                    <CustomAccordion
-                                        dataSource={publications}
-                                        CustomItem={DisplayPublication}
-                                    />}
-                            </ul>
-                        </div>
+                        <ul>
+                            {publications &&
+                                <CustomAccordion
+                                    dataSource={publications}
+                                    CustomItem={DisplayPublication}
+                                />}
+                        </ul>
                     </div>
+                </div>
 
-                    <div class="my-4"></div>
+                <div class="my-4"></div>
+                <div class={styles.mainSection}>
+                    <div class={styles.heading}>
+                        <span clas="text-green-500">
+                            <CoursesSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
+                        </span>
+                        <span class={styles.textHeader}>{formatMessage('course')}</span>
+                    </div>
                     <div class={styles.mainSection}>
-                        <div class={styles.heading}>
-                            <span clas="text-green-500">
-                                <CoursesSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
-                            </span>
-                            <span class={styles.textHeader}>{formatMessage('course')}</span>
-                        </div>
-                        <div class={styles.mainSection}>
-                            <ul>
-                                {classList &&
-                                    <CustomAccordion
-                                        dataSource={classList}
-                                        CustomItem={DisplayCourses}
-                                        CustomTitle={(data) => {
-                                            return `${data.name}`
-                                        }}
-                                    />}
-                            </ul>
-                        </div>
+                        <ul>
+                            {classList &&
+                                <CustomAccordion
+                                    dataSource={classList}
+                                    CustomItem={DisplayCourses}
+                                    CustomTitle={(data) => {
+                                        return `${data.name}`
+                                    }}
+                                />}
+                        </ul>
                     </div>
                 </div>
             </div>

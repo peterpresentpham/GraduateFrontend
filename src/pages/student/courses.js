@@ -159,10 +159,10 @@ const Courses = () => {
                 />
                 <Export enabled={true} allowExportSelectedData={true} />
             </DataGrid>
-            <div className="w-full border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
+            <div className="w-full text-primary-900 border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
                 {selectItem &&
                     <div className="grid grid-cols-2 gap-2">
-                        <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2">
+                        <div className={styles.courseSelectItem}>
                             <div>
                                 {`${formatMessage('nameCourse')}: `}
                                 <b className="text-red-800">{selectItem['name']}</b>
@@ -188,7 +188,7 @@ const Courses = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="bg-gray-100 col-span-1 border-2 border-gray-100 rouded-md p-2 relative">
+                        <div className={cx("relative", styles.courseSelectItem)}>
                             <div>
                                 {`${formatMessage('processScore')}: `}
                                 <b className="text-red-800">{selectItem['processScore']}</b>

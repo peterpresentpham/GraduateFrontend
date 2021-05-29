@@ -34,12 +34,28 @@ export const ResendActiveCode = async (userId) => {
     return res;
 }
 
-export const ForgetPassword = async (username) => {
-    const res = await PUT(`forget-password`, { 'username': username }, null);
+export const SendForgetPasswordCode = async (username) => {
+    const res = await PUT(`forget-password/send-code`, { 'username': username }, null);
     return res;
 }
 
-export const ChangePassword = async (oldPassword, newPassword, auth) =>{
+export const VerifyForgetPasswordCode = async (username, code) => {
+    const res = await PUT(`forget-password/verify-code`, {
+        'username': username,
+        'code': code
+    }, null)
+    return res;
+}
+
+export const CreateNewPassword = async (username, newPassword) => {
+    const res = await PUT(`forget-password/create`, {
+        'newPassword': newPassword,
+        'username': username
+    }, null)
+    return res;
+}
+
+export const ChangePassword = async (oldPassword, newPassword, auth) => {
     const res = await PUT('change-password', {
         'oldPassword': oldPassword,
         'newPassword': newPassword

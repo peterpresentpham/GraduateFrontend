@@ -14,13 +14,28 @@ import { InteractionRequiredAuthError } from "@azure/msal-browser";
 import { loginRequest, protectedResources } from "../../../../config/microsoftLoginConfig";
 import { useTranslation } from 'react-i18next'
 import Input from '../../shared/input/Input'
+import { isEmpty } from 'lodash'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
     const [password, setPassword] = useState('');
     const [username, setUsername] = useState('');
+    const [requireUsername, setRequireUsername] = useState(false);
+    const [requirePassword, setRequirePassword] = useState(false);
     const { instance, accounts, inProgress } = useMsal();
     const account = useAccount(accounts[0] || {});
+
+    const handleUsername = (e) => {
+        if (isEmpty(e.target.value)) setRequireUsername(true);
+        else setRequireUsername(false);
+        setUsername(e.target.value);
+    }
+
+    const handlePassword = (e) => {
+        if (isEmpty(e.target.value)) setRequirePassword(true);
+        else setRequirePassword(false);
+        setPassword(e.target.value);
+    }
 
     const swidthPage = (response) => {
         const role = response.data.user.role;
@@ -94,21 +109,21 @@ const MainFormLogin = () => {
                     <form className="mt-6" onSubmit={handleLogin} method="POST">
                         <div>
                             <label className={styles.labelText}>{t('username')}</label>
-                            <Input onChange={e => setUsername(e.target.value)}
+                            <Input onChange={e => handleUsername(e)}
                                 placeholder={t('usernamePlaceholder')}
-                                value={username} isRequired={true}
+                                value={username} isRequired={requireUsername}
                             />
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{t('password')}</label>
-                            <Input onChange={(e) => setPassword(e.target.value)}
+                            <Input onChange={(e) => handlePassword(e)}
                                 placeholder={t('passwordPlaceholder')}
-                                value={password} isRequired={true} type={'password'}
+                                value={password} isRequired={requirePassword} type={'password'}
                             />
                         </div>
                         <div className="text-right mt-2">
                             <Link to="/forget-password" className="text-sm font-semibold text-gray-700 hover:text-blue-700 focus:text-blue-700">
-                                {t('forgotPassword')}
+                                {`${t('forgotPassword')}?`}
                             </Link>
                         </div>
                         <button type="submit" className={cx("focus:outline-none", styles.loginBut)}>

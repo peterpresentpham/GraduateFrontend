@@ -3,7 +3,7 @@ import React, { memo, useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import * as styles from './Input.module.css'
 
-const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, type = 'text' }) => {
+const Input = ({ ref, label, error, touched, isRequired, className, requireText, ...props }) => {
     const [uuid, setUuid] = useState(null);
 
     useEffect(() => {
@@ -19,13 +19,8 @@ const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, clas
                         <input
                             ref={ref}
                             id={uuid}
-                            name={name}
-                            type={type}
-                            value={value}
-                            onBlur={onBlur}
-                            onChange={onChange}
-                            placeholder={placeholder}
-                            className={styles.inputBorder}
+                            {...props}
+                            className={isRequired ? styles.inputBorderRequired : styles.inputBorder}
                         />
                     </div>
                 }
@@ -33,7 +28,7 @@ const Input = ({ ref, name, label, error, value, onBlur, touched, onChange, clas
                 {error && touched && <p>{error}</p>}
                 {isRequired && (
                     <p className="opacity-75 font-normal lowercase" style={{ color: 'red' }}>
-                        {formatMessage('required')}
+                        {requireText ? requireText : formatMessage('required')}
                     </p>)}
             </label>
         </div>

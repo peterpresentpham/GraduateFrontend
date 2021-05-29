@@ -4,7 +4,7 @@ import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import * as styles from './teacher.module.css';
 import { Tooltip } from "@material-ui/core"
-import { BiDetail, BiListOl } from "react-icons/bi"
+import { BiListOl } from "react-icons/bi"
 import { AiOutlineAreaChart } from 'react-icons/ai'
 import { GetItem } from "../../Storages/ClientStorage"
 import { navigate } from 'gatsby-link';
@@ -15,11 +15,15 @@ import { GetDetailByTeacherSemester } from "../../api/answer"
 import { CheckBox, DataGrid, SelectBox } from "devextreme-react"
 import CustomPie from "../../components/customchar/CustomPie"
 import CustomBar from "../../components/customchar/CustomBar"
-import { formatMessage } from "devextreme/localization"
 import { Column, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
-import { findIndex } from 'lodash';
+import { useTranslation } from "react-i18next";
+import ArrayStore from "devextreme/data/array_store";
+
+const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'classId', 'courseId', 'semester', 'is_current',
+    'teacherName', 'teacherId', 'manageId', 'tc', 'weight']
 
 const Courses = () => {
+    const { t } = useTranslation();
     const [semesters, setSemesters] = useState([]);
     const [total, setTotal] = useState(0);
     const [visible, setVisible] = useState([]);
@@ -27,6 +31,9 @@ const Courses = () => {
     const [answerStatistic, setAnswerStatistic] = useState([]);
     const [data, setData] = useState([]);
     const [selectItem, setSelectItem] = useState(null);
+
+    const [focusedRowKey, setFocusedRowKey] = useState(117);
+    const [autoNavigateToFocusedRow, setNavidate] = useState(true);
 
     const [isPieChart, setChart] = useState(true);
 
@@ -68,16 +75,16 @@ const Courses = () => {
             else temp_result[3] += 1;
         })
         setStatistic([{
-            'course': formatMessage('oneTwo'),
+            'course': t('oneTwo'),
             'value': temp_result[0]
         }, {
-            'course': formatMessage('twoThree'),
+            'course': t('twoThree'),
             'value': temp_result[1]
         }, {
-            'course': formatMessage('threeFour'),
+            'course': t('threeFour'),
             'value': temp_result[2]
         }, {
-            'course': formatMessage('fourFive'),
+            'course': t('fourFive'),
             'value': temp_result[3]
         }]);
     }
@@ -103,16 +110,16 @@ const Courses = () => {
             else temp_result[3] += 1;
         })
         setStatistic([{
-            'course': formatMessage('oneTwo'),
+            'course': t('oneTwo'),
             'value': temp_result[0]
         }, {
-            'course': formatMessage('twoThree'),
+            'course': t('twoThree'),
             'value': temp_result[1]
         }, {
-            'course': formatMessage('threeFour'),
+            'course': t('threeFour'),
             'value': temp_result[2]
         }, {
-            'course': formatMessage('fourFive'),
+            'course': t('fourFive'),
             'value': temp_result[3]
         }]);
     }
@@ -129,7 +136,7 @@ const Courses = () => {
                         setVisible(new Array(class_list.data.length).fill(true));
                         setData(class_list.data);
                     }
-                    else ToastError(formatMessage('fail'));
+                    else ToastError(t('fail'));
                 }
             }
             else navigate('/login');
@@ -157,24 +164,36 @@ const Courses = () => {
             setData(res.data);
             ChangedStatisticBySemester(res.data);
         }
-        else ToastError(formatMessage('fail'));
+        else ToastError(t('fail'));
     }
 
     const onTypeChartChanged = () => {
         setChart(!isPieChart);
     }
 
-    const detailDisplay = (dataCell) => {
-        const index = findIndex(data, ['manage_id', dataCell.value]);
+    const onFocusedRowChanging = (e) => {
+        var rowsCount = e.component.getVisibleRows().length,
+            pageCount = e.component.pageCount(),
+            pageIndex = e.component.pageIndex(),
+            key = e.event && e.event.key;
 
-        return (
-            <Tooltip title={formatMessage('detail')} placement='top' arrow>
-                <button className={cx(styles.button, styles.greenButton)}
-                    onClick={() => setSelectItem(data[index])}>
-                    <BiDetail />
-                </button>
-            </Tooltip>
-        )
+        if (key && e.prevRowIndex === e.newRowIndex) {
+            if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
+                e.component.pageIndex(pageIndex + 1).done(function () {
+                    e.component.option('focusedRowIndex', 0);
+                });
+            } else if (e.newRowIndex === 0 && pageIndex > 0) {
+                e.component.pageIndex(pageIndex - 1).done(function () {
+                    e.component.option('focusedRowIndex', rowsCount - 1);
+                });
+            }
+        }
+    }
+
+    const onFocusedRowChanged = (e) => {
+        const dataRow = e.row && e.row.data;
+        setSelectItem(dataRow);
+        setFocusedRowKey(e.component.option('focusedRowKey'))
     }
 
     return (
@@ -183,13 +202,13 @@ const Courses = () => {
                 <div className="grid grid-cols-3 gap-2">
                     <div className="col-span-1 items-center mt-5">
                         <div className="mb-3">
-                            {`${formatMessage('total')}: ${total}`}
+                            {`${t('total')}: ${total}`}
                         </div>
                         <div className="flex flex-col">
                             <div className="grid grid-rows-2 gap2 border-gray-200 p-2 rounded-md border-2">
                                 {semesters.length > 0 &&
                                     <div className="row-span-1 mx-4">
-                                        <div className="mb-2">{formatMessage('semester')}</div>
+                                        <div className="mb-2">{t('semester')}</div>
                                         <SelectBox
                                             dataSource={semesters}
                                             onValueChanged={(e) => onSemesterChanged(e)}
@@ -200,16 +219,16 @@ const Courses = () => {
                                     </div>
                                 }
                                 <div className="row-span-1 mx-4 mt-2">
-                                    <div className="mb-2">{formatMessage('typeChart')}</div>
+                                    <div className="mb-2">{t('typeChart')}</div>
                                     <SelectBox
-                                        items={[formatMessage('studentCategory'), formatMessage('answerCategory')]}
+                                        items={[t('studentCategory'), t('answerCategory')]}
                                         onValueChanged={(e) => onTypeChartChanged(e)}
-                                        value={isPieChart ? formatMessage('studentCategory') : formatMessage('answerCategory')}
+                                        value={isPieChart ? t('studentCategory') : t('answerCategory')}
                                     />
                                 </div>
                             </div>
                             <div className="mt-5 p-2 border-gray-200 rounded-md border-2">
-                                <p>{formatMessage('course')}</p>
+                                <p>{t('course')}</p>
                                 <hr className="w-1 text-gray-200" />
                                 {data?.map((element, index) => {
                                     return (
@@ -232,19 +251,18 @@ const Courses = () => {
                                     <CustomPie
                                         dataSource={statistic}
                                         verticalAlignment="top"
-                                        title={formatMessage('studentcategory')}
+                                        title={t('studentCategory')}
                                         argumentField='course'
                                         valueField='value'
                                     /> :
-                                    <div>{formatMessage('noData')}</div>}
-                            </>
-                            :
+                                    <div>{t('noData')}</div>}
+                            </> :
                             <>
                                 {answerStatistic == null || answerStatistic.length == 0 ?
-                                    <div>{formatMessage('noData')}</div> :
+                                    <div>{t('noData')}</div> :
                                     <CustomBar
                                         dataSource={answerStatistic}
-                                        text={formatMessage('answerCategory')}
+                                        text={t('answerCategory')}
                                         argumentField='count'
                                         valueField='score'
                                         nameField='count'
@@ -256,9 +274,20 @@ const Courses = () => {
             </div>
             <div className="row-span-5 mr-5">
                 <DataGrid
-                    dataSource={data.map((element, index) => {
-                        return element['class_info'];
-                    })}
+                    dataSource={{
+                        store: new ArrayStore({
+                            data: data.map((element, index) => {
+                                return element['class_info'];
+                            }),
+                            key: 'manageId'
+                        }),
+                        select: select
+                    }}
+                    focusedRowEnabled={true}
+                    focusedRowKey={focusedRowKey}
+                    autoNavigateToFocusedRow={autoNavigateToFocusedRow}
+                    onFocusedCellChanging={onFocusedRowChanging}
+                    onFocusedCellChanged={onFocusedRowChanged}
                     showBorders={true}
                 >
                     <Paging defaultPageSize={10} />
@@ -267,34 +296,28 @@ const Courses = () => {
                     <HeaderFilter visible={true} allowSearch={true} />
                     <Column
                         dataField="semester"
-                        caption={formatMessage('semester')}
+                        caption={t('semester')}
                         defaultSortOrder="des"
                         width='10%'
                     />
                     <Column
                         dataField="name"
-                        caption={formatMessage('nameCourse')}
+                        caption={t('nameCourse')}
                     />
                     <Column
                         dataField="courseId"
-                        caption={formatMessage('courseId')}
+                        caption={t('courseId')}
                         width='15%'
                     />
                     <Column
                         dataField="classId"
-                        caption={formatMessage('classId')}
+                        caption={t('classId')}
                         width='15%'
                     />
                     <Column
                         dataField="tc"
-                        caption={formatMessage('tc')}
+                        caption={t('tc')}
                         dataType="number"
-                        width='10%'
-                    />
-                    <Column
-                        dataField="manageId"
-                        caption={formatMessage('detail')}
-                        cellRender={detailDisplay}
                         width='10%'
                     />
                 </DataGrid>
@@ -305,19 +328,19 @@ const Courses = () => {
                                 <div>
                                     <div className="flex my-2">
                                         <div>
-                                            {`${formatMessage('nameCourse')}: `}
-                                            <b className="text-red-800">{selectItem['class_info']['name']}</b>
+                                            {`${t('nameCourse')}: `}
+                                            <b className="text-red-800">{selectItem['name']}</b>
                                         </div>
                                         <div>
-                                            <Tooltip title={formatMessage('studentList')} placement='top' arrow>
+                                            <Tooltip title={t('studentList')} placement='top' arrow>
                                                 <button className={cx(styles.button, styles.greenButton)}
-                                                    onClick={() => handleStudentList(selectItem['class_info'])}>
+                                                    onClick={() => handleStudentList(selectItem)}>
                                                     <BiListOl />
                                                 </button>
                                             </Tooltip>
-                                            <Tooltip title={formatMessage('rate')} placement='top' arrow>
+                                            <Tooltip title={t('rate')} placement='top' arrow>
                                                 <button className={cx(styles.button, styles.greenButton)}
-                                                    onClick={() => handleChartDisplay(selectItem['class_info'])}>
+                                                    onClick={() => handleChartDisplay(selectItem)}>
                                                     <AiOutlineAreaChart />
                                                 </button>
                                             </Tooltip>
@@ -326,22 +349,22 @@ const Courses = () => {
                                 </div>
                                 <div className="flex my-2">
                                     <div>
-                                        {`${formatMessage('courseId')}: `}
-                                        <b className="text-red-800">{selectItem['class_info']['courseId']}</b>
+                                        {`${t('courseId')}: `}
+                                        <b className="text-red-800">{selectItem['courseId']}</b>
                                     </div>
                                     <div className="ml-5">
-                                        {`${formatMessage('classId')}: `}
-                                        <b className="text-red-800">{selectItem['class_info']['classId']}</b>
+                                        {`${t('classId')}: `}
+                                        <b className="text-red-800">{selectItem['classId']}</b>
                                     </div>
                                 </div>
                                 <div className="flex my-2">
                                     <div>
-                                        {`${formatMessage('tc')}: `}
-                                        <b className="text-red-800">{selectItem['class_info']['tc']}</b>
+                                        {`${t('tc')}: `}
+                                        <b className="text-red-800">{selectItem['tc']}</b>
                                     </div>
                                     <div className="ml-5">
-                                        {`${formatMessage('weight')}: `}
-                                        <b className="text-red-800">{selectItem['class_info']['weight']}</b>
+                                        {`${t('weight')}: `}
+                                        <b className="text-red-800">{selectItem['weight']}</b>
                                     </div>
                                 </div>
                             </div>

@@ -14,8 +14,10 @@ import { Backdrop, Fade, Modal } from "@material-ui/core"
 import * as styles from '../BaseModal.module.css'
 import { MdClose } from "react-icons/md"
 import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
+import { useTranslation } from "react-i18next"
 
 const StudentList = () => {
+    const { t } = useTranslation();
     const modalRef = useRef(null)
     const fileRef = useRef(null)
 
@@ -92,9 +94,9 @@ const StudentList = () => {
         const res = await UpdateClassScoreByTeacher(data['classMongoId'], detail, GetItem(JWT, 'local'))
         if (res.status) {
             setOpen(false);
-            ToastSuccess('cập nhật điểm thành công');
+            ToastSuccess(t('updateScoreSuccess'));
         }
-        else ToastError('cập nhật điểm không thành công');
+        else ToastError(t('updateScoreFail'));
         setLoading(false);
     }
 
@@ -164,7 +166,7 @@ const StudentList = () => {
                         />
                     </div>
                     <div className={styles.body}>
-                        <div className="absolute z-10">
+                        <div className="absolute z-10 mt-8">
                             {data?.is_current &&
                                 <Button
                                     id='importButton'

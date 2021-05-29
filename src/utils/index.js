@@ -1,6 +1,6 @@
 import { exportDataGrid as exportDataGridToExcel } from 'devextreme/excel_exporter';
 import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common";
-import { get, isArray } from 'lodash';
+import { isArray } from 'lodash';
 import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 import saveAs from 'file-saver';
 import dayjs from 'dayjs';
@@ -51,8 +51,8 @@ export const initAdminState = (state) => {
 }
 
 export const isFileImage = (file) => {
-	const acceptedImageTypes = ['image/jpeg', 'image/png'];
-	return file && acceptedImageTypes.includes(file.type);
+    const acceptedImageTypes = ['image/jpeg', 'image/png'];
+    return file && acceptedImageTypes.includes(file.type);
 };
 
 export const exportExcel = (e) => {
@@ -74,4 +74,20 @@ export const exportExcel = (e) => {
 export const Round = (number, count) => {
     const temp = Math.pow(10, count);
     return Math.round(number * temp) / temp;
+}
+
+export const GetLastDate = (dateString, t) => {
+    debugger
+    const currentDate = new Date();
+    const date1 = new Date(dateString);
+    const result = (currentDate - date1) / 1000;
+    const temp = result / 60;
+    if (temp < 1) return `${Math.floor(result)} ${t('second')} ${t('late')}`;
+    const temp1 = temp / 60;
+    if (temp1 < 1) return `${Math.floor(temp)} ${t('minute')} ${t('late')}`;
+    const temp2 = temp1 / 24;
+    if (temp < 1) return `${Math.floor(temp1)} ${t('hour')} ${t('late')}`;
+    const temp3 = temp2 / 365;
+    if (temp < 1) return `${Math.floor(temp2)} ${t('day')} ${t('late')}`;
+    return `${temp3} ${t('year')} ${t('late')}`;
 }

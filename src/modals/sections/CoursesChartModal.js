@@ -11,8 +11,11 @@ import CustomBar from "../../components/customchar/CustomBar";
 import { TabPanel } from 'devextreme-react/tab-panel';
 import List from 'devextreme-react/list';
 import { formatMessage } from "devextreme/localization"
+import { GetLastDate } from "../../utils"
+import { useTranslation } from "react-i18next"
 
 const CoursesChartModal = () => {
+    const { t } = useTranslation();
     const modalRef = useRef(null)
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
@@ -73,10 +76,14 @@ const CoursesChartModal = () => {
     }
 
     const renderListItem = (item) => {
+        debugger
+        const update_at = GetLastDate(item.update_at, t);
+        console.log(update_at);
+
         return (
             <div className="grid grid-cols-4 gap-2">
                 <div className="col-span-3">{item.feedback}</div>
-                <div className="col-span-1 text-right">{item.update_at}</div>
+                <div className="col-span-1 text-right">{update_at}</div>
             </div>
         );
     }

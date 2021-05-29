@@ -181,5 +181,14 @@
     "overSizeFilePhoto": "Your image seems to be bigger than 500 KB. That's way too much. Maybe consider reducing it's size?",
     "firingUp": "Firing up engines...",
     "uploading": "Uploading...",
-    "uploadImageSuccess": "Your photograph was uploaded successfully... and you look great!"
+    "uploadImageSuccess": "Your photograph was uploaded successfully... and you look great!",
+    "updateScoreSuccess": "Update success",
+    "updateScoreFail": "Update fail",
+    "second": "second",
+    "minute": "minute",
+    "hour": "hour",
+    "day": "day",
+    "mount": "mount",
+    "year": "year",
+    "late": "late"
 }

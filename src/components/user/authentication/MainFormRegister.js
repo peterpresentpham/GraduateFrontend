@@ -16,6 +16,11 @@ const MainFormRegister = () => {
     const [password, setPassword] = useState('');
     const [confirm, setConfirm] = useState('');
 
+    const [emailRequire, setEmailRequire] = useState(false);
+    const [usernameRequire, setUsernameRequire] = useState(false);
+    const [passwordRequire, setPasswordRequire] = useState(false);
+    const [comfirmRequire, setComfirmRequire] = useState(false);
+
     const handleRegister = (event) => {
         if (password == confirm) {
             Register(username, password, email).then(res => {
@@ -42,22 +47,30 @@ const MainFormRegister = () => {
                         <div>
                             <label className={styles.labelText}>{t('email')}</label>
                             <Input onChange={(e) => setEmail(e.target.value)}
-                                isRequired type="email" placeholder={t('microsoftAccountPlaceholder')} />
+                                type="email" placeholder={t('microsoftAccountPlaceholder')}
+                                isRequired={emailRequire}
+                            />
                         </div>
                         <div>
                             <label className={styles.labelText}>{t('username')}</label>
                             <Input onChange={(e) => setUsername(e.target.value)}
-                                isRequired placeholder={t('usernamePlaceholder')} />
+                                placeholder={t('usernamePlaceholder')}
+                                isRequired={usernameRequire}
+                            />
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{t('password')}</label>
                             <Input onChange={(e) => setPassword(e.target.value)}
-                                isRequired type="password" placeholder={t('passwordPlaceholder')} />
+                                type="password" placeholder={t('passwordPlaceholder')}
+                                isRequired={passwordRequire}
+                            />
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{t('confirm')}</label>
                             <Input onChange={(e) => setConfirm(e.target.value)}
-                                isRequired type="password" placeholder={t('confirmPlaceholder')} />
+                                type="password" placeholder={t('confirmPlaceholder')}
+                                isRequired={comfirmRequire}
+                            />
                         </div>
                         <button type="submit"
                             className="w-full block bg-indigo-500 hover:bg-indigo-400 focus:outline-none focus:bg-indigo-400 text-white font-semibold rounded-lg px-4 py-3 mt-6">

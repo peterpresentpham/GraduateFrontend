@@ -20,6 +20,10 @@ const Evaluate = () => {
     const [evaluate, setEvaluate] = useState(null);
     const [semesters, setSemesters] = useState([]);
 
+    const [focusedRowKey, setFocusedRowKey] = useState(117);
+    const [autoNavigateToFocusedRow, setNavidate] = useState(true);
+    const [selectItem, setSelectItem] = useState(null);
+
     useEffect(() => {
         (async () => {
             const jwt = GetItem(JWT, 'local');
@@ -66,10 +70,35 @@ const Evaluate = () => {
         else ToastError(formatMessage('fail'));
     }
 
+    const onFocusedRowChanging = (e) => {
+        var rowsCount = e.component.getVisibleRows().length,
+            pageCount = e.component.pageCount(),
+            pageIndex = e.component.pageIndex(),
+            key = e.event && e.event.key;
+
+        if (key && e.prevRowIndex === e.newRowIndex) {
+            if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
+                e.component.pageIndex(pageIndex + 1).done(function () {
+                    e.component.option('focusedRowIndex', 0);
+                });
+            } else if (e.newRowIndex === 0 && pageIndex > 0) {
+                e.component.pageIndex(pageIndex - 1).done(function () {
+                    e.component.option('focusedRowIndex', rowsCount - 1);
+                });
+            }
+        }
+    }
+
+    const onFocusedRowChanged = (e) => {
+        const dataRow = e.row && e.row.data;
+        setSelectItem(dataRow);
+        setFocusedRowKey(e.component.option('focusedRowKey'))
+    }
+
     return (
         <AdminLayout className="box relative">
             {semesters.length > 0 &&
-                <div className="absolute z-50 flex items-center">
+                <div className="absolute mt-5 z-40 flex items-center">
                     <div className="mr-5">{formatMessage('semester')}</div>
                     <SelectBox
                         dataSource={semesters}
@@ -84,6 +113,11 @@ const Evaluate = () => {
                     store: new ArrayStore({ data: evaluate, key: 'teacher_id' }),
                     select: select
                 }}
+                focusedRowEnabled={true}
+                focusedRowKey={focusedRowKey}
+                autoNavigateToFocusedRow={autoNavigateToFocusedRow}
+                onFocusedRowChanging={onFocusedRowChanging}
+                onFocusedRowChanged={onFocusedRowChanged}
                 onExporting={exportExcel}
                 showBorders={true}
             >

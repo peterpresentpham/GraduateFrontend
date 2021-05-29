@@ -20,7 +20,6 @@ const CustomLine = ({ dataSource, seriesSource, argumentField, title, subtitle }
     }, [seriesSource])
 
     const onLegendClick = ({ target: point }) => {
-        console.log(visible);
         // const index = findIndex(visible, { 'name': point.name });
         // let temp = visible;
         // temp[index]['value'] = !temp[index]['value'];

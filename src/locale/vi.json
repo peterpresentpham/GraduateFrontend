@@ -181,5 +181,14 @@
     "overSizeFilePhoto": "Ảnh của bạn lớn hơn 500 KB. Giảm dung lượng ảnh và thử  lại",
     "firingUp": "Khởi động trình tải ảnh",
     "uploading": "Đang tải....",
-    "uploadImageSuccess": "Tải ảnh thành công"
+    "uploadImageSuccess": "Tải ảnh thành công",
+    "updateScoreSuccess": "Cập nhật điểm thành công",
+    "updateScoreFail": "Cập nhật điểm thất bại",
+    "second": "giây",
+    "minute": "phút",
+    "hour": "giờ",
+    "day": "ngày",
+    "mount": "tháng",
+    "year": "năm",
+    "late": "trước"
 }

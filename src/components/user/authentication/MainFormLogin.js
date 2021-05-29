@@ -3,7 +3,7 @@ import React, { memo, useEffect, useState } from 'react'
 import { Login, MicrosoftLogin } from '../../../api/user'
 import { ADMIN, JWT, TEACHER, STUDENT } from '../../../constants/Common'
 import { SetItem } from '../../../Storages/ClientStorage'
-import { ToastError } from '../../shared/CustomToast'
+import { ToastError, ToastSuccess } from '../../shared/CustomToast'
 import * as styles from './authentication.module.css'
 import LogoHust from '../../../images/Logo_Hust.webp'
 import { Link } from 'gatsby'
@@ -82,12 +82,17 @@ const MainFormLogin = () => {
         }
     }, [account, inProgress, instance])
 
-    const handleLogin = (event) => {
-        event.preventDefault();
-        Login(username, password).then(res => {
-            if (res.status) swidthPage(res);
-            else ToastError(res.data);
-        })
+    const handleLogin = async () => {
+        if (isEmpty(username)) setRequireUsername(true);
+        else if (isEmpty(password)) setRequirePassword(true);
+        else {
+            const res = await Login(username, password);
+            if (res.status) return swidthPage(res);
+            else {
+                alert(res.data);
+                ToastError(res.data);
+            }
+        }
     }
 
     const microsoftLogin = () => {
@@ -106,30 +111,29 @@ const MainFormLogin = () => {
             <div className={styles.mainSection}>
                 <div className="w-full h-100">
                     <h1 className="text-xl md:text-2xl font-bold leading-tight mt-12">{t('login')}</h1>
-                    <form className="mt-6" onSubmit={handleLogin} method="POST">
-                        <div>
-                            <label className={styles.labelText}>{t('username')}</label>
-                            <Input onChange={e => handleUsername(e)}
-                                placeholder={t('usernamePlaceholder')}
-                                value={username} isRequired={requireUsername}
-                            />
-                        </div>
-                        <div className="mt-4">
-                            <label className={styles.labelText}>{t('password')}</label>
-                            <Input onChange={(e) => handlePassword(e)}
-                                placeholder={t('passwordPlaceholder')}
-                                value={password} isRequired={requirePassword} type={'password'}
-                            />
-                        </div>
-                        <div className="text-right mt-2">
-                            <Link to="/forget-password" className="text-sm font-semibold text-gray-700 hover:text-blue-700 focus:text-blue-700">
-                                {`${t('forgotPassword')}?`}
-                            </Link>
-                        </div>
-                        <button type="submit" className={cx("focus:outline-none", styles.loginBut)}>
-                            {t('login')}
-                        </button>
-                    </form>
+                    <div>
+                        <label className={styles.labelText}>{t('username')}</label>
+                        <Input onChange={e => handleUsername(e)}
+                            placeholder={t('usernamePlaceholder')}
+                            value={username} isRequired={requireUsername}
+                        />
+                    </div>
+                    <div className="mt-4">
+                        <label className={styles.labelText}>{t('password')}</label>
+                        <Input onChange={(e) => handlePassword(e)}
+                            placeholder={t('passwordPlaceholder')}
+                            value={password} isRequired={requirePassword} type={'password'}
+                        />
+                    </div>
+                    <div className="text-right mt-2">
+                        <Link to="/forget-password" className="text-sm font-semibold text-gray-700 hover:text-blue-700 focus:text-blue-700">
+                            {`${t('forgotPassword')}?`}
+                        </Link>
+                    </div>
+                    <button className={cx("focus:outline-none", styles.loginBut)}
+                        onClick={handleLogin}>
+                        {t('login')}
+                    </button>
                     <hr className="my-6 border-gray-300 w-full" />
                     <button type="button" className={cx("focus:outline-none", styles.microsoftBut)}
                         onClick={() => microsoftLogin()}>

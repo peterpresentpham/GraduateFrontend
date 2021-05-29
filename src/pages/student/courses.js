@@ -101,9 +101,7 @@ const Courses = () => {
 
     return (
         <StudentLayout className="box grid-rows-6 gap-4 bg-primary-50">
-            <div>
-                <StudentEducationChart data={courses} />
-            </div>
+            <StudentEducationChart data={courses} />
             <DataGrid
                 dataSource={{
                     store: new ArrayStore({

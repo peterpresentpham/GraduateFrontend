@@ -16,7 +16,7 @@ const MainForgetPasword = () => {
 
     const [visibleCode, setVisibleCode] = useState(false);
     const [requireCode, setRequireCode] = useState(true);
-    const [code, setCode] = useState(code);
+    const [code, setCode] = useState('');
 
     const [newVisible, setNewVisible] = useState(false);
     const [newPassword, setNewPassword] = useState('');
@@ -31,7 +31,7 @@ const MainForgetPasword = () => {
     }
 
     const onNewPasswordChange = (e) => {
-        if (/^(?=.*\d)(?=.*[a-z])(?=.*[a-zA-Z]).{8,}$/.test(newPassword))
+        if (/^(?=.*\d)(?=.*[a-z])(?=.*[a-zA-Z]).{8,}$/.test(e.target.value))
             setRequireNewPassword(false);
         else setRequireNewPassword(true);
         setNewPassword(e.target.value);

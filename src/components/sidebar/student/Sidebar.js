@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useState } from "react"
-import { ChartSvg, CoursesSvg, HomeSvg, SettingSvg } from "../../Svg";
+import { CoursesSvg, HomeSvg, SettingSvg } from "../../Svg";
 import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
 import { navigate } from "gatsby-link";

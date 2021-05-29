@@ -6,6 +6,7 @@ import { HOME, PAGE } from "../../constants/Common";
 import { UserEvent } from "../../constants/ContextEvent";
 import { useUserDispatch } from "../../contexts/UserContext";
 import { SetItem } from "../../Storages/ClientStorage";
+import cx from 'classnames';
 import { LogoutSvg } from "../Svg";
 
 const LogoutButton = ({ text, classNameIcon, colorIcon, className }) => {
@@ -23,7 +24,7 @@ const LogoutButton = ({ text, classNameIcon, colorIcon, className }) => {
 
     return (
         <button onClick={() => handleLogout()} className={className}>
-            <LogoutSvg color={colorIcon} className={classNameIcon} />
+            <LogoutSvg color={colorIcon} className={cx(classNameIcon, 'mr-3')} />
             {text ? text : formatMessage('logout')}
         </button>
     )

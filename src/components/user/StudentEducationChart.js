@@ -7,6 +7,11 @@ import { isEmpty } from 'lodash';
 import CustomPie from '../customchar/CustomPie';
 import { Round } from '../../utils';
 
+const barValue = [
+    { value: 'tc', name: 'Tín chỉ tích lũy' },
+    { value: 'debt', name: 'Tín chỉ nợ' }
+]
+
 const StudentEducationChart = ({ data }) => {
     const [chartData, setChartData] = useState([]);
     const [semesterData, setSemesterData] = useState({});
@@ -52,8 +57,8 @@ const StudentEducationChart = ({ data }) => {
                         break;
                     }
                     gpa += finalScore * value[i]['tc'];
-                    total += value[i]['tc'];
                     if (finalScore == 0) debt += value[i]['tc'];
+                    else total += value[i]['tc'];
                 }
                 if (!check) continue;
                 gpa /= total;
@@ -159,24 +164,20 @@ const StudentEducationChart = ({ data }) => {
                     verticalAlignment="bottom"
                     columnCount={5}
                 />
-                <Series
-                    visible={tcVisible}
-                    axis="tc"
-                    color="#03a9f4"
-                    type="bar"
-                    barWidth="50"
-                    valueField="tc"
-                    name="Tín chỉ tích lũy"
-                />
-                {/* <Series
-                    visible={tcVisible}
-                    axis="tc"
-                    color="#03b9f4"
-                    type="bar"
-                    barWidth="50"
-                    valueField="debt"
-                    name="Tín chỉ nợ"
-                /> */}
+                {
+                    barValue.map((element, index) => {
+                        return (
+                            <Series
+                                visible={tcVisible}
+                                axis="tc"
+                                barWidth="50"
+                                valueField={element.value}
+                                key={element.name}
+                                name={element.name}
+                            />
+                        )
+                    })
+                }
                 <Series
                     visible={cpaVisible}
                     axis="score"

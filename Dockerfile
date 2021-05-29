@@ -7,7 +7,6 @@ RUN npm install -g gatsby-cli
 COPY package.json /graduate-frontend
 RUN npm install --silent
 COPY . /graduate-frontend
-RUN npm test
 RUN gatsby build
 
 # prepare nginx

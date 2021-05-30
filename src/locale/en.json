@@ -190,5 +190,9 @@
     "day": "day",
     "mount": "mount",
     "year": "year",
-    "late": "late"
+    "late": "late",
+    "publicationInfo": "Publication information",
+    "authorInfo": "Author information",
+    "otherInfo": "Other information",
+    "linkInvalid": "Enter link"
 }

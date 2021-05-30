@@ -8,6 +8,7 @@ import cx from 'classnames'
 import { CreateNewPassword, SendForgetPasswordCode, VerifyForgetPasswordCode } from "../../../api/user"
 import { ToastError } from "../../shared/CustomToast"
 import { isEmpty, isEqual } from 'lodash'
+import PasswordInput from "../../shared/input/PasswordInput"
 
 const MainForgetPasword = () => {
     const { t } = useTranslation();
@@ -86,28 +87,29 @@ const MainForgetPasword = () => {
             <div className={styles.mainSection}>
                 <div className="w-full h-100">
                     <h1 className="text-xl md:text-2xl font-bold leading-tight mt-12">{t('forgotPassword')}</h1>
-                    {!newVisible && <div>
-                        {!visibleCode && <Input onChange={onUsernameChange}
-                            label={t('username')}
-                            placeholder={t('usernamePlaceholder')}
-                            value={username} isRequired={requireUsername}
-                        />}
-                        {visibleCode && <div>
-                            <Input maxlength="6" placeholder="- - - - - -"
-                                label={t('givePassword')}
-                                isRequired={requireCode} requireText={t('checkMailForgetPassword')}
-                                onChange={(e) => setCode(e.target.value)}
-                            />
+                    {!newVisible &&
+                        <div className="mt-5">
+                            {!visibleCode && <Input onChange={onUsernameChange}
+                                label={t('username')}
+                                placeholder={t('usernamePlaceholder')}
+                                value={username} isRequired={requireUsername}
+                            />}
+                            {visibleCode && <div>
+                                <Input maxlength="6" placeholder="- - - - - -"
+                                    label={t('givePassword')}
+                                    isRequired={requireCode} requireText={t('checkMailForgetPassword')}
+                                    onChange={(e) => setCode(e.target.value)}
+                                />
+                            </div>}
                         </div>}
-                    </div>}
                     {newVisible &&
-                        <div>
-                            <Input onChange={onNewPasswordChange} type="password"
+                        <div className="mt-5">
+                            <PasswordInput onChange={onNewPasswordChange}
                                 label={t('newPassword')} placeholder={t('newPassword')}
                                 value={newPassword} isRequired={requireNewPassword}
                                 requireText={t('requirePatternPassword')}
                             />
-                            <Input onChange={onComfirmPasswordChange} type="password"
+                            <PasswordInput onChange={onComfirmPasswordChange}
                                 label={t('confirmPassword')} placeholder={t('confirmPassword')}
                                 value={comfirmPassword} isRequired={requireComfirmPassword}
                                 requireText={t('requireComfirmPassword')}

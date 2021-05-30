@@ -77,7 +77,6 @@ export const Round = (number, count) => {
 }
 
 export const GetLastDate = (dateString, t) => {
-    debugger
     const currentDate = new Date();
     const date1 = new Date(dateString);
     const result = (currentDate - date1) / 1000;
@@ -86,8 +85,8 @@ export const GetLastDate = (dateString, t) => {
     const temp1 = temp / 60;
     if (temp1 < 1) return `${Math.floor(temp)} ${t('minute')} ${t('late')}`;
     const temp2 = temp1 / 24;
-    if (temp < 1) return `${Math.floor(temp1)} ${t('hour')} ${t('late')}`;
+    if (temp2 < 1) return `${Math.floor(temp1)} ${t('hour')} ${t('late')}`;
     const temp3 = temp2 / 365;
-    if (temp < 1) return `${Math.floor(temp2)} ${t('day')} ${t('late')}`;
+    if (temp3 < 1) return `${Math.floor(temp2)} ${t('day')} ${t('late')}`;
     return `${temp3} ${t('year')} ${t('late')}`;
 }

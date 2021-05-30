@@ -174,7 +174,7 @@
     "studentId": "Mã số sinh viên",
     "exportPdf": "Xuất file pdf",
     "importExcel": "Thêm file excel",
-    "HanoiUniversityScience": "Đạo học Bách Khoa Hà Nội",
+    "HanoiUniversityScience": "Đại học Bách Khoa Hà Nội",
     "universityAddress": "Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội",
     "activeAccount": "Kích hoạt tài khoản",
     "notFilePhoto": "Chọn file ảnh và thử lại.",
@@ -190,5 +190,9 @@
     "day": "ngày",
     "mount": "tháng",
     "year": "năm",
-    "late": "trước"
+    "late": "trước",
+    "publicationInfo": "Thông tin công bố khoa học",
+    "authorInfo": "Thông tin tác giả",
+    "otherInfo": "Thông tin khác",
+    "linkInvalid": "Nhập đúng định dạng đường link"
 }

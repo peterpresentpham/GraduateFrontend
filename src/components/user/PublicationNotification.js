@@ -46,29 +46,29 @@ const PublicationNotification = ({ detailData, state, isAdmin = false }) => {
         <div className="h-5/6 overflow-auto grid grid-rows-6 gap-2 col-span-4 my-5 mr-1 border-2 bg-gray-100 border-gray-100 rounded-md">
             <div className="row-span-1 p-3 border-b-2 border-gray-900 table relative">
                 <div className="flex">
-                    <div className="font-bold text-red-600">{data?.username}</div>
+                    <div className="font-bold text-red-600 mr-5">{data?.username}</div>
+                    <div>
+                        {data?.type == NEW_PUBLICATION && formatMessage('newPublicationNotification')}
+                        {data?.type == EXIST_PUBLICATION && formatMessage('existPublicationNotification')}
+                        {data?.type == EDIT_PUBLICATION && formatMessage('editPublicationNotification')}
+                    </div>
                     <div className="absolute right-0 pr-3">{data?.create_at}</div>
                 </div>
-                <div>
-                    {data?.type == NEW_PUBLICATION && formatMessage('newPublicationNotification')}
-                    {data?.type == EXIST_PUBLICATION && formatMessage('existPublicationNotification')}
-                    {data?.type == EDIT_PUBLICATION && formatMessage('editPublicationNotification')}
-                </div>
-                <button className={cx(styles.button, styles.greenBgButton)}
+                <button className={cx(styles.button, styles.greenBgButton, 'mt-5')}
                     onClick={() => detailDisplay(data?.id)}>
                     {formatMessage('detail')}
                 </button>
                 <button onClick={() => handleAccuracy(data?.id, SUCCESS_NOTIFICATION)}
-                    className={cx(styles.greenButton, styles.button)}>
+                    className={cx(styles.greenButton, styles.button, 'mt-5')}>
                     {formatMessage('accuracy')}
                 </button>
                 <button onClick={() => handleAccuracy(data?.id, FAIL_NOTIFICATION)}
-                    className={cx(styles.redButton, styles.button)}>
+                    className={cx(styles.redButton, styles.button, 'mt-5')}>
                     {formatMessage('inaccuracy')}
                 </button>
             </div>
             {detail &&
-                <div className="row-span-5">
+                <div className="row-span-5 mt-5">
                     {data.type == NEW_PUBLICATION && <DetailPublicationDisplay data={detail} />}
                     {data.type == EDIT_PUBLICATION &&
                         <EditPublicationDisplay

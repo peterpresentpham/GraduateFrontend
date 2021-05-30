@@ -3,7 +3,7 @@ import React, { memo, useEffect, useState } from 'react'
 import { Login, MicrosoftLogin } from '../../../api/user'
 import { ADMIN, JWT, TEACHER, STUDENT } from '../../../constants/Common'
 import { SetItem } from '../../../Storages/ClientStorage'
-import { ToastError, ToastSuccess } from '../../shared/CustomToast'
+import { ToastError } from '../../shared/CustomToast'
 import * as styles from './authentication.module.css'
 import LogoHust from '../../../images/Logo_Hust.webp'
 import { Link } from 'gatsby'
@@ -15,6 +15,7 @@ import { loginRequest, protectedResources } from "../../../../config/microsoftLo
 import { useTranslation } from 'react-i18next'
 import Input from '../../shared/input/Input'
 import { isEmpty } from 'lodash'
+import PasswordInput from '../../shared/input/PasswordInput'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
@@ -75,7 +76,7 @@ const MainFormLogin = () => {
                                 if (res.status) swidthPage(res)
                                 else ToastError(res.data);
                             })
-                        }).catch(error => console.log(error));
+                        }).catch(error => {});
                     }
                 }
             })
@@ -111,7 +112,7 @@ const MainFormLogin = () => {
             <div className={styles.mainSection}>
                 <div className="w-full h-100">
                     <h1 className="text-xl md:text-2xl font-bold leading-tight mt-12">{t('login')}</h1>
-                    <div>
+                    <div className="mt-5">
                         <label className={styles.labelText}>{t('username')}</label>
                         <Input onChange={e => handleUsername(e)}
                             placeholder={t('usernamePlaceholder')}
@@ -120,10 +121,12 @@ const MainFormLogin = () => {
                     </div>
                     <div className="mt-4">
                         <label className={styles.labelText}>{t('password')}</label>
-                        <Input onChange={(e) => handlePassword(e)}
-                            placeholder={t('passwordPlaceholder')}
-                            value={password} isRequired={requirePassword} type={'password'}
-                        />
+                        <div className="relative">
+                            <PasswordInput onChange={(e) => handlePassword(e)}
+                                placeholder={t('passwordPlaceholder')}
+                                value={password} isRequired={requirePassword}
+                            />
+                        </div>
                     </div>
                     <div className="text-right mt-2">
                         <Link to="/forget-password" className="text-sm font-semibold text-gray-700 hover:text-blue-700 focus:text-blue-700">
@@ -142,7 +145,7 @@ const MainFormLogin = () => {
                             <span className="ml-4">{t('loginMicrosoft')}</span>
                         </div>
                     </button>
-                    <p className="mt-8">{`${t('needAccount')}`}
+                    <p className="mt-8">{`${t('needAccount')} `}
                         <Link to="/register" className="text-blue-500 hover:text-blue-700 font-semibold">
                             {t('createAccount')}
                         </Link>

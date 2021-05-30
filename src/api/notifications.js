@@ -1,7 +1,7 @@
 import { GET, PUT } from "../utils/agent"
 
-export const GetAllNewNotification = async (auth) => {
-    const res = await GET(`notification/all-new`, auth);
+export const GetAllNotification = async (auth) => {
+    const res = await GET(`notification/list`, auth);
     return res;
 }
 

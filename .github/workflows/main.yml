@@ -33,5 +33,5 @@ jobs:
 
       - name: Deploy
         run: |
-          npm install -g firebase-tools
-          npm run deploy --token "1//0eE1Ch2LyjqWVCgYIARAAGA4SNwF-L9IrqYWIJRa07wkNkfHj-jg9R46iV0vljT3a2grrW0g8L-vP81UyphQI6BNpaOIlhqnzry0"
+          sudo npm install -g firebase-tools
+          firebase deploy --token "1//0eE1Ch2LyjqWVCgYIARAAGA4SNwF-L9IrqYWIJRa07wkNkfHj-jg9R46iV0vljT3a2grrW0g8L-vP81UyphQI6BNpaOIlhqnzry0"

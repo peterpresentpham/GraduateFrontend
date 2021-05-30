@@ -72,9 +72,8 @@
     "start": "npm run develop",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "login": "firebase login:ci",
-    "init": "firebase init",
-    "list": "firebase projects:list",
+    "login": "firebase login",
+    "loginci": "firebase login:ci",
     "deploy": "firebase deploy",
     "test": "jest"
   },

@@ -15,6 +15,7 @@ import { SelectBox } from "devextreme-react";
 import { DarkDimmedTheme, DarkTheme, LightTheme } from "../Svg";
 import { languages } from '../../locale/i18n'
 import { isEmpty, isEqual } from 'lodash'
+import PasswordInput from "../shared/input/PasswordInput";
 
 const CommonSetting = () => {
     const { t } = useTranslation();
@@ -149,7 +150,7 @@ const CommonSetting = () => {
                         <div className={!!changePassword ? styles.changePasswordShow : styles.changePasswordHide}>
                             <div className="mt-4">
                                 <label className={styles.labelText}>{t('password')}</label>
-                                <Input type="password" isRequired={oldRequire}
+                                <PasswordInput isRequired={oldRequire}
                                     placeholder={t('password')}
                                     onChange={onOldPasswordChange}
                                     requireText={t('requirePatternPassword')}
@@ -157,7 +158,7 @@ const CommonSetting = () => {
                             </div>
                             <div className="mt-4">
                                 <label className={styles.labelText}>{t('newPassword')}</label>
-                                <Input type="password" isRequired={newRequire}
+                                <PasswordInput isRequired={newRequire}
                                     placeholder={t('newPassword')}
                                     onChange={onNewPasswordChange}
                                     requireText={t('requirePatternPassword')}
@@ -165,7 +166,7 @@ const CommonSetting = () => {
                             </div>
                             <div className="mt-4">
                                 <label className={styles.labelText}>{t('confirmPassword')}</label>
-                                <Input type="password" isRequired={comfirmRequire}
+                                <PasswordInput isRequired={comfirmRequire}
                                     placeholder={t('confirmPassword')}
                                     onChange={onComfirmPasswordChange}
                                     requireText={t('requireComfirmPassword')}

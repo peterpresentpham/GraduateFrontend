@@ -17,9 +17,19 @@
 ### 🚀 Bắt đầu
 * Yêu cầu: nodejs phiên bản 14 hoặc hơn
 * Cài đặt thư viện: `npm install`
-* Chạy chương trình: `npm run develop` or `gatsby develop`
+* Chạy chương trình: `npm run develop` hoặc `gatsby develop`
+* Build chương trình: `npm run build` hoặc `gatsby build`
 * Chạy test: `npm test`
 * Đóng gói bằng docker: `docker build -t graduate_frontend .`
+* Triển khai ứng dụng lên firebase:
+    `chắc chắn đã build chương trình`
+    `chạy lệnh npm run deploy`
+
+
+### Triển khai
+- hệ thống được triển khai trên firebase
+- thông tin chi tiết tại [đây](https://www.gatsbyjs.com/docs/how-to/previews-deploys-hosting/deploying-to-firebase/)
+* lưu ý: mọi bước trong việc triển khai lên firebase đã được tự động hóa bằng github CICD.
 
 ---
 ## Ghi chú

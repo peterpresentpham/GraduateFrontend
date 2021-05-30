@@ -15,9 +15,10 @@ import { GetDetailByTeacherSemester } from "../../api/answer"
 import { CheckBox, DataGrid, SelectBox } from "devextreme-react"
 import CustomPie from "../../components/customchar/CustomPie"
 import CustomBar from "../../components/customchar/CustomBar"
-import { Column, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
+import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
 import { useTranslation } from "react-i18next";
 import ArrayStore from "devextreme/data/array_store";
+import { exportExcel } from "../../utils";
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'classId', 'courseId', 'semester', 'is_current',
     'teacherName', 'teacherId', 'manageId', 'tc', 'weight']
@@ -209,6 +210,7 @@ const Courses = () => {
                                 {semesters.length > 0 &&
                                     <div className="row-span-1 mx-4">
                                         <div className="mb-2">{t('semester')}</div>
+                                        <hr className="h-1 text-gray-200" />
                                         <SelectBox
                                             dataSource={semesters}
                                             onValueChanged={(e) => onSemesterChanged(e)}
@@ -220,6 +222,7 @@ const Courses = () => {
                                 }
                                 <div className="row-span-1 mx-4 mt-2">
                                     <div className="mb-2">{t('typeChart')}</div>
+                                    <hr className="h-1 text-gray-200" />
                                     <SelectBox
                                         items={[t('studentCategory'), t('answerCategory')]}
                                         onValueChanged={(e) => onTypeChartChanged(e)}
@@ -229,19 +232,20 @@ const Courses = () => {
                             </div>
                             <div className="mt-5 p-2 border-gray-200 rounded-md border-2">
                                 <p>{t('course')}</p>
-                                <hr className="w-1 text-gray-200" />
-                                {data?.map((element, index) => {
-                                    return (
-                                        <CheckBox
-                                            className="mt-1"
-                                            defaultValue={true}
-                                            text={element.class_info.name}
-                                            onValueChanged={(e) => onCheckboxChanged(e, index)}
-                                        />
-                                    )
-                                })}
+                                <hr className="h-1 text-gray-200" />
+                                <div className="overflow-auto" style={{ maxHeight: '150px' }}>
+                                    {data?.map((element, index) => {
+                                        return (
+                                            <CheckBox
+                                                className="mt-1"
+                                                defaultValue={true}
+                                                text={element.class_info.name}
+                                                onValueChanged={(e) => onCheckboxChanged(e, index)}
+                                            />
+                                        )
+                                    })}
+                                </div>
                             </div>
-
                         </div>
                     </div>
                     <div className="col-span-2">
@@ -288,6 +292,7 @@ const Courses = () => {
                     autoNavigateToFocusedRow={autoNavigateToFocusedRow}
                     onFocusedCellChanging={onFocusedRowChanging}
                     onFocusedCellChanged={onFocusedRowChanged}
+                    onExporting={exportExcel}
                     showBorders={true}
                 >
                     <Paging defaultPageSize={10} />
@@ -320,6 +325,7 @@ const Courses = () => {
                         dataType="number"
                         width='10%'
                     />
+                    <Export enabled={true} allowExportSelectedData={true} />
                 </DataGrid>
                 <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem &&

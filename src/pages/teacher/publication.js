@@ -8,7 +8,10 @@ import {
     EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION,
     NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
 } from "../../constants/Common"
-import { AddNewPublication, EditPublication, GetAllWeightTitles, GetPublicationByTeacher } from "../../api/publication"
+import {
+    AddNewPublication, EditPublication, GetAllWeightTitles,
+    GetPublicationByTeacher
+} from "../../api/publication"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import CustomPie from '../../components/customchar/CustomPie'
@@ -151,34 +154,37 @@ const Publication = () => {
     }
 
     const saveChanged = async (changes) => {
-        if (changes.type == 'insert') {
-            setLoading(true);
-            const res = await AddNewPublication(changes.data, GetItem(JWT, 'local'));
-            if (res.status) {
-                publicationDispatch({
-                    'type': PublicationEvent.ON_CREATE_PUBLICATION,
-                    'payload': res.data
-                })
-                changes.data = res.data;
-                ToastSuccess('Tạo công bố thành công');
+        if (changes != undefined) {
+            if (changes.type == 'insert') {
+                console.log(changes.data);
+                setLoading(true);
+                const res = await AddNewPublication(changes.data, GetItem(JWT, 'local'));
+                if (res.status) {
+                    publicationDispatch({
+                        'type': PublicationEvent.ON_CREATE_PUBLICATION,
+                        'payload': res.data
+                    })
+                    changes.data = res.data;
+                    ToastSuccess(formatMessage('addSuccess'));
+                }
+                else ToastError(res.data);
+                setLoading(false);
             }
-            else ToastError('Tạo công bố  thất bại');
-            setLoading(false);
-        }
-        else if (changes.type == 'update') {
-            const id = changes.key.id;
-            setLoading(true);
-            const res = await EditPublication(id, changes.data, GetItem(JWT, 'local'));
-            if (res.status) {
-                publicationDispatch({
-                    'type': PublicationEvent.ON_EDIT_PUBLICATION,
-                    'payload': res.data
-                })
-                changes.data = res.data;
-                ToastSuccess('Chỉnh sửa thành công');
+            else if (changes.type == 'update') {
+                const id = changes.key.id;
+                setLoading(true);
+                const res = await EditPublication(id, changes.data, GetItem(JWT, 'local'));
+                if (res.status) {
+                    publicationDispatch({
+                        'type': PublicationEvent.ON_EDIT_PUBLICATION,
+                        'payload': res.data
+                    })
+                    changes.data = res.data;
+                    ToastSuccess(formatMessage('editSuccess'));
+                }
+                else ToastError(res.data);
+                setLoading(false);
             }
-            else ToastError('Chỉnh sửa không thành công');
-            setLoading(false);
         }
     }
 
@@ -224,21 +230,21 @@ const Publication = () => {
                         allowDeleting={true}
                     >
                         <Form>
-                            <Item colSpan={2} colCount={2} itemType="group" caption="Thông tin của công bố khoa học">
+                            <Item colSpan={2} colCount={2} itemType="group" caption={formatMessage('publicationInfo')}>
                                 <Item colSpan={2} dataField="title" />
                                 <Item colSpan={2} dataField="url" />
                                 <Item colSpan={2} dataField="conference" />
                                 <Item colSpan={1} dataField="issuedDate" />
                                 <Item colSpan={1} dataField="typePublish" />
                             </Item>
-                            <Item colCount={3} itemType="group" caption="Thông tin tác giả">
+                            <Item colCount={3} itemType="group" caption={formatMessage('authorInfo')}>
                                 <Item colSpan={3} dataField="otherAuthors" />
                                 <Item colSpan={3} dataField="authors" />
                                 <Item colSpan={1} dataField="first_author" />
                                 <Item colSpan={1} dataField="main_author" />
                                 <Item colSpan={1} dataField="corresponding_author" />
                             </Item>
-                            <Item colCount={2} itemType="group" caption="Thông tin khác">
+                            <Item colCount={2} itemType="group" caption={formatMessage('otherInfo')}>
                                 <Item colSpan={2} dataField="numberOfPage" editorType="dxNumberBox" />
                                 <Item colSpan={2} dataField="benefit" editorType="dxNumberBox" />
                                 <Item colSpan={1} dataField="weight" />
@@ -252,9 +258,7 @@ const Publication = () => {
                     <Column
                         dataField="title"
                         caption={formatMessage('title')}
-                    >
-                        <RequiredRule />
-                    </Column>
+                    ><RequiredRule /></Column>
                     <Column
                         dataField="otherAuthors"
                         caption={formatMessage('otherAuthor')}
@@ -295,7 +299,7 @@ const Publication = () => {
                         visible={false}
                     >
                         <PatternRule
-                            message="Nhập đúng định dạng đường link"
+                            message={formatMessage('linkInvalid')}
                             pattern={/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/}
                         />
                     </Column>

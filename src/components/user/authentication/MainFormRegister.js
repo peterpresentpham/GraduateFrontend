@@ -8,6 +8,7 @@ import { ToastError } from '../../shared/CustomToast';
 import LogoHust from '../../../images/Logo_Hust.webp';
 import Input from '../../shared/input/Input';
 import { useTranslation } from 'react-i18next';
+import PasswordInput from '../../shared/input/PasswordInput';
 
 const MainFormRegister = () => {
     const { t } = useTranslation();
@@ -51,7 +52,7 @@ const MainFormRegister = () => {
                                 isRequired={emailRequire}
                             />
                         </div>
-                        <div>
+                        <div className="mt-4">
                             <label className={styles.labelText}>{t('username')}</label>
                             <Input onChange={(e) => setUsername(e.target.value)}
                                 placeholder={t('usernamePlaceholder')}
@@ -60,15 +61,15 @@ const MainFormRegister = () => {
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{t('password')}</label>
-                            <Input onChange={(e) => setPassword(e.target.value)}
-                                type="password" placeholder={t('passwordPlaceholder')}
+                            <PasswordInput onChange={(e) => setPassword(e.target.value)}
+                                placeholder={t('passwordPlaceholder')}
                                 isRequired={passwordRequire}
                             />
                         </div>
                         <div className="mt-4">
                             <label className={styles.labelText}>{t('confirm')}</label>
-                            <Input onChange={(e) => setConfirm(e.target.value)}
-                                type="password" placeholder={t('confirmPlaceholder')}
+                            <PasswordInput onChange={(e) => setConfirm(e.target.value)}
+                                placeholder={t('confirmPlaceholder')}
                                 isRequired={comfirmRequire}
                             />
                         </div>

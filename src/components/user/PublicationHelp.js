@@ -5,13 +5,12 @@ export const TypePublishComponent = ({ data }) => {
     const onValueChanged = (e) => {
         data.setValue(e.value);
     }
-
     return (
         <SelectBox
             dataSource={data.column.lookup.dataSource}
-            defaultValue={data.value}
+            defaultValue={data.value ? data.value.id : null}
             displayExpr="title"
-            // value="id"
+            valueExpr="id"
             onValueChanged={onValueChanged}
         />
     )

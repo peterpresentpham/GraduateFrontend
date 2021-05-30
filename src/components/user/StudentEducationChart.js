@@ -144,6 +144,7 @@ const StudentEducationChart = ({ data }) => {
 
     const onLegendClick = ({ target: series }) => {
         if (series.name == 'Tín chỉ tích lũy') setTcVisible(!tcVisible);
+        else if (series.name == 'Tín chỉ nợ') setTcVisible(!tcVisible);
         else if (series.name == 'cpa') setCpaVisible(!cpaVisible);
         else if (series.name == 'gpa') setGpaVisible(!gpaVisible);
     }

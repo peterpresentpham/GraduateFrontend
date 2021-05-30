@@ -12,7 +12,7 @@ const CustomPie = ({ dataSource, title, argumentField, valueField, verticalAlign
                 itemTextPosition="right"
                 horizontalAlignment="center"
                 verticalAlignment={verticalAlignment}
-                columnCount={4}
+                columnCount={3}
             />
             <Export enabled={true} />
             <Title text={title} />

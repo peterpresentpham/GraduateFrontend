@@ -76,9 +76,7 @@ const CoursesChartModal = () => {
     }
 
     const renderListItem = (item) => {
-        debugger
         const update_at = GetLastDate(item.update_at, t);
-        console.log(update_at);
 
         return (
             <div className="grid grid-cols-4 gap-2">

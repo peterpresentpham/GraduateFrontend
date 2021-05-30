@@ -190,5 +190,9 @@
     "day": "ngày",
     "mount": "tháng",
     "year": "năm",
-    "late": "trước"
+    "late": "trước",
+    "publicationInfo": "Thông tin công bố khoa học",
+    "authorInfo": "Thông tin tác giả",
+    "otherInfo": "Thông tin khác",
+    "linkInvalid": "Nhập đúng định dạng đường link"
 }

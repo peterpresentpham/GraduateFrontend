@@ -5,7 +5,7 @@ import React, { memo, useEffect, useState } from "react"
 import { ToastError } from "../../components/shared/CustomToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import { JWT } from "../../constants/Common";
-import { GetAllNewNotification } from "../../api/notifications";
+import { GetAllNotification } from "../../api/notifications";
 import PublicationNotification from "../../components/user/PublicationNotification";
 
 const Announcements = () => {
@@ -16,7 +16,7 @@ const Announcements = () => {
 
     useEffect(() => {
         (async () => {
-            const res = await GetAllNewNotification(GetItem(JWT, 'local'));
+            const res = await GetAllNotification(GetItem(JWT, 'local'));
             if (res.status) {
                 setNotification(res.data);
                 setDatasource({
@@ -24,7 +24,7 @@ const Announcements = () => {
                         data: res.data,
                         key: 'id'
                     }),
-                    group: 'username',
+                    group: 'status',
                     searchExpr: ['username', 'status', 'type']
                 })
                 if (res.data.length > 0) {
@@ -42,7 +42,7 @@ const Announcements = () => {
                 data: notifications,
                 key: 'id'
             }),
-            group: 'username',
+            group: 'status',
             searchExpr: ['username', 'status', 'type']
         })
     }, [notifications])
@@ -72,8 +72,8 @@ const Announcements = () => {
 
     return (
         <TeacherLayout>
-            <div className="grid grid-cols-5 gap-2">
-                <div className="col-span-1 my-5 ml-1 bg-gray-100 h-5/6 overflow-auto">
+            <div className="grid grid-cols-6 gap-2">
+                <div className="col-span-2 my-5 ml-1 bg-gray-100 h-5/6 overflow-auto">
                     <List
                         className="p-2"
                         selectionMode="single"

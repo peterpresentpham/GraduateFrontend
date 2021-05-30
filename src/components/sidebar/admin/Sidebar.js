@@ -33,7 +33,7 @@ const Sidebar = () => {
         else if (page === PUBLICATION_LIST) navigate('/admin/teacher/publication-list');
         else if (page === STUDENT_LIST) navigate('/admin/student/list');
         else if (page === COURSE) navigate('/admin/student/course');
-        else if (page === ANNOUNCEMENT) navigate('/admin/teacher/announcements');
+        else if (page === ANNOUNCEMENT) navigate('/admin/announcements');
         else if (page === SETTING) navigate('/admin/setting');
     }
 

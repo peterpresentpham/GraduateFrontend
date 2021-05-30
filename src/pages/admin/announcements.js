@@ -1,14 +1,17 @@
 import React, { memo, useEffect, useState } from "react";
-import { GetAllNewNotification } from "../../../api/notifications";
-import { GetItem } from "../../../Storages/ClientStorage";
-import { JWT } from "../../../constants/Common";
-import { ToastError } from "../../../components/shared/CustomToast";
+import { GetAllNotification } from "../../api/notifications";
+import { GetItem } from "../../Storages/ClientStorage";
+import { JWT } from "../../constants/Common";
+import { ToastError } from "../../components/shared/CustomToast";
 import ArrayStore from "devextreme/data/array_store";
 import { List } from "devextreme-react";
-import PublicationNotification from "../../../components/user/PublicationNotification";
-import AdminLayout from "../../../components/shared/layout/AdminLayout";
+import PublicationNotification from "../../components/user/PublicationNotification";
+import AdminLayout from "../../components/shared/layout/AdminLayout";
+import { GetLastDate } from "../../utils";
+import { useTranslation } from "react-i18next";
 
 const Announcements = () => {
+    const { t } = useTranslation();
     const [notifications, setNotification] = useState();
     const [datasource, setDatasource] = useState();
     const [currentNotification, setCurrentNotification] = useState();
@@ -16,7 +19,7 @@ const Announcements = () => {
 
     useEffect(() => {
         (async () => {
-            const res = await GetAllNewNotification(GetItem(JWT, 'local'));
+            const res = await GetAllNotification(GetItem(JWT, 'local'));
             if (res.status) {
                 setNotification(res.data);
                 setDatasource({
@@ -24,7 +27,7 @@ const Announcements = () => {
                         data: res.data,
                         key: 'id'
                     }),
-                    group: 'username',
+                    group: 'status',
                     searchExpr: ['username', 'status', 'type']
                 })
                 if (res.data.length > 0) {
@@ -42,7 +45,7 @@ const Announcements = () => {
                 data: notifications,
                 key: 'id'
             }),
-            group: 'username',
+            group: 'status',
             searchExpr: ['username', 'status', 'type']
         })
     }, [notifications])
@@ -62,8 +65,7 @@ const Announcements = () => {
                 <div className="col-span-5 flex flex-col px-5">
                     <div className="text-center">{item.username}</div>
                     <div className="flex relative px-5">
-                        <div className="text-left">123</div>
-                        <div className="absolute right-0">{item.create_at}</div>
+                        <div className="absolute right-0">{GetLastDate(item.create_at, t)}</div>
                     </div>
                 </div>
             </div>
@@ -75,9 +77,9 @@ const Announcements = () => {
     }
 
     return (
-        <AdminLayout className="h-5/6 overflow-auto">
-            <div className="grid grid-cols-5 gap-2 h-full bg-gray-200">
-                <div className="col-span-1">
+        <AdminLayout>
+            <div className="grid grid-cols-6 gap-2 h-full bg-gray-200">
+                <div className="col-span-2">
                     <List
                         className="p-2"
                         selectionMode="single"

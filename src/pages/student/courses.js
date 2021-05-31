@@ -122,6 +122,7 @@ const Courses = () => {
                 <SearchPanel visible={true} />
                 <Sorting mode="multiple" />
                 <HeaderFilter visible={true} allowSearch={true} />
+                <Export enabled={true} allowExportSelectedData={true} />
                 <Column
                     dataField="semester"
                     caption={formatMessage('semester')}
@@ -155,7 +156,6 @@ const Courses = () => {
                     cellRender={courseScoreDisplay}
                     width="10%"
                 />
-                <Export enabled={true} allowExportSelectedData={true} />
             </DataGrid>
             <div className="w-full text-primary-900 border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
                 {selectItem &&

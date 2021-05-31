@@ -86,13 +86,9 @@ const CoursesChartModal = () => {
         );
     }
 
-    const renderTitle = (data) => {
-        return (
-            <div>
-                <p>{data.title}</p>
-            </div>
-        );
-    }
+    const renderTitle = (data) => (
+        <div><p>{data.title}</p></div>
+    )
 
     const renderItem = (content) => {
         if (content.count == 1) {

@@ -10,7 +10,6 @@ const AdminLayout = ({ children, className }) => {
             <div className={cx('col-span-5 grid gap-2 mx-5 my-5', className)} style={{ display: 'block' }}>
                 {children}
             </div>
-
         </Layout>
     )
 }

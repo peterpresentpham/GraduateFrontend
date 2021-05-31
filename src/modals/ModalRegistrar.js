@@ -3,6 +3,7 @@ import RateModal from "./sections/RateModal"
 import MessageModal from "./sections/MessageModal"
 import CoursesChartModal from "./sections/CoursesChartModal"
 import StudentList from "./sections/StudentList"
+import CourseFormModal from "./sections/CourseFormModal"
 
 const ModalRegistrar = () => (
 	<>
@@ -10,6 +11,7 @@ const ModalRegistrar = () => (
 		<MessageModal />
 		<CoursesChartModal />
 		<StudentList />
+		<CourseFormModal />
 	</>
 )
 

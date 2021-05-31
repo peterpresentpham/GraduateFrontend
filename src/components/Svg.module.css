@@ -1,5 +1,5 @@
 .svg{
-    @apply w-7 fill-current
+    @apply fill-current
 }
 
 .svg:hover{

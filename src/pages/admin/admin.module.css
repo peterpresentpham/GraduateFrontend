@@ -29,3 +29,16 @@
 .changePasswordShow{
     @apply flex flex-col duration-100
 }
+/* dashboard */
+.sectionContainer{
+    @apply items-center
+}
+.section{
+    @apply h-full bg-gray-200 cursor-pointer rounded-md items-center flex justify-center
+}
+.subsection{
+    @apply flex flex-col items-center
+}
+.subheading{
+    @apply inline-block mt-3 font-semibold
+}

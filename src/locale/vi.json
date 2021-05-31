@@ -108,6 +108,7 @@
     "existMessage": "Không thể chỉnh sửa công bố khoa học đã tồn tại",
     "editSuccess": "Chỉnh sửa thành công",
     "addSuccess": "Thêm thành công",
+    "deleteSuccess": "Xóa thành công",
     "success": "Thành công",
     "fail": "Thất bại",
     "addExistPublication": "Bạn có muốn thêm công bố khoa học đã tồn tại không?",

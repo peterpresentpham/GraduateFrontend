@@ -9,7 +9,7 @@ import {
     NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
 } from "../../constants/Common"
 import {
-    AddNewPublication, EditPublication, GetAllWeightTitles,
+    AddNewPublication, DeletePublication, EditPublication, GetAllWeightTitles,
     GetPublicationByTeacher
 } from "../../api/publication"
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
@@ -153,36 +153,62 @@ const Publication = () => {
         e.component.endUpdate();
     }
 
+    const saveInsertChange = async (data) => {
+        const res = await AddNewPublication(data, GetItem(JWT, 'local'));
+        if (res.status) {
+            publicationDispatch({
+                'type': PublicationEvent.ON_CREATE_PUBLICATION,
+                'payload': res.data
+            })
+            changes.data = res.data;
+            ToastSuccess(formatMessage('addSuccess'));
+        }
+        else ToastError(res.data);
+    }
+
+    const saveUpdateChange = async (id, data) => {
+        const res = await EditPublication(id, data, GetItem(JWT, 'local'));
+        if (res.status) {
+            publicationDispatch({
+                'type': PublicationEvent.ON_EDIT_PUBLICATION,
+                'payload': res.data
+            })
+            changes.data = res.data;
+            ToastSuccess(formatMessage('editSuccess'));
+        }
+        else ToastError(res.data);
+    }
+
+    const saveDeleteChange = async (id) =>{
+        const res = await DeletePublication(id, GetItem(JWT, 'local'));
+        if(res.status){
+            publicationDispatch({
+                'type': PublicationEvent.ON_DELETE_PUBLICATION,
+                'payload': {'id': id}
+            })
+            ToastSuccess(formatMessage('deleteSuccess'));
+        }
+        else ToastError(res.data);
+    }
+
     const saveChanged = async (changes) => {
         if (changes != undefined) {
+            console.log(changes);
             if (changes.type == 'insert') {
-                console.log(changes.data);
                 setLoading(true);
-                const res = await AddNewPublication(changes.data, GetItem(JWT, 'local'));
-                if (res.status) {
-                    publicationDispatch({
-                        'type': PublicationEvent.ON_CREATE_PUBLICATION,
-                        'payload': res.data
-                    })
-                    changes.data = res.data;
-                    ToastSuccess(formatMessage('addSuccess'));
-                }
-                else ToastError(res.data);
+                await saveInsertChange(changes.data);
                 setLoading(false);
             }
             else if (changes.type == 'update') {
                 const id = changes.key.id;
                 setLoading(true);
-                const res = await EditPublication(id, changes.data, GetItem(JWT, 'local'));
-                if (res.status) {
-                    publicationDispatch({
-                        'type': PublicationEvent.ON_EDIT_PUBLICATION,
-                        'payload': res.data
-                    })
-                    changes.data = res.data;
-                    ToastSuccess(formatMessage('editSuccess'));
-                }
-                else ToastError(res.data);
+                saveUpdateChange(id, changes.data);
+                setLoading(false);
+            }
+            else if (changes.type == 'remove') {
+                const id = changes.key.id;
+                setLoading(true);
+                saveDeleteChange(id);
                 setLoading(false);
             }
         }
@@ -192,10 +218,6 @@ const Publication = () => {
         e.cancel = true;
         e.promise = saveChanged(e.changes[0]);
     }, []);
-
-    const onSaved = (e) => {
-
-    }
 
     return (
         <TeacherLayout className="box grid grid-rows-6 gap-4">
@@ -221,7 +243,6 @@ const Publication = () => {
                     onExporting={onExporting}
                     onExported={onExported}
                     onSaving={onSaving}
-                    onSaved={onSaved}
                 >
                     <Editing
                         mode="form"

@@ -8,7 +8,6 @@ import { GetItem } from '../../Storages/ClientStorage';
 import { JWT } from '../../constants/Common';
 import { GetClassForStudent } from '../../api/classApi';
 import { ClassEvent } from '../../constants/ContextEvent';
-import { navigate } from "gatsby-link";
 import StudentLayout from '../../components/shared/layout/StudentLayout';
 import { formatMessage } from 'devextreme/localization';
 import { DataGrid } from 'devextreme-react';
@@ -33,9 +32,8 @@ const Courses = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt != undefined) {
-                const class_list = await GetClassForStudent(jwt);
+            if (courses == {}) {
+                const class_list = await GetClassForStudent(GetItem(JWT, 'local'));
                 if (class_list.status) {
                     classDispatch({
                         'type': ClassEvent.INIT_CLASS,
@@ -43,7 +41,6 @@ const Courses = () => {
                     })
                 }
             }
-            else navigate('/login')
         })();
     }, []);
 

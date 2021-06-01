@@ -7,7 +7,6 @@ import { GetItem } from "../../Storages/ClientStorage"
 import { JWT } from "../../constants/Common"
 import { GetUserProfile } from "../../api/user"
 import { UserEvent } from "../../constants/ContextEvent"
-import { navigate } from "gatsby-link"
 import StudentLayout from "../../components/shared/layout/StudentLayout"
 import { formatMessage } from "devextreme/localization"
 
@@ -17,9 +16,8 @@ const Detail = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt != undefined) {
-                const result = await GetUserProfile(jwt);
+            if (user == {}) {
+                const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({
                         'type': UserEvent.INIT_USER,
@@ -27,7 +25,6 @@ const Detail = () => {
                     })
                 }
             }
-            else navigate('/login')
         })();
     }, []);
 

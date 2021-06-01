@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useReducer, memo } from 
 import { get, isUndefined } from "lodash";
 import { ClassEvent } from "../constants/ContextEvent";
 
-const ClassContext = createContext({ 'current': '' });
+const ClassContext = createContext({});
 
 const ClassProvider = ({ children }) => {
 

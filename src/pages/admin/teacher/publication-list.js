@@ -15,6 +15,7 @@ import ArrayStore from "devextreme/data/array_store";
 import { Chart } from "devextreme-react";
 import { Legend, Series, Title } from "devextreme-react/chart";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";
+import { ToastError } from "../../../components/shared/CustomToast";
 
 const pageSizes = [10, 20, 50, 100];
 const select = ['title', 'otherAuthors', 'authors', 'conference', 'issuedDate', 'url', 'numberOfPage', 'benefit', 'knc', 'teacher',
@@ -32,16 +33,14 @@ const PublicationList = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt != undefined) {
-                const publication = await GetPublicationByAdmin(jwt);
-                if (publication.status) {
-                    publicationDispatch({
-                        'type': PublicationEvent.INIT_ADMIN_PUBLICATION,
-                        'payload': publication.data
-                    })
-                }
+            const publication = await GetPublicationByAdmin(GetItem(JWT, 'local'));
+            if (publication.status) {
+                publicationDispatch({
+                    'type': PublicationEvent.INIT_ADMIN_PUBLICATION,
+                    'payload': publication.data
+                })
             }
+            else ToastError(formatMessage('fail'));
         })();
     }, []);
 

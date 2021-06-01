@@ -39,18 +39,14 @@ const Publication = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt != undefined) {
-                const publications = await GetPublicationByTeacher(jwt);
-                if (publications.status) {
-                    publicationDispatch({
-                        'type': PublicationEvent.INIT_PUBLICATION,
-                        'payload': publications.data
-                    })
-                }
-                else ToastError(publications.data);
+            const publications = await GetPublicationByTeacher(GetItem(JWT, 'local'));
+            if (publications.status) {
+                publicationDispatch({
+                    'type': PublicationEvent.INIT_PUBLICATION,
+                    'payload': publications.data
+                })
             }
-            else navigate('/login');
+            else ToastError(publications.data);
         })();
     }, []);
 
@@ -179,12 +175,12 @@ const Publication = () => {
         else ToastError(res.data);
     }
 
-    const saveDeleteChange = async (id) =>{
+    const saveDeleteChange = async (id) => {
         const res = await DeletePublication(id, GetItem(JWT, 'local'));
-        if(res.status){
+        if (res.status) {
             publicationDispatch({
                 'type': PublicationEvent.ON_DELETE_PUBLICATION,
-                'payload': {'id': id}
+                'payload': { 'id': id }
             })
             ToastSuccess(formatMessage('deleteSuccess'));
         }

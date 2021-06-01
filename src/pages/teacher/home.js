@@ -9,12 +9,12 @@ import { usePublicationDispatch, usePublicationSelector } from "../../contexts/P
 import { GetItem } from '../../Storages/ClientStorage';
 import { JWT } from '../../constants/Common';
 import { GetUserProfile } from '../../api/user';
-import { navigate } from 'gatsby-link';
 import { GetBasicClassForTeacher } from '../../api/classApi';
 import { GetPublicationByTeacher } from '../../api/publication';
 import TeacherLayout from '../../components/shared/layout/TeacherLayout';
 import CustomAccordion from '../../components/customnavigate/CustomAccordion';
 import { formatMessage } from "devextreme/localization";
+import { ToastError } from "../../components/shared/CustomToast";
 
 const Home = () => {
     const user = useUserSelector();
@@ -26,20 +26,18 @@ const Home = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt != undefined) {
-                const result = await GetUserProfile(jwt);
+            if (user == {}) {
+                const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({
                         'type': UserEvent.INIT_USER,
                         'payload': result.data
                     })
                 }
-                else navigate('/login');
+                else ToastError(result.data);
             }
-            else navigate('/login')
 
-            const class_list = await GetBasicClassForTeacher('current', jwt);
+            const class_list = await GetBasicClassForTeacher('current', GetItem(JWT, 'local'));
             if (class_list.status) {
                 classDispatch({
                     'type': ClassEvent.INIT_CLASS,

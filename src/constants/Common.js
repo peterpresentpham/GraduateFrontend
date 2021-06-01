@@ -50,5 +50,20 @@ export const FAIL_NOTIFICATION = 'fail_notification'
 export const SUCCESS_NOTIFICATION = 'success_notification'
 export const COMPLETE_NOTIFICATION = 'complete_notification'
 
-export const BACKEND_ROOT_URL = "http://localhost:8080/v1";
-export const FRONTEND_ROOT_URL = "http://localhost:8000";
+export const isProduction = process.env.NODE_ENV === 'production';
+
+let BASE_URL_PARAM;
+if(isProduction){
+    BASE_URL_PARAM = {
+        BACKEND_ROOT_URL: "https://graduate-backend.herokuapp.com/v1",
+        FRONTEND_ROOT_URL: "https://graduate-4dd37.web.app"
+    }
+}
+else{
+    BASE_URL_PARAM = {
+        BACKEND_ROOT_URL: "http://localhost:8080/v1",
+        FRONTEND_ROOT_URL: "http://localhost:8000"
+    }
+}
+
+export const BASE_URL = BASE_URL;

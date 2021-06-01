@@ -7,7 +7,6 @@ import { Tooltip } from "@material-ui/core"
 import { BiListOl } from "react-icons/bi"
 import { AiOutlineAreaChart } from 'react-icons/ai'
 import { GetItem } from "../../Storages/ClientStorage"
-import { navigate } from 'gatsby-link';
 import { JWT } from "../../constants/Common"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import { GetAllSemesters } from "../../api/semester"
@@ -127,20 +126,16 @@ const Courses = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt != undefined) {
-                let semester_list = await GetAllSemesters(jwt);
-                if (semester_list.status) {
-                    setSemesters(semester_list.data);
-                    const class_list = await GetDetailByTeacherSemester(semester_list.data[0]['title'], jwt);
-                    if (class_list.status) {
-                        setVisible(new Array(class_list.data.length).fill(true));
-                        setData(class_list.data);
-                    }
-                    else ToastError(t('fail'));
+            let semester_list = await GetAllSemesters(GetItem(JWT, 'local'));
+            if (semester_list.status) {
+                setSemesters(semester_list.data);
+                const class_list = await GetDetailByTeacherSemester(semester_list.data[0]['title'], GetItem(JWT, 'local'));
+                if (class_list.status) {
+                    setVisible(new Array(class_list.data.length).fill(true));
+                    setData(class_list.data);
                 }
+                else ToastError(t('fail'));
             }
-            else navigate('/login');
         })();
     }, []);
 

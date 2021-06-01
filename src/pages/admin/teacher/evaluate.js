@@ -3,7 +3,6 @@ import { Export } from "devextreme-react/chart"
 import { Column, Grouping, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid"
 import ArrayStore from "devextreme/data/array_store"
 import { formatMessage } from "devextreme/localization"
-import { navigate } from "gatsby-link"
 import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByAdminWithSemester, GetEvaluateByAdminWithCurrentSemester } from "../../../api/evaluate"
 import { GetAllSemesters } from "../../../api/semester"
@@ -26,11 +25,9 @@ const Evaluate = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt !== undefined) {
-                let semester_list = await GetAllSemesters(jwt);
+                let semester_list = await GetAllSemesters(GetItem(JWT, 'local'));
                 if (semester_list.status) setSemesters(semester_list.data);
-                const res = await GetEvaluateByAdminWithCurrentSemester(jwt);
+                const res = await GetEvaluateByAdminWithCurrentSemester(GetItem(JWT, 'local'));
                 if (res.status) {
                     const data = res.data;
                     const tempArray = data.map((element, index) => {
@@ -46,8 +43,6 @@ const Evaluate = () => {
                     setEvaluate(tempArray);
                 }
                 else ToastError(formatMessage('fail'));
-            }
-            else navigate('/login');
         })();
     }, []);
 

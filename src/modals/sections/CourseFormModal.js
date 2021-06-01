@@ -1,13 +1,21 @@
 import { formatMessage } from "devextreme/localization";
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
+import { useTranslation } from "react-i18next";
+import { GetQuestionByCourse } from "../../api/question";
+import { ToastError } from "../../components/shared/CustomToast";
+import { JWT } from "../../constants/Common";
 import ModalEvents from "../../constants/ModalEvents";
 import ModalContext from "../../contexts/ModalContext";
+import { GetItem } from "../../Storages/ClientStorage";
 import BaseModal from "../BaseModal"
 
 const CourseFormModal = () => {
     const modalRef = useRef(null)
     const [open, setOpen] = useState(false)
     const [data, setData] = useState(null)
+    const [question, setQuestion] = useState([]);
+
+    const { t } = useTranslation();
 
     const { emitter } = useContext(ModalContext)
 
@@ -22,7 +30,9 @@ const CourseFormModal = () => {
     useEffect(() => {
         (async () => {
             if (open) {
-
+                const res = await GetQuestionByCourse(data['id'], GetItem(JWT, 'local'));
+                if (res.status) setQuestion(res.data.question);
+                else ToastError(t('fail'));
             }
         })();
     }, [open]);
@@ -37,9 +47,9 @@ const CourseFormModal = () => {
             onDestroy={onDestroy}
             state={[open, setOpen]}
             title={`${formatMessage('course')}: ${data ? data.name : null}`}
-            style={{ width: '50%' }}
+            style={{ width: '80%' }}
         >
-            <div>1234</div>
+            <div>{question.length}</div>
         </BaseModal>
     )
 }

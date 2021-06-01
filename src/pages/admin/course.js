@@ -3,15 +3,15 @@ import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "deve
 import { formatMessage } from "devextreme/localization";
 import { navigate } from "gatsby-link";
 import React, { memo, useContext, useEffect } from "react"
-import { GetCourseByAdmin } from "../../../api/courses";
-import AdminLayout from "../../../components/shared/layout/AdminLayout"
-import { JWT } from "../../../constants/Common";
-import { ClassEvent } from "../../../constants/ContextEvent";
-import ModalEvents from "../../../constants/ModalEvents";
-import { useClassDispatch, useClassSelector } from "../../../contexts/ClassContext";
-import ModalContext from "../../../contexts/ModalContext";
-import { GetItem } from "../../../Storages/ClientStorage";
-import { exportExcel } from "../../../utils";
+import { GetCourseByAdmin } from "../../api/courses";
+import AdminLayout from "../../components/shared/layout/AdminLayout"
+import { JWT } from "../../constants/Common";
+import { ClassEvent } from "../../constants/ContextEvent";
+import ModalEvents from "../../constants/ModalEvents";
+import { useClassDispatch, useClassSelector } from "../../contexts/ClassContext";
+import ModalContext from "../../contexts/ModalContext";
+import { GetItem } from "../../Storages/ClientStorage";
+import { exportExcel } from "../../utils";
 
 const Course = () => {
     const courses = useClassSelector();
@@ -20,17 +20,13 @@ const Course = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt != undefined) {
-                const class_list = await GetCourseByAdmin(jwt);
-                if (class_list.status) {
-                    classDispatch({
-                        'type': ClassEvent.INIT_CLASS,
-                        'payload': class_list.data
-                    })
-                }
+            const class_list = await GetCourseByAdmin(GetItem(JWT, 'local'));
+            if (class_list.status) {
+                classDispatch({
+                    'type': ClassEvent.INIT_CLASS,
+                    'payload': class_list.data
+                })
             }
-            else navigate('/login')
         })();
     }, []);
 

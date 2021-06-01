@@ -21,7 +21,7 @@ import AdminPublicationList from './admin/teacher/publication-list';
 import AdminTeacherList from './admin/teacher/list';
 import evaluate from "./admin/teacher/evaluate";
 
-import AdminCourse from './admin/student/course';
+import AdminCourse from './admin/course';
 import AdminStudentList from './admin/student/list';
 
 import NotFound from './404';

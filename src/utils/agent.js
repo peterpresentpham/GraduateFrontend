@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { BACKEND_ROOT_URL, LANGUAGE } from '../constants/Common'
+import { BASE_URL, LANGUAGE } from '../constants/Common'
 import { GetItem } from '../Storages/ClientStorage'
 import { ConvertStatus } from '../utils'
 
@@ -13,7 +13,7 @@ export const GET = async (url, auth) => {
         config.transformResponse = (data) => {
             return data;
         }
-        const res = await axios.get(`${BACKEND_ROOT_URL}/${url}`, config)
+        const res = await axios.get(`${BASE_URL.BACKEND_ROOT_URL}/${url}`, config)
         const realData = JSON.parse(res.data);
         const status = ConvertStatus(realData.status);
         if (status) return {
@@ -56,7 +56,7 @@ export const POST = async (url, data, auth) => {
         config.transformResponse = (data) => {
             return data;
         }
-        const res = await axios.post(`${BACKEND_ROOT_URL}/${url}`, data, config)
+        const res = await axios.post(`${BASE_URL.BACKEND_ROOT_URL}/${url}`, data, config)
         const realData = JSON.parse(res.data);
         const status = ConvertStatus(realData.status);
         if (status) return {
@@ -99,7 +99,7 @@ export const PUT = async (url, data, auth) => {
         config.transformResponse = (data) => {
             return data;
         }
-        const res = await axios.put(`${BACKEND_ROOT_URL}/${url}`, data, config)
+        const res = await axios.put(`${BASE_URL.BACKEND_ROOT_URL}/${url}`, data, config)
         const realData = JSON.parse(res.data);
         const status = ConvertStatus(realData.status);
         if (status) return {
@@ -142,7 +142,7 @@ export const DELETE = async (url, auth) => {
         config.transformResponse = (data) => {
             return data;
         }
-        const res = await axios.delete(`${BACKEND_ROOT_URL}/${url}`, config)
+        const res = await axios.delete(`${BASE_URL.BACKEND_ROOT_URL}/${url}`, config)
         const realData = JSON.parse(res.data);
         const status = ConvertStatus(realData.status);
         if (status) return {

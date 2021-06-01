@@ -1,7 +1,7 @@
 import React, { memo, useEffect } from "react"
 import AdminLayout from "../../components/shared/layout/AdminLayout"
 import { JWT } from "../../constants/Common";
-import { useUserDispatch } from "../../contexts/UserContext";
+import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
 import { GetUserProfile } from "../../api/user";
 import { GetItem } from "../../Storages/ClientStorage";
 import { UserEvent } from "../../constants/ContextEvent";
@@ -10,17 +10,20 @@ import CommonSetting from "../../components/user/CommonSetting";
 
 const Setting = () => {
     const userDispatch = useUserDispatch();
+    const user = useUserSelector();
 
     useEffect(() => {
         (async () => {
-            const result = await GetUserProfile(GetItem(JWT, 'local'));
-            if (result.status) {
-                userDispatch({
-                    'type': UserEvent.INIT_USER,
-                    'payload': result.data
-                })
+            if (user == {}) {
+                const result = await GetUserProfile(GetItem(JWT, 'local'));
+                if (result.status) {
+                    userDispatch({
+                        'type': UserEvent.INIT_USER,
+                        'payload': result.data
+                    })
+                }
+                else ToastError(result.data);
             }
-            else ToastError(result.data);
         })();
     }, []);
 

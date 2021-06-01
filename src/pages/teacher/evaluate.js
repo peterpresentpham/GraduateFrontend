@@ -1,5 +1,4 @@
 import DataGrid, { Column, Export, Paging, Sorting } from "devextreme-react/data-grid"
-import { navigate } from "gatsby-link";
 import cx from 'classnames'
 import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByTeacher } from "../../api/evaluate";
@@ -32,26 +31,22 @@ const Evaluate = () => {
 
     useEffect(() => {
         (async () => {
-            const jwt = GetItem(JWT, 'local');
-            if (jwt !== undefined) {
-                const res = await GetEvaluateByTeacher(jwt);
-                if (res.status) {
-                    const data = res.data;
-                    const tempArray = data.map((element, index) => {
-                        if (element['course_student'] == 0) element['course'] = Round(element['course_apartment'] / 2, 2);
-                        else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
-                        element['research'] = 0;
-                        element['research_raw'].forEach((element1, index1) => {
-                            element['research'] += element1['knc'];
-                        })
-                        element['research'] = element['research'] * 10;
-                        return element;
+            const res = await GetEvaluateByTeacher(GetItem(JWT, 'local'));
+            if (res.status) {
+                const data = res.data;
+                const tempArray = data.map((element, index) => {
+                    if (element['course_student'] == 0) element['course'] = Round(element['course_apartment'] / 2, 2);
+                    else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
+                    element['research'] = 0;
+                    element['research_raw'].forEach((element1, index1) => {
+                        element['research'] += element1['knc'];
                     })
-                    setEvaluate(tempArray);
-                }
-                else ToastError(formatMessage('fail'));
+                    element['research'] = element['research'] * 10;
+                    return element;
+                })
+                setEvaluate(tempArray);
             }
-            else navigate('/login');
+            else ToastError(formatMessage('fail'));
         })();
     }, []);
 

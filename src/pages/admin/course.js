@@ -1,7 +1,6 @@
 import { DataGrid } from "devextreme-react";
 import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
 import { formatMessage } from "devextreme/localization";
-import { navigate } from "gatsby-link";
 import React, { memo, useContext, useEffect } from "react"
 import { GetCourseByAdmin } from "../../api/courses";
 import AdminLayout from "../../components/shared/layout/AdminLayout"

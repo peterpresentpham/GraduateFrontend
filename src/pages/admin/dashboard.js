@@ -10,6 +10,8 @@ import { ANNOUNCEMENT, COURSE, EVALUATE, PAGE, PUBLICATION_LIST,
 import { SetItem } from "../../Storages/ClientStorage";
 import { navigate } from "gatsby-link";
 
+const color1 = 'rgba(239, 68, 68, var(--tw-bg-opacity))';
+
 const Dashboard = () => {
     const { t } = useTranslation();
 
@@ -30,7 +32,7 @@ const Dashboard = () => {
                 onClick={() => handleSwitch(EVALUATE)}>
                 <div className={styles.section}>
                     <div className={styles.subsection}>
-                        <ChartSvg size="70" />
+                        <ChartSvg size="70" color={color1} />
                         <h1 className={styles.subheading}>{t('evaluate')}</h1>
                     </div>
                 </div>
@@ -39,7 +41,7 @@ const Dashboard = () => {
                 onClick={() => handleSwitch(TEACHER_LIST)}>
                 <div className={styles.section}>
                     <div className={styles.subsection}>
-                        <ListSvg color="black" size="70" />
+                        <ListSvg color={color1} size="70" />
                         <h1 className={styles.subheading}>{t('teacherInfo')}</h1>
                     </div>
                 </div>
@@ -48,7 +50,7 @@ const Dashboard = () => {
                 onClick={() => handleSwitch(PUBLICATION_LIST)}>
                 <div className={styles.section}>
                     <div className={styles.subsection}>
-                        <PublicationSvg color="black" size="70" />
+                        <PublicationSvg color={color1} size="70" />
                         <h1 className={styles.subheading}>{t('publicationList')}</h1>
                     </div>
                 </div>
@@ -57,7 +59,7 @@ const Dashboard = () => {
                 onClick={() => handleSwitch(STUDENT_LIST)}>
                 <div className={styles.section}>
                     <div className={styles.subsection}>
-                        <ListSvg size="70" />
+                        <ListSvg color={color1} size="70" />
                         <h1 className={styles.subheading}>{t('aboutStudent')}</h1>
                     </div>
                 </div>
@@ -66,7 +68,7 @@ const Dashboard = () => {
                 onClick={() => handleSwitch(COURSE)}>
                 <div className={styles.section}>
                     <div className={styles.subsection}>
-                        <CoursesSvg color="black" size="70" />
+                        <CoursesSvg color={color1} size="70" />
                         <h1 className={styles.subheading}>{t('course')}</h1>
                     </div>
                 </div>
@@ -75,7 +77,7 @@ const Dashboard = () => {
                 onClick={() => handleSwitch(ANNOUNCEMENT)}>
                 <div className={styles.section}>
                     <div className={styles.subsection}>
-                        <AnnouncementSvg size="70" />
+                        <AnnouncementSvg color={color1} size="70" />
                         <h1 className={styles.subheading}>{t('announcements')}</h1>
                     </div>
                 </div>
@@ -84,7 +86,7 @@ const Dashboard = () => {
                 onClick={() => handleSwitch(SETTING)}>
                 <div className={styles.section}>
                     <div className={styles.subsection}>
-                        <SettingSvg color="black" size="70" />
+                        <SettingSvg color={color1} size="70" />
                         <h1 className={styles.subheading}>{t('setting')}</h1>
                     </div>
                 </div>
@@ -93,8 +95,9 @@ const Dashboard = () => {
                 <div className={styles.section}>
                     <div className={styles.subsection}>
                         <LogoutButton
-                            colorIcon={'rgba(17, 24, 39, var(--tw-text-opacity))'}
-                            classNameIcon="h-6 w-6 mr-2"
+                            colorIcon={color1}
+                            textClass={styles.subheading}
+                            size="70"
                         />
                     </div>
                 </div>

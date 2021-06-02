@@ -17,7 +17,6 @@ import React from 'react';
 import { SettingsProvider } from './src/contexts/SettingContext';
 import { UserProvider } from './src/contexts/UserContext';
 import { ModalProvider } from './src/contexts/ModalContext';
-import { AccuracyProvider } from './src/contexts/AccuracyContext';
 import { ClassProvider } from './src/contexts/ClassContext';
 import { PublicationProvider } from './src/contexts/PublicationContext';
 import { StorageProvider } from './src/contexts/StorageContext';
@@ -46,19 +45,17 @@ export const wrapRootElement = ({ element }) => (
 	<MsalProvider instance={msalInstance}>
 		<SettingsProvider>
 			<MuiThemeProvider theme={theme}>
-				<AccuracyProvider>
-					<ModalProvider>
-						<PublicationProvider>
-							<ClassProvider>
-								<UserProvider>
-									<StorageProvider>
-										{element}
-									</StorageProvider>
-								</UserProvider>
-							</ClassProvider>
-						</PublicationProvider>
-					</ModalProvider>
-				</AccuracyProvider>
+				<ModalProvider>
+					<PublicationProvider>
+						<ClassProvider>
+							<UserProvider>
+								<StorageProvider>
+									{element}
+								</StorageProvider>
+							</UserProvider>
+						</ClassProvider>
+					</PublicationProvider>
+				</ModalProvider>
 			</MuiThemeProvider>
 		</SettingsProvider>
 	</MsalProvider>

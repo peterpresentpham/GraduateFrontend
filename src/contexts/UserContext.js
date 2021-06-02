@@ -25,7 +25,7 @@ const UserProvider = ({ children }) => {
                     return newState;
                 case UserEvent.ON_INPUT:
                     newState = setWith(clone(state), payload.path, payload.value, clone);
-					return newState
+                    return newState
                 case UserEvent.RE_AUTH:
                     state.user = payload;
                     return state;
@@ -38,11 +38,7 @@ const UserProvider = ({ children }) => {
                     return newState;
                 case UserEvent.LOGOUT:
                     SetItem(JWT, '', 'local');
-                    return {
-                        'role': '',
-                        'user': '',
-                        'token': ''
-                    }
+                    return undefined;
                 default:
                     throw new Error()
             }

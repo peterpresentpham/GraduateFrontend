@@ -39,14 +39,16 @@ const Publication = () => {
 
     useEffect(() => {
         (async () => {
-            const publications = await GetPublicationByTeacher(GetItem(JWT, 'local'));
-            if (publications.status) {
-                publicationDispatch({
-                    'type': PublicationEvent.INIT_PUBLICATION,
-                    'payload': publications.data
-                })
+            if (publications == undefined) {
+                const publications = await GetPublicationByTeacher(GetItem(JWT, 'local'));
+                if (publications.status) {
+                    publicationDispatch({
+                        'type': PublicationEvent.INIT_PUBLICATION,
+                        'payload': publications.data
+                    })
+                }
+                else ToastError(publications.data);
             }
-            else ToastError(publications.data);
         })();
     }, []);
 

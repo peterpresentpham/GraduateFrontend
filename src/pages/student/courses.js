@@ -32,7 +32,7 @@ const Courses = () => {
 
     useEffect(() => {
         (async () => {
-            if (courses == {}) {
+            if (courses == undefined) {
                 const class_list = await GetClassForStudent(GetItem(JWT, 'local'));
                 if (class_list.status) {
                     classDispatch({

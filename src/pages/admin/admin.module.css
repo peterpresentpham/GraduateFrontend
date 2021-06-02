@@ -31,14 +31,14 @@
 }
 /* dashboard */
 .sectionContainer{
-    @apply items-center
+    @apply items-center transform bg-gray-200 rounded-md hover:scale-105 hover:bg-gray-300
 }
 .section{
-    @apply h-full bg-gray-200 cursor-pointer rounded-md items-center flex justify-center
+    @apply h-full cursor-pointer items-center flex justify-center
 }
 .subsection{
     @apply flex flex-col items-center
 }
 .subheading{
-    @apply inline-block mt-3 font-semibold
+    @apply inline-block mt-3 font-semibold text-xl text-red-500
 }

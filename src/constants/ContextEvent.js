@@ -11,11 +11,6 @@ export const SwitchEvent = {
     CHANGE_PAGE: 'change_page'
 }
 
-export const AccuracyEvent = {
-    INIT_ACCURACY: 'init_accuracy',
-    ON_EDIT_ACCURACY: 'on_edit_accuracy'
-}
-
 export const ClassEvent = {
     INIT_CLASS: 'init_class'
 }

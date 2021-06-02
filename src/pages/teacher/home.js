@@ -26,7 +26,7 @@ const Home = () => {
 
     useEffect(() => {
         (async () => {
-            if (user == {}) {
+            if (user == undefined) {
                 const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({
@@ -36,20 +36,24 @@ const Home = () => {
                 }
                 else ToastError(result.data);
             }
-
-            const class_list = await GetBasicClassForTeacher('current', GetItem(JWT, 'local'));
-            if (class_list.status) {
-                classDispatch({
-                    'type': ClassEvent.INIT_CLASS,
-                    'payload': class_list.data
-                })
+            if (classList == undefined) {
+                const class_list = await GetBasicClassForTeacher('current', GetItem(JWT, 'local'));
+                if (class_list.status) {
+                    classDispatch({
+                        'type': ClassEvent.INIT_CLASS,
+                        'payload': class_list.data
+                    })
+                }
             }
-            const publications = await GetPublicationByTeacher(jwt);
-            if (publications.status) {
-                publicationDispatch({
-                    'type': PublicationEvent.INIT_PUBLICATION,
-                    'payload': publications.data
-                })
+
+            if (publications == undefined) {
+                const publications = await GetPublicationByTeacher(GetItem(JWT, 'local'));
+                if (publications.status) {
+                    publicationDispatch({
+                        'type': PublicationEvent.INIT_PUBLICATION,
+                        'payload': publications.data
+                    })
+                }
             }
         })();
     }, []);

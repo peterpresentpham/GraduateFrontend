@@ -1,4 +1,3 @@
-import { useMsal } from "@azure/msal-react";
 import { formatMessage } from "devextreme/localization";
 import { navigate } from "gatsby-link";
 import React, { memo } from "react"
@@ -6,15 +5,12 @@ import { HOME, PAGE } from "../../constants/Common";
 import { UserEvent } from "../../constants/ContextEvent";
 import { useUserDispatch } from "../../contexts/UserContext";
 import { SetItem } from "../../Storages/ClientStorage";
-import cx from 'classnames';
 import { LogoutSvg } from "../Svg";
 
-const LogoutButton = ({ text, classNameIcon, colorIcon, className }) => {
+const LogoutButton = ({ text, size = '24', colorIcon, className, textClass }) => {
     const userDispatch = useUserDispatch();
-    const { instance } = useMsal();
 
     const handleLogout = () => {
-        // instance.logoutRedirect({ postLogoutRedirectUri: "/login" });
         userDispatch({
             'type': UserEvent.LOGOUT
         })
@@ -24,8 +20,8 @@ const LogoutButton = ({ text, classNameIcon, colorIcon, className }) => {
 
     return (
         <button onClick={() => handleLogout()} className={className}>
-            <LogoutSvg color={colorIcon} className={cx(classNameIcon, 'mr-3')} />
-            {text ? text : formatMessage('logout')}
+            <LogoutSvg color={colorIcon} size={size} />
+            <h1 className={textClass}>{text ? text : formatMessage('logout')}</h1>
         </button>
     )
 }

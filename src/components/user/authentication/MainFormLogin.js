@@ -6,19 +6,20 @@ import { SetItem } from '../../../Storages/ClientStorage'
 import { ToastError } from '../../shared/CustomToast'
 import * as styles from './authentication.module.css'
 import LogoHust from '../../../images/Logo_Hust.webp'
-import { Link } from 'gatsby'
-import cx from 'classnames';
-import { MicrosoftSvg } from '../../Svg'
 import { useMsal, useAccount } from '@azure/msal-react'
 import { InteractionRequiredAuthError } from "@azure/msal-browser";
 import { loginRequest, protectedResources } from "../../../../config/microsoftLoginConfig";
 import { useTranslation } from 'react-i18next'
 import Input from '../../shared/input/Input'
 import { isEmpty } from 'lodash'
+import { Link } from 'gatsby'
+import cx from 'classnames';
+import { MicrosoftSvg } from '../../Svg'
 import PasswordInput from '../../shared/input/PasswordInput'
 
 const MainFormLogin = () => {
     const { t } = useTranslation();
+    const [microsoftClick, setMicrosoftClick] = useState(false);
     const [password, setPassword] = useState('');
     const [username, setUsername] = useState('');
     const [requireUsername, setRequireUsername] = useState(false);
@@ -39,6 +40,7 @@ const MainFormLogin = () => {
     }
 
     const swidthPage = (response) => {
+        setMicrosoftClick(false);
         const role = response.data.user.role;
 
         if (role.includes(STUDENT)) {
@@ -56,7 +58,7 @@ const MainFormLogin = () => {
     }
 
     useEffect(() => {
-        if (account && inProgress === "none") {
+        if (account && microsoftClick && inProgress === "none") {
             instance.acquireTokenSilent({
                 scopes: protectedResources.graphMe.scopes,
                 account: account
@@ -66,7 +68,6 @@ const MainFormLogin = () => {
                     else ToastError(res.data);
                 })
             }).catch((error) => {
-                // in case if silent token acquisition fails, fallback to an interactive method
                 if (error instanceof InteractionRequiredAuthError) {
                     if (account && inProgress === "none") {
                         instance.acquireTokenPopup({
@@ -76,7 +77,7 @@ const MainFormLogin = () => {
                                 if (res.status) swidthPage(res)
                                 else ToastError(res.data);
                             })
-                        }).catch(error => {});
+                        }).catch(error => ToastError(error));
                     }
                 }
             })
@@ -97,6 +98,7 @@ const MainFormLogin = () => {
     }
 
     const microsoftLogin = () => {
+        setMicrosoftClick(true);
         instance.loginPopup(loginRequest);
     }
 

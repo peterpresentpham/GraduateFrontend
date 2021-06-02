@@ -2,7 +2,7 @@ export const GetItem = (key, type) => {
     let result = '';
     if (type == 'local') result = localStorage.getItem(key);
     else result = sessionStorage.getItem(key);
-    if (result == 'null') return undefined;
+    if (result == 'null' || result == '') return undefined;
     return result;
 }
 

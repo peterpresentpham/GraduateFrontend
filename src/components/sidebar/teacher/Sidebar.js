@@ -44,12 +44,6 @@ const Sidebar = () => {
                     </button>
                 </li>
                 <li>
-                    <button onClick={() => handleSwitchPage(ANNOUNCEMENT)} className={page == ANNOUNCEMENT ? style1 : style2}>
-                        <AnnouncementSvg color={page == ANNOUNCEMENT ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == ANNOUNCEMENT ? "text-white" : ""}>{formatMessage('announcements')}</span>
-                    </button>
-                </li>
-                <li>
                     <button onClick={() => handleSwitchPage(COURSES)} className={page == COURSES ? style1 : style2}>
                         <CoursesSvg color={page == COURSES ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
                         <span className={page == COURSES ? "text-white" : ""}>{formatMessage('courses')}</span>
@@ -59,6 +53,12 @@ const Sidebar = () => {
                     <button onClick={() => handleSwitchPage(EVALUATE)} className={page == EVALUATE ? style1 : style2}>
                         <ChartSvg color={page == EVALUATE ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
                         <span className={page == EVALUATE ? "text-white" : ""}>{formatMessage('evaluate')}</span>
+                    </button>
+                </li>
+                <li>
+                    <button onClick={() => handleSwitchPage(ANNOUNCEMENT)} className={page == ANNOUNCEMENT ? style1 : style2}>
+                        <AnnouncementSvg color={page == ANNOUNCEMENT ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
+                        <span className={page == ANNOUNCEMENT ? "text-white" : ""}>{formatMessage('announcements')}</span>
                     </button>
                 </li>
                 <li>

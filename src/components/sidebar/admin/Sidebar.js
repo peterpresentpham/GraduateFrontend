@@ -107,7 +107,6 @@ const Sidebar = () => {
                 <div className="flex -mb-px">
                     <LogoutButton
                         colorIcon={'rgba(17, 24, 39, var(--tw-text-opacity))'}
-                        classNameIcon="h-6 w-6 mr-2"
                         text={t('logout')}
                         className={styles.itemList}
                     />

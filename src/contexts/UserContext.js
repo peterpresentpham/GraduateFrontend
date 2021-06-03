@@ -8,7 +8,6 @@ import { initAdminState, initStudentState, initTeacherState } from "../utils"
 const UserContext = createContext({});
 
 const UserProvider = ({ children }) => {
-
     const memoizedReducer = useCallback(
         (state, { type, payload }) => {
             let newState;

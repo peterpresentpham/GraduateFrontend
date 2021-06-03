@@ -48,10 +48,12 @@ const Courses = () => {
         for (var i = 0; i < len; i++) {
             if (!!visible[i]) {
                 countVisible++;
-                if (answerTemp == null) answerTemp = data[i]['answer_statistic'];
-                else data[i]['answer_statistic'].forEach((element, index) => {
-                    answerTemp[index]['score'] += element['score'];
-                })
+                if (data[i]['answer_statistic'].length > 0) {
+                    if (answerTemp == null) answerTemp = data[i]['answer_statistic'];
+                    else data[i]['answer_statistic'].forEach((element, index) => {
+                        answerTemp[index]['score'] += element['score'];
+                    })
+                }
             }
         }
         answerTemp = answerTemp == null ? [] : answerTemp.map(element => {

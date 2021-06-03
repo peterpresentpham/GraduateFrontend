@@ -133,6 +133,7 @@
     "edit": "Chỉnh sửa",
     "send": "Gửi",
     "question": "Câu hỏi",
+    "answer": "Câu trả lời",
     "detail": "Chi tiết",
     "accuracy": "Xác thực",
     "inaccuracy": "Không xác thực",
@@ -195,5 +196,6 @@
     "publicationInfo": "Thông tin công bố khoa học",
     "authorInfo": "Thông tin tác giả",
     "otherInfo": "Thông tin khác",
-    "linkInvalid": "Nhập đúng định dạng đường link"
+    "linkInvalid": "Nhập đúng định dạng đường link",
+    "score": "Điểm"
 }

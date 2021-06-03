@@ -16,38 +16,90 @@ import { FaFileExport } from 'react-icons/fa';
 import { AiOutlineAppstoreAdd } from 'react-icons/ai';
 import * as styles from '../BaseModal.module.css';
 import cx from 'classnames';
-import { useQuestionDispatch } from "../../contexts/Questioncontext";
+import saveAs from 'file-saver';
+import { useQuestionDispatch, useQuestionSelector } from "../../contexts/Questioncontext";
+import { QuestionEvent } from "../../constants/ContextEvent";
+import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 
-const QuestionElement = ({ data, state, isFirst = false, isLast = false }) => {
-    const [question, setQuestion] = state;
+const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
     const [element, setelement] = useState(null);
+    const [count, setCount] = useState(null);
+    const questionDispatch = useQuestionDispatch();
 
     useEffect(() => {
         setelement(data);
-    }, [data])
+        setCount(index);
+    }, [data, index])
 
-    const onQuestionTitleChange = (questionId, value) => {
-
+    const onQuestionTitleChange = (index, value) => {
+        questionDispatch({
+            'type': QuestionEvent.CHANGE_QUESTION_TITLE,
+            'payload': {
+                'index': index,
+                'value': value
+            }
+        })
     }
 
-    const onAnswerTitleChange = (questionId, answerIndex, value) => {
-
+    const onAnswerTitleChange = (questionIndex, answerIndex, value) => {
+        questionDispatch({
+            'type': QuestionEvent.CHANGE_ANSWER_TITLE,
+            'payload': {
+                'questionIndex': questionIndex,
+                'answerIndex': answerIndex,
+                'value': value
+            }
+        })
     }
 
-    const handleQuestionMoveUp = () => {
+    const onAnswerScoreChange = (questionIndex, answerIndex, value) => {
+        questionDispatch({
+            'type': QuestionEvent.CHANGE_ANSWER_SCORE,
+            'payload': {
+                'questionIndex': questionIndex,
+                'answerIndex': answerIndex,
+                'value': value
+            }
+        })
+    }
+
+    const handleQuestionMoveUp = (index) => {
+        questionDispatch({
+            'type': QuestionEvent.ON_MOVE_QUESTION_UP,
+            'payload': { 'index': index }
+        })
     };
 
-    const handleQuestionMoveDown = () => {
+    const handleQuestionMoveDown = (index) => {
+        console.log('1234');
+        questionDispatch({
+            'type': QuestionEvent.ON_MOVE_QUESTION_DOWN,
+            'payload': { 'index': index }
+        })
     };
 
     const handleQuestionDelete = () => {
 
     }
 
-    const handleAnswerMoveUp = () => {
+    const handleAnswerMoveUp = (questionIndex, answerIndex) => {
+        questionDispatch({
+            'type': QuestionEvent.ON_MOVE_ANSWER_UP,
+            'payload': {
+                'questionIndex': questionIndex,
+                'answerIndex': answerIndex
+            }
+        })
     };
 
-    const handleAnswerMoveDown = () => {
+    const handleAnswerMoveDown = (questionIndex, answerIndex) => {
+        questionDispatch({
+            'type': QuestionEvent.ON_MOVE_ANSWER_DOWN,
+            'payload': {
+                'questionIndex': questionIndex,
+                'answerIndex': answerIndex
+            }
+        })
     };
 
     const handleAnswerDelete = () => {
@@ -64,19 +116,19 @@ const QuestionElement = ({ data, state, isFirst = false, isLast = false }) => {
                 <div className="p-5 my-3 border-2 border-gray-100 bg-gray-100 block rounded-md">
                     <div className="grid grid-cols-5 gap-4">
                         <Input value={element.title}
-                            onChange={(e) => onQuestionTitleChange(element.id, e.target.value)}
+                            onChange={(e) => onQuestionTitleChange(count, e.target.value)}
                             className="col-span-4"
                         />
                         <div className="flex col-span-1 py-2 mt-1 justify-center border-gray-300 rounded-md border-2">
                             <Button className={styles.buttonFunction}
                                 isDisabled={isLast}
                                 icon={IoIosArrowDown}
-                                onClick={() => handleQuestionMoveDown()}
+                                onClick={() => handleQuestionMoveDown(count)}
                             />
                             <Button className={cx(styles.buttonFunction, 'ml-3')}
                                 isDisabled={isFirst}
                                 icon={IoIosArrowUp}
-                                onClick={() => handleQuestionMoveUp()}
+                                onClick={() => handleQuestionMoveUp(count)}
                             />
                             <Button className={cx(styles.buttonFunction, 'ml-3')}
                                 icon={RiDeleteBin5Fill}
@@ -85,29 +137,38 @@ const QuestionElement = ({ data, state, isFirst = false, isLast = false }) => {
                         </div>
                     </div>
                     <div>
-                        {element.answers.map((answer, index) => (
-                            <div className="relative">
-                                <Input value={answer.title}
-                                    onChange={(e) => onAnswerTitleChange(element.id, index, e.target.value)}
-                                />
-                                <div className="flex mr-2 py-3 absolute z-50 right-0 top-0 h-full">
-                                    <Button className={styles.buttonFunction}
-                                        isDisabled={isLast}
-                                        icon={IoIosArrowDown}
-                                        onClick={() => handleAnswerMoveDown()}
+                        {element.answers.map((answer, index) => {
+                            const length = element.answers.length;
+
+                            return (
+                                <div className="grid grid-cols-5 gap-4">
+                                    <Input value={answer.title}
+                                        onChange={(e) => onAnswerTitleChange(count, index, e.target.value)}
+                                        className="col-span-2"
                                     />
-                                    <Button className={cx(styles.buttonFunction, 'ml-3')}
-                                        isDisabled={isFirst}
-                                        icon={IoIosArrowUp}
-                                        onClick={() => handleAnswerMoveUp()}
+                                    <Input value={answer.score} type="number"
+                                        onChange={(e) => onAnswerScoreChange(count, index, e.target.value)}
+                                        className="col-span-2"
                                     />
-                                    <Button className={cx(styles.buttonFunction, 'ml-3')}
-                                        icon={RiDeleteBin5Fill}
-                                        onClick={() => handleAnswerDelete()}
-                                    />
+                                    <div className="flex col-span-1 py-2 mt-1 justify-center border-gray-300 rounded-md border-2">
+                                        <Button className={styles.buttonFunction}
+                                            isDisabled={index == length - 1}
+                                            icon={IoIosArrowDown}
+                                            onClick={() => handleAnswerMoveDown(count, index)}
+                                        />
+                                        <Button className={cx(styles.buttonFunction, 'ml-3')}
+                                            isDisabled={index == 0}
+                                            icon={IoIosArrowUp}
+                                            onClick={() => handleAnswerMoveUp(count, index)}
+                                        />
+                                        <Button className={cx(styles.buttonFunction, 'ml-3')}
+                                            icon={RiDeleteBin5Fill}
+                                            onClick={() => handleAnswerDelete()}
+                                        />
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            )
+                        })}
                         <div>
                             <Button className={cx(styles.buttonFunction, 'ml-3')}
                                 icon={AiOutlineAppstoreAdd}
@@ -124,11 +185,9 @@ const CourseFormModal = () => {
     const modalRef = useRef(null);
     const [open, setOpen] = useState(false);
     const [data, setData] = useState(null);
-    const [originQuestion, setOrigin] = useState(null);
-    const [question, setQuestion] = useState([]);
     const [count, setCount] = useState(0);
+    const question = useQuestionSelector();
     const questionDispatch = useQuestionDispatch();
-
     const { t } = useTranslation();
 
     const { emitter } = useContext(ModalContext)
@@ -146,14 +205,42 @@ const CourseFormModal = () => {
             if (open) {
                 const res = await GetQuestionByCourse(data['id'], GetItem(JWT, 'local'));
                 if (res.status) {
-                    setOrigin(res.data.question);
-                    setQuestion(res.data.question);
+                    questionDispatch({
+                        'type': QuestionEvent.INIT_QUESTION,
+                        'payload': res.data.question
+                    })
                     setCount(res.data.question.length);
                 }
                 else ToastError(t('fail'));
             }
         })();
     }, [open]);
+
+    const handleAddQuestion = () => {
+
+    }
+
+    const handleExportExcel = async () => {
+        var workbook = new ExcelJS.Workbook();
+        var worksheet = workbook.addWorksheet();
+        worksheet.columns = [
+            { header: t('question'), key: "question", width: 40 },
+            { header: t('answer'), key: "answer", width: 30 },
+            { header: t('score'), key: "score", width: 10 }
+        ];
+        let count = 2;
+        question.forEach(element => {
+            element.answers.forEach(answer => {
+                worksheet.addRow({ answer: answer['title'], score: answer['score'] });
+            })
+            const length = element.answers.length;
+            worksheet.mergeCells(`A${count}:A${count + length - 1}`);
+            worksheet.getCell(`A${count}`).value = element.title;
+            count += length;
+        });
+        const buffer = await workbook.xlsx.writeBuffer();
+        saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'myproject.xlsx');
+    }
 
     const onDestroy = () => {
         setData(null)
@@ -171,20 +258,19 @@ const CourseFormModal = () => {
                 <div className="flex">
                     <Button className={cx(styles.buttonFunction, 'ml-3')}
                         icon={AiOutlineAppstoreAdd}
-                        onClick={() => handleQuestionMoveUp()}
+                        onClick={() => handleAddQuestion()}
                     />
                     <Button className={cx(styles.buttonFunction, 'ml-3')}
                         icon={FaFileExport}
-                        onClick={() => handleQuestionMoveUp()}
+                        onClick={() => handleExportExcel()}
                     />
                 </div>
             </div>
-            {question.map((element, index) => (
+            {question?.map((element, index) => (
                 <QuestionElement
                     isFirst={index == 0}
                     isLast={index == count - 1}
-                    data={element}
-                    state={[question, setQuestion]}
+                    data={element} index={index}
                 />
             ))}
         </BaseModal>

@@ -50,6 +50,13 @@ export const FAIL_NOTIFICATION = 'fail_notification'
 export const SUCCESS_NOTIFICATION = 'success_notification'
 export const COMPLETE_NOTIFICATION = 'complete_notification'
 
+export const NEW_QUESTION = 'new_question'
+export const NEW_ANSWER = 'new_answer'
+export const UPDATE_QUESION = 'update_question'
+export const UPDATE_ANSWER = 'update_answer'
+export const DELETE_QUESTION = 'delete_question'
+export const DELETE_ANSWER = 'delete_answer'
+
 export const isProduction = process.env.NODE_ENV === 'production';
 
 let BASE_URL_PARAM;

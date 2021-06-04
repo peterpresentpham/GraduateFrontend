@@ -34,5 +34,7 @@ export const QuestionEvent = {
     ON_MOVE_QUESTION_UP: 'on_move_question_up',
     ON_MOVE_QUESTION_DOWN: 'on_move_question_down',
     ON_MOVE_ANSWER_UP: 'on_move_answer_up',
-    ON_MOVE_ANSWER_DOWN: 'on_move_answer_down'
+    ON_MOVE_ANSWER_DOWN: 'on_move_answer_down',
+    DELETE_QUESTION: 'delete_question',
+    DELETE_ANSWER: 'delete_answer'
 }

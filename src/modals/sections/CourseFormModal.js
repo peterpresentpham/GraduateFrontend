@@ -1,9 +1,9 @@
 import { formatMessage } from "devextreme/localization";
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next";
-import { GetQuestionByCourse } from "../../api/question";
-import { ToastError } from "../../components/shared/CustomToast";
-import { JWT } from "../../constants/Common";
+import { GetQuestionByCourse, UpdateQuestionByCourse } from "../../api/question";
+import { ToastError, ToastSuccess } from "../../components/shared/CustomToast";
+import { DELETE_ANSWER, DELETE_QUESTION, JWT } from "../../constants/Common";
 import ModalEvents from "../../constants/ModalEvents";
 import ModalContext from "../../contexts/ModalContext";
 import { GetItem } from "../../Storages/ClientStorage";
@@ -71,15 +71,17 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
     };
 
     const handleQuestionMoveDown = (index) => {
-        console.log('1234');
         questionDispatch({
             'type': QuestionEvent.ON_MOVE_QUESTION_DOWN,
             'payload': { 'index': index }
         })
     };
 
-    const handleQuestionDelete = () => {
-
+    const handleQuestionDelete = (questionIndex) => {
+        questionDispatch({
+            'type': QuestionEvent.DELETE_QUESTION,
+            'payload': { 'questionIndex': questionIndex }
+        })
     }
 
     const handleAnswerMoveUp = (questionIndex, answerIndex) => {
@@ -102,12 +104,21 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
         })
     };
 
-    const handleAnswerDelete = () => {
-
+    const handleAnswerDelete = (questionIndex, answerIndex) => {
+        questionDispatch({
+            'type': QuestionEvent.DELETE_ANSWER,
+            'payload': {
+                'questionIndex': questionIndex,
+                'answerIndex': answerIndex
+            }
+        })
     }
 
-    const handleAnswerAdd = () => {
-
+    const handleAnswerAdd = (questionIndex) => {
+        questionDispatch({
+            'type': QuestionEvent.ADD_ANSWER,
+            'payload': { 'questionIndex': questionIndex }
+        })
     }
 
     return (
@@ -132,7 +143,7 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
                             />
                             <Button className={cx(styles.buttonFunction, 'ml-3')}
                                 icon={RiDeleteBin5Fill}
-                                onClick={() => handleQuestionDelete()}
+                                onClick={() => handleQuestionDelete(count)}
                             />
                         </div>
                     </div>
@@ -141,38 +152,41 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
                             const length = element.answers.length;
 
                             return (
-                                <div className="grid grid-cols-5 gap-4">
-                                    <Input value={answer.title}
-                                        onChange={(e) => onAnswerTitleChange(count, index, e.target.value)}
-                                        className="col-span-2"
-                                    />
-                                    <Input value={answer.score} type="number"
-                                        onChange={(e) => onAnswerScoreChange(count, index, e.target.value)}
-                                        className="col-span-2"
-                                    />
-                                    <div className="flex col-span-1 py-2 mt-1 justify-center border-gray-300 rounded-md border-2">
-                                        <Button className={styles.buttonFunction}
-                                            isDisabled={index == length - 1}
-                                            icon={IoIosArrowDown}
-                                            onClick={() => handleAnswerMoveDown(count, index)}
-                                        />
-                                        <Button className={cx(styles.buttonFunction, 'ml-3')}
-                                            isDisabled={index == 0}
-                                            icon={IoIosArrowUp}
-                                            onClick={() => handleAnswerMoveUp(count, index)}
-                                        />
-                                        <Button className={cx(styles.buttonFunction, 'ml-3')}
-                                            icon={RiDeleteBin5Fill}
-                                            onClick={() => handleAnswerDelete()}
-                                        />
-                                    </div>
-                                </div>
+                                <>
+                                    {answer['status'] != DELETE_ANSWER &&
+                                        <div className="grid grid-cols-5 gap-4">
+                                            <Input value={answer.title}
+                                                onChange={(e) => onAnswerTitleChange(count, index, e.target.value)}
+                                                className="col-span-2"
+                                            />
+                                            <Input value={answer.score} type="number"
+                                                onChange={(e) => onAnswerScoreChange(count, index, e.target.value)}
+                                                className="col-span-2"
+                                            />
+                                            <div className="flex col-span-1 py-2 mt-1 justify-center border-gray-300 rounded-md border-2">
+                                                <Button className={styles.buttonFunction}
+                                                    isDisabled={index == length - 1}
+                                                    icon={IoIosArrowDown}
+                                                    onClick={() => handleAnswerMoveDown(count, index)}
+                                                />
+                                                <Button className={cx(styles.buttonFunction, 'ml-3')}
+                                                    isDisabled={index == 0}
+                                                    icon={IoIosArrowUp}
+                                                    onClick={() => handleAnswerMoveUp(count, index)}
+                                                />
+                                                <Button className={cx(styles.buttonFunction, 'ml-3')}
+                                                    icon={RiDeleteBin5Fill}
+                                                    onClick={() => handleAnswerDelete(count, index)}
+                                                />
+                                            </div>
+                                        </div>}
+                                </>
                             )
                         })}
                         <div>
                             <Button className={cx(styles.buttonFunction, 'ml-3')}
                                 icon={AiOutlineAppstoreAdd}
-                                onClick={() => handleAnswerAdd()}
+                                onClick={() => handleAnswerAdd(count)}
                             />
                         </div>
                     </div>
@@ -187,6 +201,7 @@ const CourseFormModal = () => {
     const [data, setData] = useState(null);
     const [count, setCount] = useState(0);
     const question = useQuestionSelector();
+    const [loading, setLoading] = useState(false);
     const questionDispatch = useQuestionDispatch();
     const { t } = useTranslation();
 
@@ -217,7 +232,7 @@ const CourseFormModal = () => {
     }, [open]);
 
     const handleAddQuestion = () => {
-
+        questionDispatch({ 'type': QuestionEvent.ADD_QUESTION })
     }
 
     const handleExportExcel = async () => {
@@ -242,6 +257,24 @@ const CourseFormModal = () => {
         saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'myproject.xlsx');
     }
 
+    const onSubmit = async () => {
+        setLoading(true);
+        console.log(question);
+        const res = await UpdateQuestionByCourse(data['id'], question, GetItem(JWT, 'local'));
+        if (res.status) ToastSuccess(t('success'));
+        else ToastError(t('fail'));
+        setLoading(false);
+    }
+
+    const submitAction = (
+        <>
+            <button className="p-2 border-2 text-white rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 focus:outline-none"
+                type="submit" onClick={() => onSubmit()}>
+                {loading ? t("loading") : t('edit')}
+            </button>
+        </>
+    )
+
     const onDestroy = () => {
         setData(null)
     }
@@ -250,6 +283,7 @@ const CourseFormModal = () => {
         <BaseModal
             ref={modalRef}
             onDestroy={onDestroy}
+            action={submitAction}
             state={[open, setOpen]}
             title={`${formatMessage('course')}: ${data ? data.name : null}`}
             style={{ width: '80%', height: '95%' }}
@@ -267,11 +301,14 @@ const CourseFormModal = () => {
                 </div>
             </div>
             {question?.map((element, index) => (
-                <QuestionElement
-                    isFirst={index == 0}
-                    isLast={index == count - 1}
-                    data={element} index={index}
-                />
+                <>
+                    {element['status'] != DELETE_QUESTION &&
+                        <QuestionElement
+                            isFirst={index == 0}
+                            isLast={index == count - 1}
+                            data={element} index={index}
+                        />}
+                </>
             ))}
         </BaseModal>
     )

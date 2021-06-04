@@ -1,11 +1,14 @@
-import React, { createContext, memo, useContext, useCallback, useReducer, useState } from "react"
+import React, { createContext, memo, useContext, useCallback, useReducer } from "react"
 import { get, isUndefined, clone } from "lodash"
 import { QuestionEvent } from "../constants/ContextEvent";
 import arrayMove from "array-move"
+import { useTranslation } from "react-i18next";
+import { DELETE_ANSWER, DELETE_QUESTION, NEW_ANSWER, NEW_QUESTION, UPDATE_ANSWER, UPDATE_QUESION } from "../constants/Common";
 
 const QuestionContext = createContext({});
 
 const QuestionProvider = ({ children }) => {
+    const { t } = useTranslation();
 
     const memoizedReducer = useCallback(
         (state, { type, payload }) => {
@@ -17,21 +20,44 @@ const QuestionProvider = ({ children }) => {
                 case QuestionEvent.INIT_QUESTION:
                     newState = payload;
                     return newState;
+                case QuestionEvent.ADD_QUESTION:
+                    newState = clone(state);
+                    newState.push({
+                        'title': t('question'),
+                        'status': NEW_QUESTION,
+                        'answers': [{
+                            'title': t('answer'),
+                            'score': 0.0
+                        }]
+                    })
+                    return newState;
+                case QuestionEvent.ADD_ANSWER:
+                    index = payload.questionIndex;
+                    newState = clone(state);
+                    newState[index]['answers'].push({
+                        'status': NEW_ANSWER,
+                        'title': t('answer'),
+                        'score': 0.0
+                    })
+                    return newState;
                 case QuestionEvent.CHANGE_QUESTION_TITLE:
                     newState = clone(state);
                     newState[payload.index]['title'] = payload.value;
+                    newState[payload.index]['status'] = UPDATE_QUESION;
                     return newState;
                 case QuestionEvent.CHANGE_ANSWER_TITLE:
                     index = payload.questionIndex;
                     answerIndex = payload.answerIndex;
                     newState = clone(state);
-                    newState[index]['answers'][answerIndex]['title'] = payload['value']
+                    newState[index]['answers'][answerIndex]['title'] = payload['value'];
+                    newState[index]['answers'][answerIndex]['status'] = UPDATE_ANSWER;
                     return newState;
                 case QuestionEvent.CHANGE_ANSWER_SCORE:
                     index = payload.questionIndex;
                     answerIndex = payload.answerIndex;
                     newState = clone(state);
                     newState[index]['answers'][answerIndex]['score'] = payload['value']
+                    newState[index]['answers'][answerIndex]['status'] = UPDATE_ANSWER;
                     return newState;
                 case QuestionEvent.ON_MOVE_QUESTION_UP:
                     index = payload.index;
@@ -47,6 +73,7 @@ const QuestionProvider = ({ children }) => {
                     items = arrayMove(state[index]['answers'], answerIndex, answerIndex - 1);
                     newState = clone(state);
                     newState[index]['answers'] = items;
+                    newState[index]['status'] = UPDATE_QUESION;
                     return newState;
                 case QuestionEvent.ON_MOVE_ANSWER_DOWN:
                     index = payload.questionIndex;
@@ -54,6 +81,18 @@ const QuestionProvider = ({ children }) => {
                     items = arrayMove(state[index]['answers'], answerIndex, answerIndex + 1);
                     newState = clone(state);
                     newState[index]['answers'] = items;
+                    newState[index]['status'] = UPDATE_QUESION;
+                    return newState;
+                case QuestionEvent.DELETE_QUESTION:
+                    index = payload.questionIndex;
+                    newState = clone(state);
+                    newState[index]['status'] = DELETE_QUESTION;
+                    return newState;
+                case QuestionEvent.DELETE_ANSWER:
+                    index = payload.questionIndex;
+                    answerIndex = payload.answerIndex;
+                    newState = clone(state);
+                    newState[index]['answers'][answerIndex]['status'] = DELETE_ANSWER;
                     return newState;
                 default:
                     throw new Error()

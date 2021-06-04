@@ -113,7 +113,7 @@ const Evaluate = () => {
                 autoNavigateToFocusedRow={autoNavigateToFocusedRow}
                 onFocusedRowChanging={onFocusedRowChanging}
                 onFocusedRowChanged={onFocusedRowChanged}
-                onExporting={exportExcel}
+                onExporting={e => exportExcel(e, 'evaluate')}
                 showBorders={true}
             >
                 <Sorting mode="multiple" />

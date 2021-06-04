@@ -3,6 +3,7 @@
   Frontend của hệ thống
 </h1>
 
+---
 ### Công nghệ, thư viện
 - **React**: Xây dựng giao diện, tham khảo: [docs](https://reactjs.org/docs/getting-started.html)
 - **React-Context**: Cung cấp cơ chế lưu trữ và quản lý state một cách thuận tiện và dễ dàng, tham khảo: [docs](https://reactjs.org/docs/context.html)
@@ -21,8 +22,8 @@
 * Build chương trình: `npm run build` hoặc `gatsby build`
 * Chạy test: `npm run test`
 * Đóng gói bằng docker: `docker build -t graduate_frontend .`
-* Triển khai ứng dụng lên firebase:
-      - `chắc chắn đã build chương trình`
+* Triển khai ứng dụng lên firebase: <br />
+      - `chắc chắn đã build chương trình` <br />
       - `chạy lệnh npm run deploy`
 
 

@@ -17,7 +17,7 @@ import { findIndex } from 'lodash';
 import { Tooltip } from '@material-ui/core';
 import { SiOpslevel } from 'react-icons/si';
 import StudentEducationChart from '../../components/user/StudentEducationChart';
-import { exportExcel } from '../../utils';
+import { exportExcel, onFocusedRowChanging } from '../../utils';
 
 const Courses = () => {
     const courses = useClassSelector();
@@ -43,25 +43,6 @@ const Courses = () => {
             }
         })();
     }, []);
-
-    const onFocusedRowChanging = (e) => {
-        var rowsCount = e.component.getVisibleRows().length,
-            pageCount = e.component.pageCount(),
-            pageIndex = e.component.pageIndex(),
-            key = e.event && e.event.key;
-
-        if (key && e.prevRowIndex === e.newRowIndex) {
-            if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
-                e.component.pageIndex(pageIndex + 1).done(function () {
-                    e.component.option('focusedRowIndex', 0);
-                });
-            } else if (e.newRowIndex === 0 && pageIndex > 0) {
-                e.component.pageIndex(pageIndex - 1).done(function () {
-                    e.component.option('focusedRowIndex', rowsCount - 1);
-                });
-            }
-        }
-    }
 
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;
@@ -91,7 +72,9 @@ const Courses = () => {
         return (
             <Tooltip title={formatMessage('rate')} placement='top' arrow>
                 <button className={cx(styles.button, styles.greenButton)}
-                    onClick={() => handleRate(courses[index])}><SiOpslevel /></button>
+                    onClick={() => handleRate(courses[index])}>
+                    <SiOpslevel />
+                </button>
             </Tooltip>
         )
     }
@@ -113,7 +96,7 @@ const Courses = () => {
                 autoNavigateToFocusedRow={autoNavigateToFocusedRow}
                 onFocusedRowChanging={onFocusedRowChanging}
                 onFocusedRowChanged={onFocusedRowChanged}
-                onExporting={exportExcel}
+                onExporting={e => exportExcel(e, 'course')}
             >
                 <Paging defaultPageSize={10} />
                 <SearchPanel visible={true} />

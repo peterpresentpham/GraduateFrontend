@@ -181,7 +181,7 @@ const StudentList = () => {
                         <DataGrid
                             dataSource={detail}
                             showBorders={true}
-                            onExporting={exportExcel}
+                            onExporting={e => exportExcel(e, 'student-list')}
                             showBorders
                             repaintChangesOnly
                             onSaved={onSaved}

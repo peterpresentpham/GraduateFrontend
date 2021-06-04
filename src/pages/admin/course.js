@@ -45,7 +45,7 @@ const Course = () => {
             <DataGrid
                 dataSource={courses}
                 showBorders={true}
-                onExporting={exportExcel}
+                onExporting={e => exportExcel(e, 'course')}
             >
                 <Paging defaultPageSize={20} />
                 <SearchPanel visible={true} />

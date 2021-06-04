@@ -254,7 +254,7 @@ const CourseFormModal = () => {
             count += length;
         });
         const buffer = await workbook.xlsx.writeBuffer();
-        saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'myproject.xlsx');
+        saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'question.xlsx');
     }
 
     const onSubmit = async () => {

@@ -9,7 +9,7 @@ import { GetItem } from "../../Storages/ClientStorage";
 import CustomLine from "../../components/customchar/CustomLine";
 import { formatMessage } from "devextreme/localization";
 import ArrayStore from "devextreme/data/array_store";
-import { exportExcel, Round } from "../../utils";
+import { exportExcel, Round, onFocusedRowChanging } from "../../utils";
 import * as styles from './teacher.module.css';
 
 const series = [
@@ -50,25 +50,6 @@ const Evaluate = () => {
         })();
     }, []);
 
-    const onFocusedRowChanging = (e) => {
-        var rowsCount = e.component.getVisibleRows().length,
-            pageCount = e.component.pageCount(),
-            pageIndex = e.component.pageIndex(),
-            key = e.event && e.event.key;
-
-        if (key && e.prevRowIndex === e.newRowIndex) {
-            if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
-                e.component.pageIndex(pageIndex + 1).done(function () {
-                    e.component.option('focusedRowIndex', 0);
-                });
-            } else if (e.newRowIndex === 0 && pageIndex > 0) {
-                e.component.pageIndex(pageIndex - 1).done(function () {
-                    e.component.option('focusedRowIndex', rowsCount - 1);
-                });
-            }
-        }
-    }
-
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;
         setSelectItem(dataRow);
@@ -98,7 +79,7 @@ const Evaluate = () => {
                     autoNavigateToFocusedRow={autoNavigateToFocusedRow}
                     onFocusedRowChanging={onFocusedRowChanging}
                     onFocusedRowChanged={onFocusedRowChanged}
-                    onExporting={exportExcel}
+                    onExporting={e => exportExcel(e, 'evaluate')}
                 >
                     <Sorting mode="multiple" />
                     <Column

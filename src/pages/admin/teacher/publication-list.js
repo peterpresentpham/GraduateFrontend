@@ -9,7 +9,7 @@ import DataGrid, {
     Column, Grouping, GroupItem, GroupPanel, Pager, Export,
     Paging, SearchPanel, Summary, HeaderFilter
 } from 'devextreme-react/data-grid';
-import { exportExcel } from '../../../utils';
+import { exportExcel, onFocusedRowChanging } from '../../../utils';
 import { formatMessage } from "devextreme/localization";
 import ArrayStore from "devextreme/data/array_store";
 import { Chart } from "devextreme-react";
@@ -43,25 +43,6 @@ const PublicationList = () => {
             else ToastError(formatMessage('fail'));
         })();
     }, []);
-
-    const onFocusedRowChanging = (e) => {
-        var rowsCount = e.component.getVisibleRows().length,
-            pageCount = e.component.pageCount(),
-            pageIndex = e.component.pageIndex(),
-            key = e.event && e.event.key;
-
-        if (key && e.prevRowIndex === e.newRowIndex) {
-            if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
-                e.component.pageIndex(pageIndex + 1).done(function () {
-                    e.component.option('focusedRowIndex', 0);
-                });
-            } else if (e.newRowIndex === 0 && pageIndex > 0) {
-                e.component.pageIndex(pageIndex - 1).done(function () {
-                    e.component.option('focusedRowIndex', rowsCount - 1);
-                });
-            }
-        }
-    }
 
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;
@@ -140,7 +121,7 @@ const PublicationList = () => {
         e.component.columnOption("corresponding_author", "visible", true);
         e.component.columnOption("weight", "visible", true);
         e.component.columnOption("ability", "visible", true);
-        exportExcel(e);
+        exportExcel(e, 'publication-list');
     }
 
     const onExported = (e) => {

@@ -1,6 +1,5 @@
 import { isArray } from 'lodash'
 import React, { memo, useCallback, useEffect, useState } from "react"
-import { navigate } from "gatsby-link"
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import { GetItem } from "../../Storages/ClientStorage"
 import { PublicationEvent } from "../../constants/ContextEvent"
@@ -136,7 +135,7 @@ const Publication = () => {
         e.component.columnOption("corresponding_author", "visible", true);
         e.component.columnOption("weight", "visible", true);
         e.component.columnOption("ability", "visible", true);
-        exportExcel(e);
+        exportExcel(e, 'publication');
     }
 
     const onExported = (e) => {

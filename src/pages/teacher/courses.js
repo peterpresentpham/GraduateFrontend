@@ -17,7 +17,7 @@ import CustomBar from "../../components/customchar/CustomBar"
 import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
 import { useTranslation } from "react-i18next";
 import ArrayStore from "devextreme/data/array_store";
-import { exportExcel } from "../../utils";
+import { exportExcel, onFocusedRowChanging } from "../../utils";
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'classId', 'courseId', 'semester', 'is_current',
     'teacherName', 'teacherId', 'manageId', 'tc', 'weight']
@@ -169,25 +169,6 @@ const Courses = () => {
         setChart(!isPieChart);
     }
 
-    const onFocusedRowChanging = (e) => {
-        var rowsCount = e.component.getVisibleRows().length,
-            pageCount = e.component.pageCount(),
-            pageIndex = e.component.pageIndex(),
-            key = e.event && e.event.key;
-
-        if (key && e.prevRowIndex === e.newRowIndex) {
-            if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
-                e.component.pageIndex(pageIndex + 1).done(function () {
-                    e.component.option('focusedRowIndex', 0);
-                });
-            } else if (e.newRowIndex === 0 && pageIndex > 0) {
-                e.component.pageIndex(pageIndex - 1).done(function () {
-                    e.component.option('focusedRowIndex', rowsCount - 1);
-                });
-            }
-        }
-    }
-
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;
         setSelectItem(dataRow);
@@ -289,7 +270,7 @@ const Courses = () => {
                     autoNavigateToFocusedRow={autoNavigateToFocusedRow}
                     onFocusedCellChanging={onFocusedRowChanging}
                     onFocusedCellChanged={onFocusedRowChanged}
-                    onExporting={exportExcel}
+                    onExporting={e => exportExcel(e, 'course')}
                     showBorders={true}
                 >
                     <Paging defaultPageSize={10} />
@@ -324,30 +305,28 @@ const Courses = () => {
                     />
                     <Export enabled={true} allowExportSelectedData={true} />
                 </DataGrid>
-                <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
+                <div className="w-full bg-gray-100 border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem &&
-                        <div className="grid bg-gray-100 border-2 border-gray-100 rounded-md p-2 flex">
+                        <div className="grid border-2 border-gray-100 rounded-md p-2 flex">
                             <div className="ml-5">
-                                <div>
-                                    <div className="flex my-2">
-                                        <div>
-                                            {`${t('nameCourse')}: `}
-                                            <b className="text-red-800">{selectItem['name']}</b>
-                                        </div>
-                                        <div>
-                                            <Tooltip title={t('studentList')} placement='top' arrow>
-                                                <button className={cx(styles.button, styles.greenButton)}
-                                                    onClick={() => handleStudentList(selectItem)}>
-                                                    <BiListOl />
-                                                </button>
-                                            </Tooltip>
-                                            <Tooltip title={t('rate')} placement='top' arrow>
-                                                <button className={cx(styles.button, styles.greenButton)}
-                                                    onClick={() => handleChartDisplay(selectItem)}>
-                                                    <AiOutlineAreaChart />
-                                                </button>
-                                            </Tooltip>
-                                        </div>
+                                <div className="flex my-2">
+                                    <div>
+                                        {`${t('nameCourse')}: `}
+                                        <b className="text-red-800">{selectItem['name']}</b>
+                                    </div>
+                                    <div>
+                                        <Tooltip title={t('studentList')} placement='top' arrow>
+                                            <button className={cx(styles.button, styles.greenButton)}
+                                                onClick={() => handleStudentList(selectItem)}>
+                                                <BiListOl />
+                                            </button>
+                                        </Tooltip>
+                                        <Tooltip title={t('rate')} placement='top' arrow>
+                                            <button className={cx(styles.button, styles.greenButton)}
+                                                onClick={() => handleChartDisplay(selectItem)}>
+                                                <AiOutlineAreaChart />
+                                            </button>
+                                        </Tooltip>
                                     </div>
                                 </div>
                                 <div className="flex my-2">

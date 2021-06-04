@@ -40,15 +40,15 @@ const RateModal = () => {
             if (open) {
                 let res = await GetAnswerByStudent(data['manageId'], GetItem(JWT, 'local'));
                 if (res.status) {
-                    setQuestion(res.data.question)
-                    setFeedback(res.data.feedback)
-                    setEdit(true)
+                    setQuestion(res.data.question);
+                    setFeedback(res.data.feedback);
+                    setEdit(true);
                 }
                 else {
                     res = await GetQuestionByCourse(data['courseMongoId'], GetItem(JWT, 'local'));
                     if (res.status) {
                         setQuestion(res.data.question);
-                        setFeedback(res.data.feedback)
+                        setFeedback(res.data.feedback);
                         setEdit(false);
                     }
                 }
@@ -66,7 +66,10 @@ const RateModal = () => {
                     const answers = question[i]['answers'];
                     var length = answers.length;
                     for (var j = 0; j < length; j++) {
-                        if (!!answers[j]['selected']) _check[i] = answers[j]['id']
+                        if (!!answers[j]['selected']) _check[i] = {
+                            'answer_id': answers[j]['id'],
+                            'question_id': question['id']
+                        }
                     }
                 }
                 setCheck(_check);
@@ -74,9 +77,12 @@ const RateModal = () => {
         }
     }, [question, edit])
 
-    const handleClick = (answerId, index) => {
+    const handleClick = (answerId, questionId, index) => {
         let _check = check;
-        _check[index] = answerId;
+        _check[index] = {
+            'answer_id': answerId,
+            'question_id': questionId
+        };
         setCheck(_check);
     }
 
@@ -88,14 +94,12 @@ const RateModal = () => {
         if (isArray(check)) {
             let length = check.length;
             for (var i = 0; i < length; i++) {
-                if (!check[i]) {
-                    return ToastError(formatMessage('courseEvaluate'));
-                }
+                if (!check[i]) return ToastError(formatMessage('courseEvaluate'));
             }
         }
         setLoading(true);
         const res = await UpdateAnswerByStudent(data['manageId'], {
-            'answers_id': check,
+            'answers_object_list': check,
             'feedback': feedback
         }, GetItem(JWT, 'local'));
         if (res.status) {
@@ -150,7 +154,7 @@ const RateModal = () => {
                                                 style={{ width: '20px', height: '20px' }}
                                                 name={element.title}
                                                 value={answer.title}
-                                                onClick={() => handleClick(answer.id, index)}
+                                                onClick={() => handleClick(answer.id, element.id, index)}
                                             />
                                             <label className="ml-4" htmlFor={i}>{answer.title}</label><br />
                                         </div>
@@ -163,7 +167,7 @@ const RateModal = () => {
                                             style={{ width: '20px', height: '20px' }}
                                             name={element.title}
                                             value={answer.title}
-                                            onClick={() => handleClick(answer.id, index)}
+                                            onClick={() => handleClick(answer.id, element.id, index)}
                                         />
                                         <label className="ml-4" htmlFor={i}>{answer.title}</label><br />
                                     </div>

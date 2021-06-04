@@ -1,10 +1,3 @@
-/**
- * Implement Gatsby's Browser APIs in this file.
- *
- * See: https://www.gatsbyjs.com/docs/browser-apis/
- */
-
-// You can delete this file if you're not using it
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core';
 import 'firebase/analytics';
 import 'firebase/auth';
@@ -20,6 +13,7 @@ import { ModalProvider } from './src/contexts/ModalContext';
 import { ClassProvider } from './src/contexts/ClassContext';
 import { PublicationProvider } from './src/contexts/PublicationContext';
 import { StorageProvider } from './src/contexts/StorageContext';
+import { QuestionProvider } from './src/contexts/Questioncontext';
 
 import { msalConfig } from './config/microsoftLoginConfig';
 import './src/utils/dayjs';
@@ -50,7 +44,9 @@ export const wrapRootElement = ({ element }) => (
 						<ClassProvider>
 							<UserProvider>
 								<StorageProvider>
-									{element}
+									<QuestionProvider>
+										{element}
+									</QuestionProvider>
 								</StorageProvider>
 							</UserProvider>
 						</ClassProvider>

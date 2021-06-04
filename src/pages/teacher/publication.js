@@ -191,7 +191,6 @@ const Publication = () => {
 
     const saveChanged = async (changes) => {
         if (changes != undefined) {
-            console.log(changes);
             if (changes.type == 'insert') {
                 setLoading(true);
                 await saveInsertChange(changes.data);

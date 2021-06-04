@@ -132,7 +132,8 @@
     "yourFeedback": "Phản hồi của bạn",
     "edit": "Chỉnh sửa",
     "send": "Gửi",
-    "question": "Câu hỏi",
+    "question": "Question",
+    "answer": "Answer",
     "detail": "Chi tiết",
     "accuracy": "Xác thực",
     "inaccuracy": "Không xác thực",
@@ -195,5 +196,6 @@
     "publicationInfo": "Publication information",
     "authorInfo": "Author information",
     "otherInfo": "Other information",
-    "linkInvalid": "Enter link"
+    "linkInvalid": "Enter link",
+    "score": "Score"
 }

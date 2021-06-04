@@ -19,11 +19,11 @@
 * Cài đặt thư viện: `npm install`
 * Chạy chương trình: `npm run develop` hoặc `gatsby develop`
 * Build chương trình: `npm run build` hoặc `gatsby build`
-* Chạy test: `npm test`
+* Chạy test: `npm run test`
 * Đóng gói bằng docker: `docker build -t graduate_frontend .`
 * Triển khai ứng dụng lên firebase:
-    `chắc chắn đã build chương trình`
-    `chạy lệnh npm run deploy`
+      - `chắc chắn đã build chương trình`
+      - `chạy lệnh npm run deploy`
 
 
 ### Triển khai

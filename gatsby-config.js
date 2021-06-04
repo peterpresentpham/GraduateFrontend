@@ -11,12 +11,6 @@ module.exports = {
 		`gatsby-plugin-react-helmet`,
 		`gatsby-plugin-image`,
 		{
-			resolve: 'gatsby-plugin-load-script',
-			options: {
-				src: 'https://cdn3.devexpress.com/jslib/19.1.13/js/localization/dx.messages.de.js',
-			}
-		},
-		{
 			resolve: `gatsby-source-filesystem`,
 			options: {
 				name: `images`,

@@ -97,7 +97,7 @@ export const FacebookSvg = ({ color, size = "24" }) => (
 
 export const MicrosoftSvg = ({ size = "24" }) => (
     <svg xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-        viewBox="0 0 512 512" style={{ "enableBackground": "new 0 0 512 512;" }} width={size} height={size}>
+        viewBox="0 0 512 512" style={{ "enableBackground": "new 0 0 512 512" }} width={size} height={size}>
         <path fill="#4CAF50" d="M272,240h240V16c0-8.832-7.168-16-16-16H272V240z" />
         <path fill="#F44336" d="M240,240V0H16C7.168,0,0,7.168,0,16v224H240z" />
         <path fill="#2196F3" d="M240,272H0v224c0,8.832,7.168,16,16,16h224V272z" />

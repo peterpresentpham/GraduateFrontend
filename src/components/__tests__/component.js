@@ -4,6 +4,7 @@ import Footer from "../footer/Footer"
 import Header from "../header/Header"
 import StudentSidebar from '../sidebar/student/Sidebar'
 import TeacherSidebar from '../sidebar/teacher/Sidebar'
+import AdminSidebar from '../sidebar/admin/Sidebar'
 
 describe("Header", () => {
 	it("renders Header correctly", () => {
@@ -29,6 +30,13 @@ describe("TeacherSidebar", () => {
 describe("StudentSidebar", () => {
 	it("renders StudentSidebar correctly", () => {
 		const tree = renderer.create(<StudentSidebar />).toJSON()
+		expect(tree).toMatchSnapshot()
+	})
+})
+
+describe("AdminSidebar", () => {
+	it("renders AdminSidebar correctly", () => {
+		const tree = renderer.create(<AdminSidebar />).toJSON()
 		expect(tree).toMatchSnapshot()
 	})
 })

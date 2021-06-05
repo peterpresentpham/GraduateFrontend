@@ -23,7 +23,7 @@
   }
   
   .modal .body {
-    @apply mt-8 mb-10;
+    @apply mt-8 mb-10 relative;
   }
   
   .modal .actions {

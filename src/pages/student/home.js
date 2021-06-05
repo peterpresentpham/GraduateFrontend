@@ -95,7 +95,7 @@ const Detail = () => {
                                     </span>
                                     <span className="tracking-wide">{formatMessage('education')}</span>
                                 </div>
-                                <div className={styles.mainSection}>
+                                {/* <div className={styles.mainSection}>
                                     <div className={styles.mainSectionContainer}>
                                         <DetailElement div={5} title={formatMessage('semester')} text={user.profile.education_information.semester} />
                                         <DetailElement div={5} title={formatMessage('accumulation')} text={user.profile.education_information.accumulation} />
@@ -104,7 +104,7 @@ const Detail = () => {
                                         <DetailElement div={5} title={formatMessage('debt')} text={user.profile.education_information.debt} />
                                         <DetailElement div={5} title={formatMessage('warningLevel')} text={user.profile.education_information.warningLevel} />
                                     </div>
-                                </div>
+                                </div> */}
                             </div>
                             <div className="my-4"></div>
                             <div className={styles.section}>

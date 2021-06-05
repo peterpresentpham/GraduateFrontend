@@ -18,6 +18,7 @@ import { Tooltip } from '@material-ui/core';
 import { SiOpslevel } from 'react-icons/si';
 import StudentEducationChart from '../../components/user/StudentEducationChart';
 import { exportExcel, onFocusedRowChanging } from '../../utils';
+import { ToastError } from '../../components/shared/CustomToast';
 
 const Courses = () => {
     const courses = useClassSelector();
@@ -40,6 +41,7 @@ const Courses = () => {
                         'payload': class_list.data
                     })
                 }
+                else ToastError(class_list.data);
             }
         })();
     }, []);

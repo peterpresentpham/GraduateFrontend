@@ -196,12 +196,15 @@ const StudentList = () => {
                                 dataField="student_id"
                                 caption={formatMessage('studentId')}
                                 allowEditing={false}
+                                alignment="left"
+                                width="8%"
                             />
                             <Column
                                 dataField="name"
                                 caption={formatMessage('name')}
                                 allowEditing={false}
                                 defaultSortOrder="asc"
+                                width="20%"
                             />
                             <Column
                                 dataField="className"
@@ -211,20 +214,23 @@ const StudentList = () => {
                             />
                             <Column
                                 dataField="course"
-                                caption={formatMessage('course')}
+                                caption={formatMessage('_course')}
                                 dataType="string"
                                 allowEditing={false}
+                                width="10%"
                             />
                             <Column
                                 dataField="school"
                                 caption={formatMessage('school')}
                                 dataType="string"
                                 allowEditing={false}
+                                width="20%"
                             />
                             <Column
                                 dataField="processScore"
                                 caption={formatMessage('processScore')}
                                 dataType="number"
+                                width="10%"
                             >
                                 <PatternRule
                                     message={'Điểm số trong khoảng từ 0 đến 10'}
@@ -235,6 +241,7 @@ const StudentList = () => {
                                 dataField="finalScore"
                                 caption={formatMessage('finalScore')}
                                 dataType="number"
+                                width="10%"
                             >
                                 <PatternRule
                                     message={'Điểm số trong khoảng từ 0 đến 10'}

@@ -18,6 +18,7 @@ import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "deve
 import { useTranslation } from "react-i18next";
 import ArrayStore from "devextreme/data/array_store";
 import { exportExcel, onFocusedRowChanging } from "../../utils";
+import { ToastError } from "../../components/shared/CustomToast";
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'classId', 'courseId', 'semester', 'is_current',
     'teacherName', 'teacherId', 'manageId', 'tc', 'weight']
@@ -48,6 +49,7 @@ const Courses = () => {
         for (var i = 0; i < len; i++) {
             if (!!visible[i]) {
                 countVisible++;
+                console.log(data[i]);
                 if (data[i]['answer_statistic'].length > 0) {
                     if (answerTemp == null) answerTemp = data[i]['answer_statistic'];
                     else data[i]['answer_statistic'].forEach((element, index) => {
@@ -143,7 +145,7 @@ const Courses = () => {
 
     useEffect(() => {
         if (data.length > 0) ChangedStatisticByVisible();
-    }, [visible, data])
+    }, [visible])
 
     const handleStudentList = (data) => emitter.emit(ModalEvents.STUDENT_LIST_COURSE, data)
     const handleChartDisplay = (data) => emitter.emit(ModalEvents.COURSES_CHART_MODAL, data)
@@ -158,8 +160,8 @@ const Courses = () => {
     const onSemesterChanged = async (data) => {
         const res = await GetDetailByTeacherSemester(data.value, GetItem(JWT, 'local'));
         if (res.status) {
-            setVisible(new Array(res.data.length).fill(true));
             setData(res.data);
+            setVisible(new Array(res.data.length).fill(true));
             ChangedStatisticBySemester(res.data);
         }
         else ToastError(t('fail'));

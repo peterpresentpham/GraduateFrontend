@@ -26,6 +26,7 @@
     "announcements": "Anouncements",
     "courses": "Courses",
     "course": "Course",
+    "_course": "Course",
     "evaluate": "Evaluate",
     "setting": "Setting",
     "logout": "Logout",

@@ -49,7 +49,6 @@ const Courses = () => {
         for (var i = 0; i < len; i++) {
             if (!!visible[i]) {
                 countVisible++;
-                console.log(data[i]);
                 if (data[i]['answer_statistic'].length > 0) {
                     if (answerTemp == null) answerTemp = data[i]['answer_statistic'];
                     else data[i]['answer_statistic'].forEach((element, index) => {
@@ -217,13 +216,15 @@ const Courses = () => {
                                     {data?.map((element, index) => {
                                         return (
                                             <CheckBox
-                                                className="mt-1"
+                                                className="mt-1 w-full"
                                                 defaultValue={true}
                                                 text={element.class_info.name}
                                                 onValueChanged={(e) => onCheckboxChanged(e, index)}
                                             />
                                         )
                                     })}
+                                    {data?.length == 0 &&
+                                        <div className="my-7 text-center">{t('noData')}</div>}
                                 </div>
                             </div>
                         </div>

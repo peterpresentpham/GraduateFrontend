@@ -87,7 +87,6 @@ const Evaluate = () => {
                         caption={formatMessage('semester')}
                         format="string"
                         alignment="center"
-                        defaultSortOrder="des"
                     />
                     <Column caption={formatMessage('standard')} alignment="center">
                         <Column caption={formatMessage('workResult')} alignment="center">

@@ -259,7 +259,6 @@ const CourseFormModal = () => {
 
     const onSubmit = async () => {
         setLoading(true);
-        console.log(question);
         const res = await UpdateQuestionByCourse(data['id'], question, GetItem(JWT, 'local'));
         if (res.status) ToastSuccess(t('success'));
         else ToastError(t('fail'));

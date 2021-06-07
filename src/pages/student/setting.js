@@ -1,6 +1,6 @@
 import React, { memo, useEffect } from "react"
 import StudentLayout from "../../components/shared/layout/StudentLayout"
-import { JWT } from "../../constants/Common";
+import { JWT, SETTING } from "../../constants/Common";
 import { GetUserProfile } from "../../api/user";
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
 import { GetItem } from "../../Storages/ClientStorage";
@@ -28,7 +28,7 @@ const Setting = () => {
     }, []);
 
     return (
-        <StudentLayout className="box bg-primary-50">
+        <StudentLayout className="box bg-primary-50" page={SETTING}>
             <CommonSetting />
         </StudentLayout>
     )

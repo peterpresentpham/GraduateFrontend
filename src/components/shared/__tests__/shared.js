@@ -10,6 +10,7 @@ import AdminLayout from '../layout/AdminLayout'
 import StudentLayout from '../layout/StudentLayout'
 import TeacherLayout from '../layout/TeacherLayout'
 import AccuracyPoint from '../tooltip/AccuracyPoint'
+import DetailElement from '../DetailElement'
 
 describe("Button", () => {
     it("renders Button correctly", () => {
@@ -86,6 +87,13 @@ describe("StudentLayout", () => {
 describe("AccuracyPoint", () => {
     it("renders AccuracyPoint correctly", () => {
         const tree = renderer.create(<AccuracyPoint />).toJSON()
+        expect(tree).toMatchSnapshot()
+    })
+})
+
+describe("DetailElement", () => {
+    it("renders DetailElement correctly", () => {
+        const tree = renderer.create(<DetailElement />).toJSON()
         expect(tree).toMatchSnapshot()
     })
 })

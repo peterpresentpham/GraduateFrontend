@@ -4,7 +4,7 @@ import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByTeacher } from "../../api/evaluate";
 import { ToastError } from "../../components/shared/CustomToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
-import { JWT } from "../../constants/Common";
+import { EVALUATE, JWT } from "../../constants/Common";
 import { GetItem } from "../../Storages/ClientStorage";
 import CustomLine from "../../components/customchar/CustomLine";
 import { formatMessage } from "devextreme/localization";
@@ -57,7 +57,7 @@ const Evaluate = () => {
     }
 
     return (
-        <TeacherLayout className="box grid grid-rows-6 gap-2">
+        <TeacherLayout className="box grid grid-rows-6 gap-2" page={EVALUATE}>
             <div className="my-5">
                 <CustomLine
                     dataSource={evaluate}

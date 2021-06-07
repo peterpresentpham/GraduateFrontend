@@ -5,7 +5,7 @@ import { GetItem } from "../../Storages/ClientStorage"
 import { PublicationEvent } from "../../constants/ContextEvent"
 import {
     EDIT_PUBLICATION, INACCURACY_PUBLICATION, JWT, LOADING_PUBLICATION,
-    NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION
+    NEW_PUBLICATION, OK_PUBLICATION, PENDING_PUBLICATION, PUBLICATION
 } from "../../constants/Common"
 import {
     AddNewPublication, DeletePublication, EditPublication, GetAllWeightTitles,
@@ -216,7 +216,7 @@ const Publication = () => {
     }, []);
 
     return (
-        <TeacherLayout className="box grid grid-rows-6 gap-4">
+        <TeacherLayout className="box grid grid-rows-6 gap-4" page={PUBLICATION}>
             <div className="box-wrapper row-span-1">
                 {isShow > 0 ?
                     <CustomPie

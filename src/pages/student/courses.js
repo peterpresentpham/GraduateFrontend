@@ -5,7 +5,7 @@ import ModalContext from '../../contexts/ModalContext';
 import cx from 'classnames';
 import * as styles from './student.module.css';
 import { GetItem } from '../../Storages/ClientStorage';
-import { JWT } from '../../constants/Common';
+import { COURSES, JWT } from '../../constants/Common';
 import { GetClassForStudent } from '../../api/classApi';
 import { ClassEvent } from '../../constants/ContextEvent';
 import StudentLayout from '../../components/shared/layout/StudentLayout';
@@ -82,7 +82,7 @@ const Courses = () => {
     }
 
     return (
-        <StudentLayout className="box grid-rows-6 gap-4 bg-primary-50">
+        <StudentLayout className="box grid-rows-6 gap-4 bg-primary-50" page={COURSES}>
             <StudentEducationChart data={courses} />
             <DataGrid
                 dataSource={{

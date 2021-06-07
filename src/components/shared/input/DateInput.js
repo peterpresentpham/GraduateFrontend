@@ -2,7 +2,7 @@ import { formatMessage } from 'devextreme/localization';
 import React, { memo, useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
-const DateInput = ({ name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder }) => {
+const DateInput = ({ label, error, touched, className, isRequired, ...props }) => {
     const [uuid, setUuid] = useState(null);
 
     useEffect(() => {
@@ -19,12 +19,8 @@ const DateInput = ({ name, label, error, value, onBlur, touched, onChange, class
                     <div className="relative grid items-center">
                         <input
                             id={uuid}
-                            name={name}
+                            {...props}
                             type={'date'}
-                            value={value}
-                            onBlur={onBlur}
-                            onChange={onChange}
-                            placeholder={placeholder}
                             style={{ textAlign: "justify"}}
                         />
                     </div>

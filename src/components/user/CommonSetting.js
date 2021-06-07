@@ -130,8 +130,7 @@ const CommonSetting = () => {
                     </div>
                 </div>
                 <div>
-                    <button className={cx(styles.button, styles.greenButton)}
-                        onClick={onSave}>
+                    <button className={cx(styles.button, styles.greenButton)} onClick={onSave}>
                         {t('save')}
                     </button>
                 </div>

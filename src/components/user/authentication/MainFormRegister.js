@@ -1,7 +1,6 @@
 import { navigate } from 'gatsby-link';
 import React, { memo, useState } from 'react'
 import { Register } from '../../../api/user';
-import { SUCCESS } from '../../../constants/Common';
 import * as styles from './authentication.module.css';
 import { Link } from 'gatsby';
 import { ToastError } from '../../shared/CustomToast';
@@ -25,7 +24,7 @@ const MainFormRegister = () => {
     const handleRegister = (event) => {
         if (password == confirm) {
             Register(username, password, email).then(res => {
-                if (res.status == SUCCESS) navigate('/login');
+                if (res.status) navigate('/login');
                 else ToastError(res.data);
             })
         }

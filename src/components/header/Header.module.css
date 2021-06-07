@@ -1,13 +1,14 @@
-.header{
+.header {
     background-image: url(../../images/header_background.jpg);
     background-size: cover;
     padding: 10px 150px;
-
     @apply h-24 sm:h-32 flex items-center
 }
-.element{
+
+.element {
     @apply py-2 px-8 hover:underline
 }
-.roundedSpan{
+
+.roundedSpan {
     @apply w-6 h-px bg-gray-900 mb-1 rounded
 }

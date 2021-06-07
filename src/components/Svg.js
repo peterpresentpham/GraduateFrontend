@@ -316,7 +316,7 @@ export const ListSvg = ({ color = 'black', size = "24" }) => (
 )
 
 export const LandingSvg = () => (
-    <svg class="w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414.06 288.72">
+    <svg className="w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414.06 288.72">
         <defs />
         <g data-name="Capa 1">
             <path fill="#cbe3f4"

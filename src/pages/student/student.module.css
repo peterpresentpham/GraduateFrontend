@@ -1,25 +1,32 @@
-.uList{
+.uList {
     @apply divide-y divide-gray-300
 }
-.elementList{
+
+.elementList {
     @apply p-2 hover:bg-gray-50 cursor-pointer flex items-center
 }
-.button{
+
+.button {
     @apply p-2 border-2 rounded flex-shrink-0 ml-2 hover:text-white focus:outline-none
 }
-.greenButton{
+
+.greenButton {
     @apply text-green-500 border-green-500 hover:bg-green-500
 }
-.redButton{
+
+.redButton {
     @apply text-red-500 border-red-500 hover:bg-red-500
 }
-.yellowButton{
+
+.yellowButton {
     @apply text-yellow-500 border-yellow-500 hover:bg-yellow-500
 }
-.toolButton{
+
+.toolButton {
     position: relative;
 }
-.tooltiptext{
+
+.tooltiptext {
     width: 120px;
     background-color: #555;
     color: #fff;
@@ -33,7 +40,8 @@
     margin-left: -60px;
     transition: opacity 0.3s;
 }
-.tooltiptext::after{
+
+.tooltiptext::after {
     content: "";
     position: absolute;
     top: 100%;
@@ -43,45 +51,59 @@
     border-style: solid;
     border-color: #555 transparent transparent transparent;
 }
-.section{
+
+.section {
     @apply bg-white p-3 shadow-sm rounded-sm
 }
-.heading{
+
+.heading {
     @apply flex items-center space-x-2 font-semibold text-gray-900 leading-8
 }
-.mainSection{
+
+.mainSection {
     @apply text-gray-700
 }
-.mainSectionContainer{
+
+.mainSectionContainer {
     @apply grid md:grid-cols-2 text-sm
 }
-.labelText{
+
+.labelText {
     @apply block
 }
-.lineSection{
+
+.lineSection {
     @apply pb-5 border-b-2 border-gray-300
 }
-.settingHeading{
+
+.settingHeading {
     @apply text-xl
 }
-.sectiontheme{
+
+.sectiontheme {
     @apply border-2 rounded-md border-gray-400 justify-center cursor-pointer
 }
-.sectionthemText{
+
+.sectionthemText {
     @apply text-center py-3 font-bold border-t-2 border-gray-400 text-primary-900
 }
-.sectionThemeChoose{
+
+.sectionThemeChoose {
     @apply border-2 rounded-md border-blue-400 justify-center cursor-pointer
 }
-.sectionThemeTextChoose{
+
+.sectionThemeTextChoose {
     @apply text-center py-3 font-bold border-t-2 border-blue-400 text-blue-500
 }
-.changePasswordHide{
+
+.changePasswordHide {
     @apply flex flex-col hidden
 }
-.changePasswordShow{
+
+.changePasswordShow {
     @apply flex flex-col duration-100
 }
-.courseSelectItem{
+
+.courseSelectItem {
     @apply bg-primary-100 col-span-1 border-2 border-gray-100 rounded-md p-2
 }

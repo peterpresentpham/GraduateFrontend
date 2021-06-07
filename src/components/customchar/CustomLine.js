@@ -2,7 +2,6 @@ import {
     Chart, Series, ArgumentAxis, CommonSeriesSettings, Export, Legend, Margin,
     Title, Subtitle, Tooltip, Grid
 } from 'devextreme-react/chart';
-import { findIndex } from 'lodash';
 import React, { memo, useEffect, useState } from "react"
 
 const CustomLine = ({ dataSource, seriesSource, argumentField, title, subtitle }) => {
@@ -19,18 +18,10 @@ const CustomLine = ({ dataSource, seriesSource, argumentField, title, subtitle }
         setVisible(temp);
     }, [seriesSource])
 
-    const onLegendClick = ({ target: point }) => {
-        // const index = findIndex(visible, { 'name': point.name });
-        // let temp = visible;
-        // temp[index]['value'] = !temp[index]['value'];
-        // setVisible(temp);
-    }
-
     return (
         <Chart
             palette="Violet"
             dataSource={dataSource}
-            onLegendClick={onLegendClick}
         >
             <CommonSeriesSettings
                 argumentField={argumentField}

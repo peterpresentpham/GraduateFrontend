@@ -33,7 +33,7 @@ const DetailPublicationDisplay = ({ data }) => {
                 title={formatMessage('issuedDate')}
                 text={data?.issuedDate}
             />
-            <div class="grid grid-cols-12">
+            <div className="grid grid-cols-12">
                 <div className="col-span-2 px-4 pt-0.5 font-semibold">Link</div>
                 <a href={data?.url} target="_blank" className="col-span-10 px-4 pt-0.5">{data?.url}</a>
             </div>

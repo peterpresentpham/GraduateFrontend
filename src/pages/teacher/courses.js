@@ -1,19 +1,19 @@
 import React, { memo, useContext, useEffect, useState } from "react"
-import cx from 'classnames'
-import ModalEvents from "../../constants/ModalEvents"
-import ModalContext from "../../contexts/ModalContext"
+import cx from 'classnames';
+import ModalEvents from "../../constants/ModalEvents";
+import ModalContext from "../../contexts/ModalContext";
 import * as styles from './teacher.module.css';
-import { Tooltip } from "@material-ui/core"
-import { BiListOl } from "react-icons/bi"
-import { AiOutlineAreaChart } from 'react-icons/ai'
-import { GetItem } from "../../Storages/ClientStorage"
-import { JWT } from "../../constants/Common"
-import TeacherLayout from "../../components/shared/layout/TeacherLayout"
-import { GetAllSemesters } from "../../api/semester"
-import { GetDetailByTeacherSemester } from "../../api/answer"
-import { CheckBox, DataGrid, SelectBox } from "devextreme-react"
-import CustomPie from "../../components/customchar/CustomPie"
-import CustomBar from "../../components/customchar/CustomBar"
+import { Tooltip } from "@material-ui/core";
+import { BiListOl } from "react-icons/bi";
+import { AiOutlineAreaChart } from 'react-icons/ai';
+import { GetItem } from "../../Storages/ClientStorage";
+import { COURSES, JWT } from "../../constants/Common";
+import TeacherLayout from "../../components/shared/layout/TeacherLayout";
+import { GetAllSemesters } from "../../api/semester";
+import { GetDetailByTeacherSemester } from "../../api/answer";
+import { CheckBox, DataGrid, SelectBox } from "devextreme-react";
+import CustomPie from "../../components/customchar/CustomPie";
+import CustomBar from "../../components/customchar/CustomBar";
 import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
 import { useTranslation } from "react-i18next";
 import ArrayStore from "devextreme/data/array_store";
@@ -177,7 +177,7 @@ const Courses = () => {
     }
 
     return (
-        <TeacherLayout className="box grid-rows-6 grid gap-2">
+        <TeacherLayout className="box grid-rows-6 grid gap-2" page={COURSES}>
             <div className="box-wrapper row-span-1 mr-5">
                 <div className="grid grid-cols-3 gap-2">
                     <div className="col-span-1 items-center mt-5">

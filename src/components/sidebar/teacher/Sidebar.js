@@ -3,23 +3,20 @@ import cx from 'classnames';
 import * as styles from './Sidebar.module.css';
 import { navigate } from "gatsby-link";
 import { formatMessage } from 'devextreme/localization';
-import { GetItem, SetItem } from "../../../Storages/ClientStorage";
 import { ANNOUNCEMENT, COURSES, EVALUATE, HOME, PAGE, PUBLICATION, SETTING } from "../../../constants/Common";
 import { AnnouncementSvg, ChartSvg, CoursesSvg, HomeSvg, PublicationSvg, SettingSvg } from "../../Svg";
 import LogoutButton from "../../user/LogoutButton";
 
-const Sidebar = () => {
+const Sidebar = ({ active = HOME }) => {
     const style1 = cx("bg-red-700 font-bold", styles.itemList);
     const style2 = cx("hover:text-red-900 hover:bg-gray-200", styles.itemList);
     const [page, setPage] = useState(null);
 
     useEffect(() => {
-        handleSwitchPage(GetItem(PAGE, 'local'));
-    }, [])
+        setPage(active);
+    }, [active])
 
     const handleSwitchPage = (agr) => {
-        setPage(agr);
-        SetItem(PAGE, agr, 'local');
         if (agr == HOME) navigate('/teacher/home');
         else if (agr == PUBLICATION) navigate('/teacher/publication');
         else if (agr == ANNOUNCEMENT) navigate('/teacher/announcements');

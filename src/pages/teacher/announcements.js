@@ -4,7 +4,7 @@ import { GetItem } from "../../Storages/ClientStorage";
 import React, { memo, useEffect, useState } from "react"
 import { ToastError } from "../../components/shared/CustomToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
-import { JWT } from "../../constants/Common";
+import { ANNOUNCEMENT, JWT } from "../../constants/Common";
 import { GetAllNotification } from "../../api/notifications";
 import PublicationNotification from "../../components/user/PublicationNotification";
 
@@ -71,7 +71,7 @@ const Announcements = () => {
     }
 
     return (
-        <TeacherLayout>
+        <TeacherLayout page={ANNOUNCEMENT}>
             <div className="grid grid-cols-6 gap-2">
                 <div className="col-span-2 my-5 ml-1 bg-gray-100 h-5/6 overflow-auto">
                     <List

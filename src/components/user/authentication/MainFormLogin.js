@@ -64,7 +64,7 @@ const MainFormLogin = () => {
                 account: account
             }).then((response) => {
                 MicrosoftLogin(response['account']).then(res => {
-                    if (res.status) swidthPage(res)
+                    if (res.status) swidthPage(res);
                     else ToastError(res.data);
                 })
             }).catch((error) => {
@@ -147,11 +147,11 @@ const MainFormLogin = () => {
                             <span className="ml-4">{t('loginMicrosoft')}</span>
                         </div>
                     </button>
-                    <p className="mt-8">{`${t('needAccount')} `}
+                    {/* <p className="mt-8">{`${t('needAccount')} `}
                         <Link to="/register" className="text-blue-500 hover:text-blue-700 font-semibold">
                             {t('createAccount')}
                         </Link>
-                    </p>
+                    </p> */}
                 </div>
             </div>
         </section>

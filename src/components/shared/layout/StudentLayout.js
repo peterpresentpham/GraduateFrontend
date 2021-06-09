@@ -2,12 +2,13 @@ import React, { memo } from 'react'
 import Sidebar from '../../sidebar/student/Sidebar'
 import Layout from './Layout'
 import cx from 'classnames'
+import { HOME } from '../../../constants/Common'
 
-const StudentLayout = ({ children, className }) => {
+const StudentLayout = ({ children, className, page = HOME }) => {
     return (
         <Layout>
-            <Sidebar />
-            <div className={cx(className, 'col-span-5 grid gap-2 mx-5 my-5')} style={{display: 'block'}}>
+            <Sidebar active={page} />
+            <div className={cx(className, 'col-span-5 grid gap-2 mx-5 my-5 bg-white')} style={{ display: 'block' }}>
                 {children}
             </div>
         </Layout>

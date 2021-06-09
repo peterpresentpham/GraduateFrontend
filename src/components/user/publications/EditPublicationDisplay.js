@@ -55,7 +55,7 @@ const EditPublicationDisplay = ({ originData, editData }) => {
                 text={originData?.issuedDate}
                 compareText={editData?.issuedDate}
             />
-            <div class="grid grid-cols-12">
+            <div className="grid grid-cols-12">
                 <div className="col-span-2 px-4 pt-0.5 font-semibold">Link</div>
                 {editData?.url == undefined ?
                     <a href={originData?.url} target="_blank" className="col-span-10 px-4 pt-0.5">{originData?.url}</a>

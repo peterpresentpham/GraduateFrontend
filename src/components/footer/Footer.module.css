@@ -1,4 +1,4 @@
-.footer{
+.footer {
     width: 100%;
     background-image: url(../../images/footer.png);
     height: 195px;
@@ -7,13 +7,16 @@
     background-repeat: no-repeat;
     background-position: center;
 }
+
 .footer .text {
     padding-top: 15px;
 }
+
 .footer .text p.normal {
     font-weight: normal;
     margin-top: 1px;
 }
+
 .footer .text p {
     font-size: 14px;
     font-weight: bold;
@@ -25,6 +28,7 @@
     color: #ffffff;
     margin-bottom: 1px;
 }
+
 p {
     margin: 0 0 10px;
 }

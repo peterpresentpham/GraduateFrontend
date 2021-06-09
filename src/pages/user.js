@@ -54,7 +54,7 @@ const User = () => {
 
             <PrivateRouter path="/admin/student/course" component={AdminCourse} />
             <PrivateRouter path="/admin/student/list" component={AdminStudentList} />
-            
+
             <NotFound default />
         </Router>
     )

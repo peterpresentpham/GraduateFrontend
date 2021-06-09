@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import * as styles from './Input.module.css'
 import { formatMessage } from 'devextreme/localization';
 
-const TextareaInput = ({ name, label, error, value, onBlur, touched, onChange, className, isRequired, placeholder, row = 4 }) => {
+const TextareaInput = ({ label, error, touched, className, isRequired, row = 4, ...props }) => {
 	const [uuid, setUuid] = useState(null);
 
 	useEffect(() => {
@@ -24,11 +24,7 @@ const TextareaInput = ({ name, label, error, value, onBlur, touched, onChange, c
 					<textarea
 						id={uuid}
 						rows={row}
-						name={name}
-						value={value}
-						onBlur={onBlur}
-						onChange={onChange}
-						placeholder={placeholder}
+						{...props}
 						className={styles.inputBorder}
 					/>
 				</div>

@@ -1,7 +1,6 @@
 .container {
   font-size: 11px;
   padding: 6px 18px;
-
   @apply relative flex items-center cursor-pointer rounded font-semibold bg-primary-100;
   @apply border border-primary-100 text-primary-900 bg-blue-400;
   @apply transition-colors duration-200 ease-in-out;

@@ -1,80 +1,81 @@
 .root {
-    @apply flex items-center justify-center;
-  }
-  
-  .modal {
-    width: min(600px, calc(100vw - 100px));
-    overflow-x: hidden; 
-    overflow-y: auto;
-  
-    @apply p-8 rounded bg-white outline-none;
-  }
-  
-  .modal .title {
-    @apply flex items-center justify-between focus:outline-none;
-  }
-  
-  .modal .title h2 {
-    @apply text-3xl;
-  }
-  
-  .modal .title svg {
-    @apply cursor-pointer;
-  }
-  
-  .modal .body {
-    @apply mt-8 mb-10 relative;
-  }
-  
-  .modal .actions {
-    @apply flex justify-end;
-  }
+  @apply flex items-center justify-center;
+}
 
-  .button{
-    @apply p-2 border-2 rounded flex-shrink-0 ml-2 hover:text-white focus:outline-none
+.modal {
+  width: min(600px, calc(100vw - 100px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  @apply p-8 rounded bg-white outline-none;
 }
-.greenButton{
-    @apply text-green-500 border-green-500 hover:bg-green-500
+
+.modal .title {
+  @apply flex items-center justify-between focus:outline-none;
 }
-.redButton{
-    @apply text-red-500 border-red-500 hover:bg-red-500
+
+.modal .title h2 {
+  @apply text-3xl;
 }
-.yellowButton{
-    @apply text-yellow-500 border-yellow-500 hover:bg-yellow-500
+
+.modal .title svg {
+  @apply cursor-pointer;
+}
+
+.modal .body {
+  @apply mt-8 mb-10 relative;
+}
+
+.modal .actions {
+  @apply flex justify-end;
+}
+
+.button {
+  @apply p-2 border-2 rounded flex-shrink-0 ml-2 hover:text-white focus:outline-none
+}
+
+.greenButton {
+  @apply text-green-500 border-green-500 hover:bg-green-500
+}
+
+.redButton {
+  @apply text-red-500 border-red-500 hover:bg-red-500
+}
+
+.yellowButton {
+  @apply text-yellow-500 border-yellow-500 hover:bg-yellow-500
 }
 
 /* publication modal */
-.toggleContainer{
+.toggleContainer {
   @apply relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in flex-initial
 }
 
-.toggleCheckbox{
+.toggleCheckbox {
   @apply absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer
 }
 
-.labelCheckbox{
+.labelCheckbox {
   @apply block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer
 }
 
-.labelText{
+.labelText {
   @apply text-xs text-gray-700 flex-initial
 }
 
-.toggleCheckbox:checked{
+.toggleCheckbox:checked {
   right: 0;
   border-color: #68D391;
-
   @apply right-0 border-green-400;
 }
 
-.toggleCheckbox:checked .labelText{
+.toggleCheckbox:checked .labelText {
   background-color: #68D391;
-
   @apply bg-green-400;
 }
 
 /* rate modal */
-.low:checked:after{
+
+.low:checked:after {
   width: 15px;
   height: 15px;
   border-radius: 15px;
@@ -86,7 +87,8 @@
   border: 2px solid white;
   background-color: gray;
 }
-.normal:checked:after{
+
+.normal:checked:after {
   width: 15px;
   height: 15px;
   border-radius: 15px;
@@ -98,7 +100,8 @@
   border: 2px solid white;
   background-color: green;
 }
-.urgent:checked:after{
+
+.urgent:checked:after {
   width: 15px;
   height: 15px;
   border-radius: 15px;
@@ -110,7 +113,8 @@
   border: 2px solid white;
   background-color: orange;
 }
-.high:checked:after{
+
+.high:checked:after {
   width: 15px;
   height: 15px;
   border-radius: 15px;
@@ -122,7 +126,8 @@
   border: 2px solid white;
   background-color: rgb(82, 45, 216);
 }
-.veryhigh:checked:after{
+
+.veryhigh:checked:after {
   width: 15px;
   height: 15px;
   border-radius: 15px;
@@ -136,16 +141,19 @@
 }
 
 /* add modal */
-.buttonAdd{
+
+.buttonAdd {
   @apply border-2 rounded flex-shrink-0 hover:text-white focus:outline-none text-green-500 border-green-500 hover:bg-green-500
 }
 
 /* course form modal */
-.buttonFunction{
+
+.buttonFunction {
   @apply transform hover:scale-105 duration-300 ease-in-out;
 }
 
 /* common */
-.inputBorder{
+
+.inputBorder {
   @apply focus:ring-indigo-500 focus:border-indigo-500 block border-gray-300 rounded-md border-2
 }

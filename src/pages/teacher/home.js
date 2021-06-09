@@ -71,9 +71,9 @@ const Home = () => {
                     <DetailElement title={formatMessage('authors')} text={authors} />
                     <DetailElement title={formatMessage('conference')} text={element.conference} />
                     <DetailElement title={formatMessage('issuedDate')} text={element.issuedDate} />
-                    <div class="grid grid-cols-12">
-                        <div class="px-4 py-2 font-semibold col-span-2">Link</div>
-                        <a href={element.url} target="_blank" class="px-4 py-2 col-span-10">{element.url}</a>
+                    <div className="grid grid-cols-12">
+                        <div className="px-4 py-2 font-semibold col-span-2">Link</div>
+                        <a href={element.url} target="_blank" className="px-4 py-2 col-span-10">{element.url}</a>
                     </div>
                     <DetailElement title={formatMessage('numberOfPage')} text={element.numberOfPage} />
                     <DetailElement title={formatMessage('typePublish')} text={element.typePublish.title} />
@@ -85,8 +85,8 @@ const Home = () => {
 
     const DisplayCourses = (element) => {
         return (
-            <li class={styles.elementList}>
-                <div class={styles.element}>
+            <li className={styles.elementList}>
+                <div className={styles.element}>
                     <DetailElement title={formatMessage('nameCourse')} text={element.name} />
                     <DetailElement title={formatMessage('courseId')} text={element.courseId} />
                     <DetailElement title={formatMessage('classId')} text={element.classId} />
@@ -149,15 +149,15 @@ const Home = () => {
                     </div>
                 </div>
 
-                <div class="my-4"></div>
-                <div class={styles.mainSection}>
-                    <div class={styles.heading}>
+                <div className="my-4"></div>
+                <div className={styles.mainSection}>
+                    <div className={styles.heading}>
                         <span clas="text-green-500">
                             <CoursesSvg color="rgba(239, 68, 68, var(--tw-text-opacity))" />
                         </span>
-                        <span class={styles.textHeader}>{formatMessage('course')}</span>
+                        <span className={styles.textHeader}>{formatMessage('course')}</span>
                     </div>
-                    <div class={styles.mainSection}>
+                    <div className={styles.mainSection}>
                         <ul>
                             {classList &&
                                 <CustomAccordion

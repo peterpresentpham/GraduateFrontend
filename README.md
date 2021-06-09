@@ -130,7 +130,7 @@ firebase init
 firebase deploy
 ```
 - thông tin chi tiết tại [đây](https://www.gatsbyjs.com/docs/how-to/previews-deploys-hosting/deploying-to-firebase/)
-* lưu ý: mọi bước trong việc triển khai lên firebase đã được tự động hóa bằng github CICD.
+* lưu ý: mọi bước trong việc triển khai lên firebase đã được tự động hóa bằng github actions.
 
 ---
 ### Ghi chú <a name="note"></a>

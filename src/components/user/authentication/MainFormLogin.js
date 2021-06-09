@@ -22,6 +22,7 @@ const MainFormLogin = () => {
     const [microsoftClick, setMicrosoftClick] = useState(false);
     const [password, setPassword] = useState('');
     const [username, setUsername] = useState('');
+    const [loading, setLoading] = useState(false);
     const [requireUsername, setRequireUsername] = useState(false);
     const [requirePassword, setRequirePassword] = useState(false);
     const { instance, accounts, inProgress } = useMsal();
@@ -88,12 +89,14 @@ const MainFormLogin = () => {
         if (isEmpty(username)) setRequireUsername(true);
         else if (isEmpty(password)) setRequirePassword(true);
         else {
+            setLoading(true);
             const res = await Login(username, password);
             if (res.status) return swidthPage(res);
             else {
                 alert(res.data);
                 ToastError(res.data);
             }
+            setLoading(false);
         }
     }
 
@@ -137,7 +140,7 @@ const MainFormLogin = () => {
                     </div>
                     <button className={cx("focus:outline-none", styles.loginBut)}
                         onClick={handleLogin}>
-                        {t('login')}
+                        {loading ? t('loading') : t('login')}
                     </button>
                     <hr className="my-6 border-gray-300 w-full" />
                     <button type="button" className={cx("focus:outline-none", styles.microsoftBut)}
@@ -147,11 +150,6 @@ const MainFormLogin = () => {
                             <span className="ml-4">{t('loginMicrosoft')}</span>
                         </div>
                     </button>
-                    {/* <p className="mt-8">{`${t('needAccount')} `}
-                        <Link to="/register" className="text-blue-500 hover:text-blue-700 font-semibold">
-                            {t('createAccount')}
-                        </Link>
-                    </p> */}
                 </div>
             </div>
         </section>

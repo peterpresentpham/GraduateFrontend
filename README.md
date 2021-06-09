@@ -129,8 +129,11 @@ firebase init
 ```shell
 firebase deploy
 ```
+
+#### **lưu ý**:
 - thông tin chi tiết tại [đây](https://www.gatsbyjs.com/docs/how-to/previews-deploys-hosting/deploying-to-firebase/)
-* lưu ý: mọi bước trong việc triển khai lên firebase đã được tự động hóa bằng github actions.
+- Mọi bước trong việc triển khai lên firebase đã được tự động hóa bằng github actions.
+- Trang web được triển khai tại [đây](https://graduate-4dd37.web.app/)
 
 ---
 ### Ghi chú <a name="note"></a>

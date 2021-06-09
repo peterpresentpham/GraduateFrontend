@@ -6,6 +6,7 @@ import React, { memo, useEffect, useRef, useState } from "react";
 import { isEmpty } from 'lodash';
 import CustomPie from '../customchar/CustomPie';
 import { Round } from '../../utils';
+import { useTranslation } from 'react-i18next';
 
 const barValue = [
     { value: 'tc', name: 'Tín chỉ tích lũy' },
@@ -18,10 +19,8 @@ const StudentEducationChart = ({ data }) => {
     const [subData, setSubData] = useState([]);
     const [open, setOpen] = useState(false);
     const [currentPoint, setPoint] = useState(null);
-    const [tcVisible, setTcVisible] = useState(true);
-    const [cpaVisible, setCpaVisible] = useState(true);
-    const [gpaVisible, setGpaVisible] = useState(true);
     const chartRef = useRef(null);
+    const { t } = useTranslation();
 
     const calculateScore = (value) => {
         if (value == null) return null;
@@ -142,11 +141,8 @@ const StudentEducationChart = ({ data }) => {
         chartRef.current.instance.render({ force: true });
     }
 
-    const onLegendClick = ({ target: series }) => {
-        if (series.name == 'Tín chỉ tích lũy') setTcVisible(!tcVisible);
-        else if (series.name == 'Tín chỉ nợ') setTcVisible(!tcVisible);
-        else if (series.name == 'cpa') setCpaVisible(!cpaVisible);
-        else if (series.name == 'gpa') setGpaVisible(!gpaVisible);
+    const onLegendClick = (e) => {
+        e.target.isVisible() ? e.target.hide() : e.target.show();
     }
 
     const displayMainChart = () => {
@@ -154,8 +150,8 @@ const StudentEducationChart = ({ data }) => {
             <Chart
                 ref={chartRef}
                 dataSource={chartData}
-                onPointClick={onPointClick}
                 onLegendClick={onLegendClick}
+                onPointClick={onPointClick}
             >
                 <CommonSeriesSettings argumentField="semester" type="stackedBar" />
                 <Legend
@@ -169,7 +165,6 @@ const StudentEducationChart = ({ data }) => {
                     barValue.map((element, index) => {
                         return (
                             <Series
-                                visible={tcVisible}
                                 axis="tc"
                                 barWidth="50"
                                 valueField={element.value}
@@ -180,7 +175,6 @@ const StudentEducationChart = ({ data }) => {
                     })
                 }
                 <Series
-                    visible={cpaVisible}
                     axis="score"
                     color="#ffc0bb"
                     type="line"
@@ -188,7 +182,6 @@ const StudentEducationChart = ({ data }) => {
                     name="cpa"
                 />
                 <Series
-                    visible={gpaVisible}
                     axis="score"
                     color="#e91e63"
                     type="line"
@@ -222,7 +215,7 @@ const StudentEducationChart = ({ data }) => {
                     <CustomPie
                         dataSource={subData}
                         verticalAlignment="bottom"
-                        title={currentPoint ? currentPoint : 'có lỗi hiển thị'}
+                        title={currentPoint ? currentPoint : t('noData')}
                         argumentField='filter'
                         valueField='count'
                     />

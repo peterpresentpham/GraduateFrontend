@@ -1,7 +1,6 @@
 import { formatMessage } from "devextreme/localization";
-import { navigate } from "gatsby-link";
 import React, { memo } from "react"
-import { HOME, PAGE } from "../../constants/Common";
+import { BASE_URL, HOME, PAGE } from "../../constants/Common";
 import { UserEvent } from "../../constants/ContextEvent";
 import { useUserDispatch } from "../../contexts/UserContext";
 import { SetItem } from "../../Storages/ClientStorage";
@@ -15,7 +14,7 @@ const LogoutButton = ({ text, size = '24', colorIcon, className, textClass }) =>
             'type': UserEvent.LOGOUT
         })
         SetItem(PAGE, HOME, 'local');
-        navigate('/login');
+        window.location.replace(`${BASE_URL.FRONTEND_ROOT_URL}/login`);
     }
 
     return (

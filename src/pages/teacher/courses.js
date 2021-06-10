@@ -144,7 +144,7 @@ const Courses = () => {
 
     useEffect(() => {
         if (data.length > 0) ChangedStatisticByVisible();
-    }, [visible])
+    }, [data, visible])
 
     const handleStudentList = (data) => emitter.emit(ModalEvents.STUDENT_LIST_COURSE, data)
     const handleChartDisplay = (data) => emitter.emit(ModalEvents.COURSES_CHART_MODAL, data)
@@ -280,6 +280,7 @@ const Courses = () => {
                     <SearchPanel visible={true} />
                     <Sorting mode="multiple" />
                     <HeaderFilter visible={true} allowSearch={true} />
+                    <Export enabled={true} allowExportSelectedData={true} />
                     <Column
                         dataField="semester"
                         caption={t('semester')}
@@ -306,7 +307,6 @@ const Courses = () => {
                         dataType="number"
                         width='10%'
                     />
-                    <Export enabled={true} allowExportSelectedData={true} />
                 </DataGrid>
                 <div className="w-full bg-gray-100 border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem &&

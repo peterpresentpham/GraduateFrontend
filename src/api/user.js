@@ -15,25 +15,6 @@ export const MicrosoftLogin = async (account) => {
     return res;
 }
 
-export const Register = async (username, password, email) => {
-    const res = await POST('register', {
-        'username': username,
-        'password': password,
-        'email': email
-    })
-    return res;
-}
-
-export const ActiveAccount = async (userId, code) => {
-    const res = await PUT(`active/submit/${userId}`, { 'code': code }, null);
-    return res;
-}
-
-export const ResendActiveCode = async (userId) => {
-    const res = await PUT(`active/resend/${userId}`, {}, null);
-    return res;
-}
-
 export const SendForgetPasswordCode = async (username) => {
     const res = await PUT(`forget-password/send-code`, { 'username': username }, null);
     return res;
@@ -78,7 +59,12 @@ export const ReAuth = async (auth) => {
     return res;
 }
 
-export const GetAllTeacherName = async (auth) => {
-    const res = await GET('user/all-teacher-name', auth);
+export const GetBasicTeacherInformation = async (auth) => {
+    const res = await GET('user/teacher/information', auth);
+    return res;
+}
+
+export const GetBasicStudentInformation = async (auth) => {
+    const res = await GET('user/student/information', auth);
     return res;
 }

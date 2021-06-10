@@ -49,6 +49,7 @@
     "aboutTeacher": "Teacher information",
     "name": "Name",
     "gender": "Gender",
+    "degree": "Degree",
     "male": "Male",
     "female": "Female",
     "class": "Class",

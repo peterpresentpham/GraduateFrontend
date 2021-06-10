@@ -40,12 +40,24 @@ const Course = () => {
         )
     }
 
+    const onExporting = (e) => {
+        e.component.beginUpdate();
+        e.component.columnOption("id", "visible", false);
+        exportExcel(e, 'course');
+    }
+
+    const onExported = (e) => {
+        e.component.columnOption("id", "visible", true);
+        e.component.endUpdate();
+    }
+
     return (
         <AdminLayout>
             <DataGrid
                 dataSource={courses}
                 showBorders={true}
-                onExporting={e => exportExcel(e, 'course')}
+                onExporting={onExporting}
+                onExported={onExported}
             >
                 <Paging defaultPageSize={20} />
                 <SearchPanel visible={true} />

@@ -11,19 +11,19 @@ import {
     AddNewPublication, DeletePublication, EditPublication, GetAllWeightTitles,
     GetPublicationByTeacher
 } from "../../api/publication"
-import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
-import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
-import CustomPie from '../../components/customchar/CustomPie'
-import { formatMessage } from 'devextreme/localization'
 import DataGrid, {
     Column, Editing, HeaderFilter, Paging, SearchPanel,
     Form, Lookup, PatternRule, RequiredRule
 } from 'devextreme-react/data-grid'
+import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
+import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
+import CustomPie from '../../components/customchar/CustomPie'
+import { formatMessage } from 'devextreme/localization'
 import { LoadPanel } from 'devextreme-react/load-panel';
 import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
-import { GetAllTeacherName } from '../../api/user'
+import { GetBasicTeacherInformation } from '../../api/user'
 import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
 import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
 
@@ -48,22 +48,22 @@ const Publication = () => {
                 }
                 else ToastError(publications.data);
             }
-        })();
-    }, []);
-
-    useEffect(() => {
-        (async () => {
-            const res = await GetAllTeacherName(GetItem(JWT, 'local'));
+            const res = await GetBasicTeacherInformation(GetItem(JWT, 'local'));
             if (res.status) {
-                setAllName(res.data);
+                const result = []
+                res.data.map((element, index) => result.push({
+                    'name': element['name'],
+                    'id': element['id']
+                }))
+                setAllName(result);
             }
 
             const res1 = await GetAllWeightTitles(GetItem(JWT, 'local'));
             if (res1.status) {
                 setAllType(res1.data);
             }
-        })()
-    }, [])
+        })();
+    }, []);
 
     useEffect(() => {
         if (isArray(publications)) {
@@ -269,7 +269,7 @@ const Publication = () => {
                             </Item>
                         </Form>
                     </Editing>
-                    <Paging defaultPageSize={5} />
+                    <Paging defaultPageSize={10} />
                     <SearchPanel visible={true} />
                     <HeaderFilter visible={true} allowSearch={true} />
                     <Column

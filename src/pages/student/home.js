@@ -61,9 +61,7 @@ const Detail = () => {
                         <div className="w-full md:w-9/12 mx-2 h-64">
                             <div className={styles.section}>
                                 <div className={styles.heading}>
-                                    <span clas="text-green-500">
-                                        <CoursesSvg />
-                                    </span>
+                                    <CoursesSvg />
                                     <span className="tracking-wide">{formatMessage('aboutStudent')}</span>
                                 </div>
                                 <div className={styles.mainSection}>
@@ -89,29 +87,27 @@ const Detail = () => {
                             <div className="my-4"></div>
                             <div className={styles.section}>
                                 <div className={styles.heading}>
-                                    <span clas="text-green-500">
-                                        <EducationSvg />
-                                    </span>
-                                    <span className="tracking-wide">{formatMessage('education')}</span>
+                                    <EducationSvg />
+                                    <span className="tracking-wide">{formatMessage('educationInfo')}</span>
                                 </div>
-                                {/* <div className={styles.mainSection}>
+                                <div className={styles.mainSection}>
                                     <div className={styles.mainSectionContainer}>
                                         <DetailElement div={5} title={formatMessage('semester')} text={user.profile.education_information.semester} />
                                         <DetailElement div={5} title={formatMessage('accumulation')} text={user.profile.education_information.accumulation} />
                                         <DetailElement div={5} title='cpa' text={user.profile.education_information.cpa} />
-                                        <DetailElement div={5} title={formatMessage('educationLevel')} text={user.profile.education_information.level} />
+                                        {/* <DetailElement div={5} title={formatMessage('educationLevel')} text={user.profile.education_information.level} /> */}
                                         <DetailElement div={5} title={formatMessage('debt')} text={user.profile.education_information.debt} />
-                                        <DetailElement div={5} title={formatMessage('warningLevel')} text={user.profile.education_information.warningLevel} />
+                                        {/* <DetailElement div={5} title={formatMessage('warningLevel')} text={user.profile.education_information.warningLevel} /> */}
                                     </div>
-                                </div> */}
+                                </div>
                             </div>
                             <div className="my-4"></div>
                             <div className={styles.section}>
                                 <div className={styles.heading}>
-                                    <span className="text-green-500">
+                                    <span className="text-white">
                                         <UserSvg />
                                     </span>
-                                    <span className="tracking-wide">{formatMessage('persional')}</span>
+                                    <span className="tracking-wide">{formatMessage('persionalInfo')}</span>
                                 </div>
                                 <div className={styles.mainSection}>
                                     <div className={styles.mainSectionContainer}>
@@ -121,8 +117,7 @@ const Detail = () => {
                             </div>
                         </div>
                     </div>
-                </div>
-                : null}
+                </div> : null}
         </StudentLayout>
     )
 }

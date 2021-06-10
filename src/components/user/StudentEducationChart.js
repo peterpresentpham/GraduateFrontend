@@ -161,19 +161,17 @@ const StudentEducationChart = ({ data }) => {
                     verticalAlignment="bottom"
                     columnCount={5}
                 />
-                {
-                    barValue.map((element, index) => {
-                        return (
-                            <Series
-                                axis="tc"
-                                barWidth="50"
-                                valueField={element.value}
-                                key={element.name}
-                                name={element.name}
-                            />
-                        )
-                    })
-                }
+                {barValue.map((element, index) => {
+                    return (
+                        <Series
+                            axis="tc"
+                            barWidth="50"
+                            valueField={element.value}
+                            key={element.name}
+                            name={element.name}
+                        />
+                    )
+                })}
                 <Series
                     axis="score"
                     color="#ffc0bb"

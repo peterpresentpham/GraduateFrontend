@@ -20,13 +20,14 @@ import StudentEducationChart from '../../components/user/StudentEducationChart';
 import { exportExcel, onFocusedRowChanging } from '../../utils';
 import { ToastError } from '../../components/shared/CustomToast';
 
+const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 'classId', 'teacherName', 'teacherId',
+        'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']
+
 const Courses = () => {
     const courses = useClassSelector();
     const { emitter } = useContext(ModalContext)
     const classDispatch = useClassDispatch();
-    const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 'classId', 'teacherName', 'teacherId',
-        'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']
-
+    
     const [focusedRowKey, setFocusedRowKey] = useState(117);
     const [autoNavigateToFocusedRow, setNavidate] = useState(true);
     const [selectItem, setSelectItem] = useState(null);

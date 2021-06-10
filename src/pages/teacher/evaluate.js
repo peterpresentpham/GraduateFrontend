@@ -1,25 +1,16 @@
 import DataGrid, { Column, Export, Paging, Sorting } from "devextreme-react/data-grid"
-import cx from 'classnames'
 import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByTeacher } from "../../api/evaluate";
 import { ToastError } from "../../components/shared/CustomToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout"
 import { EVALUATE, JWT } from "../../constants/Common";
 import { GetItem } from "../../Storages/ClientStorage";
-import CustomLine from "../../components/customchar/CustomLine";
 import { formatMessage } from "devextreme/localization";
 import ArrayStore from "devextreme/data/array_store";
 import { exportExcel, Round, onFocusedRowChanging } from "../../utils";
 import * as styles from './teacher.module.css';
-
-const series = [
-    { value: 'conscientious', name: formatMessage('conscientious') },
-    { value: 'compliance', name: formatMessage('compliance') },
-    { value: 'cooperate', name: formatMessage('cooperate') },
-    { value: 'serve', name: formatMessage('serve') },
-    { value: 'course', name: formatMessage('course') },
-    { value: 'research', name: formatMessage('research') }
-];
+import cx from 'classnames'
+import TeacherEvaluateChart from "../../components/user/TeacherEvaluateChart";
 
 const select = ['conscientious', 'research', 'compliance', 'cooperate', 'serve', 'course', 'course_apartment', 'course_student', 'research_raw', 'semester_id', 'semester_title']
 
@@ -56,14 +47,14 @@ const Evaluate = () => {
         setFocusedRowKey(e.component.option('focusedRowKey'))
     }
 
+    const calculateTotalCellValue = (data) => {
+        return data['conscientious'] + data['compliance'] + data['cooperate'] + data['serve'] + data['course'] + data['research'];
+    }
+
     return (
         <TeacherLayout className="box grid grid-rows-6 gap-2" page={EVALUATE}>
             <div className="my-5">
-                <CustomLine
-                    dataSource={evaluate}
-                    seriesSource={series}
-                    argumentField={'semester_title'}
-                />
+                <TeacherEvaluateChart data={evaluate} />
             </div>
             <div className="my-5">
                 <DataGrid
@@ -86,6 +77,12 @@ const Evaluate = () => {
                         dataField="semester_title"
                         caption={formatMessage('semester')}
                         format="string"
+                        alignment="center"
+                        defaultSortOrder="des"
+                    />
+                    <Column
+                        caption={formatMessage('total')}
+                        calculateCellValue={calculateTotalCellValue}
                         alignment="center"
                     />
                     <Column caption={formatMessage('standard')} alignment="center">

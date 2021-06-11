@@ -1,6 +1,5 @@
 import { Button, DataGrid } from "devextreme-react"
 import { Column, Editing, Export, PatternRule, SearchPanel, Sorting } from "devextreme-react/data-grid"
-import { formatMessage } from "devextreme/localization"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { GetDetailClassForTeacher, UpdateClassScoreByTeacher } from "../../api/classApi"
 import { ToastError, ToastSuccess } from "../../components/shared/CustomToast"
@@ -18,14 +17,14 @@ import { useTranslation } from "react-i18next"
 
 const StudentList = () => {
     const { t } = useTranslation();
-    const modalRef = useRef(null)
-    const fileRef = useRef(null)
+    const modalRef = useRef(null);
+    const fileRef = useRef(null);
 
-    const [open, setOpen] = useState(false)
-    const [data, setData] = useState(null)
-    const [detail, setDetail] = useState([])
-    const [origin, setOrigin] = useState([])
-    const [hideActions, setHide] = useState(true)
+    const [open, setOpen] = useState(false);
+    const [data, setData] = useState(null);
+    const [detail, setDetail] = useState([]);
+    const [origin, setOrigin] = useState([]);
+    const [hideActions, setHide] = useState(true);
     const [loading, setLoading] = useState(false);
 
     const [fileData, setFileData] = useState(null);
@@ -120,13 +119,13 @@ const StudentList = () => {
                 wb.worksheets[0].eachRow((row, rowIndex) => {
                     if (count == 0) {
                         row.values.forEach((element, index) => {
-                            if (element == formatMessage('studentId')) elementArray.push('student_id')
-                            else if (element == formatMessage('name')) elementArray.push('name')
-                            else if (element == formatMessage('class')) elementArray.push('className')
-                            else if (element == formatMessage('course')) elementArray.push('course')
-                            else if (element == formatMessage('school')) elementArray.push('school')
-                            else if (element == formatMessage('processScore')) elementArray.push('processScore')
-                            else if (element == formatMessage('finalScore')) elementArray.push('finalScore')
+                            if (element == t('studentId')) elementArray.push('student_id')
+                            else if (element == t('name')) elementArray.push('name')
+                            else if (element == t('class')) elementArray.push('className')
+                            else if (element == t('_course')) elementArray.push('course')
+                            else if (element == t('school')) elementArray.push('school')
+                            else if (element == t('processScore')) elementArray.push('processScore')
+                            else if (element == t('finalScore')) elementArray.push('finalScore')
                         })
                     }
                     else {
@@ -157,7 +156,7 @@ const StudentList = () => {
             <Fade in={open}>
                 <div className={styles.modal} style={{ width: '90%', maxHeight: '650px' }}>
                     <div className={styles.title}>
-                        <h2>{`${formatMessage('studentList')}: ${data ? data.name : null}`}</h2>
+                        <h2>{`${t('studentList')}: ${data ? data.name : null}`}</h2>
                         <MdClose
                             size="18"
                             tabIndex="0"
@@ -170,7 +169,7 @@ const StudentList = () => {
                             {data?.is_current &&
                                 <Button
                                     id='importButton'
-                                    text={formatMessage('importExcel')}
+                                    text={t('importExcel')}
                                     onClick={() => fileRef.current.click()}
                                 />}
                             <input ref={fileRef} type='file' id='file'
@@ -194,41 +193,41 @@ const StudentList = () => {
                             <SearchPanel visible={true} />
                             <Column
                                 dataField="student_id"
-                                caption={formatMessage('studentId')}
+                                caption={t('studentId')}
                                 allowEditing={false}
                                 alignment="left"
                                 width="8%"
                             />
                             <Column
                                 dataField="name"
-                                caption={formatMessage('name')}
+                                caption={t('name')}
                                 allowEditing={false}
                                 defaultSortOrder="asc"
                                 width="20%"
                             />
                             <Column
                                 dataField="className"
-                                caption={formatMessage('class')}
+                                caption={t('class')}
                                 dataType="string"
                                 allowEditing={false}
                             />
                             <Column
                                 dataField="course"
-                                caption={formatMessage('_course')}
+                                caption={t('_course')}
                                 dataType="string"
                                 allowEditing={false}
                                 width="10%"
                             />
                             <Column
                                 dataField="school"
-                                caption={formatMessage('school')}
+                                caption={t('school')}
                                 dataType="string"
                                 allowEditing={false}
                                 width="20%"
                             />
                             <Column
                                 dataField="processScore"
-                                caption={formatMessage('processScore')}
+                                caption={t('processScore')}
                                 dataType="number"
                                 width="10%"
                             >
@@ -239,7 +238,7 @@ const StudentList = () => {
                             </Column>
                             <Column
                                 dataField="finalScore"
-                                caption={formatMessage('finalScore')}
+                                caption={t('finalScore')}
                                 dataType="number"
                                 width="10%"
                             >
@@ -254,12 +253,12 @@ const StudentList = () => {
                     <div className={styles.actions}>
                         <button outline className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300 border-gray-300 focus:outline-none"
                             onClick={() => handleClose()}>
-                            {formatMessage("close")}
+                            {t("close")}
                         </button>
                         {!hideActions &&
                             <button className="p-2 border-2 text-white rounded flex-shrink-0 ml-2 bg-red-700 border-red-700 focus:outline-none"
                                 type="submit" onClick={() => onSubmit()}>
-                                {loading ? formatMessage("loading") : formatMessage('edit')}
+                                {loading ? t("loading") : t('edit')}
                             </button>}
                     </div>
                 </div>

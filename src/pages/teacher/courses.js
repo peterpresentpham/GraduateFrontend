@@ -41,7 +41,6 @@ const Courses = () => {
     const { emitter } = useContext(ModalContext);
 
     const ChangedStatisticByVisible = () => {
-        debugger
         var len = visible.length;
 
         // calculate answer statistic

@@ -32,7 +32,7 @@ const Evaluate = () => {
                     element['research_raw'].forEach((element1, index1) => {
                         element['research'] += element1['knc'];
                     })
-                    element['research'] = element['research'] * 10;
+                    element['research'] = Round(element['research'], 2);
                     return element;
                 })
                 setEvaluate(tempArray);
@@ -48,7 +48,8 @@ const Evaluate = () => {
     }
 
     const calculateTotalCellValue = (data) => {
-        return data['conscientious'] + data['compliance'] + data['cooperate'] + data['serve'] + data['course'] + data['research'];
+        const total = data['conscientious'] + data['compliance'] + data['cooperate'] + data['serve'] + data['course'] + data['research'];
+        return Round(total, 2);
     }
 
     return (
@@ -72,13 +73,14 @@ const Evaluate = () => {
                     onFocusedRowChanged={onFocusedRowChanged}
                     onExporting={e => exportExcel(e, 'evaluate')}
                 >
+                    <Export enabled={true} allowExportSelectedData={true} />
+                    <Paging defaultPageSize={10} />
                     <Sorting mode="multiple" />
                     <Column
                         dataField="semester_title"
                         caption={formatMessage('semester')}
                         format="string"
                         alignment="center"
-                        defaultSortOrder="des"
                     />
                     <Column
                         caption={formatMessage('total')}
@@ -127,7 +129,6 @@ const Evaluate = () => {
                             />
                         </Column>
                     </Column>
-                    <Export enabled={true} allowExportSelectedData={true} />
                 </DataGrid>
                 <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem &&
@@ -181,7 +182,7 @@ const Evaluate = () => {
                         </div>}
                 </div>
             </div>
-        </TeacherLayout >
+        </TeacherLayout>
     )
 }
 

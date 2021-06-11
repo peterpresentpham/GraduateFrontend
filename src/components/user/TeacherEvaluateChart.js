@@ -1,17 +1,19 @@
 import { Chart, CommonSeriesSettings, Export, Legend, ScrollBar, Series } from "devextreme-react/chart";
-import { formatMessage } from "devextreme/localization";
 import React, { memo } from "react"
-
-const series = [
-    { value: 'conscientious', name: formatMessage('conscientious') },
-    { value: 'compliance', name: formatMessage('compliance') },
-    { value: 'cooperate', name: formatMessage('cooperate') },
-    { value: 'serve', name: formatMessage('serve') },
-    { value: 'course', name: formatMessage('course') },
-    { value: 'research', name: formatMessage('research') }
-];
+import { useTranslation } from "react-i18next";
 
 const TeacherEvaluateChart = ({ data, title }) => {
+    const { t } = useTranslation();
+
+    const series = [
+        { value: 'conscientious', name: t('conscientious') },
+        { value: 'compliance', name: t('compliance') },
+        { value: 'cooperate', name: t('cooperate') },
+        { value: 'serve', name: t('serve') },
+        { value: 'course', name: t('course') },
+        { value: 'research', name: t('research') }
+    ];
+
     const onLegendClick = (e) => {
         e.target.isVisible() ? e.target.hide() : e.target.show();
     }

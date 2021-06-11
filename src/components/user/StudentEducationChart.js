@@ -8,11 +8,6 @@ import CustomPie from '../customchar/CustomPie';
 import { Round } from '../../utils';
 import { useTranslation } from 'react-i18next';
 
-const barValue = [
-    { value: 'tc', name: 'Tín chỉ tích lũy' },
-    { value: 'debt', name: 'Tín chỉ nợ' }
-]
-
 const StudentEducationChart = ({ data }) => {
     const [chartData, setChartData] = useState([]);
     const [semesterData, setSemesterData] = useState({});
@@ -21,6 +16,11 @@ const StudentEducationChart = ({ data }) => {
     const [currentPoint, setPoint] = useState(null);
     const chartRef = useRef(null);
     const { t } = useTranslation();
+
+    const barValue = [
+        { value: 'tc', name: t('accumulation') },
+        { value: 'debt', name: t('debt') }
+    ]
 
     const calculateScore = (value) => {
         if (value == null) return null;
@@ -108,31 +108,31 @@ const StudentEducationChart = ({ data }) => {
                 else arrayTemp[8]++;
             })
             setSubData([{
-                'filter': 'Điểm A+',
+                'filter': `${t('score')} A+`,
                 'count': arrayTemp[8]
             }, {
-                'filter': 'Điểm A',
+                'filter': `${t('score')} A`,
                 'count': arrayTemp[7]
             }, {
-                'filter': 'Điểm B+',
+                'filter': `${t('score')} B+`,
                 'count': arrayTemp[6]
             }, {
-                'filter': 'Điểm B',
+                'filter': `${t('score')} B`,
                 'count': arrayTemp[5]
             }, {
-                'filter': 'Điểm C+',
+                'filter': `${t('score')} C+`,
                 'count': arrayTemp[4]
             }, {
-                'filter': 'Điểm C',
+                'filter': `${t('score')} C`,
                 'count': arrayTemp[3]
             }, {
-                'filter': 'Điểm D+',
+                'filter': `${t('score')} D+`,
                 'count': arrayTemp[2]
             }, {
-                'filter': 'Điểm D',
+                'filter': `${t('score')} D`,
                 'count': arrayTemp[1]
             }, {
-                'filter': 'Điểm F',
+                'filter': `${t('score')} F`,
                 'count': arrayTemp[0]
             },])
             setOpen(true);
@@ -187,14 +187,14 @@ const StudentEducationChart = ({ data }) => {
                     name="gpa"
                 />
                 <ValueAxis name="tc" tick={50} showZero={true}>
-                    <Title text="Tín chỉ tích lũy"><Font color="#e91e63" /></Title>
+                    <Title text={t('accumulation')}><Font color="#e91e63" /></Title>
                     <Label><Font color="#e91e63" /></Label>
                 </ValueAxis>
                 <ValueAxis name="score" position="right" showZero={true} tick={0.5}>
-                    <Title text="Điểm"><Font color="#03a9f4" /></Title>
+                    <Title text={t('score')}><Font color="#03a9f4" /></Title>
                     <Label><Font color="#03a9f4" /></Label>
                 </ValueAxis>
-                <Title text="Biểu đồ học tập" />
+                <Title text={t('studyChart')} />
                 <Tooltip
                     enabled={true}
                     shared={true}

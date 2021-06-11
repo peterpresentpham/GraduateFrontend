@@ -14,22 +14,27 @@ const DetailPublicationDisplay = ({ data }) => {
     return (
         <div className="col-span-4 grid gap-4 py-1 px-1">
             <DetailElement
+                div1='col-span-2' div2='col-span-10'
                 title={formatMessage('title')}
                 text={data?.title}
             />
             <DetailElement
+                div1='col-span-2' div2='col-span-10'
                 title={formatMessage('authors')}
                 text={displayAuthors(data?.authors)}
             />
             <DetailElement
+                div1='col-span-2' div2='col-span-10'
                 title={formatMessage('otherAuthor')}
                 text={data?.otherAuthors.toString()}
             />
             <DetailElement
+                div1='col-span-2' div2='col-span-10'
                 title={formatMessage('conference')}
                 text={data?.conference}
             />
             <DetailElement
+                div1='col-span-2' div2='col-span-10'
                 title={formatMessage('issuedDate')}
                 text={data?.issuedDate}
             />
@@ -38,14 +43,17 @@ const DetailPublicationDisplay = ({ data }) => {
                 <a href={data?.url} target="_blank" className="col-span-10 px-4 pt-0.5">{data?.url}</a>
             </div>
             <DetailElement
+                div1='col-span-2' div2='col-span-10'
                 title={formatMessage('numberOfPage')}
                 text={data?.numberOfPage}
             />
             <DetailElement
+                div1='col-span-2' div2='col-span-10'
                 title={formatMessage('typePublish')}
                 text={data?.typePublish.title}
             />
             <DetailElement
+                div1='col-span-2' div2='col-span-10'
                 title={formatMessage('benefit')}
                 text={data?.benefit}
             />

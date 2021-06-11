@@ -66,21 +66,21 @@ const Detail = () => {
                                 </div>
                                 <div className={styles.mainSection}>
                                     <div className={styles.mainSectionContainer}>
-                                        <DetailElement div={5} title={formatMessage('name')} text={user.name} />
-                                        <DetailElement div={5} title={formatMessage('gender')} text={formatMessage(user.gender)} />
-                                        <DetailElement div={5} title={formatMessage('yearInUniversity')} text={user.profile.student_information.yearInUniversity} />
-                                        <DetailElement div={5} title={formatMessage('class')} text={user.profile.student_information.clas} />
-                                        <DetailElement div={5} title={formatMessage('level')} text={user.profile.student_information.level} />
-                                        <DetailElement div={5} title={formatMessage('course')} text={user.profile.student_information.course} />
-                                        <DetailElement div={5} title={formatMessage('program')} text={user.profile.student_information.program} />
+                                        <DetailElement title={formatMessage('name')} text={user.name} />
+                                        <DetailElement title={formatMessage('gender')} text={formatMessage(user.gender)} />
+                                        <DetailElement title={formatMessage('yearInUniversity')} text={user.profile.student_information.yearInUniversity} />
+                                        <DetailElement title={formatMessage('class')} text={user.profile.student_information.clas} />
+                                        <DetailElement title={formatMessage('level')} text={user.profile.student_information.level} />
+                                        <DetailElement title={formatMessage('course')} text={user.profile.student_information.course} />
+                                        <DetailElement title={formatMessage('program')} text={user.profile.student_information.program} />
                                         <div className="grid grid-cols-12">
                                             <div className="px-4 py-2 col-span-5 font-semibold">Email</div>
                                             <div className="px-4 py-2">
                                                 <a className="text-red-800" href={`mailto:${user.email}`}>{user.email}</a>
                                             </div>
                                         </div>
-                                        <DetailElement div={5} title={formatMessage('school')} text={user.profile.student_information.school} />
-                                        <DetailElement div={5} title={formatMessage('status')} text={formatMessage(user.profile.student_information.status)} />
+                                        <DetailElement title={formatMessage('school')} text={user.profile.student_information.school} />
+                                        <DetailElement title={formatMessage('status')} text={formatMessage(user.profile.student_information.status)} />
                                     </div>
                                 </div>
                             </div>
@@ -92,12 +92,12 @@ const Detail = () => {
                                 </div>
                                 <div className={styles.mainSection}>
                                     <div className={styles.mainSectionContainer}>
-                                        <DetailElement div={5} title={formatMessage('semester')} text={user.profile.education_information.semester} />
-                                        <DetailElement div={5} title={formatMessage('accumulation')} text={user.profile.education_information.accumulation} />
-                                        <DetailElement div={5} title='cpa' text={user.profile.education_information.cpa} />
-                                        {/* <DetailElement div={5} title={formatMessage('educationLevel')} text={user.profile.education_information.level} /> */}
-                                        <DetailElement div={5} title={formatMessage('debt')} text={user.profile.education_information.debt} />
-                                        {/* <DetailElement div={5} title={formatMessage('warningLevel')} text={user.profile.education_information.warningLevel} /> */}
+                                        <DetailElement title={formatMessage('semester')} text={user.profile.education_information.semester} />
+                                        <DetailElement title={formatMessage('accumulation')} text={user.profile.education_information.accumulation} />
+                                        <DetailElement title='cpa' text={user.profile.education_information.cpa} />
+                                        {/* <DetailElement title={formatMessage('educationLevel')} text={user.profile.education_information.level} /> */}
+                                        <DetailElement title={formatMessage('debt')} text={user.profile.education_information.debt} />
+                                        {/* <DetailElement title={formatMessage('warningLevel')} text={user.profile.education_information.warningLevel} /> */}
                                     </div>
                                 </div>
                             </div>
@@ -111,7 +111,7 @@ const Detail = () => {
                                 </div>
                                 <div className={styles.mainSection}>
                                     <div className={styles.mainSectionContainer}>
-                                        <DetailElement div={5} title={formatMessage('address')} text={user.profile.personal_information.address} />
+                                        <DetailElement title={formatMessage('address')} text={user.profile.personal_information.address} />
                                     </div>
                                 </div>
                             </div>

@@ -67,17 +67,17 @@ const Home = () => {
         return (
             <li className={styles.elementList}>
                 <div className={styles.element}>
-                    <DetailElement title={formatMessage('title')} text={element.title} />
-                    <DetailElement title={formatMessage('authors')} text={authors} />
-                    <DetailElement title={formatMessage('conference')} text={element.conference} />
-                    <DetailElement title={formatMessage('issuedDate')} text={element.issuedDate} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('title')} text={element.title} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('authors')} text={authors} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('conference')} text={element.conference} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('issuedDate')} text={element.issuedDate} />
                     <div className="grid grid-cols-12">
                         <div className="px-4 py-2 font-semibold col-span-2">Link</div>
                         <a href={element.url} target="_blank" className="px-4 py-2 col-span-10">{element.url}</a>
                     </div>
-                    <DetailElement title={formatMessage('numberOfPage')} text={element.numberOfPage} />
-                    <DetailElement title={formatMessage('typePublish')} text={element.typePublish.title} />
-                    <DetailElement title={formatMessage('benefit')} text={element.benefit} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('numberOfPage')} text={element.numberOfPage} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('typePublish')} text={element.typePublish.title} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('benefit')} text={element.benefit} />
                 </div>
             </li>
         )
@@ -87,10 +87,10 @@ const Home = () => {
         return (
             <li className={styles.elementList}>
                 <div className={styles.element}>
-                    <DetailElement title={formatMessage('nameCourse')} text={element.name} />
-                    <DetailElement title={formatMessage('courseId')} text={element.courseId} />
-                    <DetailElement title={formatMessage('classId')} text={element.classId} />
-                    <DetailElement title={formatMessage('program')} text={element.program} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('nameCourse')} text={element.name} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('courseId')} text={element.courseId} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('classId')} text={element.classId} />
+                    <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('program')} text={element.program} />
                 </div>
             </li>
         )

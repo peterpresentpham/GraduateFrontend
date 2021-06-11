@@ -36,15 +36,15 @@ jobs:
           echo "Install dependencies"
           npm i
 
-      - name: Build
-        run: |
-          echo "Build project"
-          npm run build
-
       - name: Test
         run: |
           echo "Run unit test"
           npm run test
+
+      - name: Build
+        run: |
+          echo "Build project"
+          npm run build
 
       - name: Deploy
         run: |

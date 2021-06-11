@@ -41,6 +41,7 @@ const Courses = () => {
     const { emitter } = useContext(ModalContext);
 
     const ChangedStatisticByVisible = () => {
+        debugger
         var len = visible.length;
 
         // calculate answer statistic
@@ -95,10 +96,9 @@ const Courses = () => {
     const ChangedStatisticBySemester = (data) => {
         setSelectItem(null);
         let len = data.length;
-        let _visible = new Array(len).fill(true);
         let temp = []
         for (var i = 0; i < len; i++) {
-            if (!!_visible[i]) temp = temp.concat(data[i]['student_statistic']);
+            temp = temp.concat(data[i]['student_statistic']);
         }
         setTotal(temp.length);
         if (temp.length == 0) {
@@ -144,7 +144,11 @@ const Courses = () => {
 
     useEffect(() => {
         if (data.length > 0) ChangedStatisticByVisible();
-    }, [data, visible])
+    }, [visible])
+
+    useEffect(() => {
+        setVisible(new Array(data.length).fill(true));
+    }, [data])
 
     const handleStudentList = (data) => emitter.emit(ModalEvents.STUDENT_LIST_COURSE, data)
     const handleChartDisplay = (data) => emitter.emit(ModalEvents.COURSES_CHART_MODAL, data)
@@ -160,7 +164,7 @@ const Courses = () => {
         const res = await GetDetailByTeacherSemester(data.value, GetItem(JWT, 'local'));
         if (res.status) {
             setData(res.data);
-            setVisible(new Array(res.data.length).fill(true));
+            // setVisible(new Array(res.data.length).fill(true));
             ChangedStatisticBySemester(res.data);
         }
         else ToastError(t('fail'));
@@ -182,7 +186,7 @@ const Courses = () => {
                 <div className="grid grid-cols-3 gap-2">
                     <div className="col-span-1 items-center mt-5">
                         <div className="mb-3">
-                            {`${t('total')}: ${total}`}
+                            {`${t('total')}: ${total} ${t('evaluate')}`}
                         </div>
                         <div className="flex flex-col">
                             <div className="grid grid-rows-2 gap2 border-gray-200 p-2 rounded-md border-2">
@@ -229,30 +233,24 @@ const Courses = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-2 justify-center flex items-center">
                         {isPieChart ?
-                            <>
-                                {total > 0 ?
-                                    <CustomPie
-                                        dataSource={statistic}
-                                        verticalAlignment="top"
-                                        title={t('studentCategory')}
-                                        argumentField='course'
-                                        valueField='value'
-                                    /> :
-                                    <div>{t('noData')}</div>}
-                            </> :
-                            <>
-                                {answerStatistic == null || answerStatistic.length == 0 ?
-                                    <div>{t('noData')}</div> :
-                                    <CustomBar
-                                        dataSource={answerStatistic}
-                                        text={t('answerCategory')}
-                                        argumentField='count'
-                                        valueField='score'
-                                        nameField='count'
-                                    />}
-                            </>
+                            <CustomPie
+                                dataSource={statistic}
+                                verticalAlignment="top"
+                                title={t('studentCategory')}
+                                argumentField='course'
+                                valueField='value'
+                                textClassName="text-2xl"
+                            /> :
+                            <CustomBar
+                                dataSource={answerStatistic}
+                                text={t('answerCategory')}
+                                argumentField='count'
+                                valueField='score'
+                                nameField='count'
+                                textClassName="text-2xl"
+                            />
                         }
                     </div>
                 </div>

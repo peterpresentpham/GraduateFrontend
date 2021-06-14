@@ -1,4 +1,4 @@
-import { Chart, CommonSeriesSettings, Export, Legend, ScrollBar, Series } from "devextreme-react/chart";
+import { Chart, CommonSeriesSettings, Export, Legend, ScrollBar, Series, Tooltip } from "devextreme-react/chart";
 import React, { memo } from "react"
 import { useTranslation } from "react-i18next";
 
@@ -6,16 +6,18 @@ const TeacherEvaluateChart = ({ data, title }) => {
     const { t } = useTranslation();
 
     const series = [
-        { value: 'conscientious', name: t('conscientious') },
-        { value: 'compliance', name: t('compliance') },
-        { value: 'cooperate', name: t('cooperate') },
-        { value: 'serve', name: t('serve') },
-        { value: 'course', name: t('course') },
-        { value: 'research', name: t('research') }
-    ];
+        { 'value': 'workResult', 'name': t('workResult') },
+        { 'value': 'attitude', 'name': t('attitude') }
+    ]
 
     const onLegendClick = (e) => {
         e.target.isVisible() ? e.target.hide() : e.target.show();
+    }
+
+    const TooltipTemplate = (info) => {
+        return {
+            text: `${info.valueText}`
+        };
     }
 
     return (
@@ -24,6 +26,8 @@ const TeacherEvaluateChart = ({ data, title }) => {
             dataSource={data}
             onLegendClick={onLegendClick}
         >
+            <Export enabled={true} />
+            <ScrollBar visible={true} />
             <Legend
                 orientation="horizontal"
                 itemTextPosition="top"
@@ -42,8 +46,11 @@ const TeacherEvaluateChart = ({ data, title }) => {
                     />
                 )
             })}
-            <Export enabled={true} />
-            <ScrollBar visible={true} />
+            <Tooltip
+                enabled={true}
+                location="edge"
+                customizeTooltip={TooltipTemplate}
+            />
         </Chart>
     )
 }

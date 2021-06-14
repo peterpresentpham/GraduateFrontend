@@ -1,4 +1,4 @@
-import DataGrid, { Column, Export, Paging, Sorting } from "devextreme-react/data-grid"
+import DataGrid, { Column, Export, Paging, Sorting, Summary, TotalItem } from "devextreme-react/data-grid"
 import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByTeacher } from "../../api/evaluate";
 import { ToastError } from "../../components/shared/CustomToast";
@@ -12,10 +12,11 @@ import * as styles from './teacher.module.css';
 import cx from 'classnames'
 import TeacherEvaluateChart from "../../components/user/TeacherEvaluateChart";
 
-const select = ['conscientious', 'research', 'compliance', 'cooperate', 'serve', 'course', 'course_apartment', 'course_student', 'research_raw', 'semester_id', 'semester_title']
+const select = ['workResult', 'attitude', 'research', 'compliance', 'cooperate', 'serve', 'course', 'course_apartment', 'result_student',
+    'research_raw', 'semester_id', 'semester_title']
 
 const Evaluate = () => {
-    const [evaluate, setEvaluate] = useState(null);
+    const [evaluate, setEvaluate] = useState([]);
     const [focusedRowKey, setFocusedRowKey] = useState(117);
     const [autoNavigateToFocusedRow, setNavidate] = useState(true);
     const [selectItem, setSelectItem] = useState(null);
@@ -26,13 +27,16 @@ const Evaluate = () => {
             if (res.status) {
                 const data = res.data;
                 const tempArray = data.map((element, index) => {
-                    if (element['course_student'] == 0) element['course'] = Round(element['course_apartment'] / 2, 2);
-                    else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
+                    debugger
+                    element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['result_student'], 2);
+                    element['compliance'] = Round(0.3 * element['compliance'] + 1.4 * element['result_student'], 2);
                     element['research'] = 0;
                     element['research_raw'].forEach((element1, index1) => {
                         element['research'] += element1['knc'];
                     })
                     element['research'] = Round(element['research'], 2);
+                    element['workResult'] = Round((element['research'] + element['course'] + element['serve']) / 3, 2);
+                    element['attitude'] = Round((element['result_student'] + element['compliance'] + element['cooperate']) / 3, 2);
                     return element;
                 })
                 setEvaluate(tempArray);
@@ -44,11 +48,11 @@ const Evaluate = () => {
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;
         setSelectItem(dataRow);
-        setFocusedRowKey(e.component.option('focusedRowKey'))
+        setFocusedRowKey(e.component.option('focusedRowKey'));
     }
 
     const calculateTotalCellValue = (data) => {
-        const total = data['conscientious'] + data['compliance'] + data['cooperate'] + data['serve'] + data['course'] + data['research'];
+        const total = data['workResult'] + data['attitude'];
         return Round(total, 2);
     }
 
@@ -88,46 +92,16 @@ const Evaluate = () => {
                         alignment="center"
                     />
                     <Column caption={formatMessage('standard')} alignment="center">
-                        <Column caption={formatMessage('workResult')} alignment="center">
-                            <Column
-                                dataField="course"
-                                caption={formatMessage('courses')}
-                                dataType="number"
-                                alignment="center"
-                            />
-                            <Column
-                                dataField="research"
-                                caption={formatMessage('research')}
-                                dataType="number"
-                                alignment="center"
-                            />
-                            <Column
-                                dataField="serve"
-                                caption={formatMessage('serve')}
-                                format="decimal"
-                                alignment="center"
-                            />
-                        </Column>
-                        <Column caption={formatMessage('attitude')} alignment="center">
-                            <Column
-                                dataField="conscientious"
-                                caption={formatMessage('conscientious')}
-                                format="decimal"
-                                alignment="center"
-                            />
-                            <Column
-                                dataField="compliance"
-                                caption={formatMessage('compliance')}
-                                format="decimal"
-                                alignment="center"
-                            />
-                            <Column
-                                dataField="cooperate"
-                                caption={formatMessage('cooperate')}
-                                format="decimal"
-                                alignment="center"
-                            />
-                        </Column>
+                        <Column
+                            dataField="workResult"
+                            caption={formatMessage('workResult')}
+                            alignment="center"
+                        />
+                        <Column
+                            dataField="attitude"
+                            caption={formatMessage('attitude')}
+                            alignment="center"
+                        />
                     </Column>
                 </DataGrid>
                 <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
@@ -136,7 +110,7 @@ const Evaluate = () => {
                             <div className={cx('justify-center', styles.detailSection)}>
                                 <div>
                                     {`${formatMessage('conscientious')}: `}
-                                    <b className="text-red-800">{`${selectItem['conscientious']} / 10`}</b>
+                                    <b className="text-red-800">{`${selectItem['result_student'] * 2} / 10`}</b>
                                 </div>
                                 <div className="ml-8">
                                     {`${formatMessage('compliance')}: `}
@@ -157,8 +131,8 @@ const Evaluate = () => {
                                     <b className="text-red-800">{`${selectItem['course_apartment']} / 10`}</b>
                                 </div>
                                 <div className="ml-8">
-                                    {`${formatMessage('course_student')}: `}
-                                    <b className="text-red-800">{`${selectItem['course_student']} / 5`}</b>
+                                    {`${formatMessage('result_student')}: `}
+                                    <b className="text-red-800">{`${selectItem['result_student']} / 5`}</b>
                                 </div>
                             </div>
                             <div className={styles.detailSection}>
@@ -170,13 +144,19 @@ const Evaluate = () => {
                                     <Column
                                         dataField="title"
                                         caption={formatMessage('title')}
-                                        width="80%"
+                                        width="85%"
                                     />
                                     <Column
                                         dataField="knc"
                                         caption={formatMessage('knc')}
-                                        alignment="center"
+                                        alignment="right"
                                     />
+                                    <Summary>
+                                        <TotalItem
+                                            column="knc"
+                                            summaryType="sum"
+                                        />
+                                    </Summary>
                                 </DataGrid>
                             </div>
                         </div>}

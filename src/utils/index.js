@@ -3,21 +3,9 @@ import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common";
 import { isArray } from 'lodash';
 import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 import saveAs from 'file-saver';
-import dayjs from 'dayjs';
-
-export const getModalText = (isEditMode, type, formatMessage) =>
-    isEditMode
-        ? `${formatMessage('edit')} ${type}`
-        : `${formatMessage('add')} ${type}`;
 
 export const handleKeyUp = (event, action) => {
     (event.which === 13 || event.which === 32) && action();
-};
-
-export const formatDate = ({ date, language = 'vi', includeDay = false }) => {
-    const template = includeDay ? 'DD MMMM YYYY' : 'MMMM YYYY';
-
-    return dayjs(date).locale(language.substr(0, 2)).format(template);
 };
 
 export const ConvertStatus = (status) => {

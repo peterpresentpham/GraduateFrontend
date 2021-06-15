@@ -141,10 +141,7 @@ const PublicationList = () => {
                 <DataGrid
                     ref={dataGridRef}
                     dataSource={{
-                        store: new ArrayStore({
-                            data: publicationState,
-                            key: ['id', 'teacher']
-                        }),
+                        store: new ArrayStore({ data: publicationState, key: ['id', 'teacher'] }),
                         select: select
                     }}
                     allowColumnReordering={true}

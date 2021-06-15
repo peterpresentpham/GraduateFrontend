@@ -23,10 +23,7 @@ const Announcements = () => {
             if (res.status) {
                 setNotification(res.data);
                 setDatasource({
-                    store: new ArrayStore({
-                        data: res.data,
-                        key: 'id'
-                    }),
+                    store: new ArrayStore({ data: res.data, key: 'id' }),
                     group: 'status',
                     searchExpr: ['username', 'status', 'type']
                 })

@@ -13,7 +13,7 @@ import { ModalProvider } from './src/contexts/ModalContext';
 import { ClassProvider } from './src/contexts/ClassContext';
 import { PublicationProvider } from './src/contexts/PublicationContext';
 import { StorageProvider } from './src/contexts/StorageContext';
-import { QuestionProvider } from './src/contexts/Questioncontext';
+import { QuestionProvider } from './src/contexts/QuestionContext';
 
 import { msalConfig } from './config/microsoftLoginConfig';
 import './src/utils/dayjs';

@@ -16,7 +16,6 @@ const select = ['name', 'gender', 'email', 'class', 'course', 'student_id', 'id'
 const ListStudent = () => {
     const { t } = useTranslation();
     const [students, setStudents] = useState([]);
-    const [selectItem, setSelectItem] = useState(null);
     const [focusedRowKey, setFocusedRowKey] = useState(117);
     const [autoNavigateToFocusedRow, setNavidate] = useState(true);
 
@@ -29,8 +28,6 @@ const ListStudent = () => {
     }, []);
 
     const onFocusedRowChanged = (e) => {
-        const dataRow = e.row && e.row.data;
-        setSelectItem(dataRow);
         setFocusedRowKey(e.component.option('focusedRowKey'))
     }
 
@@ -38,10 +35,7 @@ const ListStudent = () => {
         <AdminLayout>
             <DataGrid
                 dataSource={{
-                    store: new ArrayStore({
-                        data: students,
-                        key: 'id'
-                    }),
+                    store: new ArrayStore({ data: students, key: 'id' }),
                     select: select
                 }}
                 showBorders={true}

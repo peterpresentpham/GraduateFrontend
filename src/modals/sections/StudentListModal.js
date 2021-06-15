@@ -15,7 +15,7 @@ import { MdClose } from "react-icons/md"
 import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 import { useTranslation } from "react-i18next"
 
-const StudentList = () => {
+const StudentListModal = () => {
     const { t } = useTranslation();
     const modalRef = useRef(null);
     const fileRef = useRef(null);
@@ -267,4 +267,4 @@ const StudentList = () => {
     )
 }
 
-export default memo(StudentList);
+export default memo(StudentListModal);

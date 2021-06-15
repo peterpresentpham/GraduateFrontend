@@ -3,7 +3,7 @@ import renderer from "react-test-renderer"
 import CourseFormModal from '../CourseFormModal'
 import CourseChartModal from '../CoursesChartModal'
 import RateModal from '../RateModal'
-import StudentList from '../StudentList'
+import StudentListModal from '../StudentListModal'
 
 describe("CourseFormModal", () => {
 	it("renders CourseFormModal correctly", () => {
@@ -26,9 +26,9 @@ describe("RateModal", () => {
 	})
 })
 
-describe("StudentList", () => {
-	it("renders StudentList correctly", () => {
-		const tree = renderer.create(<StudentList />).toJSON()
+describe("StudentListModal", () => {
+	it("renders StudentListModal correctly", () => {
+		const tree = renderer.create(<StudentListModal />).toJSON()
 		expect(tree).toMatchSnapshot()
 	})
 })

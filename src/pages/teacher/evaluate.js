@@ -27,7 +27,6 @@ const Evaluate = () => {
             if (res.status) {
                 const data = res.data;
                 const tempArray = data.map((element, index) => {
-                    debugger
                     element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['result_student'], 2);
                     element['compliance'] = Round(0.3 * element['compliance'] + 1.4 * element['result_student'], 2);
                     element['research'] = 0;

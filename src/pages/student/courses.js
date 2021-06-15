@@ -21,13 +21,13 @@ import { exportExcel, onFocusedRowChanging } from '../../utils';
 import { ToastError } from '../../components/shared/CustomToast';
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 'classId', 'teacherName', 'teacherId',
-        'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']
+    'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']
 
 const Courses = () => {
     const courses = useClassSelector();
     const { emitter } = useContext(ModalContext)
     const classDispatch = useClassDispatch();
-    
+
     const [focusedRowKey, setFocusedRowKey] = useState(117);
     const [autoNavigateToFocusedRow, setNavidate] = useState(true);
     const [selectItem, setSelectItem] = useState(null);
@@ -87,10 +87,7 @@ const Courses = () => {
             <StudentEducationChart data={courses} />
             <DataGrid
                 dataSource={{
-                    store: new ArrayStore({
-                        data: courses,
-                        key: 'manageId'
-                    }),
+                    store: new ArrayStore({ data: courses, key: 'manageId' }),
                     select: select
                 }}
                 showBorders={true}

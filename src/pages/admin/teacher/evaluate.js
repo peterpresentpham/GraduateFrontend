@@ -21,7 +21,6 @@ const Evaluate = () => {
 
     const [focusedRowKey, setFocusedRowKey] = useState(117);
     const [autoNavigateToFocusedRow, setNavidate] = useState(true);
-    const [selectItem, setSelectItem] = useState(null);
 
     useEffect(() => {
         (async () => {
@@ -85,8 +84,6 @@ const Evaluate = () => {
     }
 
     const onFocusedRowChanged = (e) => {
-        const dataRow = e.row && e.row.data;
-        setSelectItem(dataRow);
         setFocusedRowKey(e.component.option('focusedRowKey'))
     }
 

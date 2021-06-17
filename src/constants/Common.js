@@ -62,7 +62,7 @@ export const isProduction = process.env.NODE_ENV === 'production';
 let BASE_URL_PARAM;
 if(isProduction){
     BASE_URL_PARAM = {
-        BACKEND_ROOT_URL: "http://localhost:8080/v1",
+        BACKEND_ROOT_URL: "https://graduate-backend.herokuapp.com/",
         FRONTEND_ROOT_URL: "https://graduate-4dd37.web.app"
     }
 }

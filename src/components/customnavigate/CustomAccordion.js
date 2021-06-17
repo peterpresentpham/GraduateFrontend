@@ -6,7 +6,7 @@ const CustomAccordion = ({ dataSource, collapsible = false, multiple = false, an
 
     useEffect(() => {
         if (dataSource !== undefined)
-            setSelectedItems([dataSource[0]])
+            setSelectedItems([dataSource[0]]);
     }, [dataSource])
 
     const selectionChanged = (e) => {
@@ -37,4 +37,4 @@ const CustomAccordion = ({ dataSource, collapsible = false, multiple = false, an
     )
 }
 
-export default memo(CustomAccordion)
+export default memo(CustomAccordion);

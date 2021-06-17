@@ -4,8 +4,8 @@ module.exports = {
 	flags: { PRESERVE_WEBPACK_CACHE: true },
 	siteMetadata: {
 		title: `HUST Evaluate`,
-		description: `My Grabuate project.`,
-		author: `@gatsbyjs`,
+		description: `My Graduate project.`,
+		author: `Phạm Hồng Phúc`,
 	},
 	plugins: [
 		`gatsby-plugin-react-helmet`,

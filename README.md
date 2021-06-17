@@ -4,11 +4,18 @@
 </h1>
 
 ### Mục lục
-1. [Công nghệ, thư viện](#library)
-2. [Cài đặt](#setting)
-3. [Bắt đầu](#start)
-4. [Triển khai](#deploy)
-5. [Ghi chú](#note)
+1. [Giới thiệu](#introduct)
+2. [Công nghệ, thư viện](#library)
+3. [Cài đặt](#setting)
+4. [Bắt đầu](#start)
+5. [Triển khai](#deploy)
+6. [Ghi chú](#note)
+
+---
+### Giới thiệu <a name="introduct"></a>
+```text
+Hệ thống hỗ trợ đánh giá chất lượng giảng viên, sinh viên tại trường Đại học Bách khoa Hà Nội
+```
 
 ---
 ### Công nghệ, thư viện <a name="library"></a>
@@ -31,12 +38,30 @@ npm install -g firebase-tools
 
 ---
 ### 🚀 Bắt đầu <a name="start"></a>
-* Yêu cầu: nodejs phiên bản 14 hoặc hơn
-1. **Cài đặt thư viện** 
+0. Yêu cầu: 
+- phiên bản của Node lớn hơn hoặc bằng 14
+- có một firebase project
+1. **Clone repository của dự án**
+```shell
+git clone https://github.com/phamhongphuc1999/GraduateFrontend
+cd GraduateFrontend
+```
+2. **Cài đặt thư viện và phụ thuộc của dự án** 
 ```shell
 npm install
 ```
-2. **Chạy chương trình** 
+3. **Tạo file .env và điền đầy đủ thông tin xác thực của firebase**
+```shell
+FIREBASE_APIKEY=""
+FIREBASE_APPID=""
+FIREBASE_AUTHDOMAIN=""
+FIREBASE_DATABASEURL=""
+FIREBASE_MEASUREMENTID=""
+FIREBASE_MESSAGINGSENDERID=""
+FIREBASE_PROJECTID=""
+FIREBASE_STORAGEBUCKET=""
+```
+4. **Chạy chương trình** 
 ```shell
 npm run develop
 ``` 
@@ -44,11 +69,11 @@ hoặc
 ```shell
 gatsby develop
 ```
-3. **Chạy các Unit Test**
+5. **Chạy các Unit Test**
 ```shell
 npm run test
 ```
-4. **Xây dựng chương trình**
+6. **Xây dựng chương trình**
 ```shell
 npm run build
 ```
@@ -124,7 +149,7 @@ firebase init
   }
 }
 ```
-5. Build chương trình
+5. Build chương trình(tham khảo tại [đây](#start))
 6. Triển khai lên Firebase Hosting
 ```shell
 firebase deploy
@@ -132,7 +157,7 @@ firebase deploy
 
 #### **lưu ý**:
 - thông tin chi tiết tại [đây](https://www.gatsbyjs.com/docs/how-to/previews-deploys-hosting/deploying-to-firebase/)
-- Mọi bước trong việc triển khai lên firebase đã được tự động hóa bằng github actions.
+- Mọi bước trong việc triển khai lên firebase đã được tự động hóa bằng github actions(main.yml trong thư mục .github\workflows).
 - Trang web được triển khai tại [đây](https://graduate-4dd37.web.app/)
 
 ---

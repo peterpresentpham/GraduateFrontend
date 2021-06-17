@@ -120,12 +120,10 @@ const CommonSetting = () => {
                         </div>
                     </div>
                     <div className="col-span-2">
-                        <div className="justify-center relative">
-                            <div className="image overflow-hidden mt-4">
-                                <img className="w-60 h-60 rounded-full mx-auto"
-                                    src={user?.avatar_url} alt="" />
-                            </div>
-                            <PhotoUpload className="absolute bottom-2 right-3" />
+                        <div className="justify-center image overflow-hidden mt-4 relative">
+                            <img className="w-60 h-60 rounded-full mx-auto border-4 border-blue-200"
+                                src={user?.avatar_url} alt="" />
+                            <PhotoUpload className="rounded-full bg-gray-400 absolute bottom-2 right-14" />
                         </div>
                     </div>
                 </div>

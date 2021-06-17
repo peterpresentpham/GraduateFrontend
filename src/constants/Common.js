@@ -1,4 +1,4 @@
-export const APP_NAME = "my web";
+export const APP_NAME = "HUST Evaluate";
 export const LANGUAGE = "lang";
 export const JWT = 'jwt';
 export const PAGE = 'page';

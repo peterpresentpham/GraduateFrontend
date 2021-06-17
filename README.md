@@ -6,7 +6,7 @@
 ### Mục lục
 1. [Giới thiệu](#introduct)
 2. [Công nghệ, thư viện](#library)
-3. [Cài đặt](#setting)
+3. [Cài đặt, cấu hình](#setting)
 4. [Bắt đầu](#start)
 5. [Triển khai](#deploy)
 6. [Ghi chú](#note)
@@ -25,7 +25,7 @@ Hệ thống hỗ trợ đánh giá chất lượng giảng viên, sinh viên t�
 - **DevExtreme**: Một framework rất thú vị, có thể sử dụng với nhiều công nghệ khác nhau, hỗ trợ tích hợp với các thư viện phía client: [docs](https://js.devexpress.com/Documentation/), [demo](https://js.devexpress.com/Demos/WidgetsGallery/)
 
 ---
-### Cài đặt <a name="setting"></a>
+### Cài đặt, cấu hình <a name="setting"></a>
 1. **Cài đặt Gatsby CLI**
 ```shell
 npm install -g gatsby-cli
@@ -34,8 +34,31 @@ npm install -g gatsby-cli
 ```shell
 npm install -g firebase-tools
 ```
-* Ghi chú: Nếu sử dụng ubuntu và chạy lỗi thì có thể thử chạy lại với sudo  
-
+* Ghi chú: Nếu sử dụng ubuntu và chạy lỗi thì có thể thử chạy lại với sudo
+3. **Cấu hình firebase cho dự án**
+* Tạo file .env và điền đầy đủ thông tin xác thực của firebase
+```shell
+FIREBASE_APIKEY=""
+FIREBASE_APPID=""
+FIREBASE_AUTHDOMAIN=""
+FIREBASE_DATABASEURL=""
+FIREBASE_MESSAGINGSENDERID=""
+FIREBASE_PROJECTID=""
+FIREBASE_STORAGEBUCKET=""
+```
+4. **Cấu hình Azure Active Directory**
+- 4.1. Điều hướng đến [Azure portal](https://portal.azure.com/) và chọn dịch vụ Azure AD.
+- 4.2. Chọn App Registrations, sau đó chọn New registration.
+- 4.3. Trong trang Đăng ký ứng dụng xuất hiện, hãy nhập thông tin đăng ký ứng dụng của bạn:
+```text
+- Trong phần Tên, nhập một tên ứng dụng sẽ được hiển thị cho người dùng msal-react-api.
+- trong Supported account types, chọn Accounts in this organizational directory only.
+```
+- 4.4. Chọn Register để tạo ứng dụng.
+- 4.5. Chạy lệnh cp config/microsoftTemplateConfig.js config/microsoftLoginConfig.js
+- 4.6. Tìm từ khóa Enter_the_Application_Id_Here và thay thế giá trị hiện có bằng ID ứng dụng (clientId) của ứng dụng msal-react-spa được sao chép từ cổng Azure.
+- 4.7. Tìm từ khóa Enter_the_Tenant_Info_Herevà thay thế giá trị hiện có bằng Azure AD tenant ID.
+- 4.8. Tìm từ khóa Enter_the_Web_Api_Scope_Herevà thay thế giá trị hiện có bằng URI ID APP của dự án API web mà bạn đã đăng ký trước đó, ví dụ: `api://****-****-********-********/access_as_user`
 ---
 ### 🚀 Bắt đầu <a name="start"></a>
 0. Yêu cầu: 
@@ -50,18 +73,7 @@ cd GraduateFrontend
 ```shell
 npm install
 ```
-3. **Tạo file .env và điền đầy đủ thông tin xác thực của firebase**
-```shell
-FIREBASE_APIKEY=""
-FIREBASE_APPID=""
-FIREBASE_AUTHDOMAIN=""
-FIREBASE_DATABASEURL=""
-FIREBASE_MEASUREMENTID=""
-FIREBASE_MESSAGINGSENDERID=""
-FIREBASE_PROJECTID=""
-FIREBASE_STORAGEBUCKET=""
-```
-4. **Chạy chương trình** 
+3. **Chạy chương trình** 
 ```shell
 npm run develop
 ``` 
@@ -69,11 +81,11 @@ hoặc
 ```shell
 gatsby develop
 ```
-5. **Chạy các Unit Test**
+4. **Chạy các Unit Test**
 ```shell
 npm run test
 ```
-6. **Xây dựng chương trình**
+5. **Xây dựng chương trình**
 ```shell
 npm run build
 ```

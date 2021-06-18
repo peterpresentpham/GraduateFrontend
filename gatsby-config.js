@@ -3,9 +3,9 @@ require('dotenv').config();
 module.exports = {
 	flags: { PRESERVE_WEBPACK_CACHE: true },
 	siteMetadata: {
-		title: `Gatsby Default Starter`,
-		description: `Kick off your next, great Gatsby project with this default starter. This barebones starter ships with the main Gatsby configuration files you might need.`,
-		author: `@gatsbyjs`,
+		title: `HUST Evaluate`,
+		description: `My Graduate project.`,
+		author: `Phạm Hồng Phúc`,
 	},
 	plugins: [
 		`gatsby-plugin-react-helmet`,
@@ -37,13 +37,13 @@ module.exports = {
 			resolve: "gatsby-plugin-firebase",
 			options: {
 				credentials: {
-					apiKey: "AIzaSyCOZ6ThJNNO_D4BKK2QOW3yQeQcKBEpHGE",
-					authDomain: "graduate-4dd37.firebaseapp.com",
-					databaseURL: "https://graduate-4dd37-default-rtdb.firebaseio.com/",
-					projectId: "graduate-4dd37",
-					storageBucket: "graduate-4dd37.appspot.com",
-					messagingSenderId: "187744741407",
-					appId: "1:187744741407:web:f3728bfbd4e4425e158d2a"
+					apiKey: process.env.FIREBASE_APIKEY,
+					authDomain: process.env.FIREBASE_AUTHDOMAIN,
+					databaseURL: process.env.FIREBASE_DATABASEURL,
+					projectId: process.env.FIREBASE_PROJECTID,
+					storageBucket: process.env.FIREBASE_STORAGEBUCKET,
+					messagingSenderId: process.env.FIREBASE_MESSAGINGSENDERID,
+					appId: process.env.FIREBASE_APPID
 				}
 			}
 		}

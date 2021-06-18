@@ -9,7 +9,6 @@ const PublicationProvider = ({ children }) => {
     const memoizedReducer = useCallback(
         (state, { type, payload }) => {
             let newState;
-            let items;
             let index;
             switch (type) {
                 case PublicationEvent.INIT_PUBLICATION:

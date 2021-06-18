@@ -7,9 +7,11 @@
 1. [Giới thiệu](#introduct)
 2. [Công nghệ, thư viện](#library)
 3. [Cài đặt](#setting)
-4. [Bắt đầu](#start)
-5. [Triển khai](#deploy)
-6. [Ghi chú](#note)
+4. [Cấu hình firebase cho dự án](#config-firebase)
+5. [Cấu hình Azure Active Directory](#config-azure)
+6. [Bắt đầu](#start)
+7. [Triển khai](#deploy)
+8. [Ghi chú](#note)
 
 ---
 ### Giới thiệu <a name="introduct"></a>
@@ -34,7 +36,39 @@ npm install -g gatsby-cli
 ```shell
 npm install -g firebase-tools
 ```
-* Ghi chú: Nếu sử dụng ubuntu và chạy lỗi thì có thể thử chạy lại với sudo  
+* Ghi chú: Nếu sử dụng ubuntu và chạy lỗi thì có thể thử chạy lại với sudo
+
+### Cấu hình firebase cho dự án <a name="config-firebase"></a>
+1. **Tạo file .env và điền đầy đủ thông tin xác thực của firebase**
+```shell
+FIREBASE_APIKEY=""
+FIREBASE_APPID=""
+FIREBASE_AUTHDOMAIN=""
+FIREBASE_DATABASEURL=""
+FIREBASE_MESSAGINGSENDERID=""
+FIREBASE_PROJECTID=""
+FIREBASE_STORAGEBUCKET=""
+```
+
+---
+### Cấu hình Azure Active Directory <a name="config-azure"></a>
+1. Điều hướng đến [Azure portal](https://portal.azure.com/) và chọn dịch vụ Azure AD.
+2. Chọn App Registrations, sau đó chọn New registration.
+3. Trong trang Đăng ký ứng dụng xuất hiện, hãy nhập thông tin đăng ký ứng dụng của bạn:
+- Trong phần Name, nhập một tên ứng dụng sẽ được hiển thị cho người dùng msal-react-api.
+- trong Supported account types, chọn Accounts in this organizational directory only.
+
+4. Chọn Register để tạo ứng dụng.
+5. Chọn Save để lưu thay đổi.
+6. Chạy lệnh copy file
+```shell
+cp config/microsoftTemplateConfig.js config/microsoftLoginConfig.js
+```
+7. Tìm từ khóa Enter_the_Application_Id_Here và thay thế giá trị hiện có bằng ID ứng dụng (clientId) của ứng dụng msal-react-spa được sao chép từ cổng Azure.
+8. Tìm từ khóa Enter_the_Tenant_Info_Herevà thay thế giá trị hiện có bằng Azure AD tenant ID.
+9. Tìm từ khóa Enter_the_Web_Api_Scope_Herevà thay thế giá trị hiện có bằng URI ID APP của dự án API web mà bạn đã đăng ký trước đó, ví dụ: `api://****-****-********-********/access_as_user`
+
+#### Hướng dẫn chi tiết có thể  được tìm thấy ở [đây](https://github.com/Azure-Samples/ms-identity-javascript-react-tutorial/tree/main/3-Authorization-II/1-call-api)
 
 ---
 ### 🚀 Bắt đầu <a name="start"></a>
@@ -50,18 +84,7 @@ cd GraduateFrontend
 ```shell
 npm install
 ```
-3. **Tạo file .env và điền đầy đủ thông tin xác thực của firebase**
-```shell
-FIREBASE_APIKEY=""
-FIREBASE_APPID=""
-FIREBASE_AUTHDOMAIN=""
-FIREBASE_DATABASEURL=""
-FIREBASE_MEASUREMENTID=""
-FIREBASE_MESSAGINGSENDERID=""
-FIREBASE_PROJECTID=""
-FIREBASE_STORAGEBUCKET=""
-```
-4. **Chạy chương trình** 
+3. **Chạy chương trình** 
 ```shell
 npm run develop
 ``` 
@@ -69,11 +92,11 @@ hoặc
 ```shell
 gatsby develop
 ```
-5. **Chạy các Unit Test**
+4. **Chạy các Unit Test**
 ```shell
 npm run test
 ```
-6. **Xây dựng chương trình**
+5. **Xây dựng chương trình**
 ```shell
 npm run build
 ```

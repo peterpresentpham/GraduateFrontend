@@ -7,12 +7,26 @@ import { COURSES, EVALUATE, HOME, SETTING } from "../../../constants/Common";
 import { formatMessage } from "devextreme/localization";
 import LogoutButton from "../../user/LogoutButton";
 
+const liElement = [{
+    icon: HomeSvg,
+    name: HOME,
+    text: 'homepage'
+}, {
+    icon: CoursesSvg,
+    name: COURSES,
+    text: 'course'
+}, {
+    icon: SettingSvg,
+    name: SETTING,
+    text: 'setting'
+}]
+
 const Sidebar = ({ active = HOME }) => {
     const style1 = cx("bg-red-700 font-bold", styles.itemList);
     const style2 = cx("hover:text-red-900 hover:bg-gray-200", styles.itemList);
     const [page, setPage] = useState(null);
 
-    useEffect(() =>{
+    useEffect(() => {
         setPage(active);
     }, [active])
 
@@ -26,24 +40,17 @@ const Sidebar = ({ active = HOME }) => {
     return (
         <nav className="h-screen flex flex-col col-span-1 bg-gray-50">
             <ul className="p-2 space-y-2 flex-1 overflow-auto" style={{ "scrollbarWidth": "thin" }}>
-                <li>
-                    <button onClick={() => handleSwitchPage(HOME)} className={page == HOME || page == null ? style1 : style2}>
-                        <HomeSvg color={page == HOME || page == null ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == HOME || page == null ? "text-white" : ""}>{formatMessage('homepage')}</span>
-                    </button>
-                </li>
-                <li>
-                    <button onClick={() => handleSwitchPage(COURSES)} className={page == COURSES ? style1 : style2}>
-                        <CoursesSvg color={page == COURSES ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == COURSES ? "text-white" : ""}>{formatMessage('course')}</span>
-                    </button>
-                </li>
-                <li>
-                    <button onClick={() => handleSwitchPage(SETTING)} className={page == SETTING ? style1 : style2}>
-                        <SettingSvg color={page == SETTING ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                        <span className={page == SETTING ? "text-white" : ""}>{formatMessage('setting')}</span>
-                    </button>
-                </li>
+                {liElement.map((element, index) => {
+                    const Icon = element['icon'];
+                    return (
+                        <li>
+                            <button onClick={() => handleSwitchPage(element['name'])} className={page == element['name'] || page == null ? style1 : style2}>
+                                <Icon color={page == element['name'] || page == null ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
+                                <span className={page == element['name'] || page == null ? "text-white" : ""}>{formatMessage(element['text'])}</span>
+                            </button>
+                        </li>
+                    )
+                })}
                 <li>
                     <LogoutButton
                         text={formatMessage('logout')}

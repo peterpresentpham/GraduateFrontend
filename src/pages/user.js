@@ -21,7 +21,7 @@ import AdminPublicationList from './admin/teacher/publication-list';
 import AdminTeacherList from './admin/teacher/list';
 import evaluate from "./admin/teacher/evaluate";
 
-import AdminCourse from './admin/course';
+import AdminCourses from './admin/courses';
 import AdminStudentList from './admin/student/list';
 
 import NotFound from './404';
@@ -52,7 +52,7 @@ const User = () => {
             <PrivateRouter path="/admin/teacher/list" component={AdminTeacherList} />
             <PrivateRouter path="/admin/teacher/evaluate" component={evaluate} />
 
-            <PrivateRouter path="/admin/student/course" component={AdminCourse} />
+            <PrivateRouter path="/admin/student/courses" component={AdminCourses} />
             <PrivateRouter path="/admin/student/list" component={AdminStudentList} />
 
             <NotFound default />

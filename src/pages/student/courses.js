@@ -25,7 +25,7 @@ const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 
 
 const Courses = () => {
     const courses = useClassSelector();
-    const { emitter } = useContext(ModalContext)
+    const { emitter } = useContext(ModalContext);
     const classDispatch = useClassDispatch();
 
     const [focusedRowKey, setFocusedRowKey] = useState(117);

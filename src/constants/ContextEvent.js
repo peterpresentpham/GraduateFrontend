@@ -6,11 +6,6 @@ export const UserEvent = {
     LOGOUT: 'logout'
 }
 
-export const SwitchEvent = {
-    INIT_PAGE: 'init_page',
-    CHANGE_PAGE: 'change_page'
-}
-
 export const ClassEvent = {
     INIT_CLASS: 'init_class'
 }

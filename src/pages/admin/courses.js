@@ -12,7 +12,7 @@ import ModalContext from "../../contexts/ModalContext";
 import { GetItem } from "../../Storages/ClientStorage";
 import { exportExcel } from "../../utils";
 
-const Course = () => {
+const Courses = () => {
     const courses = useClassSelector();
     const classDispatch = useClassDispatch();
     const { emitter } = useContext(ModalContext);
@@ -96,4 +96,4 @@ const Course = () => {
     )
 }
 
-export default memo(Course)
+export default memo(Courses)

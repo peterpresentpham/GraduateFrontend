@@ -23,8 +23,8 @@ module.exports = {
 		{
 			resolve: `gatsby-plugin-manifest`,
 			options: {
-				name: `my web`,
-				short_name: `my web`,
+				name: `HUST Evaluate`,
+				short_name: `HUST Evaluate`,
 				start_url: `/`,
 				background_color: `#663399`,
 				theme_color: `#663399`,

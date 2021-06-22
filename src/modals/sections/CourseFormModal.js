@@ -153,7 +153,7 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
 
                             return (
                                 <>
-                                    {answer['status'] != DELETE_ANSWER &&
+                                    {answer['status'] !== DELETE_ANSWER &&
                                         <div className="grid grid-cols-5 gap-4">
                                             <Input value={answer.title}
                                                 onChange={(e) => onAnswerTitleChange(count, index, e.target.value)}
@@ -165,12 +165,12 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
                                             />
                                             <div className="flex col-span-1 py-2 mt-1 justify-center border-gray-300 rounded-md border-2">
                                                 <Button className={styles.buttonFunction}
-                                                    isDisabled={index == length - 1}
+                                                    isDisabled={index === length - 1}
                                                     icon={IoIosArrowDown}
                                                     onClick={() => handleAnswerMoveDown(count, index)}
                                                 />
                                                 <Button className={cx(styles.buttonFunction, 'ml-3')}
-                                                    isDisabled={index == 0}
+                                                    isDisabled={index === 0}
                                                     icon={IoIosArrowUp}
                                                     onClick={() => handleAnswerMoveUp(count, index)}
                                                 />

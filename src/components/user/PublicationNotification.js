@@ -48,9 +48,9 @@ const PublicationNotification = ({ detailData, state, isAdmin = false }) => {
                 <div className="flex">
                     <div className="font-bold text-red-600 mr-5">{data?.username}</div>
                     <div>
-                        {data?.type == NEW_PUBLICATION && formatMessage('newPublicationNotification')}
-                        {data?.type == EXIST_PUBLICATION && formatMessage('existPublicationNotification')}
-                        {data?.type == EDIT_PUBLICATION && formatMessage('editPublicationNotification')}
+                        {data?.type === NEW_PUBLICATION && formatMessage('newPublicationNotification')}
+                        {data?.type === EXIST_PUBLICATION && formatMessage('existPublicationNotification')}
+                        {data?.type === EDIT_PUBLICATION && formatMessage('editPublicationNotification')}
                     </div>
                     <div className="absolute right-0 pr-3">{data?.create_at}</div>
                 </div>
@@ -69,8 +69,8 @@ const PublicationNotification = ({ detailData, state, isAdmin = false }) => {
             </div>
             {detail &&
                 <div className="row-span-5 mt-5">
-                    {data.type == NEW_PUBLICATION && <DetailPublicationDisplay data={detail} />}
-                    {data.type == EDIT_PUBLICATION &&
+                    {data.type === NEW_PUBLICATION && <DetailPublicationDisplay data={detail} />}
+                    {data.type === EDIT_PUBLICATION &&
                         <EditPublicationDisplay
                             originData={detail['origin']}
                             editData={detail['edit']}

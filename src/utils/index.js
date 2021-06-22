@@ -9,8 +9,8 @@ export const handleKeyUp = (event, action) => {
 };
 
 export const ConvertStatus = (status) => {
-    if (status == SUCCESS) return true;
-    else if (status == FAILED) return false;
+    if (status === SUCCESS) return true;
+    else if (status === FAILED) return false;
     else return status;
 }
 

@@ -24,7 +24,7 @@ import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
 import { GetBasicTeacherInformation } from '../../api/user'
-import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
+import { ToastError, ToastInfo, ToastSuccess } from '../../components/shared/CustomToast'
 import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
 
 const Publication = () => {
@@ -38,7 +38,7 @@ const Publication = () => {
 
     useEffect(() => {
         (async () => {
-            if (publications == undefined) {
+            if (publications === undefined) {
                 const publications = await GetPublicationByTeacher(GetItem(JWT, 'local'));
                 if (publications.status) {
                     publicationDispatch({
@@ -69,12 +69,12 @@ const Publication = () => {
         if (isArray(publications)) {
             let temp = [0, 0, 0, 0, 0, 0, 0]
             publications.forEach(element => {
-                if (element.status == OK_PUBLICATION) temp[0] += 1;
-                else if (element.status == LOADING_PUBLICATION) temp[1] += 1;
-                else if (element.status == EDIT_PUBLICATION) temp[2] += 1;
-                else if (element.status == INACCURACY_PUBLICATION) temp[3] += 1;
-                else if (element.status == NEW_PUBLICATION) temp[4] += 1;
-                else if (element.status == PENDING_PUBLICATION) temp[5] += 1;
+                if (element.status === OK_PUBLICATION) temp[0] += 1;
+                else if (element.status === LOADING_PUBLICATION) temp[1] += 1;
+                else if (element.status === EDIT_PUBLICATION) temp[2] += 1;
+                else if (element.status === INACCURACY_PUBLICATION) temp[3] += 1;
+                else if (element.status === NEW_PUBLICATION) temp[4] += 1;
+                else if (element.status === PENDING_PUBLICATION) temp[5] += 1;
                 else temp[6] += 1;
             })
             if (temp[0] + temp[1] + temp[2] + temp[3] + temp[4] + temp[5] + temp[6] === 0) setShow(false);
@@ -114,14 +114,12 @@ const Publication = () => {
         return result;
     }
 
-    const statusDisplay = (dataCell) => {
-        return (
+    const statusDisplay = (dataCell) => (
             <AccuracyPoint className={'text-right inline-block'} status={dataCell.value} />
         )
-    }
 
     const authorDisplay = (dataCell) => {
-        if (dataCell.value == true) return formatMessage('true');
+        if (dataCell.value === true) return formatMessage('true');
         else return formatMessage('false');
     }
 
@@ -157,7 +155,6 @@ const Publication = () => {
                 'type': PublicationEvent.ON_CREATE_PUBLICATION,
                 'payload': res.data
             })
-            changes.data = res.data;
             ToastSuccess(formatMessage('addSuccess'));
         }
         else ToastError(res.data);
@@ -170,7 +167,6 @@ const Publication = () => {
                 'type': PublicationEvent.ON_EDIT_PUBLICATION,
                 'payload': res.data
             })
-            changes.data = res.data;
             ToastSuccess(formatMessage('editSuccess'));
         }
         else ToastError(res.data);
@@ -189,19 +185,19 @@ const Publication = () => {
     }
 
     const saveChanged = async (changes) => {
-        if (changes != undefined) {
-            if (changes.type == 'insert') {
+        if (changes !== undefined) {
+            if (changes.type === 'insert') {
                 setLoading(true);
                 await saveInsertChange(changes.data);
                 setLoading(false);
             }
-            else if (changes.type == 'update') {
+            else if (changes.type === 'update') {
                 const id = changes.key.id;
                 setLoading(true);
                 saveUpdateChange(id, changes.data);
                 setLoading(false);
             }
-            else if (changes.type == 'remove') {
+            else if (changes.type === 'remove') {
                 const id = changes.key.id;
                 setLoading(true);
                 saveDeleteChange(id);
@@ -228,6 +224,7 @@ const Publication = () => {
 
             </div>
             <div className="row-span-5 mr-5 mt-5">
+                <div onClick={() => ToastError('1234')}>12345</div>
                 <LoadPanel
                     position={{ of: '#gridContainer' }}
                     visible={isLoading}

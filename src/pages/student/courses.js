@@ -14,11 +14,11 @@ import { DataGrid } from 'devextreme-react';
 import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from 'devextreme-react/data-grid';
 import ArrayStore from 'devextreme/data/array_store';
 import { findIndex } from 'lodash';
-import { Tooltip } from '@material-ui/core';
 import { SiOpslevel } from 'react-icons/si';
 import StudentEducationChart from '../../components/user/StudentEducationChart';
 import { exportExcel, onFocusedRowChanging } from '../../utils';
 import { ToastError } from '../../components/shared/CustomToast';
+import BaseTooltip from '../../components/shared/tooltip/BaseTooltip';
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 'classId', 'teacherName', 'teacherId',
     'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']
@@ -34,7 +34,7 @@ const Courses = () => {
 
     useEffect(() => {
         (async () => {
-            if (courses == undefined) {
+            if (courses === undefined) {
                 const class_list = await GetClassForStudent(GetItem(JWT, 'local'));
                 if (class_list.status) {
                     classDispatch({
@@ -73,12 +73,12 @@ const Courses = () => {
         const index = findIndex(courses, ['manageId', manageId]);
 
         return (
-            <Tooltip title={formatMessage('rate')} placement='top' arrow>
+            <BaseTooltip title={formatMessage('rate')} placement='top' arrow>
                 <button className={cx(styles.button, styles.greenButton)}
                     onClick={() => handleRate(courses[index])}>
                     <SiOpslevel />
                 </button>
-            </Tooltip>
+            </BaseTooltip>
         )
     }
 
@@ -179,7 +179,7 @@ const Courses = () => {
                                 {`${formatMessage('courseScore')}: `}
                                 <b className="text-red-800">{selectItem['courseScore']}</b>
                             </div>
-                            {selectItem['is_current'] && (selectItem['finalScore'] >= 4 || selectItem['finalScore'] == undefined)
+                            {selectItem['is_current'] && (selectItem['finalScore'] >= 4 || selectItem['finalScore'] === undefined)
                                 && <div className="absolute top-0 right-0 p-2">
                                     {rateDisplay(selectItem['manageId'])}
                                 </div>}

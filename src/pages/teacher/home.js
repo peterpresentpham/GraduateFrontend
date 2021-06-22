@@ -26,7 +26,7 @@ const Home = () => {
 
     useEffect(() => {
         (async () => {
-            if (user == undefined) {
+            if (user === undefined) {
                 const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({
@@ -36,7 +36,7 @@ const Home = () => {
                 }
                 else ToastError(result.data);
             }
-            if (classList == undefined) {
+            if (classList === undefined) {
                 const class_list = await GetBasicClassForTeacher('current', GetItem(JWT, 'local'));
                 if (class_list.status) {
                     classDispatch({
@@ -46,7 +46,7 @@ const Home = () => {
                 }
             }
 
-            if (publications == undefined) {
+            if (publications === undefined) {
                 const publications = await GetPublicationByTeacher(GetItem(JWT, 'local'));
                 if (publications.status) {
                     publicationDispatch({

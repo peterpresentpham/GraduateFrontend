@@ -1,27 +1,33 @@
 import { Slide, toast } from 'react-toastify';
+import { AiOutlineCheckCircle } from 'react-icons/ai';
+import { GrCircleInformation, GrUpdate } from 'react-icons/gr';
+import { VscError } from 'react-icons/vsc';
+import React from 'react';
 
-export const ToastSuccess = (text, autoClose = 2000) => {
-    toast.success(text, {
-        position: "top-right",
-        autoClose: autoClose,
-        hideProgressBar: true,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-    });
+const toastConfig = {
+    position: "top-right",
+    autoClose: 2000,
+    hideProgressBar: true,
+    closeOnClick: true,
+    pauseOnHover: true,
+    draggable: true,
+    progress: undefined,
 }
 
-export const ToastInfo = (text, autoClose = 2000) => {
-    toast.info(text, {
-        position: "top-right",
-        autoClose: autoClose,
-        hideProgressBar: true,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined
-    });
+export const ToastSuccess = (text) => {
+    toast(
+        <div className="flex items-center">
+            <AiOutlineCheckCircle color="green" size="30px" />
+            <div className="ml-3">{text}</div>
+        </div>, toastConfig);
+}
+
+export const ToastInfo = (text) => {
+    toast(
+        <div className="flex items-center">
+            <GrCircleInformation color="blue" size="30px" />
+            <div className="ml-3">{text}</div>
+        </div>, toastConfig);
 }
 
 export const ToastUpdate = (text, toastId, autoClose = 2000) => {
@@ -45,12 +51,10 @@ export const ToastConfig = () => {
     });
 }
 
-export const ToastError = (text, autoClose = 2000) => {
-    toast.error(text, {
-        position: "top-right",
-        render: text,
-        progress: undefined,
-        hideProgressBar: true,
-        autoClose: autoClose
-    })
+export const ToastError = (text) => {
+    toast(
+        <div className="flex items-center">
+            <VscError color="red" size="30px" />
+            <div className="ml-3">{text}</div>
+        </div>, toastConfig)
 }

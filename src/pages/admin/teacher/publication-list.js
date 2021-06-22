@@ -58,7 +58,7 @@ const PublicationList = () => {
     }
 
     const authorDisplay = (dataCell) => {
-        if (dataCell.value == true) return formatMessage('true');
+        if (dataCell.value === true) return formatMessage('true');
         else return formatMessage('false');
     }
 
@@ -269,7 +269,7 @@ const PublicationList = () => {
                                     <div>
                                         {`${formatMessage('title')}: `}
                                         <b className="text-red-800">
-                                            <a href={selectItem['url']} target="_blank">{selectItem['title']}</a>
+                                            <a href={selectItem['url']} target="_blank" rel="noreferrer">{selectItem['title']}</a>
                                         </b>
                                     </div>
                                     <div>

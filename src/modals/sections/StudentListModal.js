@@ -56,14 +56,14 @@ const StudentListModal = () => {
         if (!isEmpty(fileData)) {
             const temp = detail.map((element, index) => {
                 index = findIndex(fileData, (item) => {
-                    const check1 = element['name'] == item['name'];
-                    const check2 = element['className'] == item['className'];
-                    const check3 = element['course'] == item['course'];
-                    const check4 = element['school'] == item['school'];
-                    const check5 = element['student_id'] == item['student_id']
+                    const check1 = element['name'] === item['name'];
+                    const check2 = element['className'] === item['className'];
+                    const check3 = element['course'] === item['course'];
+                    const check4 = element['school'] === item['school'];
+                    const check5 = element['student_id'] === item['student_id']
                     return check1 && check2 && check3 && check4 && check5;
                 });
-                if (index == -1) return element;
+                if (index === -1) return element;
                 else {
                     fileData[index]['id'] = element['id'];
                     return fileData[index];
@@ -117,15 +117,15 @@ const StudentListModal = () => {
                 var elementArray = []
                 var result = []
                 wb.worksheets[0].eachRow((row, rowIndex) => {
-                    if (count == 0) {
+                    if (count === 0) {
                         row.values.forEach((element, index) => {
-                            if (element == t('studentId')) elementArray.push('student_id')
-                            else if (element == t('name')) elementArray.push('name')
-                            else if (element == t('class')) elementArray.push('className')
-                            else if (element == t('_course')) elementArray.push('course')
-                            else if (element == t('school')) elementArray.push('school')
-                            else if (element == t('processScore')) elementArray.push('processScore')
-                            else if (element == t('finalScore')) elementArray.push('finalScore')
+                            if (element === t('studentId')) elementArray.push('student_id')
+                            else if (element === t('name')) elementArray.push('name')
+                            else if (element === t('class')) elementArray.push('className')
+                            else if (element === t('_course')) elementArray.push('course')
+                            else if (element === t('school')) elementArray.push('school')
+                            else if (element === t('processScore')) elementArray.push('processScore')
+                            else if (element === t('finalScore')) elementArray.push('finalScore')
                         })
                     }
                     else {

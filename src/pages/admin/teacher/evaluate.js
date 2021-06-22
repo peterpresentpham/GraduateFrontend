@@ -30,7 +30,7 @@ const Evaluate = () => {
                 if (res.status) {
                     const data = res.data;
                     const tempArray = data.map((element, index) => {
-                        if (element['course_student'] == 0) element['course'] = Round(element['course_apartment'] / 2, 2);
+                        if (element['course_student'] === 0) element['course'] = Round(element['course_apartment'] / 2, 2);
                         else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
                         element['research'] = 0;
                         element['research_raw'].forEach((element1, index1) => {
@@ -50,7 +50,7 @@ const Evaluate = () => {
         if (res.status) {
             const data = res.data;
             const tempArray = data.map((element, index) => {
-                if (element['course_student'] == 0) element['course'] = Round(element['course_apartment'] / 2, 2);
+                if (element['course_student'] === 0) element['course'] = Round(element['course_apartment'] / 2, 2);
                 else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
                 element['research'] = 0;
                 element['research_raw'].forEach((element1, index1) => {

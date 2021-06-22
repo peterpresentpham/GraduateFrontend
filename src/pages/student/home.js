@@ -16,7 +16,7 @@ const Detail = () => {
 
     useEffect(() => {
         (async () => {
-            if (user == undefined) {
+            if (user === undefined) {
                 const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({

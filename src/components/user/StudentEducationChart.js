@@ -38,7 +38,7 @@ const StudentEducationChart = ({ data }) => {
         if (!isEmpty(data)) {
             let result = {}
             data.forEach(element => {
-                if (result[element['semester']] != undefined) result[element['semester']].push(element);
+                if (result[element['semester']] !== undefined) result[element['semester']].push(element);
                 else result[element['semester']] = [element];
             });
             setSemesterData(result);
@@ -56,7 +56,7 @@ const StudentEducationChart = ({ data }) => {
                         break;
                     }
                     gpa += finalScore * value[i]['tc'];
-                    if (finalScore == 0) debt += value[i]['tc'];
+                    if (finalScore === 0) debt += value[i]['tc'];
                     else total += value[i]['tc'];
                 }
                 if (!check) continue;
@@ -75,7 +75,7 @@ const StudentEducationChart = ({ data }) => {
             var len = chartDataTemp.length;
             for (var i = 0; i < len; i++) {
                 let cpa = 0;
-                if (i == 0) cpa = chartDataTemp[i]['gpa'];
+                if (i === 0) cpa = chartDataTemp[i]['gpa'];
                 else {
                     const temp = chartDataTemp[i - 1]['gpa'] * i;
                     cpa = (temp + chartDataTemp[i]['gpa']) / (i + 1);
@@ -92,7 +92,7 @@ const StudentEducationChart = ({ data }) => {
     }, [data])
 
     const onPointClick = ({ target: point }) => {
-        if (currentPoint == null || point.data['semester'] != currentPoint) {
+        if (currentPoint === null || point.data['semester'] !== currentPoint) {
             setPoint(point.data['semester'])
             const temp = semesterData[point.data['semester']];
             const arrayTemp = [0, 0, 0, 0, 0, 0, 0, 0, 0]

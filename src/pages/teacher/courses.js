@@ -3,7 +3,6 @@ import cx from 'classnames';
 import ModalEvents from "../../constants/ModalEvents";
 import ModalContext from "../../contexts/ModalContext";
 import * as styles from './teacher.module.css';
-import { Tooltip } from "@material-ui/core";
 import { BiListOl } from "react-icons/bi";
 import { AiOutlineAreaChart } from 'react-icons/ai';
 import { GetItem } from "../../Storages/ClientStorage";
@@ -19,6 +18,7 @@ import { useTranslation } from "react-i18next";
 import ArrayStore from "devextreme/data/array_store";
 import { exportExcel, onFocusedRowChanging } from "../../utils";
 import { ToastError } from "../../components/shared/CustomToast";
+import BaseTooltip from "../../components/shared/tooltip/BaseTooltip";
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'classId', 'courseId', 'semester', 'is_current',
     'teacherName', 'teacherId', 'manageId', 'tc', 'weight']
@@ -68,7 +68,6 @@ const Courses = () => {
         for (var i = 0; i < len; i++) {
             if (!!visible[i]) temp = temp.concat(data[i]['student_statistic']);
         }
-
         setTotal(temp.length);
         let temp_result = new Array(4).fill(0);
         temp.forEach(element => {
@@ -100,7 +99,7 @@ const Courses = () => {
             temp = temp.concat(data[i]['student_statistic']);
         }
         setTotal(temp.length);
-        if (temp.length == 0) {
+        if (temp.length === 0) {
             setStatistic([])
             return;
         }
@@ -226,7 +225,7 @@ const Courses = () => {
                                             />
                                         )
                                     })}
-                                    {data?.length == 0 &&
+                                    {data?.length === 0 &&
                                         <div className="my-7 text-center">{t('noData')}</div>}
                                 </div>
                             </div>
@@ -315,18 +314,18 @@ const Courses = () => {
                                         <b className="text-red-800">{selectItem['name']}</b>
                                     </div>
                                     <div>
-                                        <Tooltip title={t('studentList')} placement='top' arrow>
+                                        <BaseTooltip title={t('studentList')} placement='top' arrow>
                                             <button className={cx(styles.button, styles.greenButton)}
                                                 onClick={() => handleStudentList(selectItem)}>
                                                 <BiListOl />
                                             </button>
-                                        </Tooltip>
-                                        <Tooltip title={t('rate')} placement='top' arrow>
+                                        </BaseTooltip>
+                                        <BaseTooltip title={t('rate')} placement='top' arrow>
                                             <button className={cx(styles.button, styles.greenButton)}
                                                 onClick={() => handleChartDisplay(selectItem)}>
                                                 <AiOutlineAreaChart />
                                             </button>
-                                        </Tooltip>
+                                        </BaseTooltip>
                                     </div>
                                 </div>
                                 <div className="flex my-2">

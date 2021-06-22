@@ -146,7 +146,7 @@ const RateModal = () => {
                         </p>
                         <p className="text-justify">
                             {element.answers?.map((answer, i) => {
-                                if (edit && answer.selected == true) {
+                                if (edit && answer.selected === true) {
                                     return (
                                         <div className="flex items-center">
                                             <input id={`${index}-${i}`} type="radio" defaultChecked

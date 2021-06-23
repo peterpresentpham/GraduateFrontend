@@ -26,7 +26,7 @@ const Sidebar = () => {
         else if (page === EVALUATE) navigate('/admin/teacher/evaluate');
         else if (page === PUBLICATION_LIST) navigate('/admin/teacher/publication-list');
         else if (page === STUDENT_LIST) navigate('/admin/student/list');
-        else if (page === COURSE) navigate('/admin/course');
+        else if (page === COURSE) navigate('/admin/courses');
         else if (page === ANNOUNCEMENT) navigate('/admin/announcements');
         else if (page === SETTING) navigate('/admin/setting');
     }

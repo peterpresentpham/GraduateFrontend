@@ -1,8 +1,8 @@
-import { DataGrid } from "devextreme-react";
-import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
+import { Column } from "devextreme-react/data-grid";
 import { formatMessage } from "devextreme/localization";
 import React, { memo, useContext, useEffect } from "react"
 import { GetCourseByAdmin } from "../../api/courses";
+import BaseDataGrid from "../../components/shared/BaseDataGrid";
 import AdminLayout from "../../components/shared/layout/AdminLayout"
 import { JWT } from "../../constants/Common";
 import { ClassEvent } from "../../constants/ContextEvent";
@@ -53,17 +53,11 @@ const Courses = () => {
 
     return (
         <AdminLayout>
-            <DataGrid
+            <BaseDataGrid
                 dataSource={courses}
-                showBorders={true}
                 onExporting={onExporting}
                 onExported={onExported}
             >
-                <Paging defaultPageSize={20} />
-                <SearchPanel visible={true} />
-                <Sorting mode="multiple" />
-                <HeaderFilter visible={true} allowSearch={true} />
-                <Export enabled={true} allowExportSelectedData={true} />
                 <Column
                     dataField="name"
                     caption={formatMessage('nameCourse')}
@@ -91,7 +85,7 @@ const Courses = () => {
                     caption={formatMessage('edit')}
                     cellRender={cellRender}
                 />
-            </DataGrid>
+            </BaseDataGrid>
         </AdminLayout>
     )
 }

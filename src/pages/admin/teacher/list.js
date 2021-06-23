@@ -1,15 +1,14 @@
-import { DataGrid } from "devextreme-react";
-import { Export } from "devextreme-react/chart";
-import { Column, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
+import { Column } from "devextreme-react/data-grid";
 import ArrayStore from "devextreme/data/array_store";
 import React, { memo, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next";
 import { GetBasicTeacherInformation } from "../../../api/user";
+import BaseDataGrid from "../../../components/shared/BaseDataGrid";
 import { ToastError } from "../../../components/shared/CustomToast";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";
 import { JWT } from "../../../constants/Common";
 import { GetItem } from "../../../Storages/ClientStorage";
-import { exportExcel, onFocusedRowChanging } from "../../../utils";
+import { exportExcel } from "../../../utils";
 
 const select = ['name', 'gender', 'email', 'degree', 'id']
 
@@ -33,24 +32,14 @@ const ListTeacher = () => {
 
     return (
         <AdminLayout className="box relative">
-            <DataGrid
-                dataSource={{
-                    store: new ArrayStore({ data: teachers, key: 'id' }),
-                    select: select
-                }}
-                showBorders={true}
+            <BaseDataGrid
+                dataSource={{store: new ArrayStore({ data: teachers, key: 'id' }),select: select}}
                 onExporting={e => exportExcel(e, 'teacher-list')}
                 focusedRowEnabled={true}
                 focusedRowKey={focusedRowKey}
                 autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                onFocusedCellChanging={onFocusedRowChanging}
-                onFocusedCellChanged={onFocusedRowChanged}
+                onFocusedRowChanged={onFocusedRowChanged}
             >
-                <Paging defaultPageSize={20} />
-                <SearchPanel visible={true} />
-                <Sorting mode="multiple" />
-                <HeaderFilter visible={true} allowSearch={true} />
-                <Export enabled={true} allowExportSelectedData={true} />
                 <Column
                     dataField="name"
                     caption={t('name')}
@@ -68,7 +57,7 @@ const ListTeacher = () => {
                     dataField="degree"
                     caption={t('degree')}
                 />
-            </DataGrid>
+            </BaseDataGrid>
         </AdminLayout>
     )
 }

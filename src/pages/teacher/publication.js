@@ -11,21 +11,18 @@ import {
     AddNewPublication, DeletePublication, EditPublication, GetAllWeightTitles,
     GetPublicationByTeacher
 } from "../../api/publication"
-import DataGrid, {
-    Column, Editing, HeaderFilter, Paging, SearchPanel,
-    Form, Lookup, PatternRule, RequiredRule
-} from 'devextreme-react/data-grid'
+import { Column, Editing, Form, Lookup, PatternRule, RequiredRule } from 'devextreme-react/data-grid'
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import CustomPie from '../../components/customchar/CustomPie'
 import { formatMessage } from 'devextreme/localization'
 import { LoadPanel } from 'devextreme-react/load-panel';
-import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
 import { GetBasicTeacherInformation } from '../../api/user'
 import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
 import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
+import BaseDataGrid from '../../components/shared/BaseDataGrid'
 
 const Publication = () => {
     const publications = usePublicationSelector();
@@ -115,8 +112,8 @@ const Publication = () => {
     }
 
     const statusDisplay = (dataCell) => (
-            <AccuracyPoint className={'text-right inline-block'} status={dataCell.value} />
-        )
+        <AccuracyPoint className={'text-right inline-block'} status={dataCell.value} />
+    )
 
     const authorDisplay = (dataCell) => {
         if (dataCell.value === true) return formatMessage('true');
@@ -224,15 +221,13 @@ const Publication = () => {
 
             </div>
             <div className="row-span-5 mr-5 mt-5">
-                <div onClick={() => ToastError('1234')}>12345</div>
                 <LoadPanel
                     position={{ of: '#gridContainer' }}
                     visible={isLoading}
                 />
-                <DataGrid
+                <BaseDataGrid
                     id="gridContainer"
                     dataSource={publications}
-                    showBorders={true}
                     onExporting={onExporting}
                     onExported={onExported}
                     onSaving={onSaving}
@@ -266,9 +261,6 @@ const Publication = () => {
                             </Item>
                         </Form>
                     </Editing>
-                    <Paging defaultPageSize={10} />
-                    <SearchPanel visible={true} />
-                    <HeaderFilter visible={true} allowSearch={true} />
                     <Column
                         dataField="title"
                         caption={formatMessage('title')}
@@ -383,8 +375,7 @@ const Publication = () => {
                         allowEditing={false}
                         width='10%'
                     />
-                    <Export enabled={true} allowExportSelectedData={true} />
-                </DataGrid>
+                </BaseDataGrid>
             </div>
         </TeacherLayout>
     )

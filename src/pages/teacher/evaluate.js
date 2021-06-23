@@ -1,4 +1,4 @@
-import DataGrid, { Column, Export, Paging, Sorting, Summary, TotalItem } from "devextreme-react/data-grid"
+import { Column, Summary, TotalItem } from "devextreme-react/data-grid"
 import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByTeacher } from "../../api/evaluate";
 import { ToastError } from "../../components/shared/CustomToast";
@@ -7,10 +7,11 @@ import { EVALUATE, JWT } from "../../constants/Common";
 import { GetItem } from "../../Storages/ClientStorage";
 import { formatMessage } from "devextreme/localization";
 import ArrayStore from "devextreme/data/array_store";
-import { exportExcel, Round, onFocusedRowChanging } from "../../utils";
+import { exportExcel, Round } from "../../utils";
 import * as styles from './teacher.module.css';
 import cx from 'classnames'
 import TeacherEvaluateChart from "../../components/user/TeacherEvaluateChart";
+import BaseDataGrid from "../../components/shared/BaseDataGrid";
 
 const select = ['workResult', 'attitude', 'research', 'compliance', 'cooperate', 'serve', 'course', 'course_apartment', 'result_student',
     'research_raw', 'semester_id', 'semester_title']
@@ -61,24 +62,18 @@ const Evaluate = () => {
                 <TeacherEvaluateChart data={evaluate} />
             </div>
             <div className="my-5">
-                <DataGrid
+                <BaseDataGrid
                     dataSource={{
                         store: new ArrayStore({ data: evaluate, key: 'semester_id' }),
                         select: select
                     }}
-                    columnAutoWidth={true}
                     allowColumnReordering={true}
-                    showBorders={true}
                     focusedRowEnabled={true}
                     focusedRowKey={focusedRowKey}
                     autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                    onFocusedRowChanging={onFocusedRowChanging}
                     onFocusedRowChanged={onFocusedRowChanged}
                     onExporting={e => exportExcel(e, 'evaluate')}
                 >
-                    <Export enabled={true} allowExportSelectedData={true} />
-                    <Paging defaultPageSize={10} />
-                    <Sorting mode="multiple" />
                     <Column
                         dataField="semester_title"
                         caption={formatMessage('semester')}
@@ -102,7 +97,7 @@ const Evaluate = () => {
                             alignment="center"
                         />
                     </Column>
-                </DataGrid>
+                </BaseDataGrid>
                 <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem &&
                         <div className="grid flex">
@@ -135,11 +130,7 @@ const Evaluate = () => {
                                 </div>
                             </div>
                             <div className={styles.detailSection}>
-                                <DataGrid
-                                    dataSource={selectItem['research_raw']}
-                                    showBorders={true}
-                                >
-                                    <Paging defaultPageSize={10} />
+                                <BaseDataGrid dataSource={selectItem['research_raw']}>
                                     <Column
                                         dataField="title"
                                         caption={formatMessage('title')}
@@ -156,7 +147,7 @@ const Evaluate = () => {
                                             summaryType="sum"
                                         />
                                     </Summary>
-                                </DataGrid>
+                                </BaseDataGrid>
                             </div>
                         </div>}
                 </div>

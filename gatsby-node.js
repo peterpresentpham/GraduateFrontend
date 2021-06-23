@@ -1,12 +1,15 @@
-exports.onCreateWebpackConfig = ({ stage, actions, getConfig }) => {
-    if (stage === 'build-javascript') {
-        const config = getConfig()
-        const miniCssExtractPlugin = config.plugins.find(
-            plugin => plugin.constructor.name === 'MiniCssExtractPlugin'
-        )
-        if (miniCssExtractPlugin) {
-            miniCssExtractPlugin.options.ignoreOrder = true
+exports.onCreateWebpackConfig = ({ stage, actions, getConfig, loaders }) => {
+    if (stage === 'build-javascript' || stage === 'develop') {
+        const config = getConfig();
+
+        const miniCss = config.plugins.find(
+            (plugin) => plugin.constructor.name === 'MiniCssExtractPlugin'
+        );
+
+        if (miniCss) {
+            miniCss.options.ignoreOrder = true;
         }
-        actions.replaceWebpackConfig(config)
+
+        actions.replaceWebpackConfig(config);
     }
 }

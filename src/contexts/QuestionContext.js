@@ -97,8 +97,7 @@ const QuestionProvider = ({ children }) => {
                 default:
                     throw new Error()
             }
-        }
-    )
+        }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
     const [questionState, questionDispatch] = useReducer(memoizedReducer)
 

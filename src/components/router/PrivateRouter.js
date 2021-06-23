@@ -8,7 +8,7 @@ const PrivateRoute = ({ component: Component, location, ...props }) => {
         return navigate('/login');
     }
 
-    return <Component user={user} {...props} />
+    return <Component {...props} />
 };
 
 export default memo(PrivateRoute);

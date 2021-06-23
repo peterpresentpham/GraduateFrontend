@@ -10,15 +10,15 @@ import { GetClassForStudent } from '../../api/classApi';
 import { ClassEvent } from '../../constants/ContextEvent';
 import StudentLayout from '../../components/shared/layout/StudentLayout';
 import { formatMessage } from 'devextreme/localization';
-import { DataGrid } from 'devextreme-react';
-import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from 'devextreme-react/data-grid';
+import { Column } from 'devextreme-react/data-grid';
 import ArrayStore from 'devextreme/data/array_store';
 import { findIndex } from 'lodash';
-import { Tooltip } from '@material-ui/core';
 import { SiOpslevel } from 'react-icons/si';
 import StudentEducationChart from '../../components/user/StudentEducationChart';
-import { exportExcel, onFocusedRowChanging } from '../../utils';
+import { exportExcel } from '../../utils';
 import { ToastError } from '../../components/shared/CustomToast';
+import BaseTooltip from '../../components/shared/tooltip/BaseTooltip';
+import BaseDataGrid from '../../components/shared/BaseDataGrid';
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 'classId', 'teacherName', 'teacherId',
     'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']
@@ -34,7 +34,7 @@ const Courses = () => {
 
     useEffect(() => {
         (async () => {
-            if (courses == undefined) {
+            if (courses === undefined) {
                 const class_list = await GetClassForStudent(GetItem(JWT, 'local'));
                 if (class_list.status) {
                     classDispatch({
@@ -45,7 +45,7 @@ const Courses = () => {
                 else ToastError(class_list.data);
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;
@@ -73,36 +73,26 @@ const Courses = () => {
         const index = findIndex(courses, ['manageId', manageId]);
 
         return (
-            <Tooltip title={formatMessage('rate')} placement='top' arrow>
+            <BaseTooltip title={formatMessage('rate')} placement='top' arrow>
                 <button className={cx(styles.button, styles.greenButton)}
                     onClick={() => handleRate(courses[index])}>
                     <SiOpslevel />
                 </button>
-            </Tooltip>
+            </BaseTooltip>
         )
     }
 
     return (
         <StudentLayout className="box grid-rows-6 gap-4 bg-primary-50" page={COURSES}>
             <StudentEducationChart data={courses} />
-            <DataGrid
-                dataSource={{
-                    store: new ArrayStore({ data: courses, key: 'manageId' }),
-                    select: select
-                }}
-                showBorders={true}
+            <BaseDataGrid
+                dataSource={{ store: new ArrayStore({ data: courses, key: 'manageId' }), select: select }}
                 focusedRowEnabled={true}
                 focusedRowKey={focusedRowKey}
                 autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                onFocusedRowChanging={onFocusedRowChanging}
                 onFocusedRowChanged={onFocusedRowChanged}
                 onExporting={e => exportExcel(e, 'course')}
             >
-                <Paging defaultPageSize={10} />
-                <SearchPanel visible={true} />
-                <Sorting mode="multiple" />
-                <HeaderFilter visible={true} allowSearch={true} />
-                <Export enabled={true} allowExportSelectedData={true} />
                 <Column
                     dataField="semester"
                     caption={formatMessage('semester')}
@@ -136,8 +126,8 @@ const Courses = () => {
                     cellRender={courseScoreDisplay}
                     width="10%"
                 />
-            </DataGrid>
-            <div className="w-full text-primary-900 border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
+            </BaseDataGrid>
+            <div className="w-full text-primary-900 border-2 border-primary-400 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
                 {selectItem &&
                     <div className="grid grid-cols-2 gap-2">
                         <div className={styles.courseSelectItem}>
@@ -179,7 +169,7 @@ const Courses = () => {
                                 {`${formatMessage('courseScore')}: `}
                                 <b className="text-red-800">{selectItem['courseScore']}</b>
                             </div>
-                            {selectItem['is_current'] && (selectItem['finalScore'] >= 4 || selectItem['finalScore'] == undefined)
+                            {selectItem['is_current'] && (selectItem['finalScore'] >= 4 || selectItem['finalScore'] === undefined)
                                 && <div className="absolute top-0 right-0 p-2">
                                     {rateDisplay(selectItem['manageId'])}
                                 </div>}

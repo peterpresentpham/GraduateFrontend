@@ -14,7 +14,7 @@ const Setting = () => {
 
     useEffect(() => {
         (async () => {
-            if (user == undefined) {
+            if (user === undefined) {
                 const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({
@@ -25,7 +25,7 @@ const Setting = () => {
                 else ToastError(result.data);
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <AdminLayout className="box bg-primary-50">

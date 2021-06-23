@@ -29,7 +29,7 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
     useEffect(() => {
         setelement(data);
         setCount(index);
-    }, [data, index])
+    }, [data, index]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const onQuestionTitleChange = (index, value) => {
         questionDispatch({
@@ -153,7 +153,7 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
 
                             return (
                                 <>
-                                    {answer['status'] != DELETE_ANSWER &&
+                                    {answer['status'] !== DELETE_ANSWER &&
                                         <div className="grid grid-cols-5 gap-4">
                                             <Input value={answer.title}
                                                 onChange={(e) => onAnswerTitleChange(count, index, e.target.value)}
@@ -165,12 +165,12 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
                                             />
                                             <div className="flex col-span-1 py-2 mt-1 justify-center border-gray-300 rounded-md border-2">
                                                 <Button className={styles.buttonFunction}
-                                                    isDisabled={index == length - 1}
+                                                    isDisabled={index === length - 1}
                                                     icon={IoIosArrowDown}
                                                     onClick={() => handleAnswerMoveDown(count, index)}
                                                 />
                                                 <Button className={cx(styles.buttonFunction, 'ml-3')}
-                                                    isDisabled={index == 0}
+                                                    isDisabled={index === 0}
                                                     icon={IoIosArrowUp}
                                                     onClick={() => handleAnswerMoveUp(count, index)}
                                                 />
@@ -229,7 +229,7 @@ const CourseFormModal = () => {
                 else ToastError(t('fail'));
             }
         })();
-    }, [open]);
+    }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const handleAddQuestion = () => {
         questionDispatch({ 'type': QuestionEvent.ADD_QUESTION })
@@ -301,10 +301,10 @@ const CourseFormModal = () => {
             </div>
             {question?.map((element, index) => (
                 <>
-                    {element['status'] != DELETE_QUESTION &&
+                    {element['status'] !== DELETE_QUESTION &&
                         <QuestionElement
-                            isFirst={index == 0}
-                            isLast={index == count - 1}
+                            isFirst={index === 0}
+                            isLast={index === count - 1}
                             data={element} index={index}
                         />}
                 </>

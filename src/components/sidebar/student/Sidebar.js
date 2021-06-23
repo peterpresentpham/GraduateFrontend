@@ -31,10 +31,10 @@ const Sidebar = ({ active = HOME }) => {
     }, [active])
 
     const handleSwitchPage = (_page) => {
-        if (_page == HOME) navigate('/student/home');
-        else if (_page == COURSES) navigate('/student/courses');
-        else if (_page == EVALUATE) navigate('/student/evaluate');
-        else if (_page == SETTING) navigate('/student/setting');
+        if (_page === HOME) navigate('/student/home');
+        else if (_page === COURSES) navigate('/student/courses');
+        else if (_page === EVALUATE) navigate('/student/evaluate');
+        else if (_page === SETTING) navigate('/student/setting');
     }
 
     return (
@@ -44,9 +44,9 @@ const Sidebar = ({ active = HOME }) => {
                     const Icon = element['icon'];
                     return (
                         <li>
-                            <button onClick={() => handleSwitchPage(element['name'])} className={page == element['name'] || page == null ? style1 : style2}>
-                                <Icon color={page == element['name'] || page == null ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
-                                <span className={page == element['name'] || page == null ? "text-white" : ""}>{formatMessage(element['text'])}</span>
+                            <button onClick={() => handleSwitchPage(element['name'])} className={page === element['name'] || page === null ? style1 : style2}>
+                                <Icon color={page === element['name'] || page === null ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
+                                <span className={page === element['name'] || page === null ? "text-white" : ""}>{formatMessage(element['text'])}</span>
                             </button>
                         </li>
                     )

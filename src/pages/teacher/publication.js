@@ -11,21 +11,18 @@ import {
     AddNewPublication, DeletePublication, EditPublication, GetAllWeightTitles,
     GetPublicationByTeacher
 } from "../../api/publication"
-import DataGrid, {
-    Column, Editing, HeaderFilter, Paging, SearchPanel,
-    Form, Lookup, PatternRule, RequiredRule
-} from 'devextreme-react/data-grid'
+import { Column, Editing, Form, Lookup, PatternRule, RequiredRule } from 'devextreme-react/data-grid'
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
 import CustomPie from '../../components/customchar/CustomPie'
 import { formatMessage } from 'devextreme/localization'
 import { LoadPanel } from 'devextreme-react/load-panel';
-import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
 import { GetBasicTeacherInformation } from '../../api/user'
 import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
 import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
+import BaseDataGrid from '../../components/shared/BaseDataGrid'
 
 const Publication = () => {
     const publications = usePublicationSelector();
@@ -38,7 +35,7 @@ const Publication = () => {
 
     useEffect(() => {
         (async () => {
-            if (publications == undefined) {
+            if (publications === undefined) {
                 const publications = await GetPublicationByTeacher(GetItem(JWT, 'local'));
                 if (publications.status) {
                     publicationDispatch({
@@ -63,18 +60,18 @@ const Publication = () => {
                 setAllType(res1.data);
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (isArray(publications)) {
             let temp = [0, 0, 0, 0, 0, 0, 0]
             publications.forEach(element => {
-                if (element.status == OK_PUBLICATION) temp[0] += 1;
-                else if (element.status == LOADING_PUBLICATION) temp[1] += 1;
-                else if (element.status == EDIT_PUBLICATION) temp[2] += 1;
-                else if (element.status == INACCURACY_PUBLICATION) temp[3] += 1;
-                else if (element.status == NEW_PUBLICATION) temp[4] += 1;
-                else if (element.status == PENDING_PUBLICATION) temp[5] += 1;
+                if (element.status === OK_PUBLICATION) temp[0] += 1;
+                else if (element.status === LOADING_PUBLICATION) temp[1] += 1;
+                else if (element.status === EDIT_PUBLICATION) temp[2] += 1;
+                else if (element.status === INACCURACY_PUBLICATION) temp[3] += 1;
+                else if (element.status === NEW_PUBLICATION) temp[4] += 1;
+                else if (element.status === PENDING_PUBLICATION) temp[5] += 1;
                 else temp[6] += 1;
             })
             if (temp[0] + temp[1] + temp[2] + temp[3] + temp[4] + temp[5] + temp[6] === 0) setShow(false);
@@ -102,7 +99,7 @@ const Publication = () => {
                 value: temp[6]
             }])
         }
-    }, [publications])
+    }, [publications]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const authorArrayDisplay = (dataCell) => {
         var len = dataCell.value.length;
@@ -114,14 +111,12 @@ const Publication = () => {
         return result;
     }
 
-    const statusDisplay = (dataCell) => {
-        return (
-            <AccuracyPoint className={'text-right inline-block'} status={dataCell.value} />
-        )
-    }
+    const statusDisplay = (dataCell) => (
+        <AccuracyPoint className={'text-right inline-block'} status={dataCell.value} />
+    )
 
     const authorDisplay = (dataCell) => {
-        if (dataCell.value == true) return formatMessage('true');
+        if (dataCell.value === true) return formatMessage('true');
         else return formatMessage('false');
     }
 
@@ -157,7 +152,6 @@ const Publication = () => {
                 'type': PublicationEvent.ON_CREATE_PUBLICATION,
                 'payload': res.data
             })
-            changes.data = res.data;
             ToastSuccess(formatMessage('addSuccess'));
         }
         else ToastError(res.data);
@@ -170,7 +164,6 @@ const Publication = () => {
                 'type': PublicationEvent.ON_EDIT_PUBLICATION,
                 'payload': res.data
             })
-            changes.data = res.data;
             ToastSuccess(formatMessage('editSuccess'));
         }
         else ToastError(res.data);
@@ -189,19 +182,19 @@ const Publication = () => {
     }
 
     const saveChanged = async (changes) => {
-        if (changes != undefined) {
-            if (changes.type == 'insert') {
+        if (changes !== undefined) {
+            if (changes.type === 'insert') {
                 setLoading(true);
                 await saveInsertChange(changes.data);
                 setLoading(false);
             }
-            else if (changes.type == 'update') {
+            else if (changes.type === 'update') {
                 const id = changes.key.id;
                 setLoading(true);
                 saveUpdateChange(id, changes.data);
                 setLoading(false);
             }
-            else if (changes.type == 'remove') {
+            else if (changes.type === 'remove') {
                 const id = changes.key.id;
                 setLoading(true);
                 saveDeleteChange(id);
@@ -213,7 +206,7 @@ const Publication = () => {
     const onSaving = useCallback((e) => {
         e.cancel = true;
         e.promise = saveChanged(e.changes[0]);
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <TeacherLayout className="box grid grid-rows-6 gap-4" page={PUBLICATION}>
@@ -232,10 +225,9 @@ const Publication = () => {
                     position={{ of: '#gridContainer' }}
                     visible={isLoading}
                 />
-                <DataGrid
+                <BaseDataGrid
                     id="gridContainer"
                     dataSource={publications}
-                    showBorders={true}
                     onExporting={onExporting}
                     onExported={onExported}
                     onSaving={onSaving}
@@ -269,9 +261,6 @@ const Publication = () => {
                             </Item>
                         </Form>
                     </Editing>
-                    <Paging defaultPageSize={10} />
-                    <SearchPanel visible={true} />
-                    <HeaderFilter visible={true} allowSearch={true} />
                     <Column
                         dataField="title"
                         caption={formatMessage('title')}
@@ -386,8 +375,7 @@ const Publication = () => {
                         allowEditing={false}
                         width='10%'
                     />
-                    <Export enabled={true} allowExportSelectedData={true} />
-                </DataGrid>
+                </BaseDataGrid>
             </div>
         </TeacherLayout>
     )

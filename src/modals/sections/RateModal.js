@@ -33,7 +33,7 @@ const RateModal = () => {
             setData(payload)
         })
         return () => unbind()
-    }, [emitter])
+    }, [emitter]) // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         (async () => {
@@ -54,7 +54,7 @@ const RateModal = () => {
                 }
             }
         })();
-    }, [open]);
+    }, [open, data]);
 
     useEffect(() => {
         if (isArray(question)) {
@@ -146,7 +146,7 @@ const RateModal = () => {
                         </p>
                         <p className="text-justify">
                             {element.answers?.map((answer, i) => {
-                                if (edit && answer.selected == true) {
+                                if (edit && answer.selected === true) {
                                     return (
                                         <div className="flex items-center">
                                             <input id={`${index}-${i}`} type="radio" defaultChecked

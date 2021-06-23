@@ -71,7 +71,7 @@ const CommonSetting = () => {
     }
 
     const onChangePassword = async () => {
-        if (newPassword == comfirmPassword) {
+        if (newPassword === comfirmPassword) {
             const res = await ChangePassword(oldPassword, newPassword, GetItem(JWT, 'local'));
             if (res.status) {
                 ToastSuccess(t('success'));
@@ -199,24 +199,24 @@ const CommonSetting = () => {
                     <h2 className={styles.settingHeading}>{t('theme')}</h2>
                 </div>
                 <div className="flex justify-center p-5 pt-10">
-                    <div className={theme == LIGHT_THEME ? cx('mr-10', styles.sectionThemeChoose) : cx('mr-10', styles.sectiontheme)}
+                    <div className={theme === LIGHT_THEME ? cx('mr-10', styles.sectionThemeChoose) : cx('mr-10', styles.sectiontheme)}
                         onClick={() => changeTheme(LIGHT_THEME)}>
                         <LightTheme />
-                        <div className={theme == LIGHT_THEME ? styles.sectionThemeTextChoose : styles.sectionthemText}>
+                        <div className={theme === LIGHT_THEME ? styles.sectionThemeTextChoose : styles.sectionthemText}>
                             {t('lightTheme')}
                         </div>
                     </div>
-                    <div className={theme == DARK_THEME ? cx('mr-10', styles.sectionThemeChoose) : cx('mr-10', styles.sectiontheme)}
+                    <div className={theme === DARK_THEME ? cx('mr-10', styles.sectionThemeChoose) : cx('mr-10', styles.sectiontheme)}
                         onClick={() => changeTheme(DARK_THEME)}>
                         <DarkTheme />
-                        <div className={theme == DARK_THEME ? styles.sectionThemeTextChoose : styles.sectionthemText}>
+                        <div className={theme === DARK_THEME ? styles.sectionThemeTextChoose : styles.sectionthemText}>
                             {t('darkTheme')}
                         </div>
                     </div>
-                    <div className={theme == AMOLED_THEME ? styles.sectionThemeChoose : styles.sectiontheme}
+                    <div className={theme === AMOLED_THEME ? styles.sectionThemeChoose : styles.sectiontheme}
                         onClick={() => changeTheme(AMOLED_THEME)}>
                         <DarkDimmedTheme />
-                        <div className={theme == AMOLED_THEME ? styles.sectionThemeTextChoose : styles.sectionthemText}>
+                        <div className={theme === AMOLED_THEME ? styles.sectionThemeTextChoose : styles.sectionthemText}>
                             {t('amoledTheme')}
                         </div>
                     </div>

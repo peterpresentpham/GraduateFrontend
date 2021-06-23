@@ -28,7 +28,7 @@ const BaseModal = forwardRef(({ title, cancelTitle, state, children, extendActio
 			BackdropComponent={Backdrop}
 		>
 			<Fade in={open}>
-				<div className={styles.modal} style={style == undefined ? {} : style}>
+				<div className={styles.modal} style={style === undefined ? {} : style}>
 					<div className={styles.title}>
 						<h2>{title}</h2>
 						<MdClose

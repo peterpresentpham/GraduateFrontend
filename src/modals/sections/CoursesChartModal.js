@@ -69,7 +69,7 @@ const CoursesChartModal = () => {
                 else ToastError(result1.data.message)
             }
         })();
-    }, [open]);
+    }, [open, data]);
 
     const onDestroy = () => {
         setData(null)
@@ -91,7 +91,7 @@ const CoursesChartModal = () => {
     )
 
     const renderItem = (content) => {
-        if (content.count == 1) {
+        if (content.count === 1) {
             return (
                 <CustomPie
                     dataSource={content.data}
@@ -101,7 +101,7 @@ const CoursesChartModal = () => {
                 />
             )
         }
-        else if (content.count == 2) {
+        else if (content.count === 2) {
             return (
                 <CustomBar
                     dataSource={content.data}

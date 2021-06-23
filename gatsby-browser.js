@@ -1,4 +1,8 @@
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core';
+import 'firebase/analytics';
+import 'firebase/auth';
+import 'firebase/database';
+import 'firebase/functions';
 import 'firebase/storage';
 import { MsalProvider } from "@azure/msal-react";
 import { PublicClientApplication } from "@azure/msal-browser";

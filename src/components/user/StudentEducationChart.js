@@ -1,5 +1,5 @@
 import Chart, {
-    CommonSeriesSettings, Series, Tooltip, ValueAxis,
+    CommonSeriesSettings, Series, ValueAxis, Tooltip,
     Label, Title, Font, Legend
 } from 'devextreme-react/chart';
 import React, { memo, useEffect, useRef, useState } from "react";
@@ -38,7 +38,7 @@ const StudentEducationChart = ({ data }) => {
         if (!isEmpty(data)) {
             let result = {}
             data.forEach(element => {
-                if (result[element['semester']] != undefined) result[element['semester']].push(element);
+                if (result[element['semester']] !== undefined) result[element['semester']].push(element);
                 else result[element['semester']] = [element];
             });
             setSemesterData(result);
@@ -56,7 +56,7 @@ const StudentEducationChart = ({ data }) => {
                         break;
                     }
                     gpa += finalScore * value[i]['tc'];
-                    if (finalScore == 0) debt += value[i]['tc'];
+                    if (finalScore === 0) debt += value[i]['tc'];
                     else total += value[i]['tc'];
                 }
                 if (!check) continue;
@@ -73,26 +73,26 @@ const StudentEducationChart = ({ data }) => {
                 return element1['semester'] < element2['semester'];
             })
             var len = chartDataTemp.length;
-            for (var i = 0; i < len; i++) {
+            for (var i1 = 0; i1 < len; i1++) {
                 let cpa = 0;
-                if (i == 0) cpa = chartDataTemp[i]['gpa'];
+                if (i1 === 0) cpa = chartDataTemp[i1]['gpa'];
                 else {
-                    const temp = chartDataTemp[i - 1]['gpa'] * i;
-                    cpa = (temp + chartDataTemp[i]['gpa']) / (i + 1);
-                    chartDataTemp[i]['tc'] += chartDataTemp[i - 1]['tc'];
+                    const temp = chartDataTemp[i1 - 1]['gpa'] * i1;
+                    cpa = (temp + chartDataTemp[i1]['gpa']) / (i1 + 1);
+                    chartDataTemp[i1]['tc'] += chartDataTemp[i1 - 1]['tc'];
                 }
-                chartDataTemp[i]['cpa'] = cpa;
+                chartDataTemp[i1]['cpa'] = cpa;
             }
-            for (var i = 0; i < len; i++) {
-                chartDataTemp[i]['gpa'] = Round(chartDataTemp[i]['gpa'], 2);
-                chartDataTemp[i]['cpa'] = Round(chartDataTemp[i]['cpa'], 2);
+            for (var i2 = 0; i2 < len; i2++) {
+                chartDataTemp[i2]['gpa'] = Round(chartDataTemp[i2]['gpa'], 2);
+                chartDataTemp[i2]['cpa'] = Round(chartDataTemp[i2]['cpa'], 2);
             }
             setChartData(chartDataTemp);
         }
     }, [data])
 
     const onPointClick = ({ target: point }) => {
-        if (currentPoint == null || point.data['semester'] != currentPoint) {
+        if (currentPoint === null || point.data['semester'] !== currentPoint) {
             setPoint(point.data['semester'])
             const temp = semesterData[point.data['semester']];
             const arrayTemp = [0, 0, 0, 0, 0, 0, 0, 0, 0]

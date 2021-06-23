@@ -16,7 +16,7 @@ const Detail = () => {
 
     useEffect(() => {
         (async () => {
-            if (user == undefined) {
+            if (user === undefined) {
                 const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({
@@ -26,7 +26,7 @@ const Detail = () => {
                 }
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <StudentLayout className="bg-gray-100">

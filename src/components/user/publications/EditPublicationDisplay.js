@@ -2,7 +2,7 @@ import { formatMessage } from "devextreme/localization"
 import React, { memo } from "react"
 
 const CompareElement = ({ title, text, compareText }) => {
-    return compareText == undefined ? (
+    return compareText === undefined ? (
         <div className="grid grid-cols-12">
             <div className="col-span-2 px-4 pt-0.5 font-semibold">{title}</div>
             <div className="col-span-10 px-4 pt-0.5">{text}</div>
@@ -20,7 +20,7 @@ const CompareElement = ({ title, text, compareText }) => {
 
 const EditPublicationDisplay = ({ originData, editData }) => {
     const displayAuthors = (authors) => {
-        if (authors == undefined) return undefined;
+        if (authors === undefined) return undefined;
         let result = ''
         var len = authors.length;
         for (var i = 0; i < len - 1; i++) result += `${authors[i].name}, `;
@@ -43,7 +43,7 @@ const EditPublicationDisplay = ({ originData, editData }) => {
             <CompareElement
                 title={formatMessage('otherAuthor')}
                 text={originData?.otherAuthors.toString()}
-                compareText={editData?.otherAuthors == undefined ? undefined : editData?.otherAuthors.toString()}
+                compareText={editData?.otherAuthors === undefined ? undefined : editData?.otherAuthors.toString()}
             />
             <CompareElement
                 title={formatMessage('conference')}
@@ -57,12 +57,12 @@ const EditPublicationDisplay = ({ originData, editData }) => {
             />
             <div className="grid grid-cols-12">
                 <div className="col-span-2 px-4 pt-0.5 font-semibold">Link</div>
-                {editData?.url == undefined ?
-                    <a href={originData?.url} target="_blank" className="col-span-10 px-4 pt-0.5">{originData?.url}</a>
+                {editData?.url === undefined ?
+                    <a href={originData?.url} target="_blank" rel="noreferrer" className="col-span-10 px-4 pt-0.5">{originData?.url}</a>
                     :
                     <div className="col-span-10 px-4 pt-0.5">
-                        <a href={originData?.url} target="_blank" className="bg-green-500">{originData?.url}</a>
-                        <a href={originData?.url} target="_blank" className="bg-red-500">{editData?.url}</a>
+                        <a href={originData?.url} target="_blank" rel="noreferrer" className="bg-green-500">{originData?.url}</a>
+                        <a href={originData?.url} target="_blank" rel="noreferrer" className="bg-red-500">{editData?.url}</a>
                     </div>}
             </div>
             <CompareElement

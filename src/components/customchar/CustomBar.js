@@ -1,9 +1,8 @@
 import React, { memo } from 'react';
 import { Chart, SeriesTemplate, CommonSeriesSettings, Legend, Title } from 'devextreme-react/chart';
 import { Export } from 'devextreme-react/bar-gauge';
-import { useTranslation } from "react-i18next"
-import { isArray } from 'lodash'
-import cx from 'classnames'
+import { useTranslation } from "react-i18next";
+import { isArray } from 'lodash';
 
 const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, subtitle, isLegendVisible = true }) => {
     const { t } = useTranslation();
@@ -36,7 +35,7 @@ const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, sub
                     />
                     <Export enabled={true} />
                 </Chart> :
-                <div className={cx(textClassName, "text-center")}>{t('noData')}</div>}
+                <div className="text-center">{t('noData')}</div>}
         </>
     )
 }

@@ -14,7 +14,7 @@ const Setting = () => {
 
     useEffect(() => {
         (async () => {
-            if (user == {}) {
+            if (user === {}) {
                 const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({
@@ -25,7 +25,7 @@ const Setting = () => {
                 else ToastError(result.data);
             }
         })();
-    }, []);
+    }, [user, userDispatch]);
 
     return (
         <TeacherLayout className="bg-primary-50" page={SETTING}>

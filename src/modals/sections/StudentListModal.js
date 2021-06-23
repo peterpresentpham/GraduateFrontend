@@ -1,5 +1,5 @@
-import { Button, DataGrid } from "devextreme-react"
-import { Column, Editing, Export, PatternRule, SearchPanel, Sorting } from "devextreme-react/data-grid"
+import { Button } from "devextreme-react"
+import { Column, Editing, PatternRule } from "devextreme-react/data-grid"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { GetDetailClassForTeacher, UpdateClassScoreByTeacher } from "../../api/classApi"
 import { ToastError, ToastSuccess } from "../../components/shared/CustomToast"
@@ -14,6 +14,7 @@ import * as styles from '../BaseModal.module.css'
 import { MdClose } from "react-icons/md"
 import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 import { useTranslation } from "react-i18next"
+import BaseDataGrid from '../../components/shared/BaseDataGrid'
 
 const StudentListModal = () => {
     const { t } = useTranslation();
@@ -37,7 +38,7 @@ const StudentListModal = () => {
             setData(payload)
         })
         return () => unbind()
-    }, [emitter])
+    }, [emitter]) // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         (async () => {
@@ -50,20 +51,20 @@ const StudentListModal = () => {
                 else ToastError(res.data)
             }
         })();
-    }, [open]);
+    }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (!isEmpty(fileData)) {
             const temp = detail.map((element, index) => {
                 index = findIndex(fileData, (item) => {
-                    const check1 = element['name'] == item['name'];
-                    const check2 = element['className'] == item['className'];
-                    const check3 = element['course'] == item['course'];
-                    const check4 = element['school'] == item['school'];
-                    const check5 = element['student_id'] == item['student_id']
+                    const check1 = element['name'] === item['name'];
+                    const check2 = element['className'] === item['className'];
+                    const check3 = element['course'] === item['course'];
+                    const check4 = element['school'] === item['school'];
+                    const check5 = element['student_id'] === item['student_id']
                     return check1 && check2 && check3 && check4 && check5;
                 });
-                if (index == -1) return element;
+                if (index === -1) return element;
                 else {
                     fileData[index]['id'] = element['id'];
                     return fileData[index];
@@ -73,7 +74,7 @@ const StudentListModal = () => {
             if (isEqual(temp, origin)) setHide(true);
             else setHide(false);
         }
-    }, [fileData])
+    }, [fileData]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const onDestroy = () => {
         setData(null);
@@ -117,15 +118,15 @@ const StudentListModal = () => {
                 var elementArray = []
                 var result = []
                 wb.worksheets[0].eachRow((row, rowIndex) => {
-                    if (count == 0) {
+                    if (count === 0) {
                         row.values.forEach((element, index) => {
-                            if (element == t('studentId')) elementArray.push('student_id')
-                            else if (element == t('name')) elementArray.push('name')
-                            else if (element == t('class')) elementArray.push('className')
-                            else if (element == t('_course')) elementArray.push('course')
-                            else if (element == t('school')) elementArray.push('school')
-                            else if (element == t('processScore')) elementArray.push('processScore')
-                            else if (element == t('finalScore')) elementArray.push('finalScore')
+                            if (element === t('studentId')) elementArray.push('student_id')
+                            else if (element === t('name')) elementArray.push('name')
+                            else if (element === t('class')) elementArray.push('className')
+                            else if (element === t('_course')) elementArray.push('course')
+                            else if (element === t('school')) elementArray.push('school')
+                            else if (element === t('processScore')) elementArray.push('processScore')
+                            else if (element === t('finalScore')) elementArray.push('finalScore')
                         })
                     }
                     else {
@@ -177,20 +178,16 @@ const StudentListModal = () => {
                                 className="hidden"
                             />
                         </div>
-                        <DataGrid
+                        <BaseDataGrid
                             dataSource={detail}
-                            showBorders={true}
                             onExporting={e => exportExcel(e, 'student-list')}
-                            showBorders
                             repaintChangesOnly
                             onSaved={onSaved}
                         >
-                            <Sorting mode="multiple" />
                             <Editing
                                 mode="batch"
                                 allowUpdating={data?.is_current ? data?.is_current : false}
                             />
-                            <SearchPanel visible={true} />
                             <Column
                                 dataField="student_id"
                                 caption={t('studentId')}
@@ -247,8 +244,7 @@ const StudentListModal = () => {
                                     pattern={/^([0-9]|10)$/}
                                 />
                             </Column>
-                            <Export enabled={true} allowExportSelectedData={true} />
-                        </DataGrid>
+                        </BaseDataGrid>
                     </div>
                     <div className={styles.actions}>
                         <button outline className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300 border-gray-300 focus:outline-none"

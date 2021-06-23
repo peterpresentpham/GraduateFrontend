@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from "react"
+import React, { memo } from "react"
 import { useTranslation } from "react-i18next";
 import {
     AnnouncementSvg, ChartSvg, CoursesSvg, DashboardSvg, ListSvg,
@@ -7,7 +7,7 @@ import {
 import * as styles from './Sidebar.module.css';
 import cx from 'classnames';
 import LogoutButton from "../../user/LogoutButton";
-import { GetItem, SetItem } from "../../../Storages/ClientStorage";
+import { SetItem } from "../../../Storages/ClientStorage";
 import {
     ANNOUNCEMENT, COURSE, EVALUATE, HOME, PAGE, PUBLICATION_LIST,
     SETTING, STUDENT_LIST, TEACHER_LIST
@@ -18,21 +18,15 @@ const color1 = 'rgba(185, 28, 28, var(--tw-text-opacity))';
 
 const Sidebar = () => {
     const { t } = useTranslation();
-    const [page, setPage] = useState(null);
-
-    useEffect(() => {
-        setPage(GetItem(PAGE, 'local'));
-    }, [])
 
     const handleSwitch = (page) => {
-        setPage(page);
         SetItem(PAGE, page, 'local');
         if (page === HOME) navigate('/admin/dashboard');
         else if (page === TEACHER_LIST) navigate('/admin/teacher/list');
         else if (page === EVALUATE) navigate('/admin/teacher/evaluate');
         else if (page === PUBLICATION_LIST) navigate('/admin/teacher/publication-list');
         else if (page === STUDENT_LIST) navigate('/admin/student/list');
-        else if (page === COURSE) navigate('/admin/course');
+        else if (page === COURSE) navigate('/admin/courses');
         else if (page === ANNOUNCEMENT) navigate('/admin/announcements');
         else if (page === SETTING) navigate('/admin/setting');
     }

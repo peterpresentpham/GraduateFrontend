@@ -1,10 +1,10 @@
 @import "~react-toastify/dist/ReactToastify.css";
 .Toastify__toast {
-  @apply px-8 py-6 shadow rounded;
+  @apply shadow rounded;
 }
 
 .Toastify__toast--default {
-  @apply bg-white text-black;
+  @apply bg-primary-50 text-primary-900;
 }
 
 .Toastify__toast-body {

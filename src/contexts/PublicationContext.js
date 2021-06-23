@@ -34,8 +34,7 @@ const PublicationProvider = ({ children }) => {
                 default:
                     throw new Error();
             }
-        }
-    )
+        }, [])
 
     const [publicationState, publicationDispatch] = useReducer(memoizedReducer)
 

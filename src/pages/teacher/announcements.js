@@ -51,7 +51,7 @@ const Announcements = () => {
         return (
             <div className="grid grid-cols-6 gap-2">
                 <div className="col-span-1 items-center">
-                    <img src={item.avatar_url} />
+                    <img src={item.avatar_url} alt="hust" />
                 </div>
                 <div className="col-span-5 flex flex-col px-5">
                     <b className="text-center text-red-600">{item.username}</b>

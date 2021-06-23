@@ -1,15 +1,14 @@
-import { DataGrid } from "devextreme-react";
-import { Export } from "devextreme-react/chart";
-import { Column, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
+import { Column } from "devextreme-react/data-grid";
 import ArrayStore from "devextreme/data/array_store";
 import React, { memo, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next";
 import { GetBasicStudentInformation } from "../../../api/user";
+import BaseDataGrid from "../../../components/shared/BaseDataGrid";
 import { ToastError } from "../../../components/shared/CustomToast";
 import AdminLayout from "../../../components/shared/layout/AdminLayout"
 import { JWT } from "../../../constants/Common";
 import { GetItem } from "../../../Storages/ClientStorage";
-import { exportExcel, onFocusedRowChanging } from "../../../utils";
+import { exportExcel } from "../../../utils";
 
 const select = ['name', 'gender', 'email', 'class', 'course', 'student_id', 'id']
 
@@ -25,7 +24,7 @@ const ListStudent = () => {
             if (temp.status) setStudents(temp.data);
             else ToastError(t('fail'));
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     const onFocusedRowChanged = (e) => {
         setFocusedRowKey(e.component.option('focusedRowKey'))
@@ -33,24 +32,17 @@ const ListStudent = () => {
 
     return (
         <AdminLayout>
-            <DataGrid
+            <BaseDataGrid
                 dataSource={{
                     store: new ArrayStore({ data: students, key: 'id' }),
                     select: select
                 }}
-                showBorders={true}
                 onExporting={e => exportExcel(e, 'student-list')}
                 focusedRowEnabled={true}
                 focusedRowKey={focusedRowKey}
                 autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                onFocusedCellChanging={onFocusedRowChanging}
-                onFocusedCellChanged={onFocusedRowChanged}
+                onFocusedRowChanged={onFocusedRowChanged}
             >
-                <Paging defaultPageSize={20} />
-                <SearchPanel visible={true} />
-                <Sorting mode="multiple" />
-                <HeaderFilter visible={true} allowSearch={true} />
-                <Export enabled={true} allowExportSelectedData={true} />
                 <Column
                     dataField="name"
                     caption={t('name')}
@@ -77,7 +69,7 @@ const ListStudent = () => {
                     dataField="student_id"
                     caption={t('student_id')}
                 />
-            </DataGrid>
+            </BaseDataGrid>
         </AdminLayout>
     )
 }

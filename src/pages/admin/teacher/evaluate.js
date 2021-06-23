@@ -1,11 +1,11 @@
-import { DataGrid, SelectBox } from "devextreme-react"
-import { Export } from "devextreme-react/chart"
-import { Column, Grouping, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid"
+import { SelectBox } from "devextreme-react"
+import { Column, Grouping } from "devextreme-react/data-grid"
 import ArrayStore from "devextreme/data/array_store"
 import { formatMessage } from "devextreme/localization"
 import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByAdminWithSemester, GetEvaluateByAdminWithCurrentSemester } from "../../../api/evaluate"
 import { GetAllSemesters } from "../../../api/semester"
+import BaseDataGrid from "../../../components/shared/BaseDataGrid"
 import { ToastError } from "../../../components/shared/CustomToast"
 import AdminLayout from "../../../components/shared/layout/AdminLayout"
 import { JWT } from "../../../constants/Common"
@@ -24,24 +24,24 @@ const Evaluate = () => {
 
     useEffect(() => {
         (async () => {
-                let semester_list = await GetAllSemesters(GetItem(JWT, 'local'));
-                if (semester_list.status) setSemesters(semester_list.data);
-                const res = await GetEvaluateByAdminWithCurrentSemester(GetItem(JWT, 'local'));
-                if (res.status) {
-                    const data = res.data;
-                    const tempArray = data.map((element, index) => {
-                        if (element['course_student'] == 0) element['course'] = Round(element['course_apartment'] / 2, 2);
-                        else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
-                        element['research'] = 0;
-                        element['research_raw'].forEach((element1, index1) => {
-                            element['research'] += element1['knc'];
-                        })
-                        element['research'] = element['research'] * 10;
-                        return element;
+            let semester_list = await GetAllSemesters(GetItem(JWT, 'local'));
+            if (semester_list.status) setSemesters(semester_list.data);
+            const res = await GetEvaluateByAdminWithCurrentSemester(GetItem(JWT, 'local'));
+            if (res.status) {
+                const data = res.data;
+                const tempArray = data.map((element, index) => {
+                    if (element['course_student'] === 0) element['course'] = Round(element['course_apartment'] / 2, 2);
+                    else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
+                    element['research'] = 0;
+                    element['research_raw'].forEach((element1, index1) => {
+                        element['research'] += element1['knc'];
                     })
-                    setEvaluate(tempArray);
-                }
-                else ToastError(formatMessage('fail'));
+                    element['research'] = element['research'] * 10;
+                    return element;
+                })
+                setEvaluate(tempArray);
+            }
+            else ToastError(formatMessage('fail'));
         })();
     }, []);
 
@@ -50,7 +50,7 @@ const Evaluate = () => {
         if (res.status) {
             const data = res.data;
             const tempArray = data.map((element, index) => {
-                if (element['course_student'] == 0) element['course'] = Round(element['course_apartment'] / 2, 2);
+                if (element['course_student'] === 0) element['course'] = Round(element['course_apartment'] / 2, 2);
                 else element['course'] = Round(0.3 * element['course_apartment'] + 1.4 * element['course_student'], 2);
                 element['research'] = 0;
                 element['research_raw'].forEach((element1, index1) => {
@@ -62,25 +62,6 @@ const Evaluate = () => {
             setEvaluate(tempArray);
         }
         else ToastError(formatMessage('fail'));
-    }
-
-    const onFocusedRowChanging = (e) => {
-        var rowsCount = e.component.getVisibleRows().length,
-            pageCount = e.component.pageCount(),
-            pageIndex = e.component.pageIndex(),
-            key = e.event && e.event.key;
-
-        if (key && e.prevRowIndex === e.newRowIndex) {
-            if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
-                e.component.pageIndex(pageIndex + 1).done(function () {
-                    e.component.option('focusedRowIndex', 0);
-                });
-            } else if (e.newRowIndex === 0 && pageIndex > 0) {
-                e.component.pageIndex(pageIndex - 1).done(function () {
-                    e.component.option('focusedRowIndex', rowsCount - 1);
-                });
-            }
-        }
     }
 
     const onFocusedRowChanged = (e) => {
@@ -100,24 +81,15 @@ const Evaluate = () => {
                         defaultValue={semesters[0]['title']}
                     />
                 </div>}
-            <DataGrid
-                dataSource={{
-                    store: new ArrayStore({ data: evaluate, key: 'teacher_id' }),
-                    select: select
-                }}
+            <BaseDataGrid
+                dataSource={{ store: new ArrayStore({ data: evaluate, key: 'teacher_id' }), select: select }}
                 focusedRowEnabled={true}
                 focusedRowKey={focusedRowKey}
                 autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                onFocusedRowChanging={onFocusedRowChanging}
                 onFocusedRowChanged={onFocusedRowChanged}
                 onExporting={e => exportExcel(e, 'evaluate')}
-                showBorders={true}
             >
-                <Sorting mode="multiple" />
-                <SearchPanel visible={true} />
                 <Grouping autoExpandAll={true} />
-                <Paging defaultPageSize={10} />
-                <HeaderFilter visible={true} allowSearch={true} />
                 <Column
                     dataField="teacher_name"
                     caption={formatMessage('teacher')}
@@ -172,8 +144,7 @@ const Evaluate = () => {
                         />
                     </Column>
                 </Column>
-                <Export enabled={true} allowExportSelectedData={true} />
-            </DataGrid>
+            </BaseDataGrid>
         </AdminLayout>
     )
 }

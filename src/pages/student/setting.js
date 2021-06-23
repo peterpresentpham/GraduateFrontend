@@ -14,7 +14,7 @@ const Setting = () => {
 
     useEffect(() => {
         (async () => {
-            if (userState == undefined) {
+            if (userState === undefined) {
                 const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({
@@ -25,7 +25,7 @@ const Setting = () => {
                 else ToastError(result.data);
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <StudentLayout className="box bg-primary-50" page={SETTING}>

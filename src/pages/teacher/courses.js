@@ -3,7 +3,6 @@ import cx from 'classnames';
 import ModalEvents from "../../constants/ModalEvents";
 import ModalContext from "../../contexts/ModalContext";
 import * as styles from './teacher.module.css';
-import { Tooltip } from "@material-ui/core";
 import { BiListOl } from "react-icons/bi";
 import { AiOutlineAreaChart } from 'react-icons/ai';
 import { GetItem } from "../../Storages/ClientStorage";
@@ -11,14 +10,16 @@ import { COURSES, JWT } from "../../constants/Common";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import { GetAllSemesters } from "../../api/semester";
 import { GetDetailByTeacherSemester } from "../../api/answer";
-import { CheckBox, DataGrid, SelectBox } from "devextreme-react";
+import { CheckBox, SelectBox } from "devextreme-react";
 import CustomPie from "../../components/customchar/CustomPie";
 import CustomBar from "../../components/customchar/CustomBar";
-import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
+import { Column } from "devextreme-react/data-grid";
 import { useTranslation } from "react-i18next";
 import ArrayStore from "devextreme/data/array_store";
-import { exportExcel, onFocusedRowChanging } from "../../utils";
+import { exportExcel } from "../../utils";
 import { ToastError } from "../../components/shared/CustomToast";
+import BaseTooltip from "../../components/shared/tooltip/BaseTooltip";
+import BaseDataGrid from "../../components/shared/BaseDataGrid";
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'classId', 'courseId', 'semester', 'is_current',
     'teacherName', 'teacherId', 'manageId', 'tc', 'weight']
@@ -68,7 +69,6 @@ const Courses = () => {
         for (var i = 0; i < len; i++) {
             if (!!visible[i]) temp = temp.concat(data[i]['student_statistic']);
         }
-
         setTotal(temp.length);
         let temp_result = new Array(4).fill(0);
         temp.forEach(element => {
@@ -100,7 +100,7 @@ const Courses = () => {
             temp = temp.concat(data[i]['student_statistic']);
         }
         setTotal(temp.length);
-        if (temp.length == 0) {
+        if (temp.length === 0) {
             setStatistic([])
             return;
         }
@@ -139,11 +139,11 @@ const Courses = () => {
                 else ToastError(t('fail'));
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (data.length > 0) ChangedStatisticByVisible();
-    }, [visible])
+    }, [visible]) // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         setVisible(new Array(data.length).fill(true));
@@ -226,7 +226,7 @@ const Courses = () => {
                                             />
                                         )
                                     })}
-                                    {data?.length == 0 &&
+                                    {data?.length === 0 &&
                                         <div className="my-7 text-center">{t('noData')}</div>}
                                 </div>
                             </div>
@@ -255,7 +255,7 @@ const Courses = () => {
                 </div>
             </div>
             <div className="row-span-5 mr-5">
-                <DataGrid
+                <BaseDataGrid
                     dataSource={{
                         store: new ArrayStore({
                             data: data.map((element, index) => {
@@ -268,16 +268,9 @@ const Courses = () => {
                     focusedRowEnabled={true}
                     focusedRowKey={focusedRowKey}
                     autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                    onFocusedCellChanging={onFocusedRowChanging}
-                    onFocusedCellChanged={onFocusedRowChanged}
+                    onFocusedRowChanged={onFocusedRowChanged}
                     onExporting={e => exportExcel(e, 'course')}
-                    showBorders={true}
                 >
-                    <Paging defaultPageSize={10} />
-                    <SearchPanel visible={true} />
-                    <Sorting mode="multiple" />
-                    <HeaderFilter visible={true} allowSearch={true} />
-                    <Export enabled={true} allowExportSelectedData={true} />
                     <Column
                         dataField="semester"
                         caption={t('semester')}
@@ -304,7 +297,7 @@ const Courses = () => {
                         dataType="number"
                         width='10%'
                     />
-                </DataGrid>
+                </BaseDataGrid>
                 <div className="w-full bg-gray-100 border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem &&
                         <div className="grid border-2 border-gray-100 rounded-md p-2 flex">
@@ -315,18 +308,18 @@ const Courses = () => {
                                         <b className="text-red-800">{selectItem['name']}</b>
                                     </div>
                                     <div>
-                                        <Tooltip title={t('studentList')} placement='top' arrow>
+                                        <BaseTooltip title={t('studentList')} placement='top' arrow>
                                             <button className={cx(styles.button, styles.greenButton)}
                                                 onClick={() => handleStudentList(selectItem)}>
                                                 <BiListOl />
                                             </button>
-                                        </Tooltip>
-                                        <Tooltip title={t('rate')} placement='top' arrow>
+                                        </BaseTooltip>
+                                        <BaseTooltip title={t('rate')} placement='top' arrow>
                                             <button className={cx(styles.button, styles.greenButton)}
                                                 onClick={() => handleChartDisplay(selectItem)}>
                                                 <AiOutlineAreaChart />
                                             </button>
-                                        </Tooltip>
+                                        </BaseTooltip>
                                     </div>
                                 </div>
                                 <div className="flex my-2">

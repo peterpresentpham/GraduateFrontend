@@ -1,5 +1,5 @@
 import Chart, {
-    CommonSeriesSettings, Series, Tooltip, ValueAxis,
+    CommonSeriesSettings, Series, ValueAxis, Tooltip,
     Label, Title, Font, Legend
 } from 'devextreme-react/chart';
 import React, { memo, useEffect, useRef, useState } from "react";

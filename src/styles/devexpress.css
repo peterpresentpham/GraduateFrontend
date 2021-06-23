@@ -1,2 +1,21 @@
 @import 'devextreme/dist/css/dx.common.css';
 @import 'devextreme/dist/css/dx.material.blue.light.css';
+.dx-datagrid {
+    @apply bg-primary-100
+}
+
+.dx-datagrid-header-panel {
+    @apply bg-primary-100
+}
+
+.dx-datagrid-borders>.dx-datagrid-headers {
+    @apply border-2 rounded-t-md border-primary-400
+}
+
+.dx-datagrid-borders>.dx-datagrid-rowsview {
+    @apply border-2 rounded-b-md border-primary-400
+}
+
+.dx-datagrid-borders>.dx-datagrid-pager {
+    @apply border-0
+}

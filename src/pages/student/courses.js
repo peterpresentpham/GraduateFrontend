@@ -127,7 +127,7 @@ const Courses = () => {
                     width="10%"
                 />
             </BaseDataGrid>
-            <div className="w-full text-primary-900 border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
+            <div className="w-full text-primary-900 border-2 border-primary-400 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
                 {selectItem &&
                     <div className="grid grid-cols-2 gap-2">
                         <div className={styles.courseSelectItem}>

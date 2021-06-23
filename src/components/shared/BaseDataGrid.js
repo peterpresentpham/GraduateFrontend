@@ -17,6 +17,7 @@ const BaseDataGrid = ({ exportExcelFunction, onFocusedRowChangingFunction, child
             showRowLines={true}
             showBorders={true}
             rowAlternationEnabled={true}
+            class="dx-swatch-dark"
             {...props}
         >
             <Paging defaultPageSize={10} />

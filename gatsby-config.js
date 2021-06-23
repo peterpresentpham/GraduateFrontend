@@ -44,7 +44,6 @@ module.exports = {
 				icon: `src/images/Logo_Hust.webp`,
 			},
 		},
-		`gatsby-plugin-gatsby-cloud`,
 		{
 			resolve: "gatsby-plugin-firebase",
 			options: {

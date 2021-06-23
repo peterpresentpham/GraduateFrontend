@@ -25,7 +25,7 @@ const ListStudent = () => {
             if (temp.status) setStudents(temp.data);
             else ToastError(t('fail'));
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     const onFocusedRowChanged = (e) => {
         setFocusedRowKey(e.component.option('focusedRowKey'))

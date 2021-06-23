@@ -16,8 +16,7 @@ const ClassProvider = ({ children }) => {
                 default:
                     throw new Error();
             }
-        }
-    )
+        }, [])
 
     const [classState, classDispatch] = useReducer(memoizedReducer)
 

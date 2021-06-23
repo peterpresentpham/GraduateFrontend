@@ -33,7 +33,7 @@ const RateModal = () => {
             setData(payload)
         })
         return () => unbind()
-    }, [emitter])
+    }, [emitter]) // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         (async () => {
@@ -54,7 +54,7 @@ const RateModal = () => {
                 }
             }
         })();
-    }, [open]);
+    }, [open, data]);
 
     useEffect(() => {
         if (isArray(question)) {

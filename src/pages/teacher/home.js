@@ -56,7 +56,7 @@ const Home = () => {
                 }
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     const DisplayPublication = (element) => {
         let authors = ''
@@ -73,7 +73,7 @@ const Home = () => {
                     <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('issuedDate')} text={element.issuedDate} />
                     <div className="grid grid-cols-12">
                         <div className="px-4 py-2 font-semibold col-span-2">Link</div>
-                        <a href={element.url} target="_blank" className="px-4 py-2 col-span-10">{element.url}</a>
+                        <a href={element.url} target="_blank" rel="noreferrer" className="px-4 py-2 col-span-10">{element.url}</a>
                     </div>
                     <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('numberOfPage')} text={element.numberOfPage} />
                     <DetailElement div1='col-span-2' div2='col-span-10' title={formatMessage('typePublish')} text={element.typePublish.title} />

@@ -40,7 +40,7 @@ const DetailPublicationDisplay = ({ data }) => {
             />
             <div className="grid grid-cols-12">
                 <div className="col-span-2 px-4 pt-0.5 font-semibold">Link</div>
-                <a href={data?.url} target="_blank" className="col-span-10 px-4 pt-0.5">{data?.url}</a>
+                <a href={data?.url} target="_blank" rel="noreferrer" className="col-span-10 px-4 pt-0.5">{data?.url}</a>
             </div>
             <DetailElement
                 div1='col-span-2' div2='col-span-10'

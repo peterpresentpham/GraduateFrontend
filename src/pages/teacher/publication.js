@@ -24,7 +24,7 @@ import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
 import { GetBasicTeacherInformation } from '../../api/user'
-import { ToastError, ToastInfo, ToastSuccess } from '../../components/shared/CustomToast'
+import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
 import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
 
 const Publication = () => {
@@ -63,7 +63,7 @@ const Publication = () => {
                 setAllType(res1.data);
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (isArray(publications)) {
@@ -102,7 +102,7 @@ const Publication = () => {
                 value: temp[6]
             }])
         }
-    }, [publications])
+    }, [publications]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const authorArrayDisplay = (dataCell) => {
         var len = dataCell.value.length;
@@ -209,7 +209,7 @@ const Publication = () => {
     const onSaving = useCallback((e) => {
         e.cancel = true;
         e.promise = saveChanged(e.changes[0]);
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <TeacherLayout className="box grid grid-rows-6 gap-4" page={PUBLICATION}>

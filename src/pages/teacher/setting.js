@@ -25,7 +25,7 @@ const Setting = () => {
                 else ToastError(result.data);
             }
         })();
-    }, [user]);
+    }, [user, userDispatch]);
 
     return (
         <TeacherLayout className="bg-primary-50" page={SETTING}>

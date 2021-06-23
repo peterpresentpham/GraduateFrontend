@@ -138,11 +138,11 @@ const Courses = () => {
                 else ToastError(t('fail'));
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (data.length > 0) ChangedStatisticByVisible();
-    }, [visible])
+    }, [visible]) // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         setVisible(new Array(data.length).fill(true));

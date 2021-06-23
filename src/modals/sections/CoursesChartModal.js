@@ -69,7 +69,7 @@ const CoursesChartModal = () => {
                 else ToastError(result1.data.message)
             }
         })();
-    }, [open]);
+    }, [open, data]);
 
     const onDestroy = () => {
         setData(null)

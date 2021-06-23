@@ -26,7 +26,7 @@ const Detail = () => {
                 }
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <StudentLayout className="bg-gray-100">

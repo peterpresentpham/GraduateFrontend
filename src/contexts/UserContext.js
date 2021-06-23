@@ -41,8 +41,7 @@ const UserProvider = ({ children }) => {
                 default:
                     throw new Error()
             }
-        }
-    )
+        }, [])
 
     const [userState, userDispatch] = useReducer(memoizedReducer)
 

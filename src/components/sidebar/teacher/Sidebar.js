@@ -59,7 +59,7 @@ const Sidebar = ({ active = HOME }) => {
                     return (
                         <li>
                             <button onClick={() => handleSwitchPage(element['name'])} className={page === element['name'] ? style1 : style2}>
-                                <Icon color={page == element['name'] ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
+                                <Icon color={page === element['name'] ? "rgba(255, 255, 255, var(--tw-text-opacity))" : 'black'} />
                                 <span className={page === element['name'] ? "text-white" : ""}>{formatMessage(element['text'])}</span>
                             </button>
                         </li>

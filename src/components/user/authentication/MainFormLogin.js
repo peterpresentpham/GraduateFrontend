@@ -83,7 +83,7 @@ const MainFormLogin = () => {
                 }
             })
         }
-    }, [account, inProgress, instance])
+    }, [account, inProgress, instance]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const handleLogin = async () => {
         if (isEmpty(username)) setRequireUsername(true);

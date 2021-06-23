@@ -29,7 +29,7 @@ const QuestionElement = ({ data, index, isFirst = false, isLast = false }) => {
     useEffect(() => {
         setelement(data);
         setCount(index);
-    }, [data, index])
+    }, [data, index]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const onQuestionTitleChange = (index, value) => {
         questionDispatch({
@@ -229,7 +229,7 @@ const CourseFormModal = () => {
                 else ToastError(t('fail'));
             }
         })();
-    }, [open]);
+    }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const handleAddQuestion = () => {
         questionDispatch({ 'type': QuestionEvent.ADD_QUESTION })
@@ -301,10 +301,10 @@ const CourseFormModal = () => {
             </div>
             {question?.map((element, index) => (
                 <>
-                    {element['status'] != DELETE_QUESTION &&
+                    {element['status'] !== DELETE_QUESTION &&
                         <QuestionElement
-                            isFirst={index == 0}
-                            isLast={index == count - 1}
+                            isFirst={index === 0}
+                            isLast={index === count - 1}
                             data={element} index={index}
                         />}
                 </>

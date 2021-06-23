@@ -73,19 +73,19 @@ const StudentEducationChart = ({ data }) => {
                 return element1['semester'] < element2['semester'];
             })
             var len = chartDataTemp.length;
-            for (var i = 0; i < len; i++) {
+            for (var i1 = 0; i1 < len; i1++) {
                 let cpa = 0;
-                if (i === 0) cpa = chartDataTemp[i]['gpa'];
+                if (i1 === 0) cpa = chartDataTemp[i1]['gpa'];
                 else {
-                    const temp = chartDataTemp[i - 1]['gpa'] * i;
-                    cpa = (temp + chartDataTemp[i]['gpa']) / (i + 1);
-                    chartDataTemp[i]['tc'] += chartDataTemp[i - 1]['tc'];
+                    const temp = chartDataTemp[i1 - 1]['gpa'] * i1;
+                    cpa = (temp + chartDataTemp[i1]['gpa']) / (i1 + 1);
+                    chartDataTemp[i1]['tc'] += chartDataTemp[i1 - 1]['tc'];
                 }
-                chartDataTemp[i]['cpa'] = cpa;
+                chartDataTemp[i1]['cpa'] = cpa;
             }
-            for (var i = 0; i < len; i++) {
-                chartDataTemp[i]['gpa'] = Round(chartDataTemp[i]['gpa'], 2);
-                chartDataTemp[i]['cpa'] = Round(chartDataTemp[i]['cpa'], 2);
+            for (var i2 = 0; i2 < len; i2++) {
+                chartDataTemp[i2]['gpa'] = Round(chartDataTemp[i2]['gpa'], 2);
+                chartDataTemp[i2]['cpa'] = Round(chartDataTemp[i2]['cpa'], 2);
             }
             setChartData(chartDataTemp);
         }

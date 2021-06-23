@@ -27,7 +27,7 @@ const Courses = () => {
                 })
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     const handleEditForm = (data) => emitter.emit(ModalEvents.COURSE_FORM_MODAL, data);
 

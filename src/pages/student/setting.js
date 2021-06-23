@@ -25,7 +25,7 @@ const Setting = () => {
                 else ToastError(result.data);
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <StudentLayout className="box bg-primary-50" page={SETTING}>

@@ -30,13 +30,17 @@ export const ToastInfo = (text) => {
         </div>, toastConfig);
 }
 
-export const ToastUpdate = (text, toastId, autoClose = 2000) => {
+export const ToastUpdate = (text, toastId) => {
     toast.update(toastId, {
         position: "top-right",
-        render: text,
+        render:
+            <div className="flex items-center">
+                <GrUpdate color="blue" size="30px" />
+                <div className="ml-3">{text}</div>
+            </div>,
         progress: true,
         hideProgressBar: false,
-        autoClose: autoClose
+        autoClose: 2000
     });
 }
 
@@ -48,6 +52,7 @@ export const ToastConfig = () => {
         transition: Slide,
         closeButton: false,
         pauseOnFocusLoss: false,
+        autoClose: 2000
     });
 }
 

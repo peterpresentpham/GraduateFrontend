@@ -4,7 +4,7 @@
 }
 
 .Toastify__toast--default {
-  @apply bg-white text-black;
+  @apply bg-primary-50 text-primary-900;
 }
 
 .Toastify__toast-body {

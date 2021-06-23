@@ -45,7 +45,7 @@ const Courses = () => {
                 else ToastError(class_list.data);
             }
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;
@@ -97,6 +97,7 @@ const Courses = () => {
                 onFocusedRowChanging={onFocusedRowChanging}
                 onFocusedRowChanged={onFocusedRowChanged}
                 onExporting={e => exportExcel(e, 'course')}
+                className="bg-black"
             >
                 <Paging defaultPageSize={10} />
                 <SearchPanel visible={true} />

@@ -42,7 +42,7 @@ const PublicationList = () => {
             }
             else ToastError(formatMessage('fail'));
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     const onFocusedRowChanged = (e) => {
         const dataRow = e.row && e.row.data;

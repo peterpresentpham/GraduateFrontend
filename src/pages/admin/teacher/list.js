@@ -25,7 +25,7 @@ const ListTeacher = () => {
             if (temp.status) setTeachers(temp.data);
             else ToastError(t('fail'));
         })();
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     const onFocusedRowChanged = (e) => {
         setFocusedRowKey(e.component.option('focusedRowKey'))

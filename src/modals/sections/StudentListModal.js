@@ -37,7 +37,7 @@ const StudentListModal = () => {
             setData(payload)
         })
         return () => unbind()
-    }, [emitter])
+    }, [emitter]) // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         (async () => {
@@ -50,7 +50,7 @@ const StudentListModal = () => {
                 else ToastError(res.data)
             }
         })();
-    }, [open]);
+    }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (!isEmpty(fileData)) {
@@ -73,7 +73,7 @@ const StudentListModal = () => {
             if (isEqual(temp, origin)) setHide(true);
             else setHide(false);
         }
-    }, [fileData])
+    }, [fileData]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const onDestroy = () => {
         setData(null);

@@ -4,7 +4,7 @@ import { Export } from 'devextreme-react/bar-gauge';
 import { useTranslation } from "react-i18next";
 import { isArray } from 'lodash';
 
-const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, subtitle, isLegendVisible = true }) => {
+const BaseBarChart = ({ dataSource, argumentField, valueField, nameField, text, subtitle, isLegendVisible = true, ...props }) => {
     const { t } = useTranslation();
 
     return (
@@ -13,6 +13,7 @@ const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, sub
                 <Chart
                     palette="Soft"
                     dataSource={dataSource}
+                    {...props}
                 >
                     <Legend
                         visible={isLegendVisible}
@@ -40,4 +41,4 @@ const CustomBar = ({ dataSource, argumentField, valueField, nameField, text, sub
     )
 }
 
-export default memo(CustomBar)
+export default memo(BaseBarChart)

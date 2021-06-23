@@ -13,7 +13,7 @@ import { Chart } from "devextreme-react";
 import { Legend, Series, Title } from "devextreme-react/chart";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";
 import { ToastError } from "../../../components/shared/CustomToast";
-import BaseDataGrid from "../../../components/shared/BaseDataGrid";
+import BaseDataGrid from "../../../components/devextreme/BaseDataGrid";
 
 const select = ['title', 'otherAuthors', 'authors', 'conference', 'issuedDate', 'url', 'numberOfPage', 'benefit', 'knc', 'teacher',
     'publication_weight_id', 'status', 'typePublish', 'id', 'main_author', 'first_author', 'corresponding_author', 'weight', 'ability']

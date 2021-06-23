@@ -4,7 +4,7 @@ import Chart, {
 } from 'devextreme-react/chart';
 import React, { memo, useEffect, useRef, useState } from "react";
 import { isEmpty } from 'lodash';
-import CustomPie from '../customchar/CustomPie';
+import BasePieChart from '../devextreme/BasePieChart';
 import { Round } from '../../utils';
 import { useTranslation } from 'react-i18next';
 
@@ -145,6 +145,19 @@ const StudentEducationChart = ({ data }) => {
         e.target.isVisible() ? e.target.hide() : e.target.show();
     }
 
+    const customizeTooltip = (info) => {
+        return {
+            html: `
+            <div>
+                <div>${info.argument}</div>
+                <div>${info.points[0]['seriesName']}: ${info.points[0]['originalValue']}</div>
+                <div>${info.points[1]['seriesName']}: ${info.points[1]['originalValue']}</div>
+                <div>${info.points[2]['seriesName'].toUpperCase()}: ${info.points[2]['originalValue']}</div>
+                <div>${info.points[3]['seriesName'].toUpperCase()}: ${info.points[3]['originalValue']}</div>
+            </div>`
+        }
+    }
+
     const displayMainChart = () => {
         return (
             <Chart
@@ -198,6 +211,7 @@ const StudentEducationChart = ({ data }) => {
                 <Tooltip
                     enabled={true}
                     shared={true}
+                    customizeTooltip={customizeTooltip}
                 />
             </Chart>
         )
@@ -210,7 +224,7 @@ const StudentEducationChart = ({ data }) => {
             </div>
             {open &&
                 <div className="col-span-1">
-                    <CustomPie
+                    <BasePieChart
                         dataSource={subData}
                         verticalAlignment="bottom"
                         title={currentPoint ? currentPoint : t('noData')}

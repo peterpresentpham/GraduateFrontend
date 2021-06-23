@@ -6,8 +6,8 @@ import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"
 import { GetItem } from "../../Storages/ClientStorage"
 import BaseModal from "../BaseModal"
-import CustomPie from "../../components/customchar/CustomPie";
-import CustomBar from "../../components/customchar/CustomBar";
+import BasePieChart from "../../components/devextreme/BasePieChart";
+import BaseBarChart from "../../components/devextreme/BaseBarChart";
 import { TabPanel } from 'devextreme-react/tab-panel';
 import List from 'devextreme-react/list';
 import { formatMessage } from "devextreme/localization"
@@ -93,7 +93,7 @@ const CoursesChartModal = () => {
     const renderItem = (content) => {
         if (content.count === 1) {
             return (
-                <CustomPie
+                <BasePieChart
                     dataSource={content.data}
                     title={formatMessage('studentCategory')}
                     argumentField='course'
@@ -103,7 +103,7 @@ const CoursesChartModal = () => {
         }
         else if (content.count === 2) {
             return (
-                <CustomBar
+                <BaseBarChart
                     dataSource={content.data}
                     text={formatMessage('answerCategory')}
                     argumentField='count'

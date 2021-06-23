@@ -3,7 +3,7 @@ import ArrayStore from "devextreme/data/array_store";
 import React, { memo, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next";
 import { GetBasicTeacherInformation } from "../../../api/user";
-import BaseDataGrid from "../../../components/shared/BaseDataGrid";
+import BaseDataGrid from "../../../components/devextreme/BaseDataGrid";
 import { ToastError } from "../../../components/shared/CustomToast";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";
 import { JWT } from "../../../constants/Common";

@@ -12,7 +12,7 @@ import { GetUserProfile } from '../../api/user';
 import { GetBasicClassForTeacher } from '../../api/classApi';
 import { GetPublicationByTeacher } from '../../api/publication';
 import TeacherLayout from '../../components/shared/layout/TeacherLayout';
-import CustomAccordion from '../../components/customnavigate/CustomAccordion';
+import BaseAccordion from '../../components/devextreme/BaseAccordion';
 import { formatMessage } from "devextreme/localization";
 import { ToastError } from "../../components/shared/CustomToast";
 
@@ -141,7 +141,7 @@ const Home = () => {
                     <div className={styles.mainSection}>
                         <ul>
                             {publications &&
-                                <CustomAccordion
+                                <BaseAccordion
                                     dataSource={publications}
                                     CustomItem={DisplayPublication}
                                 />}
@@ -160,7 +160,7 @@ const Home = () => {
                     <div className={styles.mainSection}>
                         <ul>
                             {classList &&
-                                <CustomAccordion
+                                <BaseAccordion
                                     dataSource={classList}
                                     CustomItem={DisplayCourses}
                                     CustomTitle={(data) => {

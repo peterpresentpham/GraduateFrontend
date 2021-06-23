@@ -14,7 +14,7 @@ import {
 import { Column, Editing, Form, Lookup, PatternRule, RequiredRule } from 'devextreme-react/data-grid'
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
-import CustomPie from '../../components/customchar/CustomPie'
+import BasePieChart from '../../components/devextreme/BasePieChart'
 import { formatMessage } from 'devextreme/localization'
 import { LoadPanel } from 'devextreme-react/load-panel';
 import { exportExcel } from '../../utils'
@@ -22,7 +22,7 @@ import { Item } from 'devextreme-react/form'
 import { GetBasicTeacherInformation } from '../../api/user'
 import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
 import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
-import BaseDataGrid from '../../components/shared/BaseDataGrid'
+import BaseDataGrid from '../../components/devextreme/BaseDataGrid'
 
 const Publication = () => {
     const publications = usePublicationSelector();
@@ -212,7 +212,7 @@ const Publication = () => {
         <TeacherLayout className="box grid grid-rows-6 gap-4" page={PUBLICATION}>
             <div className="box-wrapper row-span-1">
                 {isShow > 0 ?
-                    <CustomPie
+                    <BasePieChart
                         dataSource={statistic}
                         title={formatMessage('publication')}
                         argumentField='publication'

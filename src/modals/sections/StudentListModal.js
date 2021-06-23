@@ -14,7 +14,7 @@ import * as styles from '../BaseModal.module.css'
 import { MdClose } from "react-icons/md"
 import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 import { useTranslation } from "react-i18next"
-import BaseDataGrid from '../../components/shared/BaseDataGrid'
+import BaseDataGrid from '../../components/devextreme/BaseDataGrid'
 
 const StudentListModal = () => {
     const { t } = useTranslation();

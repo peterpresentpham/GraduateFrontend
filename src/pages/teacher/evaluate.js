@@ -11,7 +11,7 @@ import { exportExcel, Round } from "../../utils";
 import * as styles from './teacher.module.css';
 import cx from 'classnames'
 import TeacherEvaluateChart from "../../components/user/TeacherEvaluateChart";
-import BaseDataGrid from "../../components/shared/BaseDataGrid";
+import BaseDataGrid from "../../components/devextreme/BaseDataGrid";
 
 const select = ['workResult', 'attitude', 'research', 'compliance', 'cooperate', 'serve', 'course', 'course_apartment', 'result_student',
     'research_raw', 'semester_id', 'semester_title']

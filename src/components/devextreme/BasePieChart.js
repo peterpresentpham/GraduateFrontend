@@ -1,10 +1,10 @@
 import React, { memo } from "react"
-import PieChart, { Legend, Export, Series, Title, Tooltip } from 'devextreme-react/pie-chart'
+import PieChart, { Legend, Export, Series, Tooltip } from 'devextreme-react/pie-chart'
 import { useTranslation } from "react-i18next"
 import { isArray } from 'lodash'
 import cx from 'classnames'
 
-const CustomPie = ({ dataSource, title, argumentField, valueField, textClassName, verticalAlignment = 'bottom' }) => {
+const BasePieChart = ({ dataSource, argumentField, valueField, textClassName, verticalAlignment = 'bottom', ...props }) => {
     const { t } = useTranslation();
 
     const customizeTooltip = (pointInfo) => {
@@ -19,6 +19,7 @@ const CustomPie = ({ dataSource, title, argumentField, valueField, textClassName
                 <PieChart
                     palette="Bright"
                     dataSource={dataSource}
+                    {...props}
                 >
                     <Tooltip
                         enabled={true}
@@ -32,7 +33,6 @@ const CustomPie = ({ dataSource, title, argumentField, valueField, textClassName
                         columnCount={3}
                     />
                     <Export enabled={true} />
-                    <Title text={title} />
                     <Series argumentField={argumentField} valueField={valueField} />
                 </PieChart> :
                 <div className={cx(textClassName, "text-center")}>{t('noData')}</div>}
@@ -40,4 +40,4 @@ const CustomPie = ({ dataSource, title, argumentField, valueField, textClassName
     )
 }
 
-export default memo(CustomPie);
+export default memo(BasePieChart);

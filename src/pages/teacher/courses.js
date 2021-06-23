@@ -11,15 +11,15 @@ import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import { GetAllSemesters } from "../../api/semester";
 import { GetDetailByTeacherSemester } from "../../api/answer";
 import { CheckBox, SelectBox } from "devextreme-react";
-import CustomPie from "../../components/customchar/CustomPie";
-import CustomBar from "../../components/customchar/CustomBar";
+import BasePieChart from "../../components/devextreme/BasePieChart";
+import BaseBarChart from "../../components/devextreme/BaseBarChart";
 import { Column } from "devextreme-react/data-grid";
 import { useTranslation } from "react-i18next";
 import ArrayStore from "devextreme/data/array_store";
 import { exportExcel } from "../../utils";
 import { ToastError } from "../../components/shared/CustomToast";
 import BaseTooltip from "../../components/shared/tooltip/BaseTooltip";
-import BaseDataGrid from "../../components/shared/BaseDataGrid";
+import BaseDataGrid from "../../components/devextreme/BaseDataGrid";
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'classId', 'courseId', 'semester', 'is_current',
     'teacherName', 'teacherId', 'manageId', 'tc', 'weight']
@@ -234,7 +234,7 @@ const Courses = () => {
                     </div>
                     <div className="col-span-2 justify-center flex items-center">
                         {isPieChart ?
-                            <CustomPie
+                            <BasePieChart
                                 dataSource={statistic}
                                 verticalAlignment="top"
                                 title={t('studentCategory')}
@@ -242,7 +242,7 @@ const Courses = () => {
                                 valueField='value'
                                 textClassName="text-2xl"
                             /> :
-                            <CustomBar
+                            <BaseBarChart
                                 dataSource={answerStatistic}
                                 text={t('answerCategory')}
                                 argumentField='count'

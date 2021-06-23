@@ -18,7 +18,7 @@ import StudentEducationChart from '../../components/user/StudentEducationChart';
 import { exportExcel } from '../../utils';
 import { ToastError } from '../../components/shared/CustomToast';
 import BaseTooltip from '../../components/shared/tooltip/BaseTooltip';
-import BaseDataGrid from '../../components/shared/BaseDataGrid';
+import BaseDataGrid from '../../components/devextreme/BaseDataGrid';
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 'classId', 'teacherName', 'teacherId',
     'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']

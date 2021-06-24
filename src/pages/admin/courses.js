@@ -1,8 +1,8 @@
-import { DataGrid } from "devextreme-react";
-import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from "devextreme-react/data-grid";
+import { Column } from "devextreme-react/data-grid";
 import { formatMessage } from "devextreme/localization";
 import React, { memo, useContext, useEffect } from "react"
 import { GetCourseByAdmin } from "../../api/courses";
+import BaseDataGrid from "../../components/devextreme/BaseDataGrid";
 import AdminLayout from "../../components/shared/layout/AdminLayout"
 import { JWT } from "../../constants/Common";
 import { ClassEvent } from "../../constants/ContextEvent";
@@ -12,7 +12,7 @@ import ModalContext from "../../contexts/ModalContext";
 import { GetItem } from "../../Storages/ClientStorage";
 import { exportExcel } from "../../utils";
 
-const Course = () => {
+const Courses = () => {
     const courses = useClassSelector();
     const classDispatch = useClassDispatch();
     const { emitter } = useContext(ModalContext);
@@ -53,17 +53,11 @@ const Course = () => {
 
     return (
         <AdminLayout>
-            <DataGrid
+            <BaseDataGrid
                 dataSource={courses}
-                showBorders={true}
                 onExporting={onExporting}
                 onExported={onExported}
             >
-                <Paging defaultPageSize={20} />
-                <SearchPanel visible={true} />
-                <Sorting mode="multiple" />
-                <HeaderFilter visible={true} allowSearch={true} />
-                <Export enabled={true} allowExportSelectedData={true} />
                 <Column
                     dataField="name"
                     caption={formatMessage('nameCourse')}
@@ -91,9 +85,9 @@ const Course = () => {
                     caption={formatMessage('edit')}
                     cellRender={cellRender}
                 />
-            </DataGrid>
+            </BaseDataGrid>
         </AdminLayout>
     )
 }
 
-export default memo(Course)
+export default memo(Courses)

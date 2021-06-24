@@ -10,15 +10,15 @@ import { GetClassForStudent } from '../../api/classApi';
 import { ClassEvent } from '../../constants/ContextEvent';
 import StudentLayout from '../../components/shared/layout/StudentLayout';
 import { formatMessage } from 'devextreme/localization';
-import { DataGrid } from 'devextreme-react';
-import { Column, Export, HeaderFilter, Paging, SearchPanel, Sorting } from 'devextreme-react/data-grid';
+import { Column } from 'devextreme-react/data-grid';
 import ArrayStore from 'devextreme/data/array_store';
 import { findIndex } from 'lodash';
-import { Tooltip } from '@material-ui/core';
 import { SiOpslevel } from 'react-icons/si';
 import StudentEducationChart from '../../components/user/StudentEducationChart';
 import { exportExcel, onFocusedRowChanging } from '../../utils';
 import { ToastError } from '../../components/shared/CustomToast';
+import BaseTooltip from '../../components/shared/tooltip/BaseTooltip';
+import BaseDataGrid from '../../components/devextreme/BaseDataGrid';
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'courseId', 'classId', 'teacherName', 'teacherId',
     'tc', 'weight', 'processScore', 'finalScore', 'courseScore', 'manageId', 'semester', 'is_current']
@@ -73,24 +73,23 @@ const Courses = () => {
         const index = findIndex(courses, ['manageId', manageId]);
 
         return (
-            <Tooltip title={formatMessage('rate')} placement='top' arrow>
+            <BaseTooltip title={formatMessage('rate')} placement='top' arrow>
                 <button className={cx(styles.button, styles.greenButton)}
                     onClick={() => handleRate(courses[index])}>
                     <SiOpslevel />
                 </button>
-            </Tooltip>
+            </BaseTooltip>
         )
     }
 
     return (
         <StudentLayout className="box grid-rows-6 gap-4 bg-primary-50" page={COURSES}>
             <StudentEducationChart data={courses} />
-            <DataGrid
+            <BaseDataGrid
                 dataSource={{
                     store: new ArrayStore({ data: courses, key: 'manageId' }),
                     select: select
                 }}
-                showBorders={true}
                 focusedRowEnabled={true}
                 focusedRowKey={focusedRowKey}
                 autoNavigateToFocusedRow={autoNavigateToFocusedRow}
@@ -98,11 +97,6 @@ const Courses = () => {
                 onFocusedRowChanged={onFocusedRowChanged}
                 onExporting={e => exportExcel(e, 'course')}
             >
-                <Paging defaultPageSize={10} />
-                <SearchPanel visible={true} />
-                <Sorting mode="multiple" />
-                <HeaderFilter visible={true} allowSearch={true} />
-                <Export enabled={true} allowExportSelectedData={true} />
                 <Column
                     dataField="semester"
                     caption={formatMessage('semester')}
@@ -136,7 +130,7 @@ const Courses = () => {
                     cellRender={courseScoreDisplay}
                     width="10%"
                 />
-            </DataGrid>
+            </BaseDataGrid>
             <div className="w-full text-primary-900 border-2 border-gray-300 rounded-md mt-5 p-2" style={{ minHeight: '100px' }}>
                 {selectItem &&
                     <div className="grid grid-cols-2 gap-2">

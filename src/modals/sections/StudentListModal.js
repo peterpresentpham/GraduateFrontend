@@ -1,5 +1,5 @@
-import { Button, DataGrid } from "devextreme-react"
-import { Column, Editing, Export, PatternRule, SearchPanel, Sorting } from "devextreme-react/data-grid"
+import { Button } from "devextreme-react"
+import { Column, Editing, PatternRule } from "devextreme-react/data-grid"
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { GetDetailClassForTeacher, UpdateClassScoreByTeacher } from "../../api/classApi"
 import { ToastError, ToastSuccess } from "../../components/shared/CustomToast"
@@ -14,6 +14,7 @@ import * as styles from '../BaseModal.module.css'
 import { MdClose } from "react-icons/md"
 import * as ExcelJS from 'exceljs/dist/exceljs.min.js'
 import { useTranslation } from "react-i18next"
+import BaseDataGrid from "../../components/devextreme/BaseDataGrid"
 
 const StudentListModal = () => {
     const { t } = useTranslation();
@@ -177,20 +178,16 @@ const StudentListModal = () => {
                                 className="hidden"
                             />
                         </div>
-                        <DataGrid
+                        <BaseDataGrid
                             dataSource={detail}
-                            showBorders={true}
                             onExporting={e => exportExcel(e, 'student-list')}
-                            showBorders
                             repaintChangesOnly
                             onSaved={onSaved}
                         >
-                            <Sorting mode="multiple" />
                             <Editing
                                 mode="batch"
                                 allowUpdating={data?.is_current ? data?.is_current : false}
                             />
-                            <SearchPanel visible={true} />
                             <Column
                                 dataField="student_id"
                                 caption={t('studentId')}
@@ -247,8 +244,7 @@ const StudentListModal = () => {
                                     pattern={/^([0-9]|10)$/}
                                 />
                             </Column>
-                            <Export enabled={true} allowExportSelectedData={true} />
-                        </DataGrid>
+                        </BaseDataGrid>
                     </div>
                     <div className={styles.actions}>
                         <button outline className="p-2 border-2 rounded flex-shrink-0 ml-2 bg-gray-300 border-gray-300 focus:outline-none"

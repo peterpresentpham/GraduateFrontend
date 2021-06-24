@@ -5,17 +5,15 @@ import { GetPublicationByAdmin } from "../../../api/publication";
 import { PublicationEvent } from "../../../constants/ContextEvent";
 import Bullet, { Font, Margin, Size, Tooltip } from 'devextreme-react/bullet';
 import { usePublicationDispatch, usePublicationSelector } from "../../../contexts/PublicationContext";
-import DataGrid, {
-    Column, Grouping, GroupItem, GroupPanel, Pager, Export,
-    Paging, SearchPanel, Summary, HeaderFilter
-} from 'devextreme-react/data-grid';
-import { exportExcel, onFocusedRowChanging } from '../../../utils';
+import { Column, Grouping, GroupItem, GroupPanel, Summary } from 'devextreme-react/data-grid';
+import { exportExcel } from '../../../utils';
 import { formatMessage } from "devextreme/localization";
 import ArrayStore from "devextreme/data/array_store";
 import { Chart } from "devextreme-react";
 import { Legend, Series, Title } from "devextreme-react/chart";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";
 import { ToastError } from "../../../components/shared/CustomToast";
+import BaseDataGrid from "../../../components/devextreme/BaseDataGrid";
 
 const pageSizes = [10, 20, 50, 100];
 const select = ['title', 'otherAuthors', 'authors', 'conference', 'issuedDate', 'url', 'numberOfPage', 'benefit', 'knc', 'teacher',
@@ -138,7 +136,7 @@ const PublicationList = () => {
     return (
         <AdminLayout>
             <div className="box col-span-5 grid mr-5 mt-5" style={{ display: 'block' }}>
-                <DataGrid
+                <BaseDataGrid
                     ref={dataGridRef}
                     dataSource={{
                         store: new ArrayStore({ data: publicationState, key: ['id', 'teacher'] }),
@@ -146,23 +144,16 @@ const PublicationList = () => {
                     }}
                     allowColumnReordering={true}
                     allowColumnResizing={true}
-                    showBorders={true}
                     onContentReady={onContentReady}
                     onExporting={onExporting}
                     onExported={onExported}
                     focusedRowEnabled={true}
                     focusedRowKey={focusedRowKey}
                     autoNavigateToFocusedRow={autoNavigateToFocusedRow}
-                    onFocusedRowChanging={onFocusedRowChanging}
                     onFocusedRowChanged={onFocusedRowChanged}
                 >
                     <GroupPanel visible={true} />
-                    <SearchPanel visible={true} />
                     <Grouping autoExpandAll={true} />
-                    <Paging defaultPageSize={10} />
-                    <HeaderFilter visible={true} allowSearch={true} />
-                    <Pager allowedPageSizes={pageSizes} showPageSizeSelector={true} />
-                    <Export enabled={true} allowExportSelectedData={true} />
                     <Column
                         dataField="teacher"
                         caption={formatMessage('teacher')}
@@ -256,7 +247,7 @@ const PublicationList = () => {
                             showInGroupFooter={true}
                         />
                     </Summary>
-                </DataGrid>
+                </BaseDataGrid>
                 <div className="w-full border-2 border-gray-300 rounded-md my-5 p-2" style={{ minHeight: '100px' }}>
                     {selectItem?.title &&
                         <>

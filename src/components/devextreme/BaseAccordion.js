@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useState } from "react"
 import Accordion from 'devextreme-react/accordion';
 
-const CustomAccordion = ({ dataSource, collapsible = false, multiple = false, animationDuration = 300, CustomTitle, CustomItem }) => {
+const BaseAccordion = ({ dataSource, collapsible = false, multiple = false, animationDuration = 300, CustomTitle, CustomItem, ...props }) => {
     const [selectedItems, setSelectedItems] = useState(null);
 
     useEffect(() => {
@@ -33,8 +33,9 @@ const CustomAccordion = ({ dataSource, collapsible = false, multiple = false, an
             onSelectionChanged={selectionChanged}
             itemTitleRender={CustomTitle}
             itemRender={CustomItem}
+            {...props}
         />
     )
 }
 
-export default memo(CustomAccordion);
+export default memo(BaseAccordion);

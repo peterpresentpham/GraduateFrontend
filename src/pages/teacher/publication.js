@@ -11,21 +11,18 @@ import {
     AddNewPublication, DeletePublication, EditPublication, GetAllWeightTitles,
     GetPublicationByTeacher
 } from "../../api/publication"
-import DataGrid, {
-    Column, Editing, HeaderFilter, Paging, SearchPanel,
-    Form, Lookup, PatternRule, RequiredRule
-} from 'devextreme-react/data-grid'
+import {Column, Editing, Form, Lookup, PatternRule, RequiredRule} from 'devextreme-react/data-grid'
 import AccuracyPoint from "../../components/shared/tooltip/AccuracyPoint"
 import { usePublicationDispatch, usePublicationSelector } from "../../contexts/PublicationContext"
-import CustomPie from '../../components/customchar/CustomPie'
+import BasePieChart from '../../components/devextreme/BasePieChart'
 import { formatMessage } from 'devextreme/localization'
 import { LoadPanel } from 'devextreme-react/load-panel';
-import { Export } from 'devextreme-react/chart'
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
 import { GetBasicTeacherInformation } from '../../api/user'
 import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
 import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
+import BaseDataGrid from '../../components/devextreme/BaseDataGrid'
 
 const Publication = () => {
     const publications = usePublicationSelector();
@@ -219,7 +216,7 @@ const Publication = () => {
         <TeacherLayout className="box grid grid-rows-6 gap-4" page={PUBLICATION}>
             <div className="box-wrapper row-span-1">
                 {isShow > 0 ?
-                    <CustomPie
+                    <BasePieChart
                         dataSource={statistic}
                         title={formatMessage('publication')}
                         argumentField='publication'
@@ -232,10 +229,9 @@ const Publication = () => {
                     position={{ of: '#gridContainer' }}
                     visible={isLoading}
                 />
-                <DataGrid
+                <BaseDataGrid
                     id="gridContainer"
                     dataSource={publications}
-                    showBorders={true}
                     onExporting={onExporting}
                     onExported={onExported}
                     onSaving={onSaving}
@@ -269,9 +265,6 @@ const Publication = () => {
                             </Item>
                         </Form>
                     </Editing>
-                    <Paging defaultPageSize={10} />
-                    <SearchPanel visible={true} />
-                    <HeaderFilter visible={true} allowSearch={true} />
                     <Column
                         dataField="title"
                         caption={formatMessage('title')}
@@ -386,8 +379,7 @@ const Publication = () => {
                         allowEditing={false}
                         width='10%'
                     />
-                    <Export enabled={true} allowExportSelectedData={true} />
-                </DataGrid>
+                </BaseDataGrid>
             </div>
         </TeacherLayout>
     )

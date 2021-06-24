@@ -4,7 +4,7 @@ import Chart, {
 } from 'devextreme-react/chart';
 import React, { memo, useEffect, useRef, useState } from "react";
 import { isEmpty } from 'lodash';
-import CustomPie from '../customchar/CustomPie';
+import BasePieChart from '../devextreme/BasePieChart';
 import { Round } from '../../utils';
 import { useTranslation } from 'react-i18next';
 
@@ -210,7 +210,7 @@ const StudentEducationChart = ({ data }) => {
             </div>
             {open &&
                 <div className="col-span-1">
-                    <CustomPie
+                    <BasePieChart
                         dataSource={subData}
                         verticalAlignment="bottom"
                         title={currentPoint ? currentPoint : t('noData')}

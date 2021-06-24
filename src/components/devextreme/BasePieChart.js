@@ -1,11 +1,17 @@
 import React, { memo } from "react"
-import PieChart, { Legend, Export, Series, Label, Font, Connector, Title } from 'devextreme-react/pie-chart'
+import PieChart, { Legend, Export, Series, Tooltip } from 'devextreme-react/pie-chart'
 import { useTranslation } from "react-i18next"
 import { isArray } from 'lodash'
 import cx from 'classnames'
 
-const CustomPie = ({ dataSource, title, argumentField, valueField, textClassName, verticalAlignment = 'bottom' }) => {
+const BasePieChart = ({ dataSource, argumentField, valueField, textClassName, verticalAlignment = 'bottom', ...props }) => {
     const { t } = useTranslation();
+
+    const customizeTooltip = (pointInfo) => {
+        return {
+            text: `${pointInfo.argumentText}<br/>${pointInfo.valueText}`
+        };
+    }
 
     return (
         <>
@@ -13,7 +19,12 @@ const CustomPie = ({ dataSource, title, argumentField, valueField, textClassName
                 <PieChart
                     palette="Bright"
                     dataSource={dataSource}
+                    {...props}
                 >
+                    <Tooltip
+                        enabled={true}
+                        customizeTooltip={customizeTooltip}
+                    />
                     <Legend
                         orientation="horizontal"
                         itemTextPosition="right"
@@ -22,22 +33,11 @@ const CustomPie = ({ dataSource, title, argumentField, valueField, textClassName
                         columnCount={3}
                     />
                     <Export enabled={true} />
-                    <Title text={title} />
-                    <Series argumentField={argumentField} valueField={valueField}>
-                        <Label
-                            visible={true}
-                            position="columns"
-                            customizeText={(arg) => {
-                                return `${arg.valueText} (${arg.percentText})`;
-                            }}>
-                            <Font size={16} />
-                            <Connector visible={true} width={0.5} />
-                        </Label>
-                    </Series>
+                    <Series argumentField={argumentField} valueField={valueField} />
                 </PieChart> :
                 <div className={cx(textClassName, "text-center")}>{t('noData')}</div>}
         </>
     )
 }
 
-export default memo(CustomPie);
+export default memo(BasePieChart);

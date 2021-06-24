@@ -7,7 +7,7 @@ import ModalEvents from "../../constants/ModalEvents"
 import { JWT } from "../../constants/Common"
 import { GetQuestionByCourse } from '../../api/question'
 import { GetItem } from "../../Storages/ClientStorage"
-import { ToastError, ToastSuccess } from '../../components/shared/CustomToast';
+import { ToastError, ToastSuccess } from '../../components/shared/BaseToast';
 import { UpdateAnswerByStudent, GetAnswerByStudent } from "../../api/answer"
 import TextareaInput from '../../components/shared/input/TextareaInput'
 import * as styles from '../BaseModal.module.css'

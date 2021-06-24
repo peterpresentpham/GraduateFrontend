@@ -41,4 +41,4 @@ const BaseBarChart = ({ dataSource, argumentField, valueField, nameField, text, 
     )
 }
 
-export default memo(BaseBarChart)
+export default memo(BaseBarChart);

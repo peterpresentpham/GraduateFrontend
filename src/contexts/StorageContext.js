@@ -2,7 +2,7 @@ import firebase from 'gatsby-plugin-firebase';
 import React, { createContext, memo, useRef } from 'react';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
-import { ToastError, ToastUpdate } from '../components/shared/CustomToast';
+import { ToastError, ToastUpdate } from '../components/shared/BaseToast';
 import { isFileImage } from '../utils';
 import { useUserDispatch } from './UserContext';
 import { UserEvent } from '../constants/ContextEvent';

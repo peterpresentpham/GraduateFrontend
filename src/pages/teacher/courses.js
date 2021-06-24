@@ -18,7 +18,7 @@ import { Column } from "devextreme-react/data-grid";
 import { useTranslation } from "react-i18next";
 import ArrayStore from "devextreme/data/array_store";
 import { exportExcel } from "../../utils";
-import { ToastError } from "../../components/shared/CustomToast";
+import { ToastError } from "../../components/shared/BaseToast";
 import BaseDataGrid from "../../components/devextreme/BaseDataGrid";
 
 const select = ['classMongoId', 'courseMongoId', 'name', 'program', 'classId', 'courseId', 'semester', 'is_current',

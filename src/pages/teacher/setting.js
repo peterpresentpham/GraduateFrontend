@@ -5,7 +5,7 @@ import { useUserDispatch, useUserSelector } from "../../contexts/UserContext"
 import { GetUserProfile } from "../../api/user"
 import { GetItem } from "../../Storages/ClientStorage"
 import { UserEvent } from "../../constants/ContextEvent"
-import { ToastError } from "../../components/shared/CustomToast"
+import { ToastError } from "../../components/shared/BaseToast"
 import CommonSetting from "../../components/user/CommonSetting"
 
 const Setting = () => {

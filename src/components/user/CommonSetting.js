@@ -7,7 +7,7 @@ import { UserEvent } from "../../constants/ContextEvent";
 import { ChangePassword, UpdateUserProfile } from "../../api/user";
 import { GetItem } from "../../Storages/ClientStorage";
 import { AMOLED_THEME, DARK_THEME, JWT, LIGHT_THEME } from "../../constants/Common";
-import { ToastError, ToastSuccess } from "../shared/CustomToast";
+import { ToastError, ToastSuccess } from "../shared/BaseToast";
 import Input from '../shared/input/Input';
 import PhotoUpload from '../shared/PhotoUpload';
 import cx from 'classnames'

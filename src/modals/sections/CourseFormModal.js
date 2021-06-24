@@ -2,7 +2,7 @@ import { formatMessage } from "devextreme/localization";
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next";
 import { GetQuestionByCourse, UpdateQuestionByCourse } from "../../api/question";
-import { ToastError, ToastSuccess } from "../../components/shared/CustomToast";
+import { ToastError, ToastSuccess } from "../../components/shared/BaseToast";
 import { DELETE_ANSWER, DELETE_QUESTION, JWT } from "../../constants/Common";
 import ModalEvents from "../../constants/ModalEvents";
 import ModalContext from "../../contexts/ModalContext";

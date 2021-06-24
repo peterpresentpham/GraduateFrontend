@@ -16,7 +16,7 @@ import { findIndex } from 'lodash';
 import { SiOpslevel } from 'react-icons/si';
 import StudentEducationChart from '../../components/user/StudentEducationChart';
 import { exportExcel, onFocusedRowChanging } from '../../utils';
-import { ToastError } from '../../components/shared/CustomToast';
+import { ToastError } from '../../components/shared/BaseToast';
 import BaseTooltip from '../../components/shared/tooltip/BaseTooltip';
 import BaseDataGrid from '../../components/devextreme/BaseDataGrid';
 

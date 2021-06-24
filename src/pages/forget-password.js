@@ -1,12 +1,12 @@
 import { formatMessage } from "devextreme/localization"
 import React, { memo } from "react"
-import CustomHelmet from "../components/shared/CustomHelmet"
+import BaseHelmet from "../components/shared/BaseHelmet"
 import MainForgetPassword from "../components/user/authentication/MainForgetPassword"
 
 const ForgetPassword = () => {
     return (
         <>
-            <CustomHelmet title={formatMessage('forgotPassword')} />
+            <BaseHelmet title={formatMessage('forgotPassword')} />
             <MainForgetPassword />
         </>
     )

@@ -1,6 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import * as styles from './Input.module.css';
+import cx from 'classnames';
 
 const ReadonlyInput = ({ name, label, value, className }) => {
     const [uuid, setUuid] = useState(null);
@@ -21,8 +22,7 @@ const ReadonlyInput = ({ name, label, value, className }) => {
                             type={'text'}
                             value={value}
                             readonly
-                            style={{ textAlign: "justify" }}
-                            className={styles.inputBorder}
+                            className={cx(styles.inputBorder, 'text-justify')}
                         />
                     </div>
                 }

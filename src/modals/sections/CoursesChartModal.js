@@ -1,6 +1,6 @@
 import React, { memo, useContext, useEffect, useRef, useState } from "react"
 import { GetFeedbackByTeacherClass, GetStatisticByTeacherClass } from "../../api/answer"
-import { ToastError } from "../../components/shared/CustomToast"
+import { ToastError } from "../../components/shared/BaseToast"
 import { JWT } from "../../constants/Common"
 import ModalEvents from "../../constants/ModalEvents"
 import ModalContext from "../../contexts/ModalContext"

@@ -6,7 +6,7 @@ import React, { memo, useEffect, useState } from "react"
 import { GetEvaluateByAdminWithSemester, GetEvaluateByAdminWithCurrentSemester } from "../../../api/evaluate"
 import { GetAllSemesters } from "../../../api/semester"
 import BaseDataGrid from "../../../components/devextreme/BaseDataGrid"
-import { ToastError } from "../../../components/shared/CustomToast"
+import { ToastError } from "../../../components/shared/BaseToast"
 import AdminLayout from "../../../components/shared/layout/AdminLayout"
 import { JWT } from "../../../constants/Common"
 import { GetItem } from "../../../Storages/ClientStorage";

@@ -12,7 +12,7 @@ import ArrayStore from "devextreme/data/array_store";
 import { Chart } from "devextreme-react";
 import { Legend, Series, Title } from "devextreme-react/chart";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";
-import { ToastError } from "../../../components/shared/CustomToast";
+import { ToastError } from "../../../components/shared/BaseToast";
 import BaseDataGrid from "../../../components/devextreme/BaseDataGrid";
 
 const pageSizes = [10, 20, 50, 100];

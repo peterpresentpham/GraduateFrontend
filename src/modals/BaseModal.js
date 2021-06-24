@@ -56,4 +56,4 @@ const BaseModal = forwardRef(({ title, cancelTitle, state, children, extendActio
 	)
 })
 
-export default memo(BaseModal)
+export default memo(BaseModal);

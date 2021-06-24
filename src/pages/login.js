@@ -1,12 +1,12 @@
 import { formatMessage } from "devextreme/localization";
 import React, { memo } from "react"
-import CustomHelmet from "../components/shared/CustomHelmet";
+import BaseHelmet from "../components/shared/BaseHelmet";
 import MainFormLogin from "../components/user/authentication/MainFormLogin"
 
 const Login = () => {
     return (
         <>
-            <CustomHelmet title={formatMessage('login')} />
+            <BaseHelmet title={formatMessage('login')} />
             <MainFormLogin />
         </>
     )

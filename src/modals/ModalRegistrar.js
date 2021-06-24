@@ -13,4 +13,4 @@ const ModalRegistrar = () => (
 	</>
 )
 
-export default memo(ModalRegistrar)
+export default memo(ModalRegistrar);

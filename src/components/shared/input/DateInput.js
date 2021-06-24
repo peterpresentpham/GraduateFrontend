@@ -12,16 +12,14 @@ const DateInput = ({ label, error, touched, className, isRequired, ...props }) =
     return (
         <div className={className}>
             <label htmlFor={uuid}>
-                <span>
-                    {label}
-                </span>
+                <span>{label}</span>
                 {
                     <div className="relative grid items-center">
                         <input
                             id={uuid}
                             {...props}
                             type={'date'}
-                            style={{ textAlign: "justify"}}
+                            className="text-justify"
                         />
                     </div>
                 }

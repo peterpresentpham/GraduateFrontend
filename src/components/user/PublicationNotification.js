@@ -6,7 +6,7 @@ import {
     FAIL_NOTIFICATION, JWT, NEW_PUBLICATION, SUCCESS_NOTIFICATION
 } from "../../constants/Common";
 import { GetItem } from "../../Storages/ClientStorage";
-import { ToastError, ToastSuccess } from "../shared/CustomToast";
+import { ToastError, ToastSuccess } from "../shared/BaseToast";
 import DetailPublicationDisplay from "./publications/DetailPublicationDisplay";
 import EditPublicationDisplay from "./publications/EditPublicationDisplay";
 import cx from 'classnames';

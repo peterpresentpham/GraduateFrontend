@@ -20,7 +20,7 @@ import { LoadPanel } from 'devextreme-react/load-panel';
 import { exportExcel } from '../../utils'
 import { Item } from 'devextreme-react/form'
 import { GetBasicTeacherInformation } from '../../api/user'
-import { ToastError, ToastSuccess } from '../../components/shared/CustomToast'
+import { ToastError, ToastSuccess } from '../../components/shared/BaseToast'
 import { TagBoxComponent, TypePublishComponent } from '../../components/user/PublicationHelp';
 import BaseDataGrid from '../../components/devextreme/BaseDataGrid'
 

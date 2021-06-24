@@ -1,5 +1,5 @@
 const themeConfig = {
-	light: {
+	Light: {
 		'--color-primary-50': '#FFFFFF',
 		'--color-primary-100': '#FAFAFA',
 		'--color-primary-200': '#F1F0F0',
@@ -11,7 +11,7 @@ const themeConfig = {
 		'--color-primary-800': '#484745',
 		'--color-primary-900': '#282727'
 	},
-	dark: {
+	Dark: {
 		'--color-primary-50': '#212121',
 		'--color-primary-100': '#2c2c2c',
 		'--color-primary-200': '#424242',
@@ -23,7 +23,7 @@ const themeConfig = {
 		'--color-primary-800': '#eeeeee',
 		'--color-primary-900': '#f5f5f5'
 	},
-	amoled: {
+	Amoled: {
 		'--color-primary-50': '#010101',
 		'--color-primary-100': '#121212',
 		'--color-primary-200': '#222222',

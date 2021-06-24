@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next"
 import Input from "../../shared/input/Input"
 import cx from 'classnames'
 import { CreateNewPassword, SendForgetPasswordCode, VerifyForgetPasswordCode } from "../../../api/user"
-import { ToastError } from "../../shared/CustomToast"
+import { ToastError } from "../../shared/BaseToast"
 import { isEmpty, isEqual } from 'lodash'
 import PasswordInput from "../../shared/input/PasswordInput"
 

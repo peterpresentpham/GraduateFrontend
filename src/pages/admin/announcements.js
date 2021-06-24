@@ -2,7 +2,7 @@ import React, { memo, useEffect, useState } from "react";
 import { GetAllNotification } from "../../api/notifications";
 import { GetItem } from "../../Storages/ClientStorage";
 import { JWT } from "../../constants/Common";
-import { ToastError } from "../../components/shared/CustomToast";
+import { ToastError } from "../../components/shared/BaseToast";
 import ArrayStore from "devextreme/data/array_store";
 import { List } from "devextreme-react";
 import PublicationNotification from "../../components/user/PublicationNotification";

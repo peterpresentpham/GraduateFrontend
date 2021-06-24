@@ -14,7 +14,7 @@ import { GetPublicationByTeacher } from '../../api/publication';
 import TeacherLayout from '../../components/shared/layout/TeacherLayout';
 import BaseAccordion from '../../components/devextreme/BaseAccordion';
 import { formatMessage } from "devextreme/localization";
-import { ToastError } from "../../components/shared/CustomToast";
+import { ToastError } from "../../components/shared/BaseToast";
 
 const Home = () => {
     const user = useUserSelector();

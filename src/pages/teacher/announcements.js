@@ -2,7 +2,7 @@ import { List } from "devextreme-react";
 import ArrayStore from 'devextreme/data/array_store';
 import { GetItem } from "../../Storages/ClientStorage";
 import React, { memo, useEffect, useState } from "react"
-import { ToastError } from "../../components/shared/CustomToast";
+import { ToastError } from "../../components/shared/BaseToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import { ANNOUNCEMENT, JWT } from "../../constants/Common";
 import { GetAllNotification } from "../../api/notifications";

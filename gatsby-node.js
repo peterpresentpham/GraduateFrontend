@@ -1,6 +1,6 @@
 exports.onCreateWebpackConfig = ({ stage, actions, getConfig, loaders }) => {
     console.log(stage);
-    if (stage == 'build-javascript') {
+    if (stage == 'build-javascript' || stage == 'development') {
         const config = getConfig();
         const miniCss = config.plugins.find(
             (plugin) => plugin.constructor.name === 'MiniCssExtractPlugin'

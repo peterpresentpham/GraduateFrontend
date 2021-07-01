@@ -91,10 +91,8 @@ export const EducationSvg = ({ color = 'black', size = "24" }) => (
 )
 
 export const LogoutSvg = ({ color = 'black', size = "24" }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" stroke="#000000"
-        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 8l-4 4 4 4M16 12H9" fill={color} />
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H6M12 5l-7 7 7 7" />
     </svg>
 )
 

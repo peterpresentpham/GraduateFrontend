@@ -164,7 +164,6 @@ const Courses = () => {
         const res = await GetDetailByTeacherSemester(data.value, GetItem(JWT, 'local'));
         if (res.status) {
             setData(res.data);
-            // setVisible(new Array(res.data.length).fill(true));
             ChangedStatisticBySemester(res.data);
         }
         else ToastError(t('fail'));
@@ -227,8 +226,7 @@ const Courses = () => {
                                             />
                                         )
                                     })}
-                                    {data?.length == 0 &&
-                                        <div className="my-7 text-center">{t('noData')}</div>}
+                                    {data?.length == 0 && <div className="my-7 text-center">{t('noData')}</div>}
                                 </div>
                             </div>
                         </div>

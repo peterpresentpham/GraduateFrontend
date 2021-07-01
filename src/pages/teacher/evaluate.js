@@ -67,8 +67,6 @@ const Evaluate = () => {
                         store: new ArrayStore({ data: evaluate, key: 'semester_id' }),
                         select: select
                     }}
-                    columnAutoWidth={true}
-                    allowColumnReordering={true}
                     focusedRowEnabled={true}
                     focusedRowKey={focusedRowKey}
                     autoNavigateToFocusedRow={autoNavigateToFocusedRow}

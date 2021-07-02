@@ -1,5 +1,5 @@
 import React, { memo, useEffect } from 'react';
-import { APP_NAME, BASE_URL } from '../../constants/Common';
+import { BASE_URL } from '../../constants/Common';
 import ModalRegistrar from '../../modals/ModalRegistrar';
 import BaseHelmet from './BaseHelmet';
 import { ToastConfig } from './BaseToast';

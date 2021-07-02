@@ -31,6 +31,7 @@ const CommonSetting = () => {
     const [newPassword, setNewPassword] = useState('');
     const [comfirmPassword, setConfirmPassword] = useState('');
     const { theme, setTheme, language, setLanguage } = useContext(SettingContext);
+    console.log(language);
 
     const changeTheme = (theme) => {
         setTheme(theme);

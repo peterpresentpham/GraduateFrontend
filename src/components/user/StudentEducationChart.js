@@ -216,6 +216,7 @@ const StudentEducationChart = ({ data }) => {
                         title={currentPoint ? currentPoint : t('noData')}
                         argumentField='filter'
                         valueField='count'
+                        tooltipText={t('course')}
                     />
                 </div>}
         </div>

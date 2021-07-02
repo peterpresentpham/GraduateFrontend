@@ -78,11 +78,13 @@ const Evaluate = () => {
                         caption={formatMessage('semester')}
                         format="string"
                         alignment="center"
+                        width="20%"
                     />
                     <Column
                         caption={formatMessage('total')}
                         calculateCellValue={calculateTotalCellValue}
                         alignment="center"
+                        width="30%"
                     />
                     <Column caption={formatMessage('standard')} alignment="center">
                         <Column

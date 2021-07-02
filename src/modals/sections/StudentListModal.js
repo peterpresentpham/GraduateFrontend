@@ -30,12 +30,12 @@ const StudentListModal = () => {
 
     const [fileData, setFileData] = useState(null);
 
-    const { emitter } = useContext(ModalContext)
+    const { emitter } = useContext(ModalContext);
 
     useEffect(() => {
         const unbind = emitter.on(ModalEvents.STUDENT_LIST_COURSE, (payload) => {
-            setOpen(true)
-            setData(payload)
+            setOpen(true);
+            setData(payload);
         })
         return () => unbind()
     }, [emitter])
@@ -108,8 +108,8 @@ const StudentListModal = () => {
     const importFileChange = (event) => {
         var input = event.target;
         const workbook = new ExcelJS.Workbook();
-        const reader = new FileReader()
-        reader.readAsArrayBuffer(input.files[0])
+        const reader = new FileReader();
+        reader.readAsArrayBuffer(input.files[0]);
 
         reader.onload = () => {
             const buffer = reader.result;

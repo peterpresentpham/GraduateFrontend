@@ -240,6 +240,7 @@ const Courses = () => {
                                 argumentField='course'
                                 valueField='value'
                                 textClassName="text-2xl"
+                                tooltipText={t('rate')}
                             /> :
                             <BaseBarChart
                                 dataSource={answerStatistic}

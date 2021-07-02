@@ -10,11 +10,11 @@ import CommonSetting from "../../components/user/CommonSetting"
 
 const Setting = () => {
     const userDispatch = useUserDispatch();
-    const user = useUserSelector();
+    const userState = useUserSelector();
 
     useEffect(() => {
         (async () => {
-            if (user == {}) {
+            if (userState === undefined) {
                 const result = await GetUserProfile(GetItem(JWT, 'local'));
                 if (result.status) {
                     userDispatch({

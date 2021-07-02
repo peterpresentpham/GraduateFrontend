@@ -4,10 +4,13 @@ import { useTranslation } from "react-i18next"
 import { isArray } from 'lodash'
 import cx from 'classnames'
 
-const BasePieChart = ({ dataSource, argumentField, valueField, textClassName, verticalAlignment = 'bottom', ...props }) => {
+const BasePieChart = ({ dataSource, tooltipText, argumentField, valueField, textClassName, verticalAlignment = 'bottom', ...props }) => {
     const { t } = useTranslation();
 
     const customizeTooltip = (pointInfo) => {
+        if (tooltipText != null) return {
+            text: `${pointInfo.argumentText}<br/>${pointInfo.valueText} ${tooltipText}`
+        };
         return {
             text: `${pointInfo.argumentText}<br/>${pointInfo.valueText}`
         };

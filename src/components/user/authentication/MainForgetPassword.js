@@ -113,6 +113,7 @@ const MainForgetPasword = () => {
                                 label={t('confirmPassword')} placeholder={t('confirmPassword')}
                                 value={comfirmPassword} isRequired={requireComfirmPassword}
                                 requireText={t('requireComfirmPassword')}
+                                className="pt-5"
                             />
                         </div>}
                     <button className={cx("focus:outline-none", styles.loginBut)} onClick={() => handleForgotPassword()}>

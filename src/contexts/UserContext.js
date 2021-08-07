@@ -1,78 +1,81 @@
-import React, { createContext, memo, useContext, useCallback, useReducer } from "react"
+import React, {
+  createContext,
+  memo,
+  useContext,
+  useCallback,
+  useReducer,
+} from "react";
 import { ADMIN, JWT, STUDENT, TEACHER, USER } from "../constants/Common";
 import { UserEvent } from "../constants/ContextEvent";
 import { SetItem } from "../Storages/ClientStorage";
-import { get, isUndefined, isArray, clone, setWith } from "lodash"
-import { initAdminState, initStudentState, initTeacherState } from "../utils"
+import { get, isUndefined, isArray, clone, setWith } from "lodash";
+import { initAdminState, initStudentState, initTeacherState } from "../utils";
 
 const UserContext = createContext({});
 
 const UserProvider = ({ children }) => {
-    const memoizedReducer = useCallback(
-        (state, { type, payload }) => {
-            let newState;
-            switch (type) {
-                case UserEvent.INIT_USER:
-                    const role = payload.role;
-                    if (isArray(role)) {
-                        if (role.includes(USER) && role.includes(STUDENT)) payload = initStudentState(payload);
-                        else if (role.includes(USER) && role.includes(TEACHER)) payload = initTeacherState(payload);
-                        else if (role.includes(USER) && role.includes(ADMIN)) payload = initAdminState(payload);
-                        else payload.role = STUDENT;
-                    }
-                    newState = payload
-                    return newState;
-                case UserEvent.ON_INPUT:
-                    newState = setWith(clone(state), payload.path, payload.value, clone);
-                    return newState
-                case UserEvent.RE_AUTH:
-                    state.user = payload;
-                    return state;
-                case UserEvent.INIT_ROLE:
-                    newState = {
-                        'user': {
-                            'role': payload
-                        }
-                    }
-                    return newState;
-                case UserEvent.LOGOUT:
-                    SetItem(JWT, '', 'local');
-                    return undefined;
-                default:
-                    throw new Error()
-            }
+  const memoizedReducer = useCallback((state, { type, payload }) => {
+    let newState;
+    switch (type) {
+      case UserEvent.INIT_USER:
+        const role = payload.role;
+        if (isArray(role)) {
+          if (role.includes(USER) && role.includes(STUDENT))
+            payload = initStudentState(payload);
+          else if (role.includes(USER) && role.includes(TEACHER))
+            payload = initTeacherState(payload);
+          else if (role.includes(USER) && role.includes(ADMIN))
+            payload = initAdminState(payload);
+          else payload.role = STUDENT;
         }
-    )
+        newState = payload;
+        return newState;
+      case UserEvent.ON_INPUT:
+        newState = setWith(clone(state), payload.path, payload.value, clone);
+        return newState;
+      case UserEvent.RE_AUTH:
+        state.user = payload;
+        return state;
+      case UserEvent.INIT_ROLE:
+        newState = {
+          user: {
+            role: payload,
+          },
+        };
+        return newState;
+      case UserEvent.LOGOUT:
+        SetItem(JWT, "", "local");
+        return undefined;
+      default:
+        throw new Error();
+    }
+  });
 
-    const [userState, userDispatch] = useReducer(memoizedReducer)
+  const [userState, userDispatch] = useReducer(memoizedReducer);
 
-    return (
-        <UserContext.Provider value={{ userState, userDispatch }}>
-            {children}
-        </UserContext.Provider>
-    )
-}
+  return (
+    <UserContext.Provider value={{ userState, userDispatch }}>
+      {children}
+    </UserContext.Provider>
+  );
+};
 
 const useUserSelector = (path, fallback) => {
-    const { userState } = useContext(UserContext)
-    let value = get(userState, path)
-    if (isUndefined(value)) {
-        value = isUndefined(fallback) ? userState : fallback
-    }
-    return value
-}
+  const { userState } = useContext(UserContext);
+  let value = get(userState, path);
+  if (isUndefined(value)) {
+    value = isUndefined(fallback) ? userState : fallback;
+  }
+  return value;
+};
 
 const useUserDispatch = () => {
-    const { userDispatch } = useContext(UserContext)
-    return userDispatch
-}
+  const { userDispatch } = useContext(UserContext);
+  return userDispatch;
+};
 
 export default UserContext;
 
-const memoizedProvider = memo(UserProvider)
+const memoizedProvider = memo(UserProvider);
 
-export {
-    memoizedProvider as UserProvider,
-    useUserSelector,
-    useUserDispatch
-}
+export { memoizedProvider as UserProvider, useUserSelector, useUserDispatch };

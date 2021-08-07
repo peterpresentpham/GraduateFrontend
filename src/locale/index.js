@@ -1,7 +1,7 @@
-import en from './en.json';
-import vi from './vi.json';
+import en from "./en.json";
+import vi from "./vi.json";
 
 export default {
-	'vi': vi,
-	'en': en
+  vi: vi,
+  en: en,
 };

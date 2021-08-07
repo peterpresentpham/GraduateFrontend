@@ -1,7 +1,7 @@
 .svg {
-    @apply fill-current
+  @apply fill-current;
 }
 
 .svg:hover {
-    fill: 'rgba(127, 29, 29, var(--tw-text-opacity))'
+  fill: "rgba(127, 29, 29, var(--tw-text-opacity))";
 }

@@ -1,5 +1,5 @@
-import React, { memo, useEffect } from "react"
-import StudentLayout from "../../components/shared/layout/StudentLayout"
+import React, { memo, useEffect } from "react";
+import StudentLayout from "../../components/shared/layout/StudentLayout";
 import { JWT, SETTING } from "../../constants/Common";
 import { GetUserProfile } from "../../api/user";
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
@@ -9,29 +9,28 @@ import { ToastError } from "../../components/shared/BaseToast";
 import CommonSetting from "../../components/user/CommonSetting";
 
 const Setting = () => {
-    const userDispatch = useUserDispatch();
-    const userState = useUserSelector();
+  const userDispatch = useUserDispatch();
+  const userState = useUserSelector();
 
-    useEffect(() => {
-        (async () => {
-            if (userState == undefined) {
-                const result = await GetUserProfile(GetItem(JWT, 'local'));
-                if (result.status) {
-                    userDispatch({
-                        'type': UserEvent.INIT_USER,
-                        'payload': result.data
-                    })
-                }
-                else ToastError(result.data);
-            }
-        })();
-    }, []);
+  useEffect(() => {
+    (async () => {
+      if (userState == undefined) {
+        const result = await GetUserProfile(GetItem(JWT, "local"));
+        if (result.status) {
+          userDispatch({
+            type: UserEvent.INIT_USER,
+            payload: result.data,
+          });
+        } else ToastError(result.data);
+      }
+    })();
+  }, []);
 
-    return (
-        <StudentLayout className="box bg-primary-50" page={SETTING}>
-            <CommonSetting />
-        </StudentLayout>
-    )
-}
+  return (
+    <StudentLayout className="box bg-primary-50" page={SETTING}>
+      <CommonSetting />
+    </StudentLayout>
+  );
+};
 
-export default memo(Setting)
+export default memo(Setting);

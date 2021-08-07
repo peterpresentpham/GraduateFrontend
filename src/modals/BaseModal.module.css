@@ -30,46 +30,46 @@
 }
 
 .button {
-  @apply p-2 border-2 rounded flex-shrink-0 ml-2 hover:text-white focus:outline-none
+  @apply p-2 border-2 rounded flex-shrink-0 ml-2 hover:text-white focus:outline-none;
 }
 
 .greenButton {
-  @apply text-green-500 border-green-500 hover:bg-green-500
+  @apply text-green-500 border-green-500 hover:bg-green-500;
 }
 
 .redButton {
-  @apply text-red-500 border-red-500 hover:bg-red-500
+  @apply text-red-500 border-red-500 hover:bg-red-500;
 }
 
 .yellowButton {
-  @apply text-yellow-500 border-yellow-500 hover:bg-yellow-500
+  @apply text-yellow-500 border-yellow-500 hover:bg-yellow-500;
 }
 
 /* publication modal */
 .toggleContainer {
-  @apply relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in flex-initial
+  @apply relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in flex-initial;
 }
 
 .toggleCheckbox {
-  @apply absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer
+  @apply absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer;
 }
 
 .labelCheckbox {
-  @apply block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer
+  @apply block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer;
 }
 
 .labelText {
-  @apply text-xs text-gray-700 flex-initial
+  @apply text-xs text-gray-700 flex-initial;
 }
 
 .toggleCheckbox:checked {
   right: 0;
-  border-color: #68D391;
+  border-color: #68d391;
   @apply right-0 border-green-400;
 }
 
 .toggleCheckbox:checked .labelText {
-  background-color: #68D391;
+  background-color: #68d391;
   @apply bg-green-400;
 }
 
@@ -82,7 +82,7 @@
   left: 2px;
   top: 1px;
   position: relative;
-  content: '';
+  content: "";
   display: inline-block;
   visibility: visible;
   border: 2px solid white;
@@ -96,7 +96,7 @@
   left: 2px;
   top: 1px;
   position: relative;
-  content: '';
+  content: "";
   display: inline-block;
   visibility: visible;
   border: 2px solid white;
@@ -110,7 +110,7 @@
   left: 2px;
   top: 1px;
   position: relative;
-  content: '';
+  content: "";
   display: inline-block;
   visibility: visible;
   border: 2px solid white;
@@ -124,7 +124,7 @@
   left: 2px;
   top: 1px;
   position: relative;
-  content: '';
+  content: "";
   display: inline-block;
   visibility: visible;
   border: 2px solid white;
@@ -138,7 +138,7 @@
   left: 2px;
   top: 1px;
   position: relative;
-  content: '';
+  content: "";
   display: inline-block;
   visibility: visible;
   border: 2px solid white;
@@ -148,7 +148,7 @@
 /* add modal */
 
 .buttonAdd {
-  @apply border-2 rounded flex-shrink-0 hover:text-white focus:outline-none text-green-500 border-green-500 hover:bg-green-500
+  @apply border-2 rounded flex-shrink-0 hover:text-white focus:outline-none text-green-500 border-green-500 hover:bg-green-500;
 }
 
 /* course form modal */
@@ -160,5 +160,5 @@
 /* common */
 
 .inputBorder {
-  @apply focus:ring-indigo-500 focus:border-indigo-500 block border-gray-300 rounded-md border-2
+  @apply focus:ring-indigo-500 focus:border-indigo-500 block border-gray-300 rounded-md border-2;
 }

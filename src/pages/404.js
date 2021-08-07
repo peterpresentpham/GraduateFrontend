@@ -1,12 +1,12 @@
-import { navigate } from 'gatsby';
-import { memo, useEffect } from 'react';
+import { navigate } from "gatsby";
+import { memo, useEffect } from "react";
 
 const NotFound = () => {
-	useEffect(() => {
-		navigate('/');
-	}, []);
+  useEffect(() => {
+    navigate("/");
+  }, []);
 
-	return null;
+  return null;
 };
 
 export default memo(NotFound);

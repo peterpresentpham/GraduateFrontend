@@ -1,7 +1,7 @@
 import React, { memo, useEffect } from "react";
 import StudentLayout from "../../components/shared/layout/StudentLayout";
 import { JWT, SETTING } from "../../constants/Common";
-import { GetUserProfile } from "../../api/user";
+import { GetUserProfile } from "../../api/request/user";
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
 import { GetItem } from "../../Storages/ClientStorage";
 import { UserEvent } from "../../constants/ContextEvent";

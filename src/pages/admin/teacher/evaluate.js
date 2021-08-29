@@ -6,8 +6,8 @@ import React, { memo, useEffect, useState } from "react";
 import {
   GetEvaluateByAdminWithSemester,
   GetEvaluateByAdminWithCurrentSemester,
-} from "../../../api/evaluate";
-import { GetAllSemesters } from "../../../api/semester";
+} from "../../../api/request/evaluate";
+import { GetAllSemesters } from "../../../api/request/semester";
 import BaseDataGrid from "../../../components/devextreme/BaseDataGrid";
 import { ToastError } from "../../../components/shared/BaseToast";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";

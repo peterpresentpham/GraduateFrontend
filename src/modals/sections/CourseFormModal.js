@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import {
   GetQuestionByCourse,
   UpdateQuestionByCourse,
-} from "../../api/question";
+} from "../../api/request/question";
 import { ToastError, ToastSuccess } from "../../components/shared/BaseToast";
 import { DELETE_ANSWER, DELETE_QUESTION, JWT } from "../../constants/Common";
 import ModalEvents from "../../constants/ModalEvents";

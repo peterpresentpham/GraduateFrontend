@@ -9,7 +9,7 @@ import {
   CreateNewPassword,
   SendForgetPasswordCode,
   VerifyForgetPasswordCode,
-} from "../../../api/user";
+} from "../../../api/request/user";
 import { ToastError } from "../../shared/BaseToast";
 import { isEmpty, isEqual } from "lodash";
 import PasswordInput from "../../shared/input/PasswordInput";

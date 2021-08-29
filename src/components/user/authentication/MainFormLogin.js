@@ -1,6 +1,6 @@
 import { navigate } from "gatsby-link";
 import React, { memo, useEffect, useState } from "react";
-import { Login, MicrosoftLogin } from "../../../api/user";
+import { Login, MicrosoftLogin } from "../../../api/request/user";
 import { ADMIN, JWT, TEACHER, STUDENT } from "../../../constants/Common";
 import { SetItem } from "../../../Storages/ClientStorage";
 import { ToastError } from "../../shared/BaseToast";

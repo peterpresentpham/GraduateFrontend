@@ -1,12 +1,12 @@
-import { GET, PUT } from "../utils/agent";
+import client from "../request";
 
 export const GetAllNotification = async (auth) => {
-  const res = await GET(`notification/list`, auth);
+  const res = await client.get(`notification/list`, auth);
   return res;
 };
 
 export const GetDetailNotification = async (notificationId, auth) => {
-  const res = await GET(`notification/detail/${notificationId}`, auth);
+  const res = await client.get(`notification/detail/${notificationId}`, auth);
   return res;
 };
 
@@ -15,7 +15,7 @@ export const ProcessNotification = async (
   notificationStatus,
   auth
 ) => {
-  const res = await PUT(
+  const res = await client.put(
     `notification/process/${notificationId}?notification_status=${notificationStatus}`,
     {},
     auth
@@ -28,7 +28,7 @@ export const AdminProcessNotification = async (
   notificationStatus,
   auth
 ) => {
-  const res = await PUT(
+  const res = await client.put(
     `notification/process-admin/${notificationId}?notification_status=${notificationStatus}`,
     {},
     auth

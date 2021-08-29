@@ -18,9 +18,9 @@ import {
 } from "../../contexts/PublicationContext";
 import { GetItem } from "../../Storages/ClientStorage";
 import { JWT } from "../../constants/Common";
-import { GetUserProfile } from "../../api/user";
-import { GetBasicClassForTeacher } from "../../api/classApi";
-import { GetPublicationByTeacher } from "../../api/publication";
+import { GetUserProfile } from "../../api/request/user";
+import { GetBasicClassForTeacher } from "../../api/request/classApi";
+import { GetPublicationByTeacher } from "../../api/request/publication";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import BaseAccordion from "../../components/devextreme/BaseAccordion";
 import { formatMessage } from "devextreme/localization";

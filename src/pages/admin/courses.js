@@ -1,7 +1,7 @@
 import { Column } from "devextreme-react/data-grid";
 import { formatMessage } from "devextreme/localization";
 import React, { memo, useContext, useEffect } from "react";
-import { GetCourseByAdmin } from "../../api/courses";
+import { GetCourseByAdmin } from "../../api/request/courses";
 import BaseDataGrid from "../../components/devextreme/BaseDataGrid";
 import AdminLayout from "../../components/shared/layout/AdminLayout";
 import { JWT } from "../../constants/Common";

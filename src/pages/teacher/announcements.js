@@ -5,7 +5,7 @@ import React, { memo, useEffect, useState } from "react";
 import { ToastError } from "../../components/shared/BaseToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import { ANNOUNCEMENT, JWT } from "../../constants/Common";
-import { GetAllNotification } from "../../api/notifications";
+import { GetAllNotification } from "../../api/request/notifications";
 import PublicationNotification from "../../components/user/PublicationNotification";
 
 const Announcements = () => {

@@ -19,7 +19,7 @@ import {
   EditPublication,
   GetAllWeightTitles,
   GetPublicationByTeacher,
-} from "../../api/publication";
+} from "../../api/request/publication";
 import {
   Column,
   Editing,
@@ -38,7 +38,7 @@ import { formatMessage } from "devextreme/localization";
 import { LoadPanel } from "devextreme-react/load-panel";
 import { exportExcel } from "../../utils";
 import { Item } from "devextreme-react/form";
-import { GetBasicTeacherInformation } from "../../api/user";
+import { GetBasicTeacherInformation } from "../../api/request/user";
 import { ToastError, ToastSuccess } from "../../components/shared/BaseToast";
 import {
   TagBoxComponent,

@@ -5,7 +5,7 @@ import * as styles from "./student.module.css";
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
 import { GetItem } from "../../Storages/ClientStorage";
 import { JWT } from "../../constants/Common";
-import { GetUserProfile } from "../../api/user";
+import { GetUserProfile } from "../../api/request/user";
 import { UserEvent } from "../../constants/ContextEvent";
 import StudentLayout from "../../components/shared/layout/StudentLayout";
 import { formatMessage } from "devextreme/localization";

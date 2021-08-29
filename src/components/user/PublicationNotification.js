@@ -4,7 +4,7 @@ import {
   AdminProcessNotification,
   GetDetailNotification,
   ProcessNotification,
-} from "../../api/notifications";
+} from "../../api/request/notifications";
 import {
   EDIT_PUBLICATION,
   EXIST_PUBLICATION,

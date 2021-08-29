@@ -2,7 +2,7 @@ import React, { memo, useEffect } from "react";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import { JWT, SETTING } from "../../constants/Common";
 import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
-import { GetUserProfile } from "../../api/user";
+import { GetUserProfile } from "../../api/request/user";
 import { GetItem } from "../../Storages/ClientStorage";
 import { UserEvent } from "../../constants/ContextEvent";
 import { ToastError } from "../../components/shared/BaseToast";

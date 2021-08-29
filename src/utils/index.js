@@ -1,17 +1,11 @@
 import { exportDataGrid as exportDataGridToExcel } from "devextreme/excel_exporter";
-import { ADMIN, FAILED, STUDENT, SUCCESS, TEACHER } from "../constants/Common";
+import { ADMIN, STUDENT, TEACHER } from "../constants/Common";
 import { isArray } from "lodash";
 import * as ExcelJS from "exceljs/dist/exceljs.min.js";
 import saveAs from "file-saver";
 
 export const handleKeyUp = (event, action) => {
   (event.which === 13 || event.which === 32) && action();
-};
-
-export const ConvertStatus = (status) => {
-  if (status == SUCCESS) return true;
-  else if (status == FAILED) return false;
-  else return status;
 };
 
 export const initTeacherState = (state) => {

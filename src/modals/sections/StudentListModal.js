@@ -4,7 +4,7 @@ import React, { memo, useContext, useEffect, useRef, useState } from "react";
 import {
   GetDetailClassForTeacher,
   UpdateClassScoreByTeacher,
-} from "../../api/classApi";
+} from "../../api/request/classApi";
 import { ToastError, ToastSuccess } from "../../components/shared/BaseToast";
 import { JWT } from "../../constants/Common";
 import ModalEvents from "../../constants/ModalEvents";

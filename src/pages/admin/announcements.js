@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useState } from "react";
-import { GetAllNotification } from "../../api/notifications";
+import { GetAllNotification } from "../../api/request/notifications";
 import { GetItem } from "../../Storages/ClientStorage";
 import { JWT } from "../../constants/Common";
 import { ToastError } from "../../components/shared/BaseToast";

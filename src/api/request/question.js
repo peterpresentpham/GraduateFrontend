@@ -1,12 +1,12 @@
-import { GET, PUT } from "../utils/agent";
+import client from "../request";
 
 export const GetQuestionByCourse = async (courseId, auth) => {
-  const res = await GET(`questions/course?course_id=${courseId}`, auth);
+  const res = await client.get(`questions/course?course_id=${courseId}`, auth);
   return res;
 };
 
 export const UpdateQuestionByCourse = async (courseId, data, auth) => {
-  const res = await PUT(
+  const res = await client.put(
     `question/course?course_id=${courseId}`,
     { data: data },
     auth

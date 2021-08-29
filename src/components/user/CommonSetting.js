@@ -4,7 +4,7 @@ import { useUserDispatch, useUserSelector } from "../../contexts/UserContext";
 import SettingContext from "../../contexts/SettingContext";
 import * as styles from "./user.module.css";
 import { UserEvent } from "../../constants/ContextEvent";
-import { ChangePassword, UpdateUserProfile } from "../../api/user";
+import { ChangePassword, UpdateUserProfile } from "../../api/request/user";
 import { GetItem } from "../../Storages/ClientStorage";
 import {
   AMOLED_THEME,

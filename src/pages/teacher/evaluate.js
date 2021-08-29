@@ -1,6 +1,6 @@
 import { Column, Summary, TotalItem } from "devextreme-react/data-grid";
 import React, { memo, useEffect, useState } from "react";
-import { GetEvaluateByTeacher } from "../../api/evaluate";
+import { GetEvaluateByTeacher } from "../../api/request/evaluate";
 import { ToastError } from "../../components/shared/BaseToast";
 import TeacherLayout from "../../components/shared/layout/TeacherLayout";
 import { EVALUATE, JWT } from "../../constants/Common";

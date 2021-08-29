@@ -9,7 +9,7 @@ import cx from "classnames";
 import * as styles from "./student.module.css";
 import { GetItem } from "../../Storages/ClientStorage";
 import { COURSES, JWT } from "../../constants/Common";
-import { GetClassForStudent } from "../../api/classApi";
+import { GetClassForStudent } from "../../api/request/classApi";
 import { ClassEvent } from "../../constants/ContextEvent";
 import StudentLayout from "../../components/shared/layout/StudentLayout";
 import { formatMessage } from "devextreme/localization";

@@ -1,7 +1,7 @@
 import { JWT } from "../../../constants/Common";
 import React, { memo, useEffect, useRef, useState } from "react";
 import { GetItem } from "../../../Storages/ClientStorage";
-import { GetPublicationByAdmin } from "../../../api/publication";
+import { GetPublicationByAdmin } from "../../../api/request/publication";
 import { PublicationEvent } from "../../../constants/ContextEvent";
 import Bullet, { Font, Margin, Size, Tooltip } from "devextreme-react/bullet";
 import {

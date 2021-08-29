@@ -2,7 +2,7 @@ import { Column } from "devextreme-react/data-grid";
 import ArrayStore from "devextreme/data/array_store";
 import React, { memo, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { GetBasicTeacherInformation } from "../../../api/user";
+import { GetBasicTeacherInformation } from "../../../api/request/user";
 import BaseDataGrid from "../../../components/devextreme/BaseDataGrid";
 import { ToastError } from "../../../components/shared/BaseToast";
 import AdminLayout from "../../../components/shared/layout/AdminLayout";

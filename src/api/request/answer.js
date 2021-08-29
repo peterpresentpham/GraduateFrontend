@@ -1,7 +1,7 @@
-import { GET, POST } from "../utils/agent";
+import client from "../request";
 
 export const UpdateAnswerByStudent = async (classManageId, data, auth) => {
-  const res = POST(
+  const res = client.post(
     `answer/student?class_manage_id=${classManageId}`,
     data,
     auth
@@ -10,12 +10,15 @@ export const UpdateAnswerByStudent = async (classManageId, data, auth) => {
 };
 
 export const GetAnswerByStudent = async (classManageId, auth) => {
-  const res = GET(`answer/student?class_manage_id=${classManageId}`, auth);
+  const res = client.get(
+    `answer/student?class_manage_id=${classManageId}`,
+    auth
+  );
   return res;
 };
 
 export const GetDetailByTeacherSemester = async (semesterTitle, auth) => {
-  const res = GET(
+  const res = client.get(
     `detail/statistic-semester/teacher?semester_title=${semesterTitle}`,
     auth
   );
@@ -23,11 +26,17 @@ export const GetDetailByTeacherSemester = async (semesterTitle, auth) => {
 };
 
 export const GetStatisticByTeacherClass = async (classId, auth) => {
-  const res = GET(`detail/statistic-class/teacher?class_id=${classId}`, auth);
+  const res = client.get(
+    `detail/statistic-class/teacher?class_id=${classId}`,
+    auth
+  );
   return res;
 };
 
 export const GetFeedbackByTeacherClass = async (classId, auth) => {
-  const res = GET(`feedback/answer-class/teacher?class_id=${classId}`, auth);
+  const res = client.get(
+    `feedback/answer-class/teacher?class_id=${classId}`,
+    auth
+  );
   return res;
 };

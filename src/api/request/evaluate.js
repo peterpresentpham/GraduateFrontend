@@ -1,12 +1,12 @@
-import { GET } from "../utils/agent";
+import client from "../request";
 
 export const GetEvaluateByTeacher = (auth) => {
-  const res = GET(`evaluate-teacher/teacher`, auth);
+  const res = client.get(`evaluate-teacher/teacher`, auth);
   return res;
 };
 
 export const GetEvaluateByAdminWithSemester = (semesterTitle, auth) => {
-  const res = GET(
+  const res = client.get(
     `evaluate-teacher/admin?semester_title=${semesterTitle}`,
     auth
   );
@@ -14,6 +14,6 @@ export const GetEvaluateByAdminWithSemester = (semesterTitle, auth) => {
 };
 
 export const GetEvaluateByAdminWithCurrentSemester = (auth) => {
-  const res = GET(`evaluate-teacher/admin`, auth);
+  const res = client.get(`evaluate-teacher/admin`, auth);
   return res;
 };

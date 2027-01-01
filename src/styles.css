@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+/* Colours that follow the theme. 50 is the page, 900 the text. */
+@theme inline {
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-700: var(--primary-700);
+  --color-primary-900: var(--primary-900);
+  --color-accent: var(--accent);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --font-sans: 'Arial', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --primary-50: #ffffff;
+  --primary-100: #fafafa;
+  --primary-200: #f1f0f0;
+  --primary-300: #d8d2cd;
+  --primary-400: #948b81;
+  --primary-700: #605e5b;
+  --primary-900: #282727;
+  --accent: #b91c1c;
+  --positive: #15803d;
+  --negative: #b91c1c;
+  --series-1: #257de0;
+  --series-2: #f47230;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --primary-50: #212121;
+  --primary-100: #2c2c2c;
+  --primary-200: #3a3a3a;
+  --primary-300: #616161;
+  --primary-400: #8a8a8a;
+  --primary-700: #d0d0d0;
+  --primary-900: #f5f5f5;
+  --accent: #f87171;
+  --positive: #4ade80;
+  --negative: #f87171;
+  --series-1: #338ced;
+  --series-2: #e76624;
+}
+
+[data-theme='amoled'] {
+  color-scheme: dark;
+  --primary-50: #010101;
+  --primary-100: #121212;
+  --primary-200: #222222;
+  --primary-300: #444444;
+  --primary-400: #7c7c7c;
+  --primary-700: #c4c4c4;
+  --primary-900: #ffffff;
+  --accent: #f87171;
+  --positive: #4ade80;
+  --negative: #f87171;
+  --series-1: #338ced;
+  --series-2: #e76624;
+}
+
+@layer base {
+  body {
+    @apply bg-primary-50 text-primary-900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--series-1);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-md border border-primary-300 bg-primary-100 p-4;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-primary-400 bg-primary-50 px-3 py-2 text-primary-900;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-negative;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border px-3 py-2 font-medium transition-colors disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply border-red-700 bg-red-700 text-white enabled:hover:bg-red-800;
+  }
+
+  .btn-secondary {
+    @apply border-primary-400 bg-primary-50 enabled:hover:bg-primary-200;
+  }
+
+  .btn-positive {
+    @apply border-positive text-positive enabled:hover:bg-primary-200;
+  }
+
+  .btn-negative {
+    @apply border-negative text-negative enabled:hover:bg-primary-200;
+  }
+
+  .link {
+    @apply text-accent underline-offset-2 hover:underline;
+  }
+}

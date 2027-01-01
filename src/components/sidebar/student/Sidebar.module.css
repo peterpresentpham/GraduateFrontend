@@ -1,3 +1,0 @@
-.itemList {
-  @apply flex space-x-2 items-center font-semibold text-gray-600 p-2 rounded-lg w-full focus:outline-none;
-}

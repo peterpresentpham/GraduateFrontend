@@ -1,0 +1,4 @@
+# Prettier also skips everything in .gitignore.
+Dockerfile*
+package-lock.json
+/documents

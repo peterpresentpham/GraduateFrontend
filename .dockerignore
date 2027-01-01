@@ -1,4 +1,10 @@
-node_modules
-.cache
-public
+.git
+.github
+.env*
+dist
 documents
+e2e
+node_modules
+playwright-report
+test-results
+.eslintcache

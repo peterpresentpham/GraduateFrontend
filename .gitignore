@@ -1,6 +1,10 @@
 node_modules/
-.cache/
+dist/
+playwright-report/
+test-results/
 .idea/
-public/
-__snapshots__/
+.vscode/
+.DS_Store
 .env
+.env.local
+.eslintcache

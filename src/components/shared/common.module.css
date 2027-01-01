@@ -1,8 +1,0 @@
-.circle {
-  @apply flex items-center justify-center cursor-pointer bg-white text-primary-500 rounded-full;
-  @apply transition-opacity duration-200 ease-in-out p-4;
-}
-
-.circle:focus {
-  @apply outline-none;
-}
